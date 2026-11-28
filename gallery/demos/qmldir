@@ -1,0 +1,7 @@
+module demos
+Buttons 1.0 Buttons.qml
+Badges 1.0 Badges.qml
+Cards 1.0 Cards.qml
+Alerts 1.0 Alerts.qml
+Fields 1.0 Fields.qml
+Spinners 1.0 Spinners.qml
