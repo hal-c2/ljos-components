@@ -9,11 +9,12 @@
 # entry that sets the gallery's size and theme; web is the site tools/web
 # builds, served on 127.0.0.1 and taken by Playwright's Chromium from
 # $LJOS_WEB's node_modules (its browsers where PLAYWRIGHT_BROWSERS_PATH
-# says), with the window the same size. Each picture is one tall page,
-# taken HEIGHT_1440 and HEIGHT_390 (default 9000 and 16000) px tall and
-# then trimmed (python3 with Pillow) to the gallery's sections and a
-# margin. SETTLE (ms, default 1500) is how long each waits for the page to
-# come to rest.
+# says), with the window the same size. Each picture is the whole gallery,
+# trimmed (python3 with Pillow) to its sections and a margin: native is
+# taken in overlapping pages PAGE px tall (default 8000, at most PAGES,
+# default 8) and stitched; web is one full page from a window HEIGHT_1440
+# and HEIGHT_390 (default 9000 and 16000) px tall. SETTLE (ms, default
+# 1500) is how long each waits for the page to come to rest.
 set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -68,19 +69,77 @@ im.crop((0, 0, w, min(h, last + 1 + 48))).save(path)
 ' "$1"
 }
 
+# Whether a page ends in a stretch of empty ground longer than any gap
+# between sections: the gallery's end is on it.
+ends() {
+  python3 -I -c '
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB")
+w, h = im.size
+px = im.load()
+ground = px[w - 1, h - 1]
+sys.exit(0 if all(px[x, y] == ground for y in range(h - 600, h) for x in range(0, w, 2)) else 1)
+' "$1"
+}
+
+# The pages, top to bottom, as one picture: each page's rows from its
+# first argument's top to its bottom (a page is path:top:bottom).
+stitch() {
+  python3 -I -c '
+import sys
+from PIL import Image
+bands = []
+for arg in sys.argv[2:]:
+    path, top, bottom = arg.rsplit(":", 2)
+    im = Image.open(path).convert("RGB")
+    bands.append(im.crop((0, int(top), im.width, min(im.height, int(bottom)))))
+out = Image.new("RGB", (bands[0].width, sum(b.height for b in bands)))
+y = 0
+for b in bands:
+    out.paste(b, (0, y))
+    y += b.height
+out.save(sys.argv[1])
+' "$@"
+}
+
 if [[ $only != web ]]; then
-  # The gallery beside a copy of what it imports, under an entry of the
-  # picture's size: render crops to --size, it does not lay out to it.
+  # The gallery beside a copy of what it imports, laid out taller than all
+  # its sections and taken a page at a time, each page the gallery moved up
+  # by the pages above it: render crops to --size and takes no picture
+  # taller than 16000, and the gallery outgrows that on a phone. A popup
+  # whose control is off a page is kept inside the window, at the page's
+  # edge, so the pages overlap by twice EDGE (default 1000) px and each
+  # keeps only its middle, away from the edges a page shares.
   app=$scratch/native
   mkdir -p "$app"
   cp -R -- "$here/gallery" "$here/components" "$app/"
+  page=${PAGE:-8000}
+  edge=${EDGE:-1000}
+  step=$((page - 2 * edge))
+  pages=${PAGES:-8}
   for name in light dark; do
     for width in "${widths[@]}"; do
-      h=${height[$width]}
-      printf 'import Ljos.Ui\nimport "gallery"\n\nGallery { width: %s; height: %s; theme: "%s" }\n' "$width" "$h" "${themes[$name]}" > "$app/Main.qml"
-      "$ljos" render "$app" --size "${width}x$h" --settle "$settle" --out "$out/native-$name-$width.png"
+      shots=()
+      for ((k = 0; ; k++)); do
+        if ((k >= pages)); then
+          echo "tools/screenshots: the gallery is taller than $pages pages; raise PAGES" >&2
+          exit 1
+        fi
+        printf 'import Ljos.Ui\nimport "gallery"\n\nItem {\n    width: %s; height: %s\n    Gallery { y: -%s; width: %s; height: %s; theme: "%s" }\n}\n' \
+          "$width" "$page" "$((k * step))" "$width" "$((page * pages))" "${themes[$name]}" > "$app/Main.qml"
+        shot=$scratch/native-$name-$width-$k.png
+        "$ljos" render "$app" --size "${width}x$page" --settle "$settle" --out "$shot"
+        top=$((k == 0 ? 0 : edge))
+        if ends "$shot"; then
+          shots+=("$shot:$top:$page")
+          break
+        fi
+        shots+=("$shot:$top:$((page - edge))")
+      done
+      stitch "$out/native-$name-$width.png" "${shots[@]}"
       trim "$out/native-$name-$width.png"
-      echo "native-$name-$width.png"
+      echo "native-$name-$width.png (${#shots[@]} pages)"
     done
   done
 fi
