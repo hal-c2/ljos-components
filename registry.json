@@ -30,6 +30,7 @@
     "menubar": { "files": ["Menubar.qml", "MenubarMenu.qml"], "needs": ["look", "dropdown-menu"] },
     "navigation-menu": { "files": ["NavigationMenu.qml", "NavigationItem.qml", "NavigationLink.qml"], "needs": ["look", "glyph", "popover", "menu"] },
     "dock": { "files": ["Dock.qml", "DockItem.qml"], "needs": ["look", "glyph"] },
-    "footer": { "files": ["Footer.qml", "FooterColumn.qml", "FooterLink.qml"], "needs": ["look"] }
+    "footer": { "files": ["Footer.qml", "FooterColumn.qml", "FooterLink.qml"], "needs": ["look"] },
+    "hero": { "files": ["Hero.qml"], "needs": ["look"] }
   }
 }

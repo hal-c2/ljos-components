@@ -13,6 +13,7 @@ Footer 1.0 Footer.qml
 FooterColumn 1.0 FooterColumn.qml
 FooterLink 1.0 FooterLink.qml
 Glyph 1.0 Glyph.qml
+Hero 1.0 Hero.qml
 Input 1.0 Input.qml
 Menu 1.0 Menu.qml
 MenuGroup 1.0 MenuGroup.qml

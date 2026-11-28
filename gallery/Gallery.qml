@@ -118,6 +118,8 @@ Rectangle {
                 Docks { width: sections.width } }
             Section { width: sections.width; title: t`Footer`; summary: t`The foot of a page: the site, columns of links under their titles, and a note under them.`
                 Footers { width: sections.width } }
+            Section { width: sections.width; title: t`Hero`; summary: t`The large block at the top of a page: a title, a line under it, what to do next, a picture beside or behind it.`
+                Heroes { width: sections.width } }
         }
     }
 }
