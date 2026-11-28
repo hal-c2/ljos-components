@@ -27,6 +27,7 @@
     "stat": { "files": ["Stat.qml", "Stats.qml"], "needs": ["look", "glyph"] },
     "status": { "files": ["Status.qml"], "needs": ["look"] },
     "indicator": { "files": ["Indicator.qml", "indicator.ts"], "needs": ["look"] },
-    "steps": { "files": ["Steps.qml"], "needs": ["look", "glyph"] }
+    "steps": { "files": ["Steps.qml"], "needs": ["look", "glyph"] },
+    "timeline": { "files": ["Timeline.qml", "timeline.ts"], "needs": ["look", "glyph"] }
   }
 }

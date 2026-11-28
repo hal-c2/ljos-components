@@ -110,6 +110,8 @@ Rectangle {
                 Indicators { width: sections.width } }
             Section { width: sections.width; title: t`Steps`; summary: t`Where one is in a process: numbered dots joined by a line, done ones ticked, across or down.`
                 StepRows { width: sections.width } }
+            Section { width: sections.width; title: t`Timeline`; summary: t`Things in the order they happened: a marker each on a line, when beside what, on one side or by turns.`
+                Timelines { width: sections.width } }
         }
     }
 }
