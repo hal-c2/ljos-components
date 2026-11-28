@@ -10,6 +10,7 @@
     "alert": { "files": ["Alert.qml"], "needs": ["look", "glyph"] },
     "input": { "files": ["Input.qml"], "needs": ["look"] },
     "textarea": { "files": ["Textarea.qml"], "needs": ["look"] },
-    "dialog": { "files": ["Dialog.qml"], "needs": ["look"] }
+    "dialog": { "files": ["Dialog.qml"], "needs": ["look"] },
+    "sheet": { "files": ["Sheet.qml"], "needs": ["look", "button"] }
   }
 }

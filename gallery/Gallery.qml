@@ -78,6 +78,8 @@ Rectangle {
                 Spinners { width: sections.width } }
             Section { width: sections.width; title: t`Dialog`; summary: t`Escape closes it and the keyboard comes back; an alert dialog asks before what cannot be undone.`
                 Dialogs { width: sections.width } }
+            Section { width: sections.width; title: t`Sheet`; summary: t`Slides in from an edge; with reduced motion it fades in where it stops.`
+                Sheets { width: sections.width } }
         }
     }
 }
