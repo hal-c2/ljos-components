@@ -28,6 +28,13 @@ AbstractButton {
     // Square, for a button with an icon and no text (give it `text`
     // anyway: a screen reader reads that).
     property bool square: false
+    // Round, for a button with an icon alone (a floating action button);
+    // it is square as well.
+    property bool circle: false
+    // Its place in a joined row (Join), and whether the row stands up:
+    // only the row's outer corners are round.
+    property L.Joint joint: ""
+    property bool jointVertical: false
 
     readonly property bool solid: variant === "solid"
     readonly property bool bare: variant === "ghost" || variant === "link"
@@ -52,7 +59,7 @@ AbstractButton {
     opacity: enabled || loading ? 1 : 0.5
 
     implicitHeight: L.fieldHeight(size)
-    implicitWidth: square ? implicitHeight
+    implicitWidth: square || circle ? implicitHeight
         : Math.max(implicitHeight, content.implicitWidth + 2 * L.padding(size))
     Layout.fillWidth: wide
 
@@ -67,7 +74,11 @@ AbstractButton {
 
     background: Rectangle {
         id: plate
-        radius: Look.radiusField
+        readonly property real r: button.circle ? height / 2 : Look.radiusField
+        topLeftRadius: L.jointRadius(button.joint, button.jointVertical, "topLeft", r)
+        topRightRadius: L.jointRadius(button.joint, button.jointVertical, "topRight", r)
+        bottomLeftRadius: L.jointRadius(button.joint, button.jointVertical, "bottomLeft", r)
+        bottomRightRadius: L.jointRadius(button.joint, button.jointVertical, "bottomRight", r)
         fill: button.shown
         border.width: button.variant === "outline" || (button.solid && button.color === "base") ? Look.border : 0
         border.color: button.variant === "outline" ? button.ink : Look.base300
@@ -78,7 +89,7 @@ AbstractButton {
         Rectangle {
             anchors.fill: parent
             anchors.margins: -3
-            radius: plate.radius + 3
+            radius: plate.r + 3
             fill: rgba(0, 0, 0, 0)
             border.width: 2
             border.color: Look.focusRing
@@ -111,7 +122,7 @@ AbstractButton {
                 Layout.alignment: Align.VCenter
             }
             Text {
-                visible: !button.square && button.text.length > 0
+                visible: !button.square && !button.circle && button.text.length > 0
                 text: button.text
                 color: button.ink
                 font.size: L.fontSize(button.size)

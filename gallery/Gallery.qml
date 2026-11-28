@@ -118,6 +118,34 @@ Rectangle {
                 DatePickers { width: sections.width } }
             Section { width: sections.width; title: t`Combobox`; summary: t`Type to filter the options in a list under the field; arrows, Return and Escape.`
                 Comboboxes { width: sections.width } }
+            Section { width: sections.width; title: t`Separator`; summary: t`A line between groups, across or down, with a word in its middle.`
+                Separators { width: sections.width } }
+            Section { width: sections.width; title: t`Kbd`; summary: t`A key, or a chord of keys, as it is written on the keyboard.`
+                Keys { width: sections.width } }
+            Section { width: sections.width; title: t`Slider`; summary: t`A value along a track; a halo grows round the thumb, or with reduced motion fades in.`
+                Sliders { width: sections.width } }
+            Section { width: sections.width; title: t`Toggle`; summary: t`A button that stays pressed until pressed again.`
+                Toggles { width: sections.width } }
+            Section { width: sections.width; title: t`Toggle group`; summary: t`A joined row of toggles: one choice, or many.`
+                ToggleGroups { width: sections.width } }
+            Section { width: sections.width; title: t`Swap`; summary: t`One mark that turns into another when pressed.`
+                Swaps { width: sections.width } }
+            Section { width: sections.width; title: t`Join`; summary: t`Buttons pressed together into one; only the outer corners are round.`
+                Joins { width: sections.width } }
+            Section { width: sections.width; title: t`Input group`; summary: t`A field with a glyph, words or buttons fixed at its ends, in one frame.`
+                InputGroups { width: sections.width } }
+            Section { width: sections.width; title: t`OTP input`; summary: t`A one-time code in a row of boxes; a character pops in, or with reduced motion fades in.`
+                OtpInputs { width: sections.width } }
+            Section { width: sections.width; title: t`File input`; summary: t`A button that opens the system's file dialog, and the name of the file chosen.`
+                FileInputs { width: sections.width } }
+            Section { width: sections.width; title: t`Rating`; summary: t`Stars to pick a number of; a lit star pops up, or with reduced motion fades in.`
+                Ratings { width: sections.width } }
+            Section { width: sections.width; title: t`Filter`; summary: t`A row of choices that narrows to the one picked; the others shrink and fade, or with reduced motion only fade.`
+                Filters { width: sections.width } }
+            Section { width: sections.width; title: t`FAB`; summary: t`A round button in a corner that opens actions above it; they rise and fade in, or with reduced motion only fade in.`
+                Fabs { width: sections.width } }
+            Section { width: sections.width; title: t`Theme controller`; summary: t`A select of the named themes, or one button between light and dark; either restyles everything.`
+                ThemeControllers { width: sections.width } }
         }
     }
 }

@@ -30,6 +30,20 @@
     "accordion": { "files": ["Accordion.qml", "accordion.ts"], "needs": ["look", "glyph"] },
     "command-palette": {"files": ["CommandPalette.qml", "command.ts"], "needs": ["look", "glyph"]},
     "date-picker": {"files":["DatePicker.qml","Calendar.qml","calendar.ts"],"needs":["look","glyph"]},
-    "combobox": {"files":["Combobox.qml","combobox.ts"],"needs":["look","glyph"]}
+    "combobox": {"files":["Combobox.qml","combobox.ts"],"needs":["look","glyph"]},
+    "separator": { "files": ["Separator.qml"], "needs": ["look"] },
+    "kbd": { "files": ["Kbd.qml"], "needs": ["look"] },
+    "slider": { "files": ["Slider.qml"], "needs": ["look"] },
+    "toggle": { "files": ["Toggle.qml"], "needs": ["look", "glyph"] },
+    "toggle-group": { "files": ["ToggleGroup.qml"], "needs": ["toggle"] },
+    "swap": { "files": ["Swap.qml"], "needs": ["look", "glyph"] },
+    "join": { "files": ["Join.qml"], "needs": ["look", "button"] },
+    "input-group": { "files": ["InputGroup.qml"], "needs": ["look", "glyph"] },
+    "otp-input": { "files": ["OtpInput.qml"], "needs": ["look"] },
+    "file-input": { "files": ["FileInput.qml"], "needs": ["look", "button"] },
+    "rating": { "files": ["Rating.qml"], "needs": ["look", "glyph"] },
+    "filter": { "files": ["Filter.qml"], "needs": ["look", "toggle", "button"] },
+    "fab": { "files": ["Fab.qml"], "needs": ["look", "button"] },
+    "theme-controller": { "files": ["ThemeController.qml", "ThemeSwap.qml"], "needs": ["look", "select", "swap"] }
   }
 }

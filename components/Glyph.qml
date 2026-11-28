@@ -15,6 +15,8 @@ Item {
     property real size: 16
     property color color: Look.baseContent
     property real strokeWidth: size <= 12 ? 2 : size <= 16 ? 1.75 : 1.5
+    // Filled with its colour as well as drawn (a star given, say).
+    property bool filled: false
 
     readonly property string own: Glyphs.path(name)
 
@@ -29,6 +31,7 @@ Item {
         size: glyph.size
         color: glyph.color
         strokeWidth: glyph.strokeWidth
+        filled: glyph.filled
     }
 
     Shape {
@@ -42,7 +45,7 @@ Item {
         ShapePath {
             strokeColor: glyph.color
             strokeWidth: glyph.strokeWidth
-            fillColor: rgba(0, 0, 0, 0)
+            fillColor: glyph.filled ? glyph.color : rgba(0, 0, 0, 0)
             capStyle: ShapePath.RoundCap
             joinStyle: ShapePath.RoundJoin
             PathSvg { path: glyph.own }

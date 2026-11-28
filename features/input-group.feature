@@ -1,0 +1,162 @@
+# Sources: docs/DESIGN.md (Input group, OTP input); shadcn/ui's input group
+# (https://ui.shadcn.com/docs/components/input-group) and input OTP
+# (https://ui.shadcn.com/docs/components/input-otp); daisyUI's input
+# (https://daisyui.com/components/input/)
+@ljos-only
+Feature: Input group and OTP input
+  An input group is a text field with things fixed at its ends inside one
+  frame: a glyph, a word, buttons. A screen reader reads the field by its
+  label, with the words at its ends. An OTP input is one field shown as a
+  row of boxes: it takes only digits, up to its length, and says when the
+  code is whole. A character pops into its box; with reduced motion it
+  only fades in. A named theme colours the frame and the boxes.
+
+  Background:
+    Given the files of the directory "../components"
+
+  Scenario: A screen reader reads the field with the words at its ends
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 200
+          InputGroup { label: "Weight"; prefix: "≈"; suffix: "kg"; hint: "To the nearest kilo" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "textinput" named "Weight"
+    And the "textinput" named "Weight" is described as "Starts with ≈. Ends with kg. To the nearest kilo"
+
+  Scenario: Typing goes into the field and a button at its end acts on it
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 400; height: 200
+          property string copied: ""
+          InputGroup {
+              id: link
+              objectName: "g"
+              label: "Link"
+              startIcon: "link"
+              Button { text: "Copy"; iconName: "copy"; square: true; variant: "ghost"; size: "sm"; onClicked: root.copied = link.text }
+          }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "textinput" "Link"
+    And the user types "ljos.dev"
+    And the user clicks the "button" "Copy"
+    Then the property "copied" of "root" is "ljos.dev"
+
+  Scenario: The frame's edge fades to the focus colour, with reduced motion too
+    Given the system setting "reduced motion" is true
+    And the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          width: 400; height: 200
+          property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
+          InputGroup { objectName: "g"; label: "Search"; startIcon: "search"; color: "primary" }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "textinput" "Search"
+    And 400 milliseconds pass
+    Then the property "edge" of "g" is "#605dff"
+
+  Scenario: An OTP input takes only digits, up to its length, and says when it is whole
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 500; height: 200
+          property string code: ""
+          OtpInput { objectName: "o"; label: "Code"; length: 4; onCompleted: (c: string) => root.code = c }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "textinput" named "Code"
+    And the "textinput" named "Code" is described as "4 characters"
+    When the user clicks the "textinput" "Code"
+    And the user types "1a2b345"
+    Then the property "text" of "o" is "1234"
+    And the property "code" of "root" is "1234"
+    When the user presses "Backspace"
+    Then the property "text" of "o" is "123"
+    And the property "next" of "o-3" is true
+
+  Scenario: A character pops into its box
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 500; height: 200
+          OtpInput { objectName: "o"; label: "Code"; length: 4 }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "textinput" "Code"
+    And the user types "7"
+    And 40 milliseconds pass
+    Then the property "pop" of "o-0" is at least 0.55
+    And the property "pop" of "o-0" is at most 0.95
+    When 400 milliseconds pass
+    Then the property "pop" of "o-0" is 1
+    And the property "shown" of "o-0" is 1
+
+  Scenario: With reduced motion a character only fades in
+    Given the system setting "reduced motion" is true
+    And the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 500; height: 200
+          OtpInput { objectName: "o"; label: "Code"; length: 4 }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "textinput" "Code"
+    And the user types "7"
+    And 40 milliseconds pass
+    Then the property "pop" of "o-0" is 1
+    And the property "shown" of "o-0" is at least 0.05
+    And the property "shown" of "o-0" is at most 0.95
+    When 400 milliseconds pass
+    Then the property "shown" of "o-0" is 1
+
+  Scenario: A named theme colours the box the next character goes into
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          width: 500; height: 200
+          property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
+          OtpInput { objectName: "o"; label: "Code"; length: 4; color: "primary" }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "textinput" "Code"
+    And 400 milliseconds pass
+    Then the property "next" of "o-0" is true
+    And the property "border.color" of "o-0" is "#605dff"

@@ -1,0 +1,138 @@
+# Sources: docs/DESIGN.md (Rating); daisyUI's rating
+# (https://daisyui.com/components/rating/)
+@ljos-only
+Feature: Rating
+  A rating is a row of stars the user picks a number of. A click on a star
+  picks that many; the arrow keys and a screen reader move it, and a
+  screen reader reads a slider at its value out of the stars. A star being
+  lit pops up to its size as it fills; with reduced motion it only fades
+  in. A named theme colours the stars.
+
+  Background:
+    Given the files of the directory "../components"
+
+  Scenario: A screen reader reads the rating out of its stars
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 100
+          Rating { label: "Your rating"; value: 3 }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the "slider" named "Your rating" is at 3 in the range 0 to 5
+    And the "slider" named "Your rating" is described as "3 of 5"
+
+  Scenario: A click on a star picks that many
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 300; height: 100
+          property int told: -1
+          Rating { objectName: "r"; label: "Your rating"; value: 1; onRated: (n: int) => root.told = n }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user presses the pointer at 100, 15
+    And the user releases the pointer at 100, 15
+    Then the property "value" of "r" is 4
+    And the property "told" of "root" is 4
+
+  Scenario: A click on the star already picked clears a clearable rating
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 100
+          Rating { objectName: "r"; label: "Your rating"; value: 1; clearable: true }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user presses the pointer at 10, 15
+    And the user releases the pointer at 10, 15
+    Then the property "value" of "r" is 0
+
+  Scenario: The arrow keys and a screen reader move it
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 100
+          Rating { objectName: "r"; label: "Your rating"; value: 2 }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user presses "Tab"
+    And the user presses "Right"
+    Then the property "value" of "r" is 3
+    When an assistive technology asks the "slider" named "Your rating" to decrease
+    Then the property "value" of "r" is 2
+
+  Scenario: A star being lit pops up as it fills
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 100
+          Rating { objectName: "r"; label: "Your rating"; value: 1; focus: true }
+      }
+      """
+    When "Main.qml" is loaded
+    And an assistive technology asks the "slider" named "Your rating" to increase
+    And 40 milliseconds pass
+    Then the property "pop" of "r-1" is at least 0.65
+    And the property "pop" of "r-1" is at most 0.95
+    When 400 milliseconds pass
+    Then the property "pop" of "r-1" is 1
+    And the property "shown" of "r-1" is 1
+
+  Scenario: With reduced motion a star only fades in
+    Given the system setting "reduced motion" is true
+    And the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 100
+          Rating { objectName: "r"; label: "Your rating"; value: 1 }
+      }
+      """
+    When "Main.qml" is loaded
+    And an assistive technology asks the "slider" named "Your rating" to increase
+    And 40 milliseconds pass
+    Then the property "pop" of "r-1" is 1
+    And the property "shown" of "r-1" is at least 0.05
+    And the property "shown" of "r-1" is at most 0.95
+    When 400 milliseconds pass
+    Then the property "shown" of "r-1" is 1
+
+  Scenario: A named theme colours the stars
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          width: 300; height: 100
+          property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
+          Rating { objectName: "r"; label: "Your rating"; color: "primary" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "lit" of "r" is "#605dff"

@@ -26,3 +26,17 @@ Accordions 1.0 Accordions.qml
 CommandPalettes 1.0 CommandPalettes.qml
 DatePickers 1.0 DatePickers.qml
 Comboboxes 1.0 Comboboxes.qml
+Separators 1.0 Separators.qml
+Keys 1.0 Keys.qml
+Sliders 1.0 Sliders.qml
+Toggles 1.0 Toggles.qml
+ToggleGroups 1.0 ToggleGroups.qml
+Swaps 1.0 Swaps.qml
+Joins 1.0 Joins.qml
+InputGroups 1.0 InputGroups.qml
+OtpInputs 1.0 OtpInputs.qml
+FileInputs 1.0 FileInputs.qml
+Ratings 1.0 Ratings.qml
+Filters 1.0 Filters.qml
+Fabs 1.0 Fabs.qml
+ThemeControllers 1.0 ThemeControllers.qml
