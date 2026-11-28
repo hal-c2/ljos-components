@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Copies components, and what they are built from, into an app.
+
+    tools/add <component…> [--to <app dir>] [--into components] [--force]
+    tools/add --list
+    tools/add --verify
+
+The files land in <app dir>/<into> (default `components`), with that
+directory's qmldir naming each type, so the app's QML says
+`import "components"` and uses them. They are the app's own from then on:
+a file already there and different from this repository's copy is the
+app's edit, and stays unless --force says to replace it.
+"""
+
+import argparse
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent.parent
+SOURCE = HERE / "components"
+
+
+def registry() -> dict:
+    return json.loads((HERE / "registry.json").read_text())["components"]
+
+
+def closure(names: list[str], reg: dict) -> list[str]:
+    """The components asked for and all they need, each once, needs first."""
+    out: list[str] = []
+
+    def visit(name: str, path: tuple[str, ...]) -> None:
+        if name in out:
+            return
+        if name not in reg:
+            sys.exit(f"tools/add: no component {name!r} (tools/add --list names them)")
+        if name in path:
+            sys.exit(f"tools/add: {' -> '.join(path + (name,))} needs itself")
+        for need in reg[name]["needs"]:
+            visit(need, path + (name,))
+        out.append(name)
+
+    for n in names:
+        visit(n, ())
+    return out
+
+
+def type_lines(name: str, entry: dict) -> list[str]:
+    """The qmldir lines of a component's types: its own, else one per .qml."""
+    if "types" in entry:
+        return list(entry["types"].values())
+    return [f"{f[:-4]} 1.0 {f}" for f in entry["files"] if f.endswith(".qml")]
+
+
+def verify(reg: dict) -> int:
+    """Every file of components/ belongs to one component, every listed file
+    and need exists, and the repository's qmldir names every type."""
+    problems = []
+    owners: dict[str, str] = {}
+    for name, entry in reg.items():
+        for f in entry["files"]:
+            if f in owners:
+                problems.append(f"{f} is in both {owners[f]} and {name}")
+            owners[f] = name
+            if not (SOURCE / f).exists():
+                problems.append(f"{name}: components/{f} does not exist")
+        for need in entry["needs"]:
+            if need not in reg:
+                problems.append(f"{name} needs {need}, which is no component")
+    for f in sorted(p.name for p in SOURCE.iterdir()):
+        if f != "qmldir" and f not in owners:
+            problems.append(f"components/{f} is in no component of registry.json")
+    qmldir = (SOURCE / "qmldir").read_text().splitlines()
+    for name, entry in reg.items():
+        for line in type_lines(name, entry):
+            if line not in qmldir:
+                problems.append(f"components/qmldir lacks `{line}`")
+    for p in problems:
+        print(f"tools/add --verify: {p}")
+    return 1 if problems else 0
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("components", nargs="*")
+    ap.add_argument("--to", default=".", help="the app's directory (default: here)")
+    ap.add_argument("--into", default="components", help="the directory under it (default: components)")
+    ap.add_argument("--force", action="store_true", help="replace files the app has changed")
+    ap.add_argument("--list", action="store_true", help="name every component")
+    ap.add_argument("--verify", action="store_true", help="check registry.json against components/")
+    args = ap.parse_args()
+    reg = registry()
+
+    if args.verify:
+        sys.exit(verify(reg))
+
+    if args.list:
+        for name, entry in sorted(reg.items()):
+            needs = ", ".join(entry["needs"]) or "-"
+            print(f"{name:12} {' '.join(entry['files'])}   (needs {needs})")
+        return
+    if not args.components:
+        ap.error("name a component, or --list")
+
+    dest = pathlib.Path(args.to).resolve() / args.into
+    dest.mkdir(parents=True, exist_ok=True)
+    kept: list[str] = []
+    for name in closure(args.components, reg):
+        for f in reg[name]["files"]:
+            src, out = SOURCE / f, dest / f
+            new = src.read_bytes()
+            if out.exists() and out.read_bytes() != new and not args.force:
+                kept.append(f)
+                continue
+            if not out.exists() or out.read_bytes() != new:
+                out.write_bytes(new)
+                print(f"added {out}")
+
+    # The qmldir keeps the app's own lines and adds those it lacks.
+    qmldir = dest / "qmldir"
+    lines = qmldir.read_text().splitlines() if qmldir.exists() else [f"module {args.into}"]
+    for name in closure(args.components, reg):
+        for line in type_lines(name, reg[name]):
+            if line not in lines:
+                lines.append(line)
+    qmldir.write_text("\n".join(lines) + "\n")
+
+    for f in kept:
+        print(f"kept {dest / f}: the app has changed it (--force replaces it)")
+
+
+if __name__ == "__main__":
+    main()
