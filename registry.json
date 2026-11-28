@@ -23,6 +23,7 @@
     "toast": { "files": ["Toast.qml", "Toaster.qml"], "needs": ["look", "glyph", "button"] },
     "avatar": { "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"], "needs": ["look"] },
     "skeleton": { "files": ["Skeleton.qml"], "needs": ["look"] },
-    "progress": { "files": ["Progress.qml", "RadialProgress.qml"], "needs": ["look"] }
+    "progress": { "files": ["Progress.qml", "RadialProgress.qml"], "needs": ["look"] },
+    "stat": { "files": ["Stat.qml", "Stats.qml"], "needs": ["look", "glyph"] }
   }
 }
