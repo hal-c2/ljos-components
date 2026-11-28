@@ -38,3 +38,4 @@ Swap 1.0 Swap.qml
 Join 1.0 Join.qml
 InputGroup 1.0 InputGroup.qml
 OtpInput 1.0 OtpInput.qml
+FileInput 1.0 FileInput.qml

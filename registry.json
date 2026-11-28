@@ -32,6 +32,7 @@
     "swap": { "files": ["Swap.qml"], "needs": ["look", "glyph"] },
     "join": { "files": ["Join.qml"], "needs": ["look", "button"] },
     "input-group": { "files": ["InputGroup.qml"], "needs": ["look", "glyph"] },
-    "otp-input": { "files": ["OtpInput.qml"], "needs": ["look"] }
+    "otp-input": { "files": ["OtpInput.qml"], "needs": ["look"] },
+    "file-input": { "files": ["FileInput.qml"], "needs": ["look", "button"] }
   }
 }

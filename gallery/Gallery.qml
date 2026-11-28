@@ -122,6 +122,8 @@ Rectangle {
                 InputGroups { width: sections.width } }
             Section { width: sections.width; title: t`OTP input`; summary: t`A one-time code in a row of boxes; a character pops in, or with reduced motion fades in.`
                 OtpInputs { width: sections.width } }
+            Section { width: sections.width; title: t`File input`; summary: t`A button that opens the system's file dialog, and the name of the file chosen.`
+                FileInputs { width: sections.width } }
         }
     }
 }
