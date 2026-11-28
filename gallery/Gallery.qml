@@ -82,6 +82,8 @@ Rectangle {
                 Sheets { width: sections.width } }
             Section { width: sections.width; title: t`Dropdown menu`; summary: t`Arrow keys along the rows, Return runs one, a check where a row toggles.`
                 Menus { width: sections.width } }
+            Section { width: sections.width; title: t`Tooltip`; summary: t`Shows once the pointer rests or the keyboard arrives; with reduced motion it only fades.`
+                Tooltips { width: sections.width } }
         }
     }
 }

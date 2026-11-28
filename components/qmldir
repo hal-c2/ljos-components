@@ -13,3 +13,4 @@ Sheet 1.0 Sheet.qml
 DropdownMenu 1.0 DropdownMenu.qml
 DropdownItem 1.0 DropdownItem.qml
 DropdownSeparator 1.0 DropdownSeparator.qml
+Tooltip 1.0 Tooltip.qml
