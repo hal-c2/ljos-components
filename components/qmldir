@@ -10,3 +10,6 @@ Spinner 1.0 Spinner.qml
 Textarea 1.0 Textarea.qml
 Dialog 1.0 Dialog.qml
 Sheet 1.0 Sheet.qml
+DropdownMenu 1.0 DropdownMenu.qml
+DropdownItem 1.0 DropdownItem.qml
+DropdownSeparator 1.0 DropdownSeparator.qml

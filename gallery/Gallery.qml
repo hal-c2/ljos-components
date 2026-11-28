@@ -80,6 +80,8 @@ Rectangle {
                 Dialogs { width: sections.width } }
             Section { width: sections.width; title: t`Sheet`; summary: t`Slides in from an edge; with reduced motion it fades in where it stops.`
                 Sheets { width: sections.width } }
+            Section { width: sections.width; title: t`Dropdown menu`; summary: t`Arrow keys along the rows, Return runs one, a check where a row toggles.`
+                Menus { width: sections.width } }
         }
     }
 }
