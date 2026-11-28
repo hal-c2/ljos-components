@@ -29,6 +29,8 @@ Progress 1.0 Progress.qml
 RadialProgress 1.0 RadialProgress.qml
 Radio 1.0 Radio.qml
 RadioGroup 1.0 RadioGroup.qml
+ScrollArea 1.0 ScrollArea.qml
+ScrollAreaBar 1.0 ScrollAreaBar.qml
 Select 1.0 Select.qml
 Sidebar 1.0 Sidebar.qml
 Skeleton 1.0 Skeleton.qml

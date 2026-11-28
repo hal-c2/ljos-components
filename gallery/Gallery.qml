@@ -122,6 +122,8 @@ Rectangle {
                 Heroes { width: sections.width } }
             Section { width: sections.width; title: t`Carousel`; summary: t`Slides one at a time: swipe, the arrows, the dots or the arrow keys go along them.`
                 Carousels { width: sections.width } }
+            Section { width: sections.width; title: t`Scroll area`; summary: t`A box that scrolls what it holds, with thin bars in the theme that show while the pointer is over it.`
+                ScrollAreas { width: sections.width } }
         }
     }
 }

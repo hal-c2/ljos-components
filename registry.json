@@ -32,6 +32,7 @@
     "dock": { "files": ["Dock.qml", "DockItem.qml"], "needs": ["look", "glyph"] },
     "footer": { "files": ["Footer.qml", "FooterColumn.qml", "FooterLink.qml"], "needs": ["look"] },
     "hero": { "files": ["Hero.qml"], "needs": ["look"] },
-    "carousel": { "files": ["Carousel.qml"], "needs": ["button", "glyph", "look"] }
+    "carousel": { "files": ["Carousel.qml"], "needs": ["button", "glyph", "look"] },
+    "scroll-area": { "files": ["ScrollArea.qml", "ScrollAreaBar.qml"], "needs": ["look"] }
   }
 }
