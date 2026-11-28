@@ -120,6 +120,8 @@ Rectangle {
                 ListRows { width: sections.width } }
             Section { width: sections.width; title: t`Countdown and text rotate`; summary: t`A number whose changing digits roll to the next, and words that take turns in one place; with reduced motion they fade where they are.`
                 Countdowns { width: sections.width } }
+            Section { width: sections.width; title: t`Diff`; summary: t`Two versions laid over each other with a line between; drag it, or the arrow keys, to show more of either.`
+                Diffs { width: sections.width } }
         }
     }
 }
