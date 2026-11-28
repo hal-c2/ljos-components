@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# The gallery's pictures, native and on the web, light and dark, on a
+# desktop and a phone:
+#
+#   LJOS=path/to/ljos LJOS_WEB=path/to/ljos-web tools/screenshots [--out DIR] [--only native|web]
+#
+# writes DIR/{native,web}-{light,dark}-{1440,390}.png (default DIR:
+# screenshots/). Native is `$LJOS render` (default `ljos` on PATH) of an
+# entry that sets the gallery's size and theme; web is the site tools/web
+# builds, served on 127.0.0.1 and taken by Playwright's Chromium from
+# $LJOS_WEB's node_modules (its browsers where PLAYWRIGHT_BROWSERS_PATH
+# says), with the window the same size. Each picture is one tall page:
+# HEIGHT_1440 and HEIGHT_390 (default 2400 and 5000) px, enough for the
+# gallery's sections; raise them as it grows. SETTLE (ms, default 1500) is
+# how long each waits for the page to come to rest.
+set -euo pipefail
+
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+out=$here/screenshots
+only=""
+while (($#)); do
+  case $1 in
+    --out) out=$2; shift 2 ;;
+    --only) only=$2; shift 2 ;;
+    -h | --help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "tools/screenshots: unknown argument $1" >&2; exit 2 ;;
+  esac
+done
+case $out in /*) ;; *) out=$PWD/$out ;; esac
+mkdir -p "$out"
+
+ljos=${LJOS:-ljos}
+settle=${SETTLE:-1500}
+declare -A height=([1440]=${HEIGHT_1440:-2400} [390]=${HEIGHT_390:-5000})
+# A theme's name in the file name, and as the gallery's `theme` names it.
+declare -A themes=([light]="" [dark]="dark")
+widths=(1440 390)
+
+scratch=$(mktemp -d "${TMPDIR:-/tmp}/ljos-components-shots.XXXXXX")
+server=""
+cleanup() {
+  [[ -n $server ]] && kill "$server" 2>/dev/null || true
+  rm -r -- "$scratch"
+}
+trap cleanup EXIT
+
+if [[ $only != web ]]; then
+  # The gallery beside a copy of what it imports, under an entry of the
+  # picture's size: render crops to --size, it does not lay out to it.
+  app=$scratch/native
+  mkdir -p "$app"
+  cp -R -- "$here/gallery" "$here/components" "$app/"
+  for name in light dark; do
+    for width in "${widths[@]}"; do
+      h=${height[$width]}
+      printf 'import Ljos.Ui\nimport "gallery"\n\nGallery { width: %s; height: %s; theme: "%s" }\n' "$width" "$h" "${themes[$name]}" > "$app/Main.qml"
+      "$ljos" render "$app" --size "${width}x$h" --settle "$settle" --out "$out/native-$name-$width.png"
+      echo "native-$name-$width.png"
+    done
+  done
+fi
+
+if [[ $only != native ]]; then
+  : "${LJOS_WEB:?tools/screenshots: set LJOS_WEB to a checkout of ljos-web (or pass --only native)}"
+  site=$scratch/site
+  "$here/tools/web" --out "$site" > "$scratch/web.log" 2>&1 || { cat "$scratch/web.log" >&2; exit 1; }
+  port=$(python3 -I -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
+  python3 -I -m http.server "$port" --bind 127.0.0.1 --directory "$site" > "$scratch/serve.log" 2>&1 &
+  server=$!
+  shots=()
+  for name in light dark; do
+    for width in "${widths[@]}"; do
+      shots+=("$name" "$width" "${height[$width]}" "${themes[$name]}")
+    done
+  done
+  # Run from ljos-web's runtime package, whose node_modules has Playwright.
+  (cd "$LJOS_WEB/packages/runtime" && node --input-type=module - "http://127.0.0.1:$port/" "$out" "$settle" "${shots[@]}") <<'EOF'
+import { createRequire } from "node:module";
+const require = createRequire(`${process.cwd()}/package.json`);
+const { chromium } = require("@playwright/test");
+const [base, out, settle, ...rest] = process.argv.slice(2);
+const browser = await chromium.launch();
+let failed = false;
+try {
+  for (let i = 0; i < rest.length; i += 4) {
+    const [name, width, height, theme] = rest.slice(i, i + 4);
+    const page = await browser.newPage({ viewport: { width: Number(width), height: Number(height) } });
+    const said = [];
+    page.on("pageerror", (error) => said.push(`page error: ${error.message}`));
+    page.on("console", (message) => message.type() === "error" && said.push(`console: ${message.text()}`));
+    // The server may still be starting.
+    for (let tries = 0; ; tries++) {
+      try {
+        await page.goto(theme ? `${base}?theme=${encodeURIComponent(theme)}` : base, { waitUntil: "networkidle" });
+        break;
+      } catch (error) {
+        if (tries > 20) throw error;
+        await new Promise((done) => setTimeout(done, 250));
+      }
+    }
+    await page.evaluate(() => document.fonts?.ready);
+    await page.waitForTimeout(Number(settle));
+    const file = `web-${name}-${width}.png`;
+    await page.screenshot({ path: `${out}/${file}`, fullPage: true });
+    console.log(file);
+    for (const line of said) console.error(`  ${file}: ${line}`);
+    if (said.some((line) => line.startsWith("page error"))) failed = true;
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}
+process.exit(failed ? 1 : 0);
+EOF
+fi
