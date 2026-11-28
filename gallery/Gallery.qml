@@ -126,6 +126,8 @@ Rectangle {
                 Stacks { width: sections.width } }
             Section { width: sections.width; title: t`Aspect ratio`; summary: t`Something kept to a shape: its height follows its width, so a picture keeps its shape as the room changes.`
                 AspectRatios { width: sections.width } }
+            Section { width: sections.width; title: t`Typography`; summary: t`Headings at four levels, paragraphs in five kinds, a quote, code among words and links, all from the design's type scale.`
+                Typographies { width: sections.width } }
         }
     }
 }
