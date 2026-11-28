@@ -8,12 +8,11 @@ Feature: Table
   a row, and a screen reader hears that the row is selected.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           objectName: "root"
@@ -106,8 +105,7 @@ Feature: Table
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

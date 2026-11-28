@@ -7,14 +7,13 @@ Feature: Stat
   stack on a phone. A named theme colours the figure.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a group named by the title, the value inside
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Stat { title: "Downloads"; value: "31K"; description: "Jan 1st to Feb 1st" }
@@ -29,8 +28,7 @@ Feature: Stat
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           id: root
@@ -51,8 +49,7 @@ Feature: Stat
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 800; height: 600
           Stats {
@@ -87,8 +84,7 @@ Feature: Stat
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

@@ -9,15 +9,14 @@ Feature: FAB
   fade in; with reduced motion they only fade in. A named theme colours it.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A click opens the actions and a click on one runs it
     Given the file "Main.qml":
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -49,8 +48,7 @@ Feature: FAB
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -81,8 +79,7 @@ Feature: FAB
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -110,8 +107,7 @@ Feature: FAB
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -144,8 +140,7 @@ Feature: FAB
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -176,8 +171,7 @@ Feature: FAB
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"

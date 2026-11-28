@@ -10,14 +10,13 @@ Feature: Countdown and text rotate
   all at once. A named theme colours them.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the label and the number, with zeros in front
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Countdown { value: 7; digits: 2; label: "Seconds" }
@@ -30,8 +29,7 @@ Feature: Countdown and text rotate
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Countdown { objectName: "c"; value: 17; digits: 2 }
@@ -54,8 +52,7 @@ Feature: Countdown and text rotate
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Countdown { objectName: "c"; value: 3 }
@@ -76,8 +73,7 @@ Feature: Countdown and text rotate
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           TextRotate { objectName: "r"; interval: 500; words: ["designers", "teams", "agents"] }
@@ -97,8 +93,7 @@ Feature: Countdown and text rotate
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           TextRotate { objectName: "r"; interval: 500; words: ["designers", "teams"] }
@@ -120,8 +115,7 @@ Feature: Countdown and text rotate
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           TextRotate { objectName: "r"; interval: 500; words: ["designers", "teams"] }
@@ -139,8 +133,7 @@ Feature: Countdown and text rotate
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

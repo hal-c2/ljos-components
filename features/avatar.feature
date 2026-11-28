@@ -10,14 +10,13 @@ Feature: Avatar
   it still fades.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: Without a picture it shows the initials of the first and the last name
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 200; height: 200
           Avatar { objectName: "ada"; name: "Ada King Lovelace" }
@@ -35,8 +34,7 @@ Feature: Avatar
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 200; height: 200
           Avatar { name: "Grace Hopper"; status: "online" }
@@ -51,8 +49,7 @@ Feature: Avatar
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Rectangle {
           width: 100; height: 100
           fill: "#ffffff"
@@ -70,8 +67,7 @@ Feature: Avatar
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 200; height: 200
           Avatar { objectName: "a"; name: "Ada Lovelace"; source: url("missing.png") }
@@ -89,8 +85,7 @@ Feature: Avatar
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 200; height: 200
           Avatar { objectName: "a"; name: "Red"; source: url("red.png") }
@@ -107,8 +102,7 @@ Feature: Avatar
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           AvatarGroup {
@@ -132,8 +126,7 @@ Feature: Avatar
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 200; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

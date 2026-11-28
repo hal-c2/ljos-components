@@ -8,14 +8,13 @@ Feature: Filter
   reduced motion the others only fade. A named theme colours the one picked.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a group of radio buttons, none checked
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS", "Windows"] }
@@ -31,8 +30,7 @@ Feature: Filter
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS", "Windows"] }
@@ -57,8 +55,7 @@ Feature: Filter
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           Filter { objectName: "f"; label: "Size"; model: ["Small", "Large"]; currentIndex: 0 }
@@ -75,8 +72,7 @@ Feature: Filter
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS"] }
@@ -90,8 +86,7 @@ Feature: Filter
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS"] }
@@ -111,8 +106,7 @@ Feature: Filter
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS"] }
@@ -132,8 +126,7 @@ Feature: Filter
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

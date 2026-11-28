@@ -8,14 +8,13 @@ Feature: Skeleton
   tints it.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A light sweeps across it, again and again
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Skeleton { objectName: "s"; width: 200; height: 20 }
@@ -32,8 +31,7 @@ Feature: Skeleton
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Skeleton { objectName: "s"; width: 200; height: 20; visible: false }
@@ -48,8 +46,7 @@ Feature: Skeleton
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Rectangle {
           width: 400; height: 200
           fill: "#ffffff"
@@ -70,8 +67,7 @@ Feature: Skeleton
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Rectangle {
           width: 400; height: 200
           fill: "#000000"
@@ -87,8 +83,7 @@ Feature: Skeleton
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Skeleton { objectName: "s"; Accessible.name: "stand-in" }
@@ -103,8 +98,7 @@ Feature: Skeleton
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

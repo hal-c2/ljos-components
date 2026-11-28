@@ -11,12 +11,11 @@ Feature: Command palette
   not grow.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -137,8 +136,7 @@ Feature: Command palette
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 600; height: 500
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

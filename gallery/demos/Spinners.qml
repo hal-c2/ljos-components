@@ -1,8 +1,8 @@
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
-import "../../components"
-import "../../components/look.ts" as L
+import Ljos.Components
+import "../../Ljos/Components/look.ts" as L
 
 Flow {
     id: demo

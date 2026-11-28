@@ -9,14 +9,13 @@ Feature: Join
   leaves it as it is; a named theme colours what is in it.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a named group of buttons
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Join { label: "Pages"; Button { text: "1" } Button { text: "2" } Button { text: "3" } }
@@ -30,8 +29,7 @@ Feature: Join
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Join {
@@ -50,8 +48,7 @@ Feature: Join
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Join { vertical: true; Button { objectName: "a"; text: "Up" } Button { objectName: "b"; text: "Down" } }
@@ -66,8 +63,7 @@ Feature: Join
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Join { Button { objectName: "a"; text: "1" } Button { objectName: "b"; text: "2" } Button { text: "3"; visible: false } }
@@ -80,8 +76,7 @@ Feature: Join
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           property int picked: 0
@@ -102,8 +97,7 @@ Feature: Join
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Join { Button { objectName: "a"; text: "1" } Toggle { objectName: "b"; text: "2" } }
@@ -118,8 +112,7 @@ Feature: Join
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

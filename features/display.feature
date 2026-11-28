@@ -7,14 +7,13 @@ Feature: Badges, cards, alerts and spinners
   interrupts and a quiet one does not, and a spinner says it is loading.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A badge reads as its text
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Badge { text: "New"; color: "accent" }
@@ -27,8 +26,7 @@ Feature: Badges, cards, alerts and spinners
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Card {
@@ -49,8 +47,7 @@ Feature: Badges, cards, alerts and spinners
       """
       import Ljos.Ui
       import Ljos.Layout
-      import "components"
-
+      import Ljos.Components
       Column {
           width: 400; height: 300
           Alert { width: 380; color: "error"; title: "Not saved"; text: "The disk is full." }
@@ -65,8 +62,7 @@ Feature: Badges, cards, alerts and spinners
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Spinner {}
@@ -79,8 +75,7 @@ Feature: Badges, cards, alerts and spinners
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Spinner { objectName: "spinner" }

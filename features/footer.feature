@@ -9,13 +9,12 @@ Feature: Footer
   follows a link. It has no motion of its own.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And the file "Main.qml":
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"

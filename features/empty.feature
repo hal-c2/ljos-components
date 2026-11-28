@@ -8,14 +8,13 @@ Feature: Empty
   colours the main action.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the title as a heading and why
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 400
           Empty { width: 500; title: "No messages"; description: "New mail lands here."; actionText: "Compose" }
@@ -31,8 +30,7 @@ Feature: Empty
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -56,8 +54,7 @@ Feature: Empty
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 400
           Empty { objectName: "e"; width: 500; status: "loading"; title: "Loading" }
@@ -72,8 +69,7 @@ Feature: Empty
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 400
           Empty { objectName: "e"; width: 500; status: "loading"; title: "Loading" }
@@ -88,8 +84,7 @@ Feature: Empty
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 400
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

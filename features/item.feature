@@ -9,14 +9,13 @@ Feature: Item and list
   A named theme colours the row under the pointer.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a list of rows, each with its line
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 400
           ItemList {
@@ -37,8 +36,7 @@ Feature: Item and list
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -67,8 +65,7 @@ Feature: Item and list
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 400
           ItemList {
@@ -88,8 +85,7 @@ Feature: Item and list
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 400
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

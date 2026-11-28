@@ -8,14 +8,13 @@ Feature: Radio group
   it. A dot grows in; with reduced motion it fades in at its full size.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A group is named by its label and holds its radios
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 300
           RadioGroup { width: 200; label: "Billing"; model: ["Monthly", "Yearly"]; currentIndex: 0 }
@@ -31,8 +30,7 @@ Feature: Radio group
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 300
           objectName: "root"
@@ -59,8 +57,7 @@ Feature: Radio group
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 300
           RadioGroup { objectName: "billing"; width: 200; label: "Billing"; model: ["Monthly", "Yearly"]; currentIndex: 0 }
@@ -76,8 +73,7 @@ Feature: Radio group
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Radio { objectName: "yearly"; text: "Yearly"; focus: true }
@@ -91,8 +87,7 @@ Feature: Radio group
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Radio { objectName: "yearly"; text: "Yearly" }
@@ -109,8 +104,7 @@ Feature: Radio group
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Radio { objectName: "yearly"; text: "Yearly" }
@@ -131,8 +125,7 @@ Feature: Radio group
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

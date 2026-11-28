@@ -10,15 +10,14 @@ Feature: Theme controller
   swaps; with reduced motion its marks only cross-fade.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: The keys pick a theme from the select, and everything restyles
     Given the file "Main.qml":
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -45,8 +44,7 @@ Feature: Theme controller
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 500
           property Binding pick: Binding { target: Look; property: "theme"; value: "cupcake" }
@@ -63,8 +61,7 @@ Feature: Theme controller
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -87,8 +84,7 @@ Feature: Theme controller
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "light" }
@@ -110,8 +106,7 @@ Feature: Theme controller
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "light" }
@@ -132,8 +127,7 @@ Feature: Theme controller
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

@@ -1,4 +1,4 @@
-module components
+module Ljos.Components
 singleton Look 1.0 Look.qml
 Alert 1.0 Alert.qml
 Avatar 1.0 Avatar.qml

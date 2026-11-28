@@ -16,12 +16,11 @@ Feature: Date picker
   calendar fades in and does not grow.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -96,8 +95,7 @@ Feature: Date picker
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -158,8 +156,7 @@ Feature: Date picker
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           DatePicker {
@@ -199,8 +196,7 @@ Feature: Date picker
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
@@ -217,8 +213,7 @@ Feature: Date picker
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -249,8 +244,7 @@ Feature: Date picker
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           DatePicker {
@@ -286,8 +280,8 @@ Feature: Date picker
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-      import "components/calendar.ts" as C
+      import Ljos.Components
+      import "Ljos/Components/calendar.ts" as C
 
       Item {
           id: root

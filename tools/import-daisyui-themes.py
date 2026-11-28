@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes components/themes.ts from daisyUI's theme files.
+"""Writes Ljos/Components/themes.ts from daisyUI's theme files.
 
     python3 tools/import-daisyui-themes.py <dir of daisyUI theme/*.css> [version]
 
@@ -84,7 +84,7 @@ def main() -> None:
     files = sorted(source.glob("*.css"))
     # light and dark first: they are the pair the system's setting picks from.
     files.sort(key=lambda p: (p.stem not in ("light", "dark"), p.stem != "light", p.stem))
-    out = pathlib.Path(__file__).resolve().parent.parent / "components" / "themes.ts"
+    out = pathlib.Path(__file__).resolve().parent.parent / "Ljos" / "Components" / "themes.ts"
     fields = "\n".join(
         f"    readonly {camel(r)}: string" for r in ROLES
     )

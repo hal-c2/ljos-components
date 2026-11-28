@@ -8,14 +8,13 @@ Feature: Stack
   is no reduced motion or theme to change it.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a group with what is stacked in it
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Stack {
@@ -35,8 +34,7 @@ Feature: Stack
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -64,8 +62,7 @@ Feature: Stack
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Stack {

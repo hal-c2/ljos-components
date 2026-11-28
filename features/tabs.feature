@@ -10,14 +10,13 @@ Feature: Tabs
   does not move, the old tab's mark fades out as the new one's fades in.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a tab list of tabs, the current one checked
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Tabs { objectName: "tabs"; label: "Settings"; model: ["Account", "Password"] }
@@ -33,8 +32,7 @@ Feature: Tabs
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           objectName: "root"
@@ -57,8 +55,7 @@ Feature: Tabs
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Tabs { objectName: "tabs"; model: ["Account", "Password"] }
@@ -76,8 +73,7 @@ Feature: Tabs
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Tabs { objectName: "tabs"; model: ["Account", "Password", "Billing"] }
@@ -99,8 +95,7 @@ Feature: Tabs
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Tabs { objectName: "tabs"; model: ["Account", "Password", "Billing"] }
@@ -124,8 +119,7 @@ Feature: Tabs
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Tabs { objectName: "tabs"; model: ["Account", "Password"]; variant: "<variant>" }
@@ -148,8 +142,7 @@ Feature: Tabs
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

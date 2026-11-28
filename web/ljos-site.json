@@ -4,7 +4,7 @@
   "target": "web",
   "entry": "web/Main.qml",
   "modules": [
-    { "module": "components", "qmldir": "components/qmldir" },
+    { "module": "Ljos.Components", "qmldir": "Ljos/Components/qmldir" },
     { "module": "demos", "qmldir": "gallery/demos/qmldir" }
   ],
   "blocks": [],

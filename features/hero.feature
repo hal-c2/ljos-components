@@ -9,13 +9,12 @@ Feature: Hero
   motion keeps that.
 
   Scenario: Its title is a heading in a group, and its action runs
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And the file "Main.qml":
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -41,14 +40,13 @@ Feature: Hero
     Then the property "log" of "root" is "go;go;"
 
   Scenario: A picture stands beside the text where it fits, and over it where it does not
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And a 40 by 40 image file "red.png" filled with "#ff0000"
     And the file "Main.qml":
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -76,14 +74,13 @@ Feature: Hero
 
   Scenario: With reduced motion a picture still fades in
     Given the system setting "reduced motion" is true
-    And the files of the directory "../components"
+    And the files of the directory "../Ljos"
     And a 40 by 40 image file "red.png" filled with "#ff0000"
     And the file "Main.qml":
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           Hero { objectName: "hero"; width: 400; title: "Team"; figure: url("red.png") }
@@ -97,14 +94,13 @@ Feature: Hero
     Then the property "figureOpacity" of "hero" is 1
 
   Scenario: A backdrop is shaded, its text in the shade's ink, and a named theme restyles it
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And a 40 by 40 image file "red.png" filled with "#ff0000"
     And the file "Main.qml":
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"

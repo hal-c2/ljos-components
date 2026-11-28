@@ -10,13 +10,12 @@ Feature: Menu
   links fade in. Along a row a group opens in a panel below it.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And the file "Main.qml":
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"

@@ -1,8 +1,8 @@
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
-import "../../components"
-import "../../components/calendar.ts" as C
+import Ljos.Components
+import "../../Ljos/Components/calendar.ts" as C
 
 Column {
     id: demo

@@ -7,14 +7,13 @@ Feature: Checkbox
   tick grows in; with reduced motion it fades in at its full size.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A click ticks it, and a screen reader reads it checked
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Checkbox { objectName: "agree"; text: "I agree"; color: "primary"; hint: "Required" }
@@ -30,8 +29,7 @@ Feature: Checkbox
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Checkbox { objectName: "agree"; text: "I agree"; focus: true; checked: true }
@@ -46,8 +44,7 @@ Feature: Checkbox
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Checkbox { objectName: "agree"; text: "I agree" }
@@ -61,8 +58,7 @@ Feature: Checkbox
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Checkbox { text: "All files"; tristate: true; checkState: CheckState.PartiallyChecked }
@@ -75,8 +71,7 @@ Feature: Checkbox
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Checkbox { objectName: "agree"; text: "I agree" }
@@ -94,8 +89,7 @@ Feature: Checkbox
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Checkbox { objectName: "agree"; text: "I agree" }
@@ -115,8 +109,7 @@ Feature: Checkbox
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 300
           Checkbox { objectName: "xs"; text: "A"; size: "xs" }
@@ -134,8 +127,7 @@ Feature: Checkbox
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

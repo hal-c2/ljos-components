@@ -113,7 +113,7 @@ if [[ $only != web ]]; then
   # keeps only its middle, away from the edges a page shares.
   app=$scratch/native
   mkdir -p "$app"
-  cp -R -- "$here/gallery" "$here/components" "$app/"
+  cp -R -- "$here/gallery" "$here/Ljos" "$app/"
   page=${PAGE:-8000}
   edge=${EDGE:-1000}
   step=$((page - 2 * edge))

@@ -5,7 +5,7 @@ import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Ljos.Controls
-import "../components"
+import Ljos.Components
 import "demos"
 
 Rectangle {

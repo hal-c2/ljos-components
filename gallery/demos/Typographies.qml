@@ -2,8 +2,7 @@ import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
 import Ljos.Layout
-import "../../components"
-
+import Ljos.Components
 // A short article, as one would read it, from the page's heading down.
 Column {
     id: article

@@ -12,14 +12,13 @@ Feature: Toggle, toggle group and swap
   named theme colours them.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A click turns a toggle on and a screen reader reads it checked
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Toggle { objectName: "t"; text: "Favourite"; iconName: "star"; square: true }
@@ -35,8 +34,7 @@ Feature: Toggle, toggle group and swap
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Toggle { objectName: "t"; text: "Wrap"; variant: "outline" }
@@ -54,8 +52,7 @@ Feature: Toggle, toggle group and swap
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Toggle { objectName: "t"; text: "Wrap" }
@@ -73,8 +70,7 @@ Feature: Toggle, toggle group and swap
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           ToggleGroup { objectName: "g"; label: "View"; model: ["Day", "Week", "Month"]; currentIndex: 0 }
@@ -92,8 +88,7 @@ Feature: Toggle, toggle group and swap
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           ToggleGroup { objectName: "g"; label: "Marks"; model: ["Star", "Pin", "Lock"]; icons: ["star", "pin", "lock"]; multiple: true; square: true }
@@ -113,8 +108,7 @@ Feature: Toggle, toggle group and swap
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           ToggleGroup { objectName: "g"; label: "View"; model: ["Day", "Week", "Month"] }
@@ -129,8 +123,7 @@ Feature: Toggle, toggle group and swap
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Swap { objectName: "w"; text: "Dark mode"; iconOff: "sun"; iconOn: "moon" }
@@ -153,8 +146,7 @@ Feature: Toggle, toggle group and swap
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Swap { objectName: "w"; text: "Dark mode"; iconOff: "sun"; iconOn: "moon" }
@@ -174,8 +166,7 @@ Feature: Toggle, toggle group and swap
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

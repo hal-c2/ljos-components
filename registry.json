@@ -1,5 +1,5 @@
 {
-  "about": "What tools/add copies for each component: its files under components/, and the components it is built from. Every component needs `look`.",
+  "about": "What tools/add copies for each component: its files under Ljos/Components/, and the components it is built from. Every component needs `look`.",
   "components": {
     "look": { "files": ["Look.qml", "look.ts", "themes.ts"], "types": { "Look": "singleton Look 1.0 Look.qml" }, "needs": [] },
     "glyph": { "files": ["Glyph.qml", "glyphs.ts"], "needs": [] },

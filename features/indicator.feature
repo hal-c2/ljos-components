@@ -9,14 +9,13 @@ Feature: Indicator and Status
   unless placed elsewhere, and start and end follow the reading direction.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A status with a label reads as a picture named by it
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 200; height: 100
           Status { color: "success"; label: "Online" }
@@ -31,8 +30,7 @@ Feature: Indicator and Status
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 200; height: 100
           Status { objectName: "s"; x: 50; y: 50; color: "error"; pulse: true; label: "Server down" }
@@ -49,8 +47,7 @@ Feature: Indicator and Status
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 200; height: 100
           Status { objectName: "s"; x: 50; y: 50; color: "error"; pulse: true; label: "Server down" }
@@ -68,8 +65,7 @@ Feature: Indicator and Status
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Indicator {
@@ -106,8 +102,7 @@ Feature: Indicator and Status
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -130,8 +125,7 @@ Feature: Indicator and Status
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 200; height: 100
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

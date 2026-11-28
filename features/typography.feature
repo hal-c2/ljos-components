@@ -9,14 +9,13 @@ Feature: Typography
   colours them. Nothing moves, so there is no reduced motion to change it.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: Headings take their size from their level and read as headings
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           Heading { objectName: "h1"; width: 400; level: 1; text: "The Joke Tax" }
@@ -40,8 +39,7 @@ Feature: Typography
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           Paragraph { objectName: "body"; width: 200; text: "The king thought long and hard, and finally came up with a brilliant plan." }
@@ -66,8 +64,7 @@ Feature: Typography
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           property Binding pick: Binding { target: Look; property: "theme"; value: "light" }
@@ -90,8 +87,7 @@ Feature: Typography
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           property Binding pick: Binding { target: Look; property: "theme"; value: "light" }
@@ -106,8 +102,7 @@ Feature: Typography
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -130,8 +125,7 @@ Feature: Typography
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           Link { objectName: "hover"; x: 20; y: 20; text: "Forgot your password?"; underline: "hover" }
@@ -153,8 +147,7 @@ Feature: Typography
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -173,8 +166,7 @@ Feature: Typography
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

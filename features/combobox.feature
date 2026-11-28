@@ -11,13 +11,12 @@ Feature: Combobox
   With reduced motion the list fades in and does not grow.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And the file "Main.qml":
       """
       import Ljos.Ui
       import Ljos.Controls
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -141,8 +140,7 @@ Feature: Combobox
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

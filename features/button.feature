@@ -6,14 +6,13 @@ Feature: Button
   on Space and on a screen reader's request, and does nothing while busy.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A click presses the button
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property int presses: 0
@@ -29,8 +28,7 @@ Feature: Button
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property int presses: 0
@@ -48,8 +46,7 @@ Feature: Button
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property int presses: 0
@@ -65,8 +62,7 @@ Feature: Button
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property int presses: 0
@@ -82,8 +78,7 @@ Feature: Button
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           Button { objectName: "xs"; text: "A"; size: "xs" }
@@ -101,8 +96,7 @@ Feature: Button
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

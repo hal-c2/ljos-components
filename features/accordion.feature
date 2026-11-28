@@ -11,12 +11,11 @@ Feature: Accordion
   nothing slides, and the change still reads.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           Accordion {
@@ -51,8 +50,7 @@ Feature: Accordion
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           Accordion {
@@ -109,8 +107,7 @@ Feature: Accordion
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

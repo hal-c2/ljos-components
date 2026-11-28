@@ -8,14 +8,13 @@ Feature: Steps
   motion it fades in where it is. A named theme colours the dots.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the list of steps and where one is
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 600; height: 200
           Steps { width: 600; label: "Checkout"; steps: ["Register", "Choose plan", "Purchase"]; current: 1 }
@@ -33,8 +32,7 @@ Feature: Steps
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -58,8 +56,7 @@ Feature: Steps
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 600; height: 200
           Steps { objectName: "s"; width: 600; steps: ["One", "Two", "Three"]; current: 0 }
@@ -78,8 +75,7 @@ Feature: Steps
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 600; height: 200
           Steps { objectName: "s"; width: 600; steps: ["One", "Two", "Three"]; current: 0 }
@@ -100,8 +96,7 @@ Feature: Steps
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 600; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

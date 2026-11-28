@@ -9,14 +9,13 @@ Feature: Timeline
   as it is.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the events in order, and when each was
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 400
           Timeline {
@@ -38,8 +37,7 @@ Feature: Timeline
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 900; height: 400
           Timeline {
@@ -64,8 +62,7 @@ Feature: Timeline
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 300
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

@@ -12,14 +12,13 @@ Feature: Input group and OTP input
   only fades in. A named theme colours the frame and the boxes.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the field with the words at its ends
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           InputGroup { label: "Weight"; prefix: "≈"; suffix: "kg"; hint: "To the nearest kilo" }
@@ -33,8 +32,7 @@ Feature: Input group and OTP input
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -61,8 +59,7 @@ Feature: Input group and OTP input
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
@@ -78,8 +75,7 @@ Feature: Input group and OTP input
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -103,8 +99,7 @@ Feature: Input group and OTP input
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           OtpInput { objectName: "o"; label: "Code"; length: 4 }
@@ -125,8 +120,7 @@ Feature: Input group and OTP input
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           OtpInput { objectName: "o"; label: "Code"; length: 4 }
@@ -147,8 +141,7 @@ Feature: Input group and OTP input
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

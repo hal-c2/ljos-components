@@ -9,14 +9,13 @@ Feature: File input
   with reduced motion too. A named theme colours the button.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: The button opens the system's dialog and the file chosen shows
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           FileInput { objectName: "f"; label: "Notes"; title: "Open notes" }
@@ -35,8 +34,7 @@ Feature: File input
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           FileInput { objectName: "f"; label: "Photos"; multiple: true }
@@ -52,8 +50,7 @@ Feature: File input
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           FileInput { objectName: "f"; label: "Notes" }
@@ -70,8 +67,7 @@ Feature: File input
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           FileInput { objectName: "f"; label: "Notes" }
@@ -91,8 +87,7 @@ Feature: File input
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

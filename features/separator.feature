@@ -10,14 +10,13 @@ Feature: Separator and Kbd
   them as they are. A named theme colours both.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A decorative separator is not read; one that is not is a separator
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Separator { width: 300; text: "Plain" }
@@ -32,8 +31,7 @@ Feature: Separator and Kbd
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Separator { objectName: "s"; width: 300; text: "or" }
@@ -51,8 +49,7 @@ Feature: Separator and Kbd
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Kbd { text: "Esc" }
@@ -69,8 +66,7 @@ Feature: Separator and Kbd
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Separator { objectName: "s"; width: 300; text: "or" }
@@ -86,8 +82,7 @@ Feature: Separator and Kbd
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

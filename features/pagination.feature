@@ -9,12 +9,11 @@ Feature: Pagination
   Previous and Next are off at either end.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 600; height: 200
           Pagination {
@@ -69,8 +68,7 @@ Feature: Pagination
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 100
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

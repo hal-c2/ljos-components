@@ -7,14 +7,13 @@ Feature: Aspect ratio
   motion or theme to change it.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: The height follows the width at the ratio
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -37,8 +36,7 @@ Feature: Aspect ratio
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           AspectRatio {
@@ -59,8 +57,7 @@ Feature: Aspect ratio
       """
       import Ljos.Ui
       import Ljos.Layout
-      import "components"
-
+      import Ljos.Components
       Column {
           id: column
           objectName: "column"
@@ -80,8 +77,7 @@ Feature: Aspect ratio
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -108,8 +104,7 @@ Feature: Aspect ratio
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 400
           AspectRatio { objectName: "none"; width: 100; ratio: 0 }

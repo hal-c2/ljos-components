@@ -7,14 +7,13 @@ Feature: Select
   read with it, and a named theme restyles it.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A select is a combo box named by its label, its error read with it
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Select { width: 300; label: "Country"; model: ["Iceland", "Norway"]; error: "Pick one" }
@@ -28,8 +27,7 @@ Feature: Select
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           objectName: "root"
@@ -55,8 +53,7 @@ Feature: Select
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Select { objectName: "country"; width: 300; label: "Country"; model: ["Iceland", "Norway"] }
@@ -70,8 +67,7 @@ Feature: Select
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Select { objectName: "country"; width: 300; label: "Country"; placeholder: "Choose"; model: ["Iceland"]; currentIndex: -1 }
@@ -84,8 +80,7 @@ Feature: Select
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Select { objectName: "country"; width: 300; label: "Country"; model: ["Iceland", "Norway"] }
@@ -102,8 +97,7 @@ Feature: Select
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Select { objectName: "country"; width: 300; label: "Country"; model: ["Iceland", "Norway"] }
@@ -119,8 +113,7 @@ Feature: Select
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

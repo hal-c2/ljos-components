@@ -1,8 +1,7 @@
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
-import "../../components"
-
+import Ljos.Components
 Column {
     id: demo
     spacing: 20

@@ -8,14 +8,13 @@ Feature: Chat bubble
   named theme colours the bubble.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads who said it and what, and when
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 300
           ChatBubble { width: 500; author: "Ada"; time: "12:45"; text: "Did it build?"; footer: "Seen" }
@@ -32,8 +31,7 @@ Feature: Chat bubble
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 300
           ChatBubble { objectName: "theirs"; width: 500; entering: false; text: "Hi" }
@@ -51,8 +49,7 @@ Feature: Chat bubble
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 300
           ChatBubble { objectName: "b"; width: 500; text: "New" }
@@ -72,8 +69,7 @@ Feature: Chat bubble
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 300
           ChatBubble { objectName: "b"; width: 500; text: "New" }
@@ -92,8 +88,7 @@ Feature: Chat bubble
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 500; height: 300
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

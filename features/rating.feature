@@ -9,14 +9,13 @@ Feature: Rating
   in. A named theme colours the stars.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the rating out of its stars
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 100
           Rating { label: "Your rating"; value: 3 }
@@ -30,8 +29,7 @@ Feature: Rating
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           id: root
           objectName: "root"
@@ -50,8 +48,7 @@ Feature: Rating
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 100
           Rating { objectName: "r"; label: "Your rating"; value: 1; clearable: true }
@@ -66,8 +63,7 @@ Feature: Rating
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 100
           Rating { objectName: "r"; label: "Your rating"; value: 2 }
@@ -84,8 +80,7 @@ Feature: Rating
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 100
           Rating { objectName: "r"; label: "Your rating"; value: 1; focus: true }
@@ -105,8 +100,7 @@ Feature: Rating
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 100
           Rating { objectName: "r"; label: "Your rating"; value: 1 }
@@ -126,8 +120,7 @@ Feature: Rating
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 100
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

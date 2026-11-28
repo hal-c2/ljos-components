@@ -12,9 +12,9 @@
 #
 # ljos-web builds a directory that holds exactly what its ljos-site.json
 # lists, so the site's bundle is made here, beside the site: web/, gallery/
-# and components/ as they are in this checkout, and web/ljos-site.json with
-# every file, its size and what it imports filled in. Whatever is in
-# gallery/ and components/ when this runs is in the page.
+# and Ljos/Components/ as they are in this checkout, and web/ljos-site.json
+# with every file, its size and what it imports filled in. Whatever is in
+# gallery/ and Ljos/Components/ when this runs is in the page.
 set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -54,7 +54,7 @@ mkdir -p "$work"
 touch "$work/.ljos-components-bundle"
 bundle=$work/bundle
 mkdir "$bundle"
-for part in web gallery components; do
+for part in web gallery Ljos; do
   cp -R -- "$here/$part" "$bundle/$part"
 done
 rm -- "$bundle/web/ljos-site.json"

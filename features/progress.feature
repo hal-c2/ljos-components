@@ -11,14 +11,13 @@ Feature: Progress
   reduced motion stays and pulses. A named theme colours them.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a progress indicator with its value
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Progress { label: "Uploading"; value: 0.4 }
@@ -33,8 +32,7 @@ Feature: Progress
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Progress { objectName: "p"; width: 200; value: 0.2 }
@@ -54,8 +52,7 @@ Feature: Progress
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Progress { objectName: "p"; width: 200; value: 0.2 }
@@ -87,8 +84,7 @@ Feature: Progress
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Progress { objectName: "p"; width: 200; indeterminate: true }
@@ -104,8 +100,7 @@ Feature: Progress
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Progress { objectName: "p"; width: 200; indeterminate: true }
@@ -123,8 +118,7 @@ Feature: Progress
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Rectangle {
           width: 400; height: 200
           fill: "#ffffff"
@@ -145,8 +139,7 @@ Feature: Progress
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

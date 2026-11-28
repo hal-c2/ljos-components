@@ -7,14 +7,13 @@ Feature: Input and Textarea
   an error a screen reader reads the error in the hint's place.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: The label names the field and the hint describes it
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Input { label: "Email"; hint: "We never share it." }
@@ -28,8 +27,7 @@ Feature: Input and Textarea
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Input {
@@ -53,8 +51,7 @@ Feature: Input and Textarea
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           objectName: "root"
@@ -72,8 +69,7 @@ Feature: Input and Textarea
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 300
           Textarea { objectName: "notes"; label: "Notes" }

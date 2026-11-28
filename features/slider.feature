@@ -9,14 +9,13 @@ Feature: Slider
   its full size. A named theme colours it.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a slider with its value and range
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Slider { label: "Volume"; hint: "Of the speakers"; from: 0; to: 10; value: 4; stepSize: 1 }
@@ -30,8 +29,7 @@ Feature: Slider
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Slider { objectName: "s"; label: "Volume"; from: 0; to: 10; value: 4; stepSize: 1; focus: true }
@@ -48,8 +46,7 @@ Feature: Slider
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 400; height: 200
           Slider { objectName: "s"; width: 200; label: "Volume"; from: 0; to: 10; value: 0; stepSize: 1 }
@@ -64,8 +61,7 @@ Feature: Slider
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Slider { objectName: "s"; label: "Volume"; from: 0; to: 10; value: 4; stepSize: 1 }
@@ -79,8 +75,7 @@ Feature: Slider
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Slider { objectName: "s"; label: "Volume"; value: 0.5 }
@@ -100,8 +95,7 @@ Feature: Slider
     And the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Slider { objectName: "s"; label: "Volume"; value: 0.5 }
@@ -121,8 +115,7 @@ Feature: Slider
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }

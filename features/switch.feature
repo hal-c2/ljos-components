@@ -8,14 +8,13 @@ Feature: Switch
   fades out as the one at the new end fades in.
 
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 
   Scenario: A click turns it on, and a screen reader reads it checked
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Switch { objectName: "wifi"; text: "Wi-Fi"; color: "success" }
@@ -30,8 +29,7 @@ Feature: Switch
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Switch { objectName: "wifi"; text: "Wi-Fi"; focus: true; checked: true }
@@ -45,8 +43,7 @@ Feature: Switch
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Switch { objectName: "wifi"; text: "Wi-Fi"; hint: "Joins known networks" }
@@ -61,8 +58,7 @@ Feature: Switch
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Switch { objectName: "wifi"; text: "Wi-Fi" }
@@ -81,8 +77,7 @@ Feature: Switch
     Given the file "Main.qml":
       """
       import Ljos.Ui
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           Switch { objectName: "wifi"; text: "Wi-Fi" }
@@ -103,8 +98,7 @@ Feature: Switch
       """
       import Ljos.Ui
       import Ljos.Core
-      import "components"
-
+      import Ljos.Components
       Item {
           width: 300; height: 200
           property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
