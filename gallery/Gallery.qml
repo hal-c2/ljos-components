@@ -106,6 +106,8 @@ Rectangle {
                 ProgressBars { width: sections.width } }
             Section { width: sections.width; title: t`Stat`; summary: t`A figure, what it is and how it moved; side by side in one box, or stacked on a phone.`
                 StatRows { width: sections.width } }
+            Section { width: sections.width; title: t`Indicator and Status`; summary: t`A dot that says how something is, and a mark on the corner of what it marks; a pulsing dot breathes in place with reduced motion.`
+                Indicators { width: sections.width } }
         }
     }
 }
