@@ -26,6 +26,7 @@
     "progress": { "files": ["Progress.qml", "RadialProgress.qml"], "needs": ["look"] },
     "stat": { "files": ["Stat.qml", "Stats.qml"], "needs": ["look", "glyph"] },
     "status": { "files": ["Status.qml"], "needs": ["look"] },
-    "indicator": { "files": ["Indicator.qml", "indicator.ts"], "needs": ["look"] }
+    "indicator": { "files": ["Indicator.qml", "indicator.ts"], "needs": ["look"] },
+    "steps": { "files": ["Steps.qml"], "needs": ["look", "glyph"] }
   }
 }
