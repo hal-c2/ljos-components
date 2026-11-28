@@ -2,8 +2,9 @@
 // Next, the days of the week in the locale's order, and six weeks of days
 // (calendar.ts does the date math). Tab reaches the days; the arrows move
 // by a day or a week, Page Up and Down by a month (with Shift a year),
-// Home and End to the ends of the week, and Return or Space picks. A
-// screen reader hears a table named for the month, each day a button
+// Home and End to the ends of the week, and Return or Space picks. Right
+// to left, the week runs from the right, Previous is at the right pointing
+// right, and Left goes on a day, as the grid is drawn. A screen reader hears a table named for the month, each day a button
 // named by its full date, the picked one selected and today described so.
 //
 //     Calendar {
@@ -29,6 +30,10 @@ Column {
     property int year: !C.isNone(selected) ? selected.year : !C.isNone(today) ? today.year : 2026
     property int month: !C.isNone(selected) ? selected.month : !C.isNone(today) ? today.month : 1
     property L.Size size: "md"
+    // Laid out right to left. A child that inherits LayoutMirroring reads
+    // its own `enabled` as false, so whoever holds the calendar (DatePicker)
+    // passes its own mirroring in.
+    property bool mirrored: LayoutMirroring.enabled
     // A click, Return or Space on a day.
     signal picked(date: C.PlainDate)
 
@@ -52,6 +57,11 @@ Column {
     readonly property string title: `${Locale.current.standaloneMonthName(month - 1, Locale.LongFormat)} ${year}`
     readonly property list<C.PlainDate> days: C.grid(year, month, firstDay)
     readonly property real cell: L.fieldHeight(size) - 4
+
+    // Where the column `i` of the week (0 the week's first day) is drawn.
+    function column(i: int): real {
+        return (calendar.mirrored ? 6 - i : i) * calendar.cell
+    }
 
     // The keyboard onto the days: the picked day when it shows, else
     // today's when it shows, else the month's first.
@@ -86,6 +96,7 @@ Column {
         AbstractButton {
             id: previous
             objectName: "previous month"
+            x: calendar.mirrored ? parent.width - width : 0
             width: calendar.cell
             height: calendar.cell
             focusPolicy: FocusPolicy.Strong
@@ -101,7 +112,7 @@ Column {
                 border.color: previous.visualFocus ? Look.focusRing : Look.base300
             }
             contentItem: Item {
-                Glyph { anchors.centerIn: parent; name: "chevron-left"; size: L.iconSize(calendar.size); color: Look.baseContent }
+                Glyph { objectName: "previous month mark"; anchors.centerIn: parent; name: calendar.mirrored ? "chevron-right" : "chevron-left"; size: L.iconSize(calendar.size); color: Look.baseContent }
             }
         }
 
@@ -118,7 +129,7 @@ Column {
         AbstractButton {
             id: next
             objectName: "next month"
-            x: parent.width - width
+            x: calendar.mirrored ? 0 : parent.width - width
             width: calendar.cell
             height: calendar.cell
             focusPolicy: FocusPolicy.Strong
@@ -134,7 +145,7 @@ Column {
                 border.color: next.visualFocus ? Look.focusRing : Look.base300
             }
             contentItem: Item {
-                Glyph { anchors.centerIn: parent; name: "chevron-right"; size: L.iconSize(calendar.size); color: Look.baseContent }
+                Glyph { objectName: "next month mark"; anchors.centerIn: parent; name: calendar.mirrored ? "chevron-left" : "chevron-right"; size: L.iconSize(calendar.size); color: Look.baseContent }
             }
         }
     }
@@ -163,7 +174,7 @@ Column {
                 : ""
             if (how !== "") {
                 const from = C.isNone(calendar.cursor) ? { year: calendar.year, month: calendar.month, day: 1 } : calendar.cursor
-                calendar.cursor = C.move(from, how, calendar.firstDay, false)
+                calendar.cursor = C.move(from, how, calendar.firstDay, calendar.mirrored)
             } else if ((event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space)
                        && !C.isNone(calendar.cursor)) {
                 calendar.pick(calendar.cursor)
@@ -179,7 +190,7 @@ Column {
             Text {
                 required property int modelData
                 required property int index
-                x: index * calendar.cell
+                x: calendar.column(index)
                 width: calendar.cell
                 height: calendar.cell
                 align: Text.AlignHCenter
@@ -205,7 +216,7 @@ Column {
                 readonly property bool isToday: C.same(modelData, calendar.today)
                 readonly property bool current: grid.activeFocus && C.same(modelData, calendar.cursor)
 
-                x: (index % 7) * calendar.cell
+                x: calendar.column(index % 7)
                 y: (Math.floor(index / 7) + 1) * calendar.cell
                 width: calendar.cell
                 height: calendar.cell

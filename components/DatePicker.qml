@@ -3,7 +3,9 @@
 // days; a pick sets the date and closes it, and Escape or a click outside
 // closes it as it was. The date is written in the locale's long pattern.
 // A screen reader hears a button named by the label that says it opens,
-// whether it is open and, as its description, the date.
+// whether it is open and, as its description, the date. Right to left
+// (LayoutMirroring on it) the field and the calendar mirror, and Left on
+// the days goes on a day.
 //
 //     DatePicker {
 //         label: t`Due`
@@ -63,15 +65,16 @@ AbstractButton {
     contentItem: Item {
         Glyph {
             id: mark
-            x: L.padding(picker.size)
+            x: picker.mirrored ? parent.width - width - L.padding(picker.size) : L.padding(picker.size)
             anchors.verticalCenter: parent.verticalCenter
             name: "calendar"
             size: L.iconSize(picker.size)
             color: Look.muted
         }
         Text {
-            x: mark.x + mark.width + 8
-            width: parent.width - x - L.padding(picker.size)
+            x: picker.mirrored ? L.padding(picker.size) : mark.x + mark.width + 8
+            width: parent.width - mark.width - 8 - 2 * L.padding(picker.size)
+            align: picker.mirrored ? Text.AlignRight : Text.AlignLeft
             anchors.verticalCenter: parent.verticalCenter
             text: picker.text.length > 0 ? picker.text : picker.placeholder
             color: picker.text.length > 0 ? Look.baseContent : Look.muted
@@ -107,6 +110,8 @@ AbstractButton {
         contentItem: Calendar {
             id: days
             size: picker.size
+            // Its own LayoutMirroring would read false where inherited.
+            mirrored: picker.mirrored
             selected: picker.date
             today: picker.today
             onPicked: (date: C.PlainDate) => {

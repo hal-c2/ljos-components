@@ -212,3 +212,99 @@ Feature: Date picker
       """
     When "Main.qml" is loaded
     Then the property "background.fill" of "picker" is "#1d232a"
+
+  Scenario: Right to left, Left goes on a day and Right back, as the grid is drawn
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 400; height: 400
+          property string got: ""
+          DatePicker {
+              objectName: "picker"
+              x: 20; y: 20
+              label: "Due"
+              LayoutMirroring.enabled: true
+              LayoutMirroring.childrenInherit: true
+              date: ({ year: 2026, month: 3, day: 15 })
+              onPicked: root.got = `${date.year}-${date.month}-${date.day}`
+          }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "button" "Due"
+    And 300 milliseconds pass
+    And the user presses "Left"
+    And the user presses "Left"
+    And the user presses "Right"
+    And the user presses "Return"
+    And 300 milliseconds pass
+    Then the property "got" of "root" is "2026-3-16"
+
+  Scenario: Right to left, Previous is at the right pointing right, and Next at the left
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 400
+          DatePicker {
+              objectName: "picker"
+              x: 20; y: 20
+              label: "Due"
+              LayoutMirroring.enabled: true
+              LayoutMirroring.childrenInherit: true
+              date: ({ year: 2026, month: 3, day: 15 })
+          }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "button" "Due"
+    And 300 milliseconds pass
+    Then the property "x" of "previous month" is 216
+    And the property "x" of "next month" is 0
+    And the property "name" of "previous month mark" is "chevron-right"
+    And the property "name" of "next month mark" is "chevron-left"
+    When the user clicks the "button" "Previous month"
+    Then the accessibility tree has a "table" named "February 2026"
+
+  Scenario: Left to right, Previous is at the left pointing left
+    When "Main.qml" is loaded
+    And the user clicks the "button" "Due"
+    And 300 milliseconds pass
+    Then the property "x" of "previous month" is 0
+    And the property "x" of "next month" is 216
+    And the property "name" of "previous month mark" is "chevron-left"
+    And the property "name" of "next month mark" is "chevron-right"
+
+  Scenario: A calendar mirrored itself runs its week from the right
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+      import "components/calendar.ts" as C
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 400; height: 400
+          property string got: ""
+          Calendar {
+              objectName: "calendar"
+              LayoutMirroring.enabled: true
+              selected: ({ year: 2026, month: 3, day: 15 })
+              onPicked: (date: C.PlainDate) => root.got = `${date.year}-${date.month}-${date.day}`
+          }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "mirrored" of "calendar" is true
+    And the property "x" of "previous month" is 216
+    When the user presses the pointer at 234, 98
+    And the user releases the pointer at 234, 98
+    Then the property "got" of "root" is "2026-3-1"
