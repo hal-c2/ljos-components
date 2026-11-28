@@ -84,6 +84,8 @@ Rectangle {
                 Menus { width: sections.width } }
             Section { width: sections.width; title: t`Tooltip`; summary: t`Shows once the pointer rests or the keyboard arrives; with reduced motion it only fades.`
                 Tooltips { width: sections.width } }
+            Section { width: sections.width; title: t`Popover`; summary: t`Opens beside its control, and on the other side where there is no room.`
+                Popovers { width: sections.width } }
         }
     }
 }
