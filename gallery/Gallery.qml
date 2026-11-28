@@ -116,6 +116,8 @@ Rectangle {
                 ToggleGroups { width: sections.width } }
             Section { width: sections.width; title: t`Swap`; summary: t`One mark that turns into another when pressed.`
                 Swaps { width: sections.width } }
+            Section { width: sections.width; title: t`Join`; summary: t`Buttons pressed together into one; only the outer corners are round.`
+                Joins { width: sections.width } }
         }
     }
 }

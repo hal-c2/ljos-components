@@ -35,3 +35,4 @@ Slider 1.0 Slider.qml
 Toggle 1.0 Toggle.qml
 ToggleGroup 1.0 ToggleGroup.qml
 Swap 1.0 Swap.qml
+Join 1.0 Join.qml

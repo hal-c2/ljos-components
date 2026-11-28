@@ -29,6 +29,7 @@
     "slider": { "files": ["Slider.qml"], "needs": ["look"] },
     "toggle": { "files": ["Toggle.qml"], "needs": ["look", "glyph"] },
     "toggle-group": { "files": ["ToggleGroup.qml"], "needs": ["toggle"] },
-    "swap": { "files": ["Swap.qml"], "needs": ["look", "glyph"] }
+    "swap": { "files": ["Swap.qml"], "needs": ["look", "glyph"] },
+    "join": { "files": ["Join.qml"], "needs": ["look", "button"] }
   }
 }
