@@ -14,6 +14,7 @@
     "breadcrumb": { "files": ["Breadcrumb.qml", "breadcrumb.ts"], "needs": ["look", "glyph"] },
     "pagination": { "files": ["Pagination.qml", "pagination.ts"], "needs": ["look", "glyph", "button"] },
     "accordion": { "files": ["Accordion.qml", "accordion.ts"], "needs": ["look", "glyph"] },
-    "command-palette": {"files": ["CommandPalette.qml", "command.ts"], "needs": ["look", "glyph"]}
+    "command-palette": {"files": ["CommandPalette.qml", "command.ts"], "needs": ["look", "glyph"]},
+    "date-picker": {"files":["DatePicker.qml","Calendar.qml","calendar.ts"],"needs":["look","glyph"]}
   }
 }

@@ -86,6 +86,8 @@ Rectangle {
                 Accordions { width: sections.width } }
             Section { width: sections.width; title: t`Command palette`; summary: t`Type to filter commands under their groups; arrows and Return run one.`
                 CommandPalettes { width: sections.width } }
+            Section { width: sections.width; title: t`Date picker`; summary: t`A field that opens a month of days; arrows move over them and Return picks.`
+                DatePickers { width: sections.width } }
         }
     }
 }

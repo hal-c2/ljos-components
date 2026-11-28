@@ -13,3 +13,5 @@ Breadcrumb 1.0 Breadcrumb.qml
 Pagination 1.0 Pagination.qml
 Accordion 1.0 Accordion.qml
 CommandPalette 1.0 CommandPalette.qml
+Calendar 1.0 Calendar.qml
+DatePicker 1.0 DatePicker.qml
