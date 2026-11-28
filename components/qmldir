@@ -37,3 +37,5 @@ Steps 1.0 Steps.qml
 Timeline 1.0 Timeline.qml
 ChatBubble 1.0 ChatBubble.qml
 Empty 1.0 Empty.qml
+ListRow 1.0 ListRow.qml
+ItemList 1.0 ItemList.qml

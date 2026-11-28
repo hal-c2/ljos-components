@@ -116,6 +116,8 @@ Rectangle {
                 ChatBubbles { width: sections.width } }
             Section { width: sections.width; title: t`Empty`; summary: t`Where a view has nothing to show yet: an icon in a tile, a title, why, and at most two actions.`
                 Empties { width: sections.width } }
+            Section { width: sections.width; title: t`Item and list`; summary: t`A row of a list: something first, a title over a line, actions at the end; rows in a list with lines between.`
+                ListRows { width: sections.width } }
         }
     }
 }
