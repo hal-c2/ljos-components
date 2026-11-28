@@ -42,3 +42,5 @@ FileInput 1.0 FileInput.qml
 Rating 1.0 Rating.qml
 Filter 1.0 Filter.qml
 Fab 1.0 Fab.qml
+ThemeController 1.0 ThemeController.qml
+ThemeSwap 1.0 ThemeSwap.qml

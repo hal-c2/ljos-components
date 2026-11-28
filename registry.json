@@ -36,6 +36,7 @@
     "file-input": { "files": ["FileInput.qml"], "needs": ["look", "button"] },
     "rating": { "files": ["Rating.qml"], "needs": ["look", "glyph"] },
     "filter": { "files": ["Filter.qml"], "needs": ["look", "toggle", "button"] },
-    "fab": { "files": ["Fab.qml"], "needs": ["look", "button"] }
+    "fab": { "files": ["Fab.qml"], "needs": ["look", "button"] },
+    "theme-controller": { "files": ["ThemeController.qml", "ThemeSwap.qml"], "needs": ["look", "select", "swap"] }
   }
 }

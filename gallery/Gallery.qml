@@ -130,6 +130,8 @@ Rectangle {
                 Filters { width: sections.width } }
             Section { width: sections.width; title: t`FAB`; summary: t`A round button in a corner that opens actions above it; they rise and fade in, or with reduced motion only fade in.`
                 Fabs { width: sections.width } }
+            Section { width: sections.width; title: t`Theme controller`; summary: t`A select of the named themes, or one button between light and dark; either restyles everything.`
+                ThemeControllers { width: sections.width } }
         }
     }
 }
