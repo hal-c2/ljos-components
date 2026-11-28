@@ -104,6 +104,8 @@ Rectangle {
                 Skeletons { width: sections.width } }
             Section { width: sections.width; title: t`Progress`; summary: t`A bar and a ring; a new value eases in, or with reduced motion the part that changes fades.`
                 ProgressBars { width: sections.width } }
+            Section { width: sections.width; title: t`Navbar`; summary: t`A title, links and actions across the top; the centre gives way where there is no room.`
+                Navbars { width: sections.width } }
         }
     }
 }
