@@ -1,6 +1,8 @@
 module components
 singleton Look 1.0 Look.qml
 Alert 1.0 Alert.qml
+Avatar 1.0 Avatar.qml
+AvatarGroup 1.0 AvatarGroup.qml
 Badge 1.0 Badge.qml
 Button 1.0 Button.qml
 Card 1.0 Card.qml

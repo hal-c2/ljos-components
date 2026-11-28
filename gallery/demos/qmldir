@@ -1,12 +1,13 @@
 module demos
-Buttons 1.0 Buttons.qml
-Badges 1.0 Badges.qml
-Cards 1.0 Cards.qml
 Alerts 1.0 Alerts.qml
-Fields 1.0 Fields.qml
-Spinners 1.0 Spinners.qml
-Selects 1.0 Selects.qml
+Avatars 1.0 Avatars.qml
+Badges 1.0 Badges.qml
+Buttons 1.0 Buttons.qml
+Cards 1.0 Cards.qml
 Checkboxes 1.0 Checkboxes.qml
-Switches 1.0 Switches.qml
+Fields 1.0 Fields.qml
 Radios 1.0 Radios.qml
+Selects 1.0 Selects.qml
+Spinners 1.0 Spinners.qml
+Switches 1.0 Switches.qml
 TabStrips 1.0 TabStrips.qml

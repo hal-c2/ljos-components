@@ -86,6 +86,8 @@ Rectangle {
                 Radios { width: sections.width } }
             Section { width: sections.width; title: t`Tabs`; summary: t`Border, lift and box; the mark slides, or with reduced motion fades from tab to tab.`
                 TabStrips { width: sections.width } }
+            Section { width: sections.width; title: t`Avatar`; summary: t`A picture cut to its shape, or the initials; a ring, a status and a group that counts the rest.`
+                Avatars { width: sections.width } }
         }
     }
 }

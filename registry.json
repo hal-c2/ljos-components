@@ -14,6 +14,7 @@
     "checkbox": { "files": ["Checkbox.qml"], "needs": ["look", "glyph"] },
     "switch": { "files": ["Switch.qml"], "needs": ["look"] },
     "radio-group": { "files": ["Radio.qml", "RadioGroup.qml"], "needs": ["look"] },
-    "tabs": { "files": ["Tab.qml", "Tabs.qml"], "needs": ["look", "glyph"] }
+    "tabs": { "files": ["Tab.qml", "Tabs.qml"], "needs": ["look", "glyph"] },
+    "avatar": { "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"], "needs": ["look"] }
   }
 }
