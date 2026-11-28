@@ -156,7 +156,9 @@ Item {
                             anchors.fill: parent
                             anchors.margins: -3
                             radius: width / 2
-                            fill: rgba(0, 0, 0, 0)
+                            // (Not rgba(): in a delegate it throws, and
+                            // the ring would cover the dot in white.)
+                            fill: "transparent"
                             border.width: 2
                             border.color: Look.focusRing
                             visible: step.visualFocus
