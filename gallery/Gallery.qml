@@ -120,6 +120,8 @@ Rectangle {
                 Footers { width: sections.width } }
             Section { width: sections.width; title: t`Hero`; summary: t`The large block at the top of a page: a title, a line under it, what to do next, a picture beside or behind it.`
                 Heroes { width: sections.width } }
+            Section { width: sections.width; title: t`Carousel`; summary: t`Slides one at a time: swipe, the arrows, the dots or the arrow keys go along them.`
+                Carousels { width: sections.width } }
         }
     }
 }

@@ -1,0 +1,122 @@
+# Sources: docs/DESIGN.md (Carousel); daisyUI's carousel
+# (https://daisyui.com/components/carousel/), shadcn/ui's carousel
+# (https://ui.shadcn.com/docs/components/carousel)
+@ljos-only
+Feature: Carousel
+  A carousel shows its slides one at a time. Its arrows, its dots, a swipe
+  or the arrow keys go along them; a screen reader reads which slide of how
+  many is shown. It slides to the next one; with reduced motion it is on
+  it at once and the slide fades in. Given an interval it goes on by
+  itself, but not while the pointer is over it, and not under reduced
+  motion.
+
+  Background:
+    Given the files of the directory "../components"
+    And the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 400; height: 400
+          property string pick: ""
+          property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
+          Carousel {
+              objectName: "c"
+              x: 50; y: 50
+              width: 300; height: 200
+              label: "Featured"
+              Rectangle { fill: "#ff0000" }
+              Rectangle { fill: "#00ff00" }
+              Rectangle { fill: "#0000ff" }
+          }
+      }
+      """
+
+  Scenario: A screen reader reads which slide is shown, and the dots say which
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "group" named "Featured"
+    And the "group" named "Featured" is described as "Slide 1 of 3"
+    And the "button" named "Next slide" is inside the "group" named "Featured"
+    And the "button" named "Slide 1" is checked
+    And the "button" named "Slide 2" is not checked
+
+  Scenario: The arrows and the dots go along the slides, and stop at the ends
+    When "Main.qml" is loaded
+    And the user clicks the "button" "Next slide"
+    Then the property "currentIndex" of "c" is 1
+    And the "group" named "Featured" is described as "Slide 2 of 3"
+    And the "button" named "Slide 2" is checked
+    When the user clicks the "button" "Slide 3"
+    Then the property "currentIndex" of "c" is 2
+    And the property "canGoOn" of "c" is false
+    When the user clicks the "button" "Previous slide"
+    Then the property "currentIndex" of "c" is 1
+
+  Scenario: The arrow keys go along the slides once it has the focus
+    When "Main.qml" is loaded
+    And the user presses "Tab"
+    Then the property "activeFocus" of "c" is true
+    When the user presses "Right"
+    And the user presses "Right"
+    And the user presses "Right"
+    Then the property "currentIndex" of "c" is 2
+    When the user presses "Left"
+    Then the property "currentIndex" of "c" is 1
+
+  Scenario: A carousel that loops comes back to the first slide
+    When "Main.qml" is loaded
+    And the property "loop" of "c" is set to true
+    And the property "currentIndex" of "c" is set to 2
+    And 600 milliseconds pass
+    Then the property "canGoOn" of "c" is true
+    When the user clicks the "button" "Next slide"
+    Then the property "currentIndex" of "c" is 0
+
+  Scenario: It slides to the next slide
+    When "Main.qml" is loaded
+    And the user clicks the "button" "Next slide"
+    And 40 milliseconds pass
+    Then the pixel at 120, 90 of the window is within 8 of "#ff0000"
+    And the property "slidesOpacity" of "c" is 1
+    When 600 milliseconds pass
+    Then the pixel at 120, 90 of the window is within 8 of "#00ff00"
+
+  Scenario: With reduced motion it is on the next slide at once, and the slide fades in
+    When "Main.qml" is loaded
+    And the application sets the system setting "reduced motion" to true
+    And the user clicks the "button" "Next slide"
+    And 40 milliseconds pass
+    Then the pixel at 120, 90 of the window is not "#ff0000"
+    And the property "slidesOpacity" of "c" is at most 0.95
+    When 600 milliseconds pass
+    Then the property "slidesOpacity" of "c" is 1
+    And the pixel at 120, 90 of the window is within 8 of "#00ff00"
+
+  Scenario: Given an interval it goes on by itself, but not under the pointer
+    When "Main.qml" is loaded
+    And the user moves the pointer to 5, 5
+    And the property "interval" of "c" is set to 300
+    And 450 milliseconds pass
+    Then the property "currentIndex" of "c" is 1
+    When the user moves the pointer to 200, 150
+    And 700 milliseconds pass
+    Then the property "playing" of "c" is false
+    And the property "currentIndex" of "c" is 1
+
+  Scenario: With reduced motion it does not go on by itself
+    When "Main.qml" is loaded
+    And the application sets the system setting "reduced motion" to true
+    And the property "interval" of "c" is set to 300
+    And 700 milliseconds pass
+    Then the property "playing" of "c" is false
+    And the property "currentIndex" of "c" is 0
+
+  Scenario: A named theme restyles its arrows
+    When "Main.qml" is loaded
+    And the property "pick" of "root" is set to "dark"
+    And 50 milliseconds pass
+    Then the property "ground" of "c-next" is "#191e24"

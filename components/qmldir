@@ -6,6 +6,7 @@ AvatarGroup 1.0 AvatarGroup.qml
 Badge 1.0 Badge.qml
 Button 1.0 Button.qml
 Card 1.0 Card.qml
+Carousel 1.0 Carousel.qml
 Checkbox 1.0 Checkbox.qml
 Dock 1.0 Dock.qml
 DockItem 1.0 DockItem.qml
