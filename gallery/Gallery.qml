@@ -76,6 +76,18 @@ Rectangle {
                 Fields { width: sections.width } }
             Section { width: sections.width; title: t`Spinner`; summary: t`Turns; with reduced motion it breathes instead.`
                 Spinners { width: sections.width } }
+            Section { width: sections.width; title: t`Dialog`; summary: t`Escape closes it and the keyboard comes back; an alert dialog asks before what cannot be undone.`
+                Dialogs { width: sections.width } }
+            Section { width: sections.width; title: t`Sheet`; summary: t`Slides in from an edge; with reduced motion it fades in where it stops.`
+                Sheets { width: sections.width } }
+            Section { width: sections.width; title: t`Dropdown menu`; summary: t`Arrow keys along the rows, Return runs one, a check where a row toggles.`
+                Menus { width: sections.width } }
+            Section { width: sections.width; title: t`Tooltip`; summary: t`Shows once the pointer rests or the keyboard arrives; with reduced motion it only fades.`
+                Tooltips { width: sections.width } }
+            Section { width: sections.width; title: t`Popover`; summary: t`Opens beside its control, and on the other side where there is no room.`
+                Popovers { width: sections.width } }
+            Section { width: sections.width; title: t`Toast`; summary: t`Short notices in a corner that go by themselves, and wait while you read them.`
+                Toasts { width: sections.width } }
         }
     }
 }

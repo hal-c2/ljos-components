@@ -8,3 +8,12 @@ Glyph 1.0 Glyph.qml
 Input 1.0 Input.qml
 Spinner 1.0 Spinner.qml
 Textarea 1.0 Textarea.qml
+Dialog 1.0 Dialog.qml
+Sheet 1.0 Sheet.qml
+DropdownMenu 1.0 DropdownMenu.qml
+DropdownItem 1.0 DropdownItem.qml
+DropdownSeparator 1.0 DropdownSeparator.qml
+Tooltip 1.0 Tooltip.qml
+Popover 1.0 Popover.qml
+Toast 1.0 Toast.qml
+Toaster 1.0 Toaster.qml
