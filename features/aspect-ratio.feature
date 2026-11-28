@@ -3,7 +3,7 @@
 Feature: Aspect ratio
   Something kept to a shape: its height follows its width at a ratio, width
   over height, as the layout gives it more or less room, and what is in it
-  fills it. Nothing moves and nothing is coloured, so there is no reduced
+  fills it, cut at its corners when they are round. Nothing moves and nothing is coloured, so there is no reduced
   motion or theme to change it.
 
   Background:
@@ -75,6 +75,34 @@ Feature: Aspect ratio
     And the property "height" of "column" is 300
     When the property "width" of "column" is set to 150
     Then the property "height" of "column" is 150
+
+  Scenario: Round corners cut what is in it, which still takes the pointer
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 400; height: 400
+          property int pressed: 0
+          AspectRatio {
+              width: 200
+              ratio: 2
+              radius: 40
+              Rectangle { anchors.fill: parent; fill: "#ff0000" }
+              Button { x: 70; y: 30; width: 60; height: 40; text: "Play"; onClicked: root.pressed += 1 }
+          }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the pixel at 20, 50 of the window is "#ff0000"
+    And the pixel at 2, 2 of the window is not "#ff0000"
+    And the pixel at 197, 97 of the window is not "#ff0000"
+    When the user presses the pointer at 100, 50
+    And the user releases the pointer at 100, 50
+    Then the property "pressed" of "root" is 1
 
   Scenario: A ratio of nothing is a square, never an endless height
     Given the file "Main.qml":

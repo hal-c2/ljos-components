@@ -9,13 +9,14 @@ Flow {
     spacing: 32
     readonly property bool narrow: width < 640
 
-    // A picture at 16:9, cropped to it.
+    // A picture at 16:9, cropped to it, with round corners.
     Column {
         width: demo.narrow ? demo.width : (demo.width - 32) / 2
         spacing: 8
         AspectRatio {
             width: parent.width
             ratio: 16 / 9
+            radius: Look.radiusBox
             Image { anchors.fill: parent; source: url("portrait.png"); fillMode: Image.PreserveAspectCrop; Accessible.name: t`A portrait` }
         }
         Text { text: t`16:9, the picture cropped to fill it`; font.size: Typography.captionSize; color: Look.muted; width: parent.width; elide: Text.ElideRight }
