@@ -76,6 +76,8 @@ Rectangle {
                 Fields { width: sections.width } }
             Section { width: sections.width; title: t`Spinner`; summary: t`Turns; with reduced motion it breathes instead.`
                 Spinners { width: sections.width } }
+            Section { width: sections.width; title: t`Select`; summary: t`One of a list, with a label, a hint and an error, as a field has.`
+                Selects { width: sections.width } }
         }
     }
 }

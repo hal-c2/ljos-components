@@ -6,5 +6,6 @@ Button 1.0 Button.qml
 Card 1.0 Card.qml
 Glyph 1.0 Glyph.qml
 Input 1.0 Input.qml
+Select 1.0 Select.qml
 Spinner 1.0 Spinner.qml
 Textarea 1.0 Textarea.qml
