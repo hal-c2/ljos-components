@@ -8,3 +8,4 @@ Glyph 1.0 Glyph.qml
 Input 1.0 Input.qml
 Spinner 1.0 Spinner.qml
 Textarea 1.0 Textarea.qml
+Dialog 1.0 Dialog.qml

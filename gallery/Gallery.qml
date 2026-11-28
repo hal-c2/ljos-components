@@ -76,6 +76,8 @@ Rectangle {
                 Fields { width: sections.width } }
             Section { width: sections.width; title: t`Spinner`; summary: t`Turns; with reduced motion it breathes instead.`
                 Spinners { width: sections.width } }
+            Section { width: sections.width; title: t`Dialog`; summary: t`Escape closes it and the keyboard comes back; an alert dialog asks before what cannot be undone.`
+                Dialogs { width: sections.width } }
         }
     }
 }
