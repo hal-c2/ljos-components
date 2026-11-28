@@ -97,7 +97,8 @@ LJOS=path/to/ljos LJOS_WEB=path/to/ljos-web tools/screenshots
 writes `screenshots/{native,web}-{light,dark}-{1440,390}.png`: native
 through `ljos render`, web through Playwright's Chromium from ljos-web's
 `node_modules`. `--only native` needs no ljos-web. Each picture is one tall
-page (`HEIGHT_1440`, `HEIGHT_390`); raise them as the gallery grows.
+page, trimmed to the gallery (`HEIGHT_1440`, `HEIGHT_390` set how tall it
+is taken, Pillow trims it).
 
 ## Tests
 

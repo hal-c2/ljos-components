@@ -9,10 +9,11 @@
 # entry that sets the gallery's size and theme; web is the site tools/web
 # builds, served on 127.0.0.1 and taken by Playwright's Chromium from
 # $LJOS_WEB's node_modules (its browsers where PLAYWRIGHT_BROWSERS_PATH
-# says), with the window the same size. Each picture is one tall page:
-# HEIGHT_1440 and HEIGHT_390 (default 3200 and 7000) px, enough for the
-# gallery's sections; raise them as it grows. SETTLE (ms, default 1500) is
-# how long each waits for the page to come to rest.
+# says), with the window the same size. Each picture is one tall page,
+# taken HEIGHT_1440 and HEIGHT_390 (default 9000 and 16000) px tall and
+# then trimmed (python3 with Pillow) to the gallery's sections and a
+# margin. SETTLE (ms, default 1500) is how long each waits for the page to
+# come to rest.
 set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -22,7 +23,7 @@ while (($#)); do
   case $1 in
     --out) out=$2; shift 2 ;;
     --only) only=$2; shift 2 ;;
-    -h | --help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h | --help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "tools/screenshots: unknown argument $1" >&2; exit 2 ;;
   esac
 done
@@ -31,7 +32,7 @@ mkdir -p "$out"
 
 ljos=${LJOS:-ljos}
 settle=${SETTLE:-1500}
-declare -A height=([1440]=${HEIGHT_1440:-3200} [390]=${HEIGHT_390:-7000})
+declare -A height=([1440]=${HEIGHT_1440:-9000} [390]=${HEIGHT_390:-16000})
 # A theme's name in the file name, and as the gallery's `theme` names it.
 declare -A themes=([light]="" [dark]="dark")
 widths=(1440 390)
@@ -44,6 +45,29 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# The page is taken taller than the gallery; cut the empty ground below
+# its last section, keeping a margin, so a picture is as long as the
+# gallery whatever it holds.
+trim() {
+  python3 -I -c '
+import sys
+from PIL import Image
+path = sys.argv[1]
+im = Image.open(path).convert("RGB")
+w, h = im.size
+px = im.load()
+ground = px[w - 1, h - 1]
+last = 0
+for y in range(h - 1, -1, -1):
+    if any(px[x, y] != ground for x in range(0, w, 2)):
+        last = y
+        break
+if last + 1 >= h:
+    sys.exit(f"tools/screenshots: {path} is full to its bottom edge; raise its HEIGHT_*")
+im.crop((0, 0, w, min(h, last + 1 + 48))).save(path)
+' "$1"
+}
+
 if [[ $only != web ]]; then
   # The gallery beside a copy of what it imports, under an entry of the
   # picture's size: render crops to --size, it does not lay out to it.
@@ -55,6 +79,7 @@ if [[ $only != web ]]; then
       h=${height[$width]}
       printf 'import Ljos.Ui\nimport "gallery"\n\nGallery { width: %s; height: %s; theme: "%s" }\n' "$width" "$h" "${themes[$name]}" > "$app/Main.qml"
       "$ljos" render "$app" --size "${width}x$h" --settle "$settle" --out "$out/native-$name-$width.png"
+      trim "$out/native-$name-$width.png"
       echo "native-$name-$width.png"
     done
   done
@@ -112,4 +137,9 @@ try {
 }
 process.exit(failed ? 1 : 0);
 EOF
+  for name in light dark; do
+    for width in "${widths[@]}"; do
+      trim "$out/web-$name-$width.png"
+    done
+  done
 fi
