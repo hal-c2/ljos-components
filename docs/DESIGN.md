@@ -148,7 +148,7 @@ Order of work is order of use, as the brief lists it.
 | Aspect ratio | aspect-ratio | — | Composed | an Item whose height follows its width |
 | Typography | typography | link | Composed | Text styles from `Typography` |
 | Resizable | resizable | — | Primitive | needs SplitView (a splitter role and its keys) |
-| Mask | — | mask | Primitive | needs an item clipped to any shape |
+| Mask | — | mask | Composed | MultiEffect's `maskSource` clips to any shape (as Avatar does) |
 | Dash variant | — | `*-dash` | Primitive | needs a dashed Rectangle border |
 | Chart | chart | — | Later | a charting set of its own; Shape covers a sparkline |
 | Hover 3D / hover gallery / aura | — | hover-3d, hover-gallery, aura | Later | pointer-only effects, nothing for a keyboard or a phone |
@@ -166,8 +166,13 @@ To ask of ljos-ui as branch + PR, each with its feature scenario first:
   unrelated values.
 - **SplitView** (or a splitter handle): resizable panes, with a splitter
   role and arrow keys.
-- **Clipping to a shape**: daisyUI's masks, and a round Avatar's image
-  without a fill-coloured ring standing in for the clip.
+- **Popups** (found building the overlays): a popup's own Accessible
+  name and description reach its node; an alert-dialog role; a tooltip
+  that describes its control; a modeless popup (a toast region) that the
+  keyboard can reach; `Window.width` on a Popup and its x/y following it.
+- **Controls** (found building the form controls): arrow keys in a group
+  of radio buttons; a tab reported as selected, with a focus ring after an
+  arrow key; a TabBar filled by a Repeater keeping its `currentIndex`.
 - **Drawer**: composed here from Popup for now. A Ljos.Controls Drawer
   with the edge swipe and its a11y role would replace it.
 
