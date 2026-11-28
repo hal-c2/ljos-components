@@ -1,0 +1,116 @@
+# Sources: docs/DESIGN.md (Switch); daisyUI's toggle (https://daisyui.com/components/toggle/),
+# shadcn/ui's switch (https://ui.shadcn.com/docs/components/switch)
+@ljos-only
+Feature: Switch
+  A switch is flipped by a click, by Space and by a screen reader's
+  request, says whether it is on, and a named theme restyles it. Its knob
+  slides; with reduced motion it does not move, the knob at the old end
+  fades out as the one at the new end fades in.
+
+  Background:
+    Given the files of the directory "../components"
+
+  Scenario: A click turns it on, and a screen reader reads it checked
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Switch { objectName: "wifi"; text: "Wi-Fi"; color: "success" }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "switch" "Wi-Fi"
+    Then the property "checked" of "wifi" is true
+    And the "switch" named "Wi-Fi" is checked
+
+  Scenario: Space flips the focused switch
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Switch { objectName: "wifi"; text: "Wi-Fi"; focus: true; checked: true }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user presses "Space"
+    Then the property "checked" of "wifi" is false
+
+  Scenario: A screen reader flips it
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Switch { objectName: "wifi"; text: "Wi-Fi"; hint: "Joins known networks" }
+      }
+      """
+    When "Main.qml" is loaded
+    And an assistive technology asks the "switch" named "Wi-Fi" to press
+    Then the property "checked" of "wifi" is true
+    And the "switch" named "Wi-Fi" is described as "Joins known networks"
+
+  Scenario: The knob slides to the other end
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Switch { objectName: "wifi"; text: "Wi-Fi" }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "switch" "Wi-Fi"
+    And 50 milliseconds pass
+    Then the property "sliding" of "wifi" is true
+    And the property "knobX" of "wifi" is at least 5
+    And the property "knobX" of "wifi" is at most 18
+    When 300 milliseconds pass
+    Then the property "knobX" of "wifi" is 19
+
+  Scenario: With reduced motion the knob does not move; the two ends cross-fade
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Switch { objectName: "wifi"; text: "Wi-Fi" }
+      }
+      """
+    When the application sets the system setting "reduced motion" to true
+    And "Main.qml" is loaded
+    And the user clicks the "switch" "Wi-Fi"
+    And 50 milliseconds pass
+    Then the property "fading" of "wifi" is true
+    And the property "onKnob" of "wifi" is at least 0.05
+    And the property "onKnob" of "wifi" is at most 0.95
+    When 300 milliseconds pass
+    Then the property "onKnob" of "wifi" is 1
+
+  Scenario: A named theme restyles the switch
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
+          Switch { objectName: "wifi"; text: "Wi-Fi"; color: "primary"; checked: true }
+      }
+      """
+    When "Main.qml" is loaded
+    And 300 milliseconds pass
+    Then the property "indicator.fill" of "wifi" is "#605dff"

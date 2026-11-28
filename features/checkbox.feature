@@ -1,0 +1,147 @@
+# Sources: docs/DESIGN.md (Checkbox); daisyUI's checkbox (https://daisyui.com/components/checkbox/),
+# shadcn/ui's checkbox (https://ui.shadcn.com/docs/components/checkbox)
+@ljos-only
+Feature: Checkbox
+  A check box is ticked by a click, by Space and by a screen reader's
+  request, says so to a screen reader, and a named theme restyles it. Its
+  tick grows in; with reduced motion it fades in at its full size.
+
+  Background:
+    Given the files of the directory "../components"
+
+  Scenario: A click ticks it, and a screen reader reads it checked
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Checkbox { objectName: "agree"; text: "I agree"; color: "primary"; hint: "Required" }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "checkbox" "I agree"
+    Then the property "checked" of "agree" is true
+    And the "checkbox" named "I agree" is checked
+    And the "checkbox" named "I agree" is described as "Required"
+
+  Scenario: Space toggles the focused check box
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Checkbox { objectName: "agree"; text: "I agree"; focus: true; checked: true }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user presses "Space"
+    Then the property "checked" of "agree" is false
+    And the "checkbox" named "I agree" is not checked
+
+  Scenario: A screen reader ticks it
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Checkbox { objectName: "agree"; text: "I agree" }
+      }
+      """
+    When "Main.qml" is loaded
+    And an assistive technology asks the "checkbox" named "I agree" to press
+    Then the property "checked" of "agree" is true
+
+  Scenario: A partly checked box reads as partly checked
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Checkbox { text: "All files"; tristate: true; checkState: CheckState.PartiallyChecked }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the "checkbox" named "All files" is partially checked
+
+  Scenario: The tick grows in
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Checkbox { objectName: "agree"; text: "I agree" }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "checkbox" "I agree"
+    And 50 milliseconds pass
+    Then the property "tickScale" of "agree" is at most 0.95
+    And the property "tickScale" of "agree" is at least 0.55
+    When 300 milliseconds pass
+    Then the property "tickScale" of "agree" is 1
+
+  Scenario: With reduced motion the tick fades in at its full size
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Checkbox { objectName: "agree"; text: "I agree" }
+      }
+      """
+    When the application sets the system setting "reduced motion" to true
+    And "Main.qml" is loaded
+    And the user clicks the "checkbox" "I agree"
+    And 40 milliseconds pass
+    Then the property "tickScale" of "agree" is 1
+    And the property "tickOpacity" of "agree" is at least 0.05
+    And the property "tickOpacity" of "agree" is at most 0.95
+    When 300 milliseconds pass
+    Then the property "tickOpacity" of "agree" is 1
+
+  Scenario: Each size has its own height, and md and up meet a touch target
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 300
+          Checkbox { objectName: "xs"; text: "A"; size: "xs" }
+          Checkbox { objectName: "md"; text: "A"; y: 40 }
+          Checkbox { objectName: "xl"; text: "A"; size: "xl"; y: 100 }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "height" of "xs" is 24
+    And the property "height" of "md" is 40
+    And the property "height" of "xl" is 56
+
+  Scenario: A named theme restyles the check box
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
+          Checkbox { objectName: "agree"; text: "I agree"; color: "primary"; checked: true }
+      }
+      """
+    When "Main.qml" is loaded
+    And 300 milliseconds pass
+    Then the property "indicator.fill" of "agree" is "#605dff"

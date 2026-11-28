@@ -78,6 +78,12 @@ Rectangle {
                 Spinners { width: sections.width } }
             Section { width: sections.width; title: t`Select`; summary: t`One of a list, with a label, a hint and an error, as a field has.`
                 Selects { width: sections.width } }
+            Section { width: sections.width; title: t`Checkbox`; summary: t`Ticked, not, or partly; the tick grows in, or fades in with reduced motion.`
+                Checkboxes { width: sections.width } }
+            Section { width: sections.width; title: t`Switch`; summary: t`On or off; with reduced motion the knob fades from end to end instead of sliding.`
+                Switches { width: sections.width } }
+            Section { width: sections.width; title: t`Radio group`; summary: t`One of a list under a label that names the group.`
+                Radios { width: sections.width } }
         }
     }
 }

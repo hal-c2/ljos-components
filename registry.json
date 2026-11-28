@@ -10,6 +10,9 @@
     "alert": { "files": ["Alert.qml"], "needs": ["look", "glyph"] },
     "input": { "files": ["Input.qml"], "needs": ["look"] },
     "textarea": { "files": ["Textarea.qml"], "needs": ["look"] },
-    "select": { "files": ["Select.qml"], "needs": ["look", "glyph"] }
+    "select": { "files": ["Select.qml"], "needs": ["look", "glyph"] },
+    "checkbox": { "files": ["Checkbox.qml"], "needs": ["look", "glyph"] },
+    "switch": { "files": ["Switch.qml"], "needs": ["look"] },
+    "radio-group": { "files": ["Radio.qml", "RadioGroup.qml"], "needs": ["look"] }
   }
 }

@@ -6,3 +6,6 @@ Alerts 1.0 Alerts.qml
 Fields 1.0 Fields.qml
 Spinners 1.0 Spinners.qml
 Selects 1.0 Selects.qml
+Checkboxes 1.0 Checkboxes.qml
+Switches 1.0 Switches.qml
+Radios 1.0 Radios.qml

@@ -4,8 +4,12 @@ Alert 1.0 Alert.qml
 Badge 1.0 Badge.qml
 Button 1.0 Button.qml
 Card 1.0 Card.qml
+Checkbox 1.0 Checkbox.qml
 Glyph 1.0 Glyph.qml
 Input 1.0 Input.qml
+Radio 1.0 Radio.qml
+RadioGroup 1.0 RadioGroup.qml
 Select 1.0 Select.qml
 Spinner 1.0 Spinner.qml
+Switch 1.0 Switch.qml
 Textarea 1.0 Textarea.qml
