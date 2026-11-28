@@ -17,6 +17,8 @@ Column {
         variant: "solid"
         title: t`Not sent`
         text: t`The server did not answer.`
-        Button { text: t`Retry`; size: "sm"; variant: "outline"; color: "neutral" }
+        // An outline or ghost button measures its ink against the base, so
+        // on a solid alert's colour the action is a solid button.
+        Button { text: t`Retry`; size: "sm"; color: "neutral" }
     }
 }
