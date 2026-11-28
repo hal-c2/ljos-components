@@ -78,6 +78,8 @@ Rectangle {
                 Spinners { width: sections.width } }
             Section { width: sections.width; title: t`Table`; summary: t`Sortable columns, striped rows, a header that stays, rows you select.`
                 Tables { width: sections.width } }
+            Section { width: sections.width; title: t`Breadcrumb`; summary: t`Where a page sits; a long trail folds its middle.`
+                Breadcrumbs { width: sections.width } }
         }
     }
 }
