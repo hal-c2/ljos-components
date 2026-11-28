@@ -1,0 +1,146 @@
+// One short notice in a Toaster's stack: an icon in its colour, a title,
+// a line under it, an action and a close button. It goes by itself after
+// its time, but waits while the pointer is over the stack or the
+// keyboard is on one of its buttons. A screen reader reads it politely,
+// as a status, without moving to it. A Toaster makes these; see there.
+import Ljos.Ui
+import Ljos.Core
+import Ljos.Design
+import Ljos.Layout
+import "look.ts" as L
+
+Rectangle {
+    id: toast
+
+    // Which notice of the Toaster's it is.
+    property int key: 0
+    property string title: ""
+    property string description: ""
+    // `base`, `info`, `success`, `warning` or `error`.
+    property L.Color color: "base"
+    // What its action button says; none when empty.
+    property string action: ""
+    // How long it stays, in milliseconds; 0 keeps it until it is closed.
+    property int duration: 4000
+    // Whether it waits: the Toaster holds every notice while the pointer
+    // is over the stack.
+    property bool held: false
+
+    // Its action was pressed, or it has gone (by itself or closed).
+    signal acted()
+    signal gone()
+
+    readonly property bool focused: close.activeFocus || act.activeFocus
+    readonly property bool waiting: held || focused
+    readonly property bool departing: going.running
+    readonly property string iconName: color === "info" ? "info"
+        : color === "success" ? "circle-check"
+        : color === "warning" ? "triangle-alert"
+        : color === "error" ? "circle-x"
+        : "bell"
+    readonly property color mark: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    // How far below its place it comes in from: a little, or nowhere with
+    // reduced motion, where it only fades.
+    readonly property real travel: Motion.reduced ? 0 : 16
+    readonly property bool sliding: !Motion.reduced
+    property real rise: 0
+
+    // Puts the keyboard on its close button.
+    function reach() {
+        close.forceActiveFocus()
+    }
+
+    function leave() {
+        if (!going.running)
+            going.start()
+    }
+
+    implicitWidth: 356
+    implicitHeight: Math.max(row.height, 24) + 32
+    radius: Look.radiusBox
+    fill: color === "base" ? Look.base100 : Look.mix(Look.base100, Look.fill(color), Look.dark ? 0.16 : 0.1)
+    border.width: Look.border
+    border.color: color === "base" ? Look.base300 : Look.mix(Look.base300, Look.fill(color), 0.5)
+    opacity: 0
+    transform: Translate { y: toast.rise }
+
+    Accessible.role: Accessible.Notification
+    Accessible.name: description.length > 0 ? title + ". " + description : title
+
+    // The full time again once it stops waiting: a notice someone came
+    // back to gets read through, not cut short.
+    Timer {
+        id: clock
+        interval: toast.duration
+        running: toast.duration > 0 && !toast.waiting && !toast.departing
+        onTriggered: toast.leave()
+    }
+
+    ParallelAnimation {
+        running: true
+        NumberAnimation { target: toast; property: "opacity"; from: 0; to: 1; duration: Motion.enterPanel; easing.type: Easing.OutCubic }
+        NumberAnimation { target: toast; property: "rise"; from: toast.travel; to: 0; duration: Motion.enterPanel; easing.type: Easing.OutCubic }
+    }
+    SequentialAnimation {
+        id: going
+        NumberAnimation { target: toast; property: "opacity"; to: 0; duration: Motion.exitSmall; easing.type: Easing.InCubic }
+        ScriptAction { script: toast.gone() }
+    }
+
+    Row {
+        id: row
+        x: 16
+        y: 16
+        width: toast.width - 32
+        spacing: 12
+
+        Glyph {
+            name: toast.iconName
+            size: 20
+            color: toast.mark
+            Accessible.ignored: true
+        }
+        Column {
+            // What the icon, the buttons and the spaces between leave.
+            width: row.width - 20 - row.spacing - (act.visible ? act.width + row.spacing : 0) - close.width - row.spacing
+            spacing: 2
+            Text {
+                width: parent.width
+                text: toast.title
+                color: Look.baseContent
+                font.size: 14
+                font.weight: Font.DemiBold
+                wrap: Text.WordWrap
+                Accessible.ignored: true
+            }
+            Text {
+                visible: toast.description.length > 0
+                width: parent.width
+                text: toast.description
+                color: Look.muted
+                font.size: 13
+                wrap: Text.WordWrap
+                Accessible.ignored: true
+            }
+        }
+        Button {
+            id: act
+            visible: toast.action.length > 0
+            text: toast.action
+            size: "sm"
+            onClicked: {
+                toast.acted()
+                toast.leave()
+            }
+        }
+        Button {
+            id: close
+            text: t`Close`
+            iconName: "x"
+            square: true
+            variant: "ghost"
+            size: "xs"
+            onClicked: toast.leave()
+        }
+    }
+}

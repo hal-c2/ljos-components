@@ -86,6 +86,8 @@ Rectangle {
                 Tooltips { width: sections.width } }
             Section { width: sections.width; title: t`Popover`; summary: t`Opens beside its control, and on the other side where there is no room.`
                 Popovers { width: sections.width } }
+            Section { width: sections.width; title: t`Toast`; summary: t`Short notices in a corner that go by themselves, and wait while you read them.`
+                Toasts { width: sections.width } }
         }
     }
 }

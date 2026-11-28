@@ -14,6 +14,7 @@
     "sheet": { "files": ["Sheet.qml"], "needs": ["look", "button"] },
     "dropdown-menu": { "files": ["DropdownMenu.qml", "DropdownItem.qml", "DropdownSeparator.qml"], "needs": ["look", "glyph"] },
     "tooltip": { "files": ["Tooltip.qml"], "needs": ["look"] },
-    "popover": { "files": ["Popover.qml"], "needs": ["look"] }
+    "popover": { "files": ["Popover.qml"], "needs": ["look"] },
+    "toast": { "files": ["Toast.qml", "Toaster.qml"], "needs": ["look", "glyph", "button"] }
   }
 }

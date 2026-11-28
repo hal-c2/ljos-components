@@ -1,0 +1,151 @@
+# Sources: shadcn/ui's sonner (https://ui.shadcn.com/docs/components/sonner),
+# daisyUI's toast (https://daisyui.com/components/toast/),
+# WAI-ARIA's status role (https://www.w3.org/TR/wai-aria-1.2/#status)
+@ljos-only
+Feature: Toast
+  A Toaster stacks short notices in a corner of the window. Each is read
+  politely by a screen reader as it comes, goes by itself after its time
+  unless the pointer is over the stack or the keyboard is on it, and can
+  be closed or acted on. Only so many show at once. With reduced motion
+  they fade in where they stand.
+
+  Background:
+    Given the files of the directory "../components"
+    And the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 400; height: 400
+          property string pick: ""
+          property bool high: false
+          property string done: ""
+          property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
+          function saved() { toaster.show("Saved", "Your note is safe.", "success") }
+          function quick() { toaster.show("Sent", "", "base", "", 1000) }
+          function undoable() { toaster.show("Moved to the bin", "", "base", "Undo", 0) }
+          function failed() { toaster.show("Not sent", "The server did not answer.", "error") }
+          Button { objectName: "first"; text: "First"; focus: true }
+          Toaster {
+              id: toaster
+              objectName: "toaster"
+              position: root.high ? "top-center" : "bottom-right"
+              onActed: (key, action) => root.done = action
+          }
+      }
+      """
+
+  Scenario: A notice shows in the corner and is read politely as a status
+    When "Main.qml" is loaded
+    Given an assistive technology is listening
+    When the method "saved" of "root" is called
+    And 300 milliseconds pass
+    Then the property "count" of "toaster" is 1
+    And the accessibility tree has a "status" named "Saved. Your note is safe."
+    And the "status" named "Saved. Your note is safe." is live
+    And the "status" named "Saved. Your note is safe." is not assertive
+    And the property "y" of "shelf" is at least 300
+    And the property "x" of "shelf" is 28
+
+  Scenario: An error is read politely too
+    When "Main.qml" is loaded
+    Given an assistive technology is listening
+    When the method "failed" of "root" is called
+    And 300 milliseconds pass
+    Then the "status" named "Not sent. The server did not answer." is not assertive
+
+  Scenario: It goes by itself after its time
+    When "Main.qml" is loaded
+    And the method "quick" of "root" is called
+    And 900 milliseconds pass
+    Then the property "count" of "toaster" is 1
+    When 500 milliseconds pass
+    Then the property "count" of "toaster" is 0
+
+  Scenario: It waits while the pointer is over the stack, then takes its full time again
+    When "Main.qml" is loaded
+    And the method "quick" of "root" is called
+    And 300 milliseconds pass
+    And the user moves the pointer to 200, 360
+    And 1500 milliseconds pass
+    Then the property "held" of "toaster" is true
+    And the property "count" of "toaster" is 1
+    When the user moves the pointer to 200, 100
+    And 900 milliseconds pass
+    Then the property "count" of "toaster" is 1
+    When 500 milliseconds pass
+    Then the property "count" of "toaster" is 0
+
+  Scenario: Its hotkey takes the keyboard to it, and it waits while the keyboard is there
+    When "Main.qml" is loaded
+    And the method "quick" of "root" is called
+    And 300 milliseconds pass
+    And the user presses "Alt+T"
+    Then the property "waiting" of "toast1" is true
+    And the accessibility tree's focus is the "button" named "Close"
+    When 1500 milliseconds pass
+    Then the property "count" of "toaster" is 1
+    When the user presses "Space"
+    And 300 milliseconds pass
+    Then the property "count" of "toaster" is 0
+    And the accessibility tree's focus is the "button" named "First"
+
+  Scenario: Its close button and its action let it go
+    When "Main.qml" is loaded
+    And the method "undoable" of "root" is called
+    And 300 milliseconds pass
+    And the user clicks the "button" "Undo"
+    And 300 milliseconds pass
+    Then the property "done" of "root" is "Undo"
+    And the property "count" of "toaster" is 0
+    When the method "saved" of "root" is called
+    And 300 milliseconds pass
+    And the user clicks the "button" "Close"
+    And 300 milliseconds pass
+    Then the property "count" of "toaster" is 0
+
+  Scenario: Only three show at once, the newest nearest the edge
+    When "Main.qml" is loaded
+    And the method "saved" of "root" is called
+    And the method "failed" of "root" is called
+    And the method "undoable" of "root" is called
+    And the method "quick" of "root" is called
+    And 300 milliseconds pass
+    Then the property "count" of "toaster" is 3
+    And the property "y" of "toast4" is at least 100
+    And the property "y" of "toast2" is 0
+
+  Scenario: At the top it stacks from the top edge
+    When "Main.qml" is loaded
+    And the property "high" of "root" is set to true
+    And the method "saved" of "root" is called
+    And 300 milliseconds pass
+    Then the property "y" of "shelf" is 16
+    And the property "x" of "shelf" is 22
+
+  Scenario: It rises in, or with reduced motion only fades in
+    When "Main.qml" is loaded
+    And the method "saved" of "root" is called
+    And 100 milliseconds pass
+    Then the property "sliding" of "toast1" is true
+    And the property "rise" of "toast1" is not 0
+    When 300 milliseconds pass
+    Then the property "rise" of "toast1" is 0
+    And the property "opacity" of "toast1" is 1
+    When the application sets the system setting "reduced motion" to true
+    And the method "failed" of "root" is called
+    And 100 milliseconds pass
+    Then the property "sliding" of "toast2" is false
+    And the property "rise" of "toast2" is 0
+    And the property "opacity" of "toast2" is not 1
+
+  Scenario: A named theme colours it
+    When "Main.qml" is loaded
+    And the property "pick" of "root" is set to "dark"
+    And the method "undoable" of "root" is called
+    And 300 milliseconds pass
+    Then the property "fill" of "toast1" is "#1d232a"
