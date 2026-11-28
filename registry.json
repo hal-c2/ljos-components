@@ -13,6 +13,7 @@
     "table": { "files": ["Table.qml", "table.ts"], "needs": ["look", "glyph"] },
     "breadcrumb": { "files": ["Breadcrumb.qml", "breadcrumb.ts"], "needs": ["look", "glyph"] },
     "pagination": { "files": ["Pagination.qml", "pagination.ts"], "needs": ["look", "glyph", "button"] },
-    "accordion": { "files": ["Accordion.qml", "accordion.ts"], "needs": ["look", "glyph"] }
+    "accordion": { "files": ["Accordion.qml", "accordion.ts"], "needs": ["look", "glyph"] },
+    "command-palette": {"files": ["CommandPalette.qml", "command.ts"], "needs": ["look", "glyph"]}
   }
 }

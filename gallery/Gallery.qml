@@ -84,6 +84,8 @@ Rectangle {
                 Paginations { width: sections.width } }
             Section { width: sections.width; title: t`Accordion`; summary: t`One section open at a time, or many; the height grows to fit.`
                 Accordions { width: sections.width } }
+            Section { width: sections.width; title: t`Command palette`; summary: t`Type to filter commands under their groups; arrows and Return run one.`
+                CommandPalettes { width: sections.width } }
         }
     }
 }
