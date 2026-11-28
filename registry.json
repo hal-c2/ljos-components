@@ -35,6 +35,7 @@
     "roll": { "files": ["Roll.qml"], "needs": ["look"] },
     "countdown": { "files": ["Countdown.qml"], "needs": ["look", "roll"] },
     "text-rotate": { "files": ["TextRotate.qml"], "needs": ["look", "roll"] },
-    "diff": { "files": ["Diff.qml"], "needs": ["look", "glyph"] }
+    "diff": { "files": ["Diff.qml"], "needs": ["look", "glyph"] },
+    "stack": { "files": ["Stack.qml"], "needs": [] }
   }
 }

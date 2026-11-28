@@ -122,6 +122,8 @@ Rectangle {
                 Countdowns { width: sections.width } }
             Section { width: sections.width; title: t`Diff`; summary: t`Two versions laid over each other with a line between; drag it, or the arrow keys, to show more of either.`
                 Diffs { width: sections.width } }
+            Section { width: sections.width; title: t`Stack`; summary: t`Things laid one on another, the first on top and two behind peeking out toward a side; what is on top takes the pointer.`
+                Stacks { width: sections.width } }
         }
     }
 }
