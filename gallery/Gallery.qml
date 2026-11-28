@@ -80,6 +80,8 @@ Rectangle {
                 Tables { width: sections.width } }
             Section { width: sections.width; title: t`Breadcrumb`; summary: t`Where a page sits; a long trail folds its middle.`
                 Breadcrumbs { width: sections.width } }
+            Section { width: sections.width; title: t`Pagination`; summary: t`Previous, the page numbers around the current one, and Next.`
+                Paginations { width: sections.width } }
         }
     }
 }

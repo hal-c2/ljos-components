@@ -11,6 +11,7 @@
     "input": { "files": ["Input.qml"], "needs": ["look"] },
     "textarea": { "files": ["Textarea.qml"], "needs": ["look"] },
     "table": { "files": ["Table.qml", "table.ts"], "needs": ["look", "glyph"] },
-    "breadcrumb": { "files": ["Breadcrumb.qml", "breadcrumb.ts"], "needs": ["look", "glyph"] }
+    "breadcrumb": { "files": ["Breadcrumb.qml", "breadcrumb.ts"], "needs": ["look", "glyph"] },
+    "pagination": { "files": ["Pagination.qml", "pagination.ts"], "needs": ["look", "glyph", "button"] }
   }
 }
