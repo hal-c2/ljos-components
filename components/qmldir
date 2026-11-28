@@ -12,4 +12,6 @@ RadioGroup 1.0 RadioGroup.qml
 Select 1.0 Select.qml
 Spinner 1.0 Spinner.qml
 Switch 1.0 Switch.qml
+Tab 1.0 Tab.qml
+Tabs 1.0 Tabs.qml
 Textarea 1.0 Textarea.qml

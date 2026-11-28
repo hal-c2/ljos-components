@@ -84,6 +84,8 @@ Rectangle {
                 Switches { width: sections.width } }
             Section { width: sections.width; title: t`Radio group`; summary: t`One of a list under a label that names the group.`
                 Radios { width: sections.width } }
+            Section { width: sections.width; title: t`Tabs`; summary: t`Border, lift and box; the mark slides, or with reduced motion fades from tab to tab.`
+                TabStrips { width: sections.width } }
         }
     }
 }

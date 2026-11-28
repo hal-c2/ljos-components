@@ -1,0 +1,161 @@
+# Sources: docs/DESIGN.md (Tabs); daisyUI's tab (https://daisyui.com/components/tab/),
+# shadcn/ui's tabs (https://ui.shadcn.com/docs/components/tabs),
+# WAI-ARIA tabs pattern (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+@ljos-only
+Feature: Tabs
+  Tabs are a strip of tabs, one of them current, in daisyUI's three styles:
+  border, lift and box. A click chooses a tab, a screen reader reads a tab
+  list of tabs and which one is chosen, and a named theme restyles it. The
+  mark of the current tab slides to the one chosen; with reduced motion it
+  does not move, the old tab's mark fades out as the new one's fades in.
+
+  Background:
+    Given the files of the directory "../components"
+
+  Scenario: A screen reader reads a tab list of tabs, the current one checked
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 200
+          Tabs { objectName: "tabs"; label: "Settings"; model: ["Account", "Password"] }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "tablist" named "Settings"
+    And the "tab" named "Account" is inside the "tablist" named "Settings"
+    And the "tab" named "Account" is checked
+    And the "tab" named "Password" is not checked
+
+  Scenario: A click chooses a tab
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 200
+          objectName: "root"
+          property int chosen: -1
+          Tabs {
+              objectName: "tabs"
+              model: ["Account", "Password", "Billing"]
+              onActivated: (index: int) => parent.chosen = index
+          }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "tab" "Billing"
+    Then the property "currentIndex" of "tabs" is 2
+    And the property "chosen" of "root" is 2
+    And the property "checked" of "tabs-2" is true
+    And the property "checked" of "tabs-0" is false
+
+  Scenario: The arrow keys choose the next and the previous tab
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 200
+          Tabs { objectName: "tabs"; model: ["Account", "Password"] }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user presses "Tab"
+    And the user presses "Right"
+    Then the property "currentIndex" of "tabs" is 1
+    And the property "activeFocus" of "tabs-1" is true
+    When the user presses "Left"
+    Then the property "currentIndex" of "tabs" is 0
+
+  Scenario: The mark slides to the tab chosen
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 200
+          Tabs { objectName: "tabs"; model: ["Account", "Password", "Billing"] }
+      }
+      """
+    When "Main.qml" is loaded
+    And 300 milliseconds pass
+    Then the property "sliding" of "tabs" is true
+    And the property "contentItem.highlightItem.x" of "tabs" is 0
+    When the user clicks the "tab" "Billing"
+    And 50 milliseconds pass
+    Then the property "contentItem.highlightItem.x" of "tabs" is at least 5
+    And the property "contentItem.highlightItem.x" of "tabs" is at most 185
+    When 300 milliseconds pass
+    Then the property "x" of "tabs-2" is within 0.5 of 190.05
+    And the property "contentItem.highlightItem.x" of "tabs" is within 0.5 of 190.05
+
+  Scenario: With reduced motion the mark does not move; the tabs' own marks cross-fade
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 200
+          Tabs { objectName: "tabs"; model: ["Account", "Password", "Billing"] }
+      }
+      """
+    When the application sets the system setting "reduced motion" to true
+    And "Main.qml" is loaded
+    And 300 milliseconds pass
+    Then the property "sliding" of "tabs" is false
+    And the property "markOpacity" of "tabs-0" is 1
+    When the user clicks the "tab" "Billing"
+    And 50 milliseconds pass
+    Then the property "markOpacity" of "tabs-2" is at least 0.05
+    And the property "markOpacity" of "tabs-2" is at most 0.95
+    And the property "markOpacity" of "tabs-0" is at least 0.05
+    When 300 milliseconds pass
+    Then the property "markOpacity" of "tabs-2" is 1
+    And the property "markOpacity" of "tabs-0" is 0
+
+  Scenario Outline: Each style draws the strip its own way
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 200
+          Tabs { objectName: "tabs"; model: ["Account", "Password"]; variant: "<variant>" }
+      }
+      """
+    When "Main.qml" is loaded
+    And 300 milliseconds pass
+    Then the property "sliding" of "tabs" is <sliding>
+    And the property "background.fill" of "tabs" is "<strip>"
+    And the property "background.fill" of "tabs-0" is "<tab>"
+
+    Examples:
+      | variant | sliding | strip     | tab       |
+      | border  | true    | #00000000 | #00000000 |
+      | lift    | false   | #00000000 | #f8f9fa   |
+      | box     | true    | #fcfdfd   | #00000000 |
+
+  Scenario: A named theme restyles the tabs
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          width: 400; height: 200
+          property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
+          Tabs { objectName: "tabs"; model: ["Account", "Password"]; variant: "box"; color: "primary" }
+      }
+      """
+    When "Main.qml" is loaded
+    And 300 milliseconds pass
+    Then the property "contentItem.highlightItem.children.0.fill" of "tabs" is "#605dff"
