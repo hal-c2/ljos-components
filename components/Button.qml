@@ -1,6 +1,6 @@
 // A button in one of the look's colours, in one of five variants, at one
 // of five sizes, with an icon and a busy state. Built on AbstractButton,
-// so Space and Enter press it, Tab reaches it and a screen reader reads it
+// so Space presses it (Enter too once AbstractButton takes it), Tab reaches it and a screen reader reads it
 // as a button with its text.
 //
 //     Button { text: t`Save`; color: "primary" }
