@@ -22,3 +22,6 @@ TabStrips 1.0 TabStrips.qml
 Separators 1.0 Separators.qml
 Keys 1.0 Keys.qml
 Sliders 1.0 Sliders.qml
+Toggles 1.0 Toggles.qml
+ToggleGroups 1.0 ToggleGroups.qml
+Swaps 1.0 Swaps.qml

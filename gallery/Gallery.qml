@@ -110,6 +110,12 @@ Rectangle {
                 Keys { width: sections.width } }
             Section { width: sections.width; title: t`Slider`; summary: t`A value along a track; a halo grows round the thumb, or with reduced motion fades in.`
                 Sliders { width: sections.width } }
+            Section { width: sections.width; title: t`Toggle`; summary: t`A button that stays pressed until pressed again.`
+                Toggles { width: sections.width } }
+            Section { width: sections.width; title: t`Toggle group`; summary: t`A joined row of toggles: one choice, or many.`
+                ToggleGroups { width: sections.width } }
+            Section { width: sections.width; title: t`Swap`; summary: t`One mark that turns into another when pressed.`
+                Swaps { width: sections.width } }
         }
     }
 }

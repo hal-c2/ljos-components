@@ -66,3 +66,23 @@ export function iconSize(size: Size): number {
 export function badgeHeight(size: Size): number {
     return [16, 20, 24, 28, 32][step(size)] ?? 24
 }
+
+// Where a part sits in a row (or column) of parts joined into one, as
+// daisyUI's `join` and shadcn's button group: alone, first, between, last.
+// Only the outer corners of the whole are round.
+export type Joint = "" | "first" | "middle" | "last"
+export type Corner = "topLeft" | "topRight" | "bottomLeft" | "bottomRight"
+
+// The radius of one corner of a joined part: `r` where it is an outer
+// corner of the whole, else 0.
+export function jointRadius(joint: Joint, vertical: boolean, corner: Corner, r: number): number {
+    if (joint === "") return r
+    if (joint === "middle") return 0
+    const leading = vertical ? corner === "topLeft" || corner === "topRight" : corner === "topLeft" || corner === "bottomLeft"
+    return (joint === "first") === leading ? r : 0
+}
+
+// The joint of the part at `index` of `count` joined ones.
+export function jointAt(index: number, count: number): Joint {
+    return count <= 1 ? "" : index === 0 ? "first" : index === count - 1 ? "last" : "middle"
+}

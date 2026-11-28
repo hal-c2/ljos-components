@@ -26,6 +26,9 @@
     "progress": { "files": ["Progress.qml", "RadialProgress.qml"], "needs": ["look"] },
     "separator": { "files": ["Separator.qml"], "needs": ["look"] },
     "kbd": { "files": ["Kbd.qml"], "needs": ["look"] },
-    "slider": { "files": ["Slider.qml"], "needs": ["look"] }
+    "slider": { "files": ["Slider.qml"], "needs": ["look"] },
+    "toggle": { "files": ["Toggle.qml"], "needs": ["look", "glyph"] },
+    "toggle-group": { "files": ["ToggleGroup.qml"], "needs": ["toggle"] },
+    "swap": { "files": ["Swap.qml"], "needs": ["look", "glyph"] }
   }
 }
