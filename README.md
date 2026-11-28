@@ -1,0 +1,96 @@
+# ljos-components
+
+Components for [Ljós](https://github.com/hal-c2/ljos-ui) apps: buttons,
+fields, cards, alerts, and the dialogs, menus and pickers that follow. They
+are source you copy into your app and own, in the spirit of
+[shadcn/ui](https://ui.shadcn.com), drawn in
+[daisyUI](https://daisyui.com)'s vocabulary of semantic colours, themes,
+sizes and variants.
+
+```qml
+import Ljos.Ui
+import "components"
+
+Card {
+    title: t`Storage`
+    description: t`3.2 GB of 5 GB used.`
+    actions: [
+        Button { text: t`Later`; variant: "ghost" },
+        Button { text: t`Upgrade`; color: "primary" }
+    ]
+}
+```
+
+## Add a component to an app
+
+```sh
+tools/add button card --to path/to/app      # copies them and what they need into app/components
+tools/add --list                            # what there is
+```
+
+The files land in `components/` with a `qmldir`, and the app imports
+`"components"`. From then on they are the app's: change them as you like,
+and a later `tools/add` keeps a file you changed unless you pass `--force`.
+
+## Themes
+
+`Look` holds every colour a component draws with, under daisyUI's names
+(`base-100`, `primary`, `error-content` …). With `Look.theme` empty a
+component wears Ljós's own look: light or dark as the system is, restyled
+by the app's `theme.json`. Name one of daisyUI's 35 themes to draw
+everything in it:
+
+```qml
+Binding { target: Look; property: "theme"; value: "synthwave" }
+```
+
+A plain control of Ljos.Controls beside the components follows the look too.
+
+## What every component does
+
+- Colours from the look only, with text kept legible (4.5:1) in every
+  theme.
+- Keyboard and screen reader: a role, a name and a description; a focus
+  ring for the keyboard only.
+- Reduced motion reduces movement and never snaps: a spinner breathes in
+  place of turning, a sheet fades in place of sliding.
+- Sizes `xs` to `xl`, with `md` and up meeting a touch target on a phone.
+
+`docs/DESIGN.md` has the design and the plan for each component in both
+lists. `docs/CONVENTIONS.md` has the rules for writing one.
+
+## The gallery
+
+`gallery/` is one app showing every component in every theme:
+
+```sh
+ljos run gallery/Main.qml
+```
+
+`screenshots/` holds it light and dark at 1440 and 390 pixels wide.
+
+## Tests
+
+`features/` holds Gherkin scenarios in ljos-ui's vocabulary. They run on a
+ljos-ui checkout:
+
+```sh
+LJOS_UI=path/to/ljos-ui tools/test                 # every feature
+LJOS_UI=path/to/ljos-ui tools/test features/button.feature
+tools/add --verify                                 # registry.json matches components/
+```
+
+## Credits and licences
+
+MIT (`LICENSE`). This set builds on the work of others, under their own
+licences:
+
+- **shadcn/ui** (MIT, `LICENSES/shadcn.txt`): the model of components as
+  owned source, their names, variants and composition.
+- **daisyUI** (MIT, `LICENSES/daisyui.txt`): the semantic colour names,
+  sizes and styles, and the 35 themes in `components/themes.ts`, converted
+  from daisyUI's own files by `tools/import-daisyui-themes.py`.
+- **Lucide** (ISC, `LICENSES/lucide.txt`): the icons in
+  `components/glyphs.ts`, converted by `tools/import-lucide.py`.
+
+ljos-components is not affiliated with shadcn/ui, daisyUI or Lucide.

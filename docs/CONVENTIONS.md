@@ -1,0 +1,88 @@
+# Writing a component
+
+What a component in this set is made of, and how to check it. Read
+`docs/DESIGN.md` first for why.
+
+## Files
+
+A component `Name`:
+
+- `components/Name.qml`, with a header comment: what it is, then one or
+  two lines of use.
+- `components/name.ts` only if it has logic beyond a binding (filtering,
+  dates, sorting). Typed, pure functions.
+- A line in `components/qmldir` and an entry in `registry.json` (its files
+  and the components it `needs`; `look` always). `tools/add --verify` checks
+  both.
+- `gallery/demos/Names.qml`, its demo, in `gallery/demos/qmldir`, and a
+  `Section` for it in `gallery/Gallery.qml`, in the order of the survey.
+- `features/name.feature` (or a shared feature for a family).
+
+## Dialect
+
+- `import Ljos.Ui`, `Ljos.Core` (for t`` and `Binding`), `Ljos.Layout`
+  (Row, Column, Flow, `Layout.*`), `Ljos.Controls` (the behaviour),
+  `Ljos.Design` (`Motion`, `PressBehavior`), `"look.ts" as L`.
+- Every user-facing string is a t`` string.
+- A Rectangle's colour is `fill`; text wraps with `wrap: Text.WordWrap`.
+- In a Row or Column, align a child with `Layout.alignment: Align.VCenter`,
+  never anchors.
+- `ljos check` must be clean: `ljos check .` at the repository root.
+
+## Look
+
+- Colours only from `Look`: `Look.fill(color)`, `Look.content(color)`
+  for text on it, `Look.ink(color, 4.5)` for coloured text on the base
+  (3 for a line), `Look.soft(color)`, `Look.shade(fill, ink, t)` for hover
+  and press. Never a hex colour in a component.
+- Corners: `Look.radiusSelector` (check box, badge), `radiusField`
+  (button, input), `radiusBox` (card, dialog). Lines: `Look.border`.
+- Properties a component takes, as daisyUI and shadcn name them:
+  `color: L.Color` (`"base"` default), `variant: L.Variant`,
+  `size: L.Size` (`"md"` default). Measures from `look.ts`
+  (`L.fieldHeight(size)` …).
+
+## Behaviour
+
+- Build on the Ljos.Controls control that already has the behaviour
+  (AbstractButton, CheckBox, Switch, ComboBox, Popup, Dialog, Menu,
+  ToolTip, TabBar …), and only draw it. Missing behaviour goes upstream as
+  an ljos-ui PR (`docs/DESIGN.md`, Needs a primitive), never worked
+  around here.
+- `Accessible.role`, `Accessible.name` (its text or label) and
+  `Accessible.description` (hint, error, state) on every component.
+- The focus ring is `Look.focusRing`, drawn while `visualFocus`.
+- Motion: durations from `Motion`. Under `Motion.reduced` movement gets
+  shorter or becomes a fade; never jump to the end state. Expose what the
+  component is doing as a readonly property when a scenario needs to see
+  it (`Spinner.turning`, `Spinner.breathing`).
+- `md` and larger meet a 40 px touch target. Lay out to the width given
+  (Flow for rows of things), so the gallery reads at 390 px.
+
+## Checking
+
+```sh
+ljos check .                            # dialect and types, 0 errors
+tools/add --verify                      # registry and qmldir
+LJOS_UI=<ljos-ui checkout> tools/test features/name.feature
+```
+
+Scenarios are in ljos-ui's Gherkin (its `features/README.md` lists the
+steps). A file starts with a `# Sources:` comment, is tagged `@ljos-only`,
+and its Background stages the components:
+
+```gherkin
+  Background:
+    Given the files of the directory "../components"
+```
+
+so a scenario's `Main.qml` says `import "components"`. Check what a
+person and a screen reader get: a click, a key (`Space`, `Return`, `Tab`,
+`Escape`), the accessibility tree (`Then the accessibility tree has a
+"button" named "Save"`), a description, and reduced motion.
+
+Look at the component as well: render the gallery and open the picture.
+
+```sh
+ljos render . --entry gallery/Main.qml --size 1440x900 --out shot.png
+```
