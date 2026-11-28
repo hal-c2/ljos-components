@@ -1,0 +1,92 @@
+# Sources: docs/DESIGN.md (Badge, Card, Alert, Spinner); daisyUI's badge, card and alert
+# (https://daisyui.com/components/), shadcn/ui's badge, card and alert (https://ui.shadcn.com/docs/components)
+@ljos-only
+Feature: Badges, cards, alerts and spinners
+  What only shows something still tells a screen reader what it shows:
+  a badge its text, a card its title over what it holds, an urgent alert
+  interrupts and a quiet one does not, and a spinner says it is loading.
+
+  Background:
+    Given the files of the directory "../components"
+
+  Scenario: A badge reads as its text
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Badge { text: "New"; color: "accent" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "label" named "New"
+
+  Scenario: A card is a group named by its title, with the title a heading
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 300
+          Card {
+              width: 300
+              title: "Plan"
+              description: "Pro, monthly"
+              Button { text: "Upgrade"; color: "primary" }
+          }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "group" named "Plan"
+    And the accessibility tree has a "heading" named "Plan"
+    And the "button" named "Upgrade" is inside the "group" named "Plan"
+
+  Scenario: An error alert interrupts, an info alert does not
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Layout
+      import "components"
+
+      Column {
+          width: 400; height: 300
+          Alert { width: 380; color: "error"; title: "Not saved"; text: "The disk is full." }
+          Alert { width: 380; color: "info"; text: "A new version is out." }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "alert" named "Not saved. The disk is full."
+    And the accessibility tree has a "label" named "A new version is out."
+
+  Scenario: A spinner says it is loading
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Spinner {}
+      }
+      """
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "progressindicator" named "Loading"
+
+  Scenario: With reduced motion a spinner stops turning and breathes instead
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          Spinner { objectName: "spinner" }
+      }
+      """
+    When the application sets the system setting "reduced motion" to true
+    And "Main.qml" is loaded
+    Then the property "turning" of "spinner" is false
+    And the property "breathing" of "spinner" is true

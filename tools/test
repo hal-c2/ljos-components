@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Runs this repository's features/ on a ljos-ui checkout.
+#
+#     LJOS_UI=<ljos-ui checkout> tools/test [feature files…]
+#
+# The checkout needs `Given the files of the directory` (ljos-ui#840).
+# LJOS_BDD_FEATURES_BIN, CARGO_TARGET_DIR and the like pass through to it.
+set -euo pipefail
+here=$(cd "$(dirname "$0")/.." && pwd)
+: "${LJOS_UI:?set LJOS_UI to a ljos-ui checkout}"
+# The ledger takes one --input, and one outside its own features/ must be
+# one file, one directory or one glob: the whole directory, or the files
+# given as one {a,b} glob of their names under it.
+if [ $# -eq 0 ]; then
+    input="$here/features"
+else
+    names=()
+    for f in "$@"; do names+=("$(realpath --relative-to="$here/features" "$f")"); done
+    input="$here/features/{$(IFS=,; echo "${names[*]}")}"
+    [ $# -gt 1 ] || input="$here/features/${names[0]}"
+fi
+cd "$LJOS_UI"
+LJOS_QT_TYPES=${LJOS_QT_TYPES:-none} mise run features:run --input "$input"

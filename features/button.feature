@@ -1,0 +1,113 @@
+# Sources: docs/DESIGN.md (Button); daisyUI's button (https://daisyui.com/components/button/),
+# shadcn/ui's button (https://ui.shadcn.com/docs/components/button)
+@ljos-only
+Feature: Button
+  A button in one of the look's colours and variants presses on a click,
+  on Space and on a screen reader's request, and does nothing while busy.
+
+  Background:
+    Given the files of the directory "../components"
+
+  Scenario: A click presses the button
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          property int presses: 0
+          objectName: "root"
+          Button { objectName: "save"; text: "Save"; color: "primary"; onClicked: parent.presses++ }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "button" "Save"
+    Then the property "presses" of "root" is 1
+
+  Scenario: A busy button ignores clicks and says it is busy
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          property int presses: 0
+          objectName: "root"
+          Button { objectName: "save"; text: "Save"; loading: true; onClicked: parent.presses++ }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "button" "Save"
+    Then the property "presses" of "root" is 0
+    And the property "enabled" of "save" is false
+    And the property "Accessible.description" of "save" is "Busy"
+
+  Scenario: A screen reader presses the button
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          property int presses: 0
+          objectName: "root"
+          Button { text: "Send"; variant: "outline"; onClicked: parent.presses++ }
+      }
+      """
+    When "Main.qml" is loaded
+    And an assistive technology asks the "button" named "Send" to press
+    Then the property "presses" of "root" is 1
+
+  Scenario: Space presses the focused button
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          property int presses: 0
+          objectName: "root"
+          Button { text: "Go"; focus: true; onClicked: parent.presses++ }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user presses "Space"
+    Then the property "presses" of "root" is 1
+
+  Scenario: Each size has its own height, and md and up meet a touch target
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 400; height: 400
+          Button { objectName: "xs"; text: "A"; size: "xs" }
+          Button { objectName: "md"; text: "A"; y: 50 }
+          Button { objectName: "xl"; text: "A"; size: "xl"; y: 120 }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "height" of "xs" is 24
+    And the property "height" of "md" is 40
+    And the property "height" of "xl" is 56
+
+  Scenario: A named theme restyles the button
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          width: 300; height: 200
+          property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
+          Button { objectName: "save"; text: "Save"; color: "primary" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "ground" of "save" is "#605dff"
