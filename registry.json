@@ -31,6 +31,9 @@
     "timeline": { "files": ["Timeline.qml", "timeline.ts"], "needs": ["look", "glyph"] },
     "chat-bubble": { "files": ["ChatBubble.qml", "chat.ts"], "needs": ["look", "avatar"] },
     "empty": { "files": ["Empty.qml"], "needs": ["look", "glyph", "button", "spinner"] },
-    "item": { "files": ["ListRow.qml", "ItemList.qml"], "needs": ["look", "glyph"] }
+    "item": { "files": ["ListRow.qml", "ItemList.qml"], "needs": ["look", "glyph"] },
+    "roll": { "files": ["Roll.qml"], "needs": ["look"] },
+    "countdown": { "files": ["Countdown.qml"], "needs": ["look", "roll"] },
+    "text-rotate": { "files": ["TextRotate.qml"], "needs": ["look", "roll"] }
   }
 }

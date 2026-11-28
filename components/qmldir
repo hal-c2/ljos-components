@@ -39,3 +39,6 @@ ChatBubble 1.0 ChatBubble.qml
 Empty 1.0 Empty.qml
 ListRow 1.0 ListRow.qml
 ItemList 1.0 ItemList.qml
+Roll 1.0 Roll.qml
+Countdown 1.0 Countdown.qml
+TextRotate 1.0 TextRotate.qml

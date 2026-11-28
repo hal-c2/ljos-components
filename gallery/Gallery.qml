@@ -118,6 +118,8 @@ Rectangle {
                 Empties { width: sections.width } }
             Section { width: sections.width; title: t`Item and list`; summary: t`A row of a list: something first, a title over a line, actions at the end; rows in a list with lines between.`
                 ListRows { width: sections.width } }
+            Section { width: sections.width; title: t`Countdown and text rotate`; summary: t`A number whose changing digits roll to the next, and words that take turns in one place; with reduced motion they fade where they are.`
+                Countdowns { width: sections.width } }
         }
     }
 }
