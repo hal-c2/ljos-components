@@ -24,7 +24,8 @@ ProgressBar {
     // Whether the value is written in the middle.
     property bool showsValue: true
 
-    readonly property color mark: color === "base" ? Look.baseContent : Look.fill(color)
+    // A line on the base: 3:1 against it in every theme.
+    readonly property color mark: color === "base" ? Look.baseContent : Look.ink(color, 3)
     // How it shows a change of value, as Progress: it eases, or with
     // reduced motion the part that changes fades. `shown` is how much of
     // the ring is filled now, 0 to 1.

@@ -21,7 +21,8 @@ ProgressBar {
     property L.Color color: "base"
     property real thickness: 8
 
-    readonly property color mark: color === "base" ? Look.baseContent : Look.fill(color)
+    // A line on the base: 3:1 against it in every theme.
+    readonly property color mark: color === "base" ? Look.baseContent : Look.ink(color, 3)
     // How it shows a change of value: it eases, or with reduced motion the
     // part that changes fades. `shown` is the length the fill has now, 0 to
     // 1 of the track; `fade` how far the change has faded, 0 to 1.

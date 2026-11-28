@@ -25,7 +25,10 @@ Item {
     readonly property bool shimmering: running && !Motion.reduced
     readonly property bool still: !shimmering
     readonly property real sweep: light.sweep
-    readonly property color tint: Look.base300
+    // daisyUI's skeleton is base-300. Ljós's own look has no such step: its
+    // base-300 is the line colour, too heavy for a stand-in, so take a
+    // third of the way to it from the surface.
+    readonly property color tint: Look.named ? Look.base300 : Look.mix(Look.base200, Look.base300, 0.35)
 
     implicitWidth: 120
     implicitHeight: 16
