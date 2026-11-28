@@ -28,6 +28,7 @@
     "status": { "files": ["Status.qml"], "needs": ["look"] },
     "indicator": { "files": ["Indicator.qml", "indicator.ts"], "needs": ["look"] },
     "steps": { "files": ["Steps.qml"], "needs": ["look", "glyph"] },
-    "timeline": { "files": ["Timeline.qml", "timeline.ts"], "needs": ["look", "glyph"] }
+    "timeline": { "files": ["Timeline.qml", "timeline.ts"], "needs": ["look", "glyph"] },
+    "chat-bubble": { "files": ["ChatBubble.qml", "chat.ts"], "needs": ["look", "avatar"] }
   }
 }
