@@ -88,6 +88,8 @@ Rectangle {
                 TabStrips { width: sections.width } }
             Section { width: sections.width; title: t`Avatar`; summary: t`A picture cut to its shape, or the initials; a ring, a status and a group that counts the rest.`
                 Avatars { width: sections.width } }
+            Section { width: sections.width; title: t`Skeleton`; summary: t`Stands in while something loads; a light sweeps across it, or with reduced motion it is a still tint.`
+                Skeletons { width: sections.width } }
         }
     }
 }

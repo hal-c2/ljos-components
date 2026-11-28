@@ -12,6 +12,7 @@ Input 1.0 Input.qml
 Radio 1.0 Radio.qml
 RadioGroup 1.0 RadioGroup.qml
 Select 1.0 Select.qml
+Skeleton 1.0 Skeleton.qml
 Spinner 1.0 Spinner.qml
 Switch 1.0 Switch.qml
 Tab 1.0 Tab.qml
