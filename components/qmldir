@@ -29,3 +29,11 @@ Tooltip 1.0 Tooltip.qml
 Popover 1.0 Popover.qml
 Toast 1.0 Toast.qml
 Toaster 1.0 Toaster.qml
+Table 1.0 Table.qml
+Breadcrumb 1.0 Breadcrumb.qml
+Pagination 1.0 Pagination.qml
+Accordion 1.0 Accordion.qml
+CommandPalette 1.0 CommandPalette.qml
+Calendar 1.0 Calendar.qml
+DatePicker 1.0 DatePicker.qml
+Combobox 1.0 Combobox.qml

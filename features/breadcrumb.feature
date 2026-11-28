@@ -1,0 +1,76 @@
+# Sources: docs/DESIGN.md (Breadcrumb); daisyUI's breadcrumbs
+# (https://daisyui.com/components/breadcrumbs/), shadcn/ui's breadcrumb
+# (https://ui.shadcn.com/docs/components/breadcrumb)
+@ljos-only
+Feature: Breadcrumb
+  A breadcrumb shows where a page sits: links to the pages above it, and
+  the page itself last, not a link. A click on a link says which; a long
+  trail folds its middle into an ellipsis that a click opens.
+
+  Background:
+    Given the files of the directory "../components"
+    And the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 600; height: 200
+          objectName: "root"
+          property int went: -1
+          Breadcrumb {
+              objectName: "trail"
+              width: 580
+              items: ["Home", "Library", "Books", "Fiction", "Novels"]
+              maxItems: 4
+              onActivated: (index: int) => parent.went = index
+          }
+      }
+      """
+
+  Scenario: A breadcrumb reads as a group of links, the page itself last
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "group" named "Breadcrumb"
+    And the "link" named "Home" is inside the "group" named "Breadcrumb"
+    And the accessibility tree has a "link" named "Fiction"
+    And the accessibility tree has no "link" named "Novels"
+    And the accessibility tree has a "label" named "Novels"
+    And the "label" named "Novels" is described as "Current page"
+
+  Scenario: A click on a link says which page it leads to
+    When "Main.qml" is loaded
+    And the user clicks the "link" "Fiction"
+    Then the property "went" of "root" is 3
+
+  Scenario: A long trail folds its middle, and the ellipsis opens it
+    When "Main.qml" is loaded
+    Then the accessibility tree has no "link" named "Library"
+    And the "button" named "Show 2 more" is expandable
+    When the user clicks the "button" "Show 2 more"
+    Then the accessibility tree has a "link" named "Library"
+    And the accessibility tree has a "link" named "Books"
+    And the accessibility tree has no "button" named "Show 2 more"
+    When the user clicks the "link" "Books"
+    Then the property "went" of "root" is 2
+
+  Scenario: Return on a focused link follows it
+    When "Main.qml" is loaded
+    And the user presses "Tab"
+    And the user presses "Return"
+    Then the property "went" of "root" is 0
+
+  Scenario: A named theme restyles the breadcrumb
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          width: 400; height: 100
+          property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
+          Breadcrumb { items: ["Home", "Here"] }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "color" of "current page" is "#ecf9ff"

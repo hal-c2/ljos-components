@@ -19,3 +19,10 @@ Popovers 1.0 Popovers.qml
 Toasts 1.0 Toasts.qml
 Switches 1.0 Switches.qml
 TabStrips 1.0 TabStrips.qml
+Tables 1.0 Tables.qml
+Breadcrumbs 1.0 Breadcrumbs.qml
+Paginations 1.0 Paginations.qml
+Accordions 1.0 Accordions.qml
+CommandPalettes 1.0 CommandPalettes.qml
+DatePickers 1.0 DatePickers.qml
+Comboboxes 1.0 Comboboxes.qml

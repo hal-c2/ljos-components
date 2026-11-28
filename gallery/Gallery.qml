@@ -104,6 +104,20 @@ Rectangle {
                 Skeletons { width: sections.width } }
             Section { width: sections.width; title: t`Progress`; summary: t`A bar and a ring; a new value eases in, or with reduced motion the part that changes fades.`
                 ProgressBars { width: sections.width } }
+            Section { width: sections.width; title: t`Table`; summary: t`Sortable columns, striped rows, a header that stays, rows you select.`
+                Tables { width: sections.width } }
+            Section { width: sections.width; title: t`Breadcrumb`; summary: t`Where a page sits; a long trail folds its middle.`
+                Breadcrumbs { width: sections.width } }
+            Section { width: sections.width; title: t`Pagination`; summary: t`Previous, the page numbers around the current one, and Next.`
+                Paginations { width: sections.width } }
+            Section { width: sections.width; title: t`Accordion`; summary: t`One section open at a time, or many; the height grows to fit.`
+                Accordions { width: sections.width } }
+            Section { width: sections.width; title: t`Command palette`; summary: t`Type to filter commands under their groups; arrows and Return run one.`
+                CommandPalettes { width: sections.width } }
+            Section { width: sections.width; title: t`Date picker`; summary: t`A field that opens a month of days; arrows move over them and Return picks.`
+                DatePickers { width: sections.width } }
+            Section { width: sections.width; title: t`Combobox`; summary: t`Type to filter the options in a list under the field; arrows, Return and Escape.`
+                Comboboxes { width: sections.width } }
         }
     }
 }
