@@ -88,6 +88,8 @@ Rectangle {
                 CommandPalettes { width: sections.width } }
             Section { width: sections.width; title: t`Date picker`; summary: t`A field that opens a month of days; arrows move over them and Return picks.`
                 DatePickers { width: sections.width } }
+            Section { width: sections.width; title: t`Combobox`; summary: t`Type to filter the options in a list under the field; arrows, Return and Escape.`
+                Comboboxes { width: sections.width } }
         }
     }
 }
