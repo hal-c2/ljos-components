@@ -114,6 +114,8 @@ Rectangle {
                 Timelines { width: sections.width } }
             Section { width: sections.width; title: t`Chat bubble`; summary: t`One message of a conversation: a bubble with a tail toward who said it, the author and time above.`
                 ChatBubbles { width: sections.width } }
+            Section { width: sections.width; title: t`Empty`; summary: t`Where a view has nothing to show yet: an icon in a tile, a title, why, and at most two actions.`
+                Empties { width: sections.width } }
         }
     }
 }
