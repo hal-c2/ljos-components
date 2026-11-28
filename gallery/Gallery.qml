@@ -112,6 +112,8 @@ Rectangle {
                 NavMenus { width: sections.width } }
             Section { width: sections.width; title: t`Menubar`; summary: t`A row of menus across the top of an app: each title opens a dropdown menu, the arrows go along them.`
                 Menubars { width: sections.width } }
+            Section { width: sections.width; title: t`Navigation menu`; summary: t`The links across the top of a site; some open a panel of links with a line about each.`
+                NavigationMenus { width: sections.width } }
         }
     }
 }

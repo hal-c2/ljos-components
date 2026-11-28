@@ -27,6 +27,7 @@
     "navbar": { "files": ["Navbar.qml"], "needs": ["look"] },
     "menu": { "files": ["Menu.qml", "MenuLink.qml", "MenuTitle.qml", "MenuGroup.qml"], "needs": ["look", "glyph"] },
     "sidebar": { "files": ["Sidebar.qml"], "needs": ["look", "sheet", "menu"] },
-    "menubar": { "files": ["Menubar.qml", "MenubarMenu.qml"], "needs": ["look", "dropdown-menu"] }
+    "menubar": { "files": ["Menubar.qml", "MenubarMenu.qml"], "needs": ["look", "dropdown-menu"] },
+    "navigation-menu": { "files": ["NavigationMenu.qml", "NavigationItem.qml", "NavigationLink.qml"], "needs": ["look", "glyph", "popover", "menu"] }
   }
 }
