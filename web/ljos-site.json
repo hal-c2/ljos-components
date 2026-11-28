@@ -1,0 +1,12 @@
+{
+  "format": "ljos-site",
+  "version": 1,
+  "target": "web",
+  "entry": "web/Main.qml",
+  "modules": [
+    { "module": "components", "qmldir": "components/qmldir" },
+    { "module": "demos", "qmldir": "gallery/demos/qmldir" }
+  ],
+  "blocks": [],
+  "left_out": []
+}

@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# The gallery as a static web site, built by ljos-web.
+#
+#   LJOS_WEB=path/to/ljos-web tools/web [--out DIR] [--serve [PORT]]
+#
+# LJOS_WEB is a checkout of ljos-web with `pnpm install` run in it. Its
+# compiler is $QMLC, else the checkout's target/debug/qmlc (`mise run
+# build:compiler` there). The site goes to --out (default
+# $TMPDIR/ljos-components-web); with --serve it is served on PORT (default
+# 4173) until interrupted. The page takes its theme from its address:
+# `index.html?theme=dark`, `?theme=cupcake`, none for Ljós's own look.
+#
+# ljos-web builds a directory that holds exactly what its ljos-site.json
+# lists, so the site's bundle is made here, beside the site: web/, gallery/
+# and components/ as they are in this checkout, and web/ljos-site.json with
+# every file, its size and what it imports filled in. Whatever is in
+# gallery/ and components/ when this runs is in the page.
+set -euo pipefail
+
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+out="${TMPDIR:-/tmp}/ljos-components-web"
+serve=""
+while (($#)); do
+  case $1 in
+    --out) out=$2; shift 2 ;;
+    --serve)
+      serve=4173
+      if [[ ${2:-} =~ ^[0-9]+$ ]]; then serve=$2; shift; fi
+      shift ;;
+    -h | --help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "tools/web: unknown argument $1" >&2; exit 2 ;;
+  esac
+done
+
+: "${LJOS_WEB:?tools/web: set LJOS_WEB to a checkout of ljos-web}"
+web=$(cd "$LJOS_WEB" && pwd)
+runtime=$web/packages/runtime
+[[ -f $runtime/bin/ljos-web.js ]] || { echo "tools/web: $web is not a checkout of ljos-web" >&2; exit 1; }
+[[ -d $runtime/node_modules ]] || { echo "tools/web: run pnpm install in $web first" >&2; exit 1; }
+qmlc=${QMLC:-$web/target/debug/qmlc}
+[[ -x $qmlc ]] || { echo "tools/web: no compiler at $qmlc (set QMLC, or mise run build:compiler in $web)" >&2; exit 1; }
+case $out in /*) ;; *) out=$PWD/$out ;; esac
+
+# The bundle is rebuilt whole each time, so a file gone from gallery/ is
+# gone from the page. It is made in a directory this script stamps as its
+# own, outside the bundle, since the builder refuses a file the manifest
+# does not list; only a stamped directory is replaced.
+work=$out.bundle
+if [[ -e $work ]]; then
+  [[ -f $work/.ljos-components-bundle ]] || { echo "tools/web: $work is not a directory this wrote; not replacing it" >&2; exit 1; }
+  rm -r -- "$work"
+fi
+mkdir -p "$work"
+touch "$work/.ljos-components-bundle"
+bundle=$work/bundle
+mkdir "$bundle"
+for part in web gallery components; do
+  cp -R -- "$here/$part" "$bundle/$part"
+done
+rm -- "$bundle/web/ljos-site.json"
+
+commit=$(git -C "$web" rev-parse HEAD)
+python3 -I - "$bundle" "$here/web/ljos-site.json" "$qmlc" "$commit" <<'EOF'
+import json, os, subprocess, sys
+
+bundle, template, qmlc, commit = sys.argv[1:]
+manifest = json.load(open(template))
+files = sorted(
+    os.path.relpath(os.path.join(top, name), bundle)
+    for top, _, names in os.walk(bundle)
+    for name in names
+)
+manifest["files"] = [{"path": path, "bytes": os.path.getsize(os.path.join(bundle, path))} for path in files]
+sources = [path for path in files if path.endswith((".qml", ".js", ".ts")) and not path.endswith(".d.ts")]
+read = json.loads(subprocess.run([qmlc, "--imports", *sources], cwd=bundle, check=True, capture_output=True, text=True).stdout)
+own = {module["module"] for module in manifest["modules"]}
+manifest["imports"] = sorted({module for file in read for module in file["modules"]} - own)
+manifest["ljos_web"] = commit
+with open(os.path.join(bundle, "ljos-site.json"), "w") as written:
+    json.dump(manifest, written, indent=2)
+    written.write("\n")
+EOF
+(cd "$runtime" && node bin/ljos-web.js build-site "$bundle" --out "$out" --qmlc "$qmlc")
+
+if [[ -n $serve ]]; then
+  echo "gallery: http://127.0.0.1:$serve/ (?theme=dark for a theme)"
+  exec python3 -I -m http.server "$serve" --bind 127.0.0.1 --directory "$out"
+fi
+echo "gallery: $out/index.html (serve it: tools/web --serve, then ?theme=dark)"

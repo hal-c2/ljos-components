@@ -67,7 +67,37 @@ lists. `docs/CONVENTIONS.md` has the rules for writing one.
 ljos run gallery/Main.qml
 ```
 
-`screenshots/` holds it light and dark at 1440 and 390 pixels wide.
+`screenshots/` holds it light and dark at 1440 and 390 pixels wide,
+natively and on the web.
+
+### On the web
+
+[ljos-web](https://github.com/hal-c2/ljos-web) builds the same gallery
+into a static site. `web/` is its entry (`web/Main.qml`, the gallery
+filling the browser's window) and the fixed part of its `ljos-site.json`;
+`tools/web` puts `web/`, `gallery/` and `components/` in a bundle beside
+the site, lists every file in the manifest and has ljos-web build it:
+
+```sh
+# once, in a checkout of ljos-web: pnpm install, mise run build:compiler
+LJOS_WEB=path/to/ljos-web tools/web --out site            # prints where it is
+LJOS_WEB=path/to/ljos-web tools/web --out site --serve    # http://127.0.0.1:4173/
+```
+
+The page takes its theme from its address: `?theme=dark`,
+`?theme=cupcake`, or none for Ljós's own look. `QMLC` names the compiler
+when it is not the checkout's `target/debug/qmlc`.
+
+### Screenshots
+
+```sh
+LJOS=path/to/ljos LJOS_WEB=path/to/ljos-web tools/screenshots
+```
+
+writes `screenshots/{native,web}-{light,dark}-{1440,390}.png`: native
+through `ljos render`, web through Playwright's Chromium from ljos-web's
+`node_modules`. `--only native` needs no ljos-web. Each picture is one tall
+page (`HEIGHT_1440`, `HEIGHT_390`); raise them as the gallery grows.
 
 ## Tests
 
