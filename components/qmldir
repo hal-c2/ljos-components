@@ -9,6 +9,10 @@ Card 1.0 Card.qml
 Checkbox 1.0 Checkbox.qml
 Glyph 1.0 Glyph.qml
 Input 1.0 Input.qml
+Menu 1.0 Menu.qml
+MenuGroup 1.0 MenuGroup.qml
+MenuLink 1.0 MenuLink.qml
+MenuTitle 1.0 MenuTitle.qml
 Progress 1.0 Progress.qml
 RadialProgress 1.0 RadialProgress.qml
 Radio 1.0 Radio.qml

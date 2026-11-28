@@ -24,6 +24,7 @@
     "avatar": { "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"], "needs": ["look"] },
     "skeleton": { "files": ["Skeleton.qml"], "needs": ["look"] },
     "progress": { "files": ["Progress.qml", "RadialProgress.qml"], "needs": ["look"] },
-    "navbar": { "files": ["Navbar.qml"], "needs": ["look"] }
+    "navbar": { "files": ["Navbar.qml"], "needs": ["look"] },
+    "menu": { "files": ["Menu.qml", "MenuLink.qml", "MenuTitle.qml", "MenuGroup.qml"], "needs": ["look", "glyph"] }
   }
 }
