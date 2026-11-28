@@ -34,6 +34,7 @@
     "input-group": { "files": ["InputGroup.qml"], "needs": ["look", "glyph"] },
     "otp-input": { "files": ["OtpInput.qml"], "needs": ["look"] },
     "file-input": { "files": ["FileInput.qml"], "needs": ["look", "button"] },
-    "rating": { "files": ["Rating.qml"], "needs": ["look", "glyph"] }
+    "rating": { "files": ["Rating.qml"], "needs": ["look", "glyph"] },
+    "filter": { "files": ["Filter.qml"], "needs": ["look", "toggle", "button"] }
   }
 }

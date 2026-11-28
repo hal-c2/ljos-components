@@ -30,3 +30,4 @@ InputGroups 1.0 InputGroups.qml
 OtpInputs 1.0 OtpInputs.qml
 FileInputs 1.0 FileInputs.qml
 Ratings 1.0 Ratings.qml
+Filters 1.0 Filters.qml

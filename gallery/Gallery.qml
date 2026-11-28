@@ -126,6 +126,8 @@ Rectangle {
                 FileInputs { width: sections.width } }
             Section { width: sections.width; title: t`Rating`; summary: t`Stars to pick a number of; a lit star pops up, or with reduced motion fades in.`
                 Ratings { width: sections.width } }
+            Section { width: sections.width; title: t`Filter`; summary: t`A row of choices that narrows to the one picked; the others shrink and fade, or with reduced motion only fade.`
+                Filters { width: sections.width } }
         }
     }
 }
