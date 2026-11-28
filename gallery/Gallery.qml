@@ -114,6 +114,8 @@ Rectangle {
                 Menubars { width: sections.width } }
             Section { width: sections.width; title: t`Navigation menu`; summary: t`The links across the top of a site; some open a panel of links with a line about each.`
                 NavigationMenus { width: sections.width } }
+            Section { width: sections.width; title: t`Dock`; summary: t`A bar along the bottom of an app on a phone: places with an icon over a label, the current one marked.`
+                Docks { width: sections.width } }
         }
     }
 }
