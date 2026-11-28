@@ -36,6 +36,7 @@
     "countdown": { "files": ["Countdown.qml"], "needs": ["look", "roll"] },
     "text-rotate": { "files": ["TextRotate.qml"], "needs": ["look", "roll"] },
     "diff": { "files": ["Diff.qml"], "needs": ["look", "glyph"] },
-    "stack": { "files": ["Stack.qml"], "needs": [] }
+    "stack": { "files": ["Stack.qml"], "needs": [] },
+    "aspect-ratio": { "files": ["AspectRatio.qml"], "needs": [] }
   }
 }

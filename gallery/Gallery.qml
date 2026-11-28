@@ -124,6 +124,8 @@ Rectangle {
                 Diffs { width: sections.width } }
             Section { width: sections.width; title: t`Stack`; summary: t`Things laid one on another, the first on top and two behind peeking out toward a side; what is on top takes the pointer.`
                 Stacks { width: sections.width } }
+            Section { width: sections.width; title: t`Aspect ratio`; summary: t`Something kept to a shape: its height follows its width, so a picture keeps its shape as the room changes.`
+                AspectRatios { width: sections.width } }
         }
     }
 }
