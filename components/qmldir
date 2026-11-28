@@ -29,3 +29,5 @@ Tooltip 1.0 Tooltip.qml
 Popover 1.0 Popover.qml
 Toast 1.0 Toast.qml
 Toaster 1.0 Toaster.qml
+Separator 1.0 Separator.qml
+Kbd 1.0 Kbd.qml

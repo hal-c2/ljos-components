@@ -104,6 +104,10 @@ Rectangle {
                 Skeletons { width: sections.width } }
             Section { width: sections.width; title: t`Progress`; summary: t`A bar and a ring; a new value eases in, or with reduced motion the part that changes fades.`
                 ProgressBars { width: sections.width } }
+            Section { width: sections.width; title: t`Separator`; summary: t`A line between groups, across or down, with a word in its middle.`
+                Separators { width: sections.width } }
+            Section { width: sections.width; title: t`Kbd`; summary: t`A key, or a chord of keys, as it is written on the keyboard.`
+                Keys { width: sections.width } }
         }
     }
 }
