@@ -54,8 +54,10 @@ def shape_path(tag: str, a: dict) -> str:
     if tag == "line":
         return f'M{a["x1"]} {a["y1"]}L{a["x2"]} {a["y2"]}'
     if tag in ("polyline", "polygon"):
-        pts = a["points"].split()
-        d = "M" + "L".join(p.replace(",", " ") for p in pts)
+        # SVG lets commas and spaces separate points alike ("16 17 21 12"
+        # as well as "16,17 21,12"), so pair the numbers, not the words.
+        nums = a["points"].replace(",", " ").split()
+        d = "M" + "L".join(f"{nums[i]} {nums[i + 1]}" for i in range(0, len(nums) - 1, 2))
         return d + ("Z" if tag == "polygon" else "")
     if tag == "circle":
         cx, cy, r = num(a["cx"]), num(a["cy"]), num(a["r"])

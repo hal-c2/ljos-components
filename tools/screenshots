@@ -10,7 +10,7 @@
 # builds, served on 127.0.0.1 and taken by Playwright's Chromium from
 # $LJOS_WEB's node_modules (its browsers where PLAYWRIGHT_BROWSERS_PATH
 # says), with the window the same size. Each picture is one tall page:
-# HEIGHT_1440 and HEIGHT_390 (default 2400 and 5000) px, enough for the
+# HEIGHT_1440 and HEIGHT_390 (default 3200 and 7000) px, enough for the
 # gallery's sections; raise them as it grows. SETTLE (ms, default 1500) is
 # how long each waits for the page to come to rest.
 set -euo pipefail
@@ -31,7 +31,7 @@ mkdir -p "$out"
 
 ljos=${LJOS:-ljos}
 settle=${SETTLE:-1500}
-declare -A height=([1440]=${HEIGHT_1440:-2400} [390]=${HEIGHT_390:-5000})
+declare -A height=([1440]=${HEIGHT_1440:-3200} [390]=${HEIGHT_390:-7000})
 # A theme's name in the file name, and as the gallery's `theme` names it.
 declare -A themes=([light]="" [dark]="dark")
 widths=(1440 390)
