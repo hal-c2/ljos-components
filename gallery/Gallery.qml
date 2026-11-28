@@ -106,6 +106,8 @@ Rectangle {
                 ProgressBars { width: sections.width } }
             Section { width: sections.width; title: t`Navbar`; summary: t`A title, links and actions across the top; the centre gives way where there is no room.`
                 Navbars { width: sections.width } }
+            Section { width: sections.width; title: t`Sidebar`; summary: t`Collapses to a rail of icons, and on a phone it is a sheet from the left.`
+                Sidebars { width: sections.width } }
             Section { width: sections.width; title: t`Menu`; summary: t`Links down a column or along a row, under titles; a group opens in place, or in a panel along a row.`
                 NavMenus { width: sections.width } }
         }

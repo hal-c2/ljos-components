@@ -37,6 +37,8 @@ Rectangle {
     readonly property real inset: boxed ? 8 : 0
 
     implicitWidth: list.implicitWidth + 2 * inset
+    // A column of links is as wide as the column it is in.
+    Layout.fillWidth: !horizontal
     implicitHeight: list.implicitHeight + 2 * inset
     radius: Look.radiusBox
     fill: boxed ? Look.base200 : rgba(0, 0, 0, 0)
