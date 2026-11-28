@@ -35,6 +35,7 @@
     "otp-input": { "files": ["OtpInput.qml"], "needs": ["look"] },
     "file-input": { "files": ["FileInput.qml"], "needs": ["look", "button"] },
     "rating": { "files": ["Rating.qml"], "needs": ["look", "glyph"] },
-    "filter": { "files": ["Filter.qml"], "needs": ["look", "toggle", "button"] }
+    "filter": { "files": ["Filter.qml"], "needs": ["look", "toggle", "button"] },
+    "fab": { "files": ["Fab.qml"], "needs": ["look", "button"] }
   }
 }

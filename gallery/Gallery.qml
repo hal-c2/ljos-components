@@ -128,6 +128,8 @@ Rectangle {
                 Ratings { width: sections.width } }
             Section { width: sections.width; title: t`Filter`; summary: t`A row of choices that narrows to the one picked; the others shrink and fade, or with reduced motion only fade.`
                 Filters { width: sections.width } }
+            Section { width: sections.width; title: t`FAB`; summary: t`A round button in a corner that opens actions above it; they rise and fade in, or with reduced motion only fade in.`
+                Fabs { width: sections.width } }
         }
     }
 }
