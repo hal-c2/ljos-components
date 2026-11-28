@@ -124,6 +124,8 @@ Rectangle {
                 OtpInputs { width: sections.width } }
             Section { width: sections.width; title: t`File input`; summary: t`A button that opens the system's file dialog, and the name of the file chosen.`
                 FileInputs { width: sections.width } }
+            Section { width: sections.width; title: t`Rating`; summary: t`Stars to pick a number of; a lit star pops up, or with reduced motion fades in.`
+                Ratings { width: sections.width } }
         }
     }
 }
