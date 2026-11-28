@@ -1,0 +1,14 @@
+{
+  "about": "What tools/add copies for each component: its files under components/, and the components it is built from. Every component needs `look`.",
+  "components": {
+    "look": { "files": ["Look.qml", "look.ts", "themes.ts"], "types": { "Look": "singleton Look 1.0 Look.qml" }, "needs": [] },
+    "glyph": { "files": ["Glyph.qml", "glyphs.ts"], "needs": [] },
+    "spinner": { "files": ["Spinner.qml"], "needs": ["look", "glyph"] },
+    "button": { "files": ["Button.qml"], "needs": ["look", "glyph", "spinner"] },
+    "badge": { "files": ["Badge.qml"], "needs": ["look", "glyph"] },
+    "card": { "files": ["Card.qml"], "needs": ["look"] },
+    "alert": { "files": ["Alert.qml"], "needs": ["look", "glyph"] },
+    "input": { "files": ["Input.qml"], "needs": ["look"] },
+    "textarea": { "files": ["Textarea.qml"], "needs": ["look"] }
+  }
+}
