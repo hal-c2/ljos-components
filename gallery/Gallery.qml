@@ -116,6 +116,8 @@ Rectangle {
                 NavigationMenus { width: sections.width } }
             Section { width: sections.width; title: t`Dock`; summary: t`A bar along the bottom of an app on a phone: places with an icon over a label, the current one marked.`
                 Docks { width: sections.width } }
+            Section { width: sections.width; title: t`Footer`; summary: t`The foot of a page: the site, columns of links under their titles, and a note under them.`
+                Footers { width: sections.width } }
         }
     }
 }

@@ -9,6 +9,9 @@ Card 1.0 Card.qml
 Checkbox 1.0 Checkbox.qml
 Dock 1.0 Dock.qml
 DockItem 1.0 DockItem.qml
+Footer 1.0 Footer.qml
+FooterColumn 1.0 FooterColumn.qml
+FooterLink 1.0 FooterLink.qml
 Glyph 1.0 Glyph.qml
 Input 1.0 Input.qml
 Menu 1.0 Menu.qml
