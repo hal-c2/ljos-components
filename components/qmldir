@@ -13,6 +13,8 @@ Menu 1.0 Menu.qml
 MenuGroup 1.0 MenuGroup.qml
 MenuLink 1.0 MenuLink.qml
 MenuTitle 1.0 MenuTitle.qml
+Menubar 1.0 Menubar.qml
+MenubarMenu 1.0 MenubarMenu.qml
 Progress 1.0 Progress.qml
 RadialProgress 1.0 RadialProgress.qml
 Radio 1.0 Radio.qml

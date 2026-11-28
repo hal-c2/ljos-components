@@ -26,6 +26,7 @@
     "progress": { "files": ["Progress.qml", "RadialProgress.qml"], "needs": ["look"] },
     "navbar": { "files": ["Navbar.qml"], "needs": ["look"] },
     "menu": { "files": ["Menu.qml", "MenuLink.qml", "MenuTitle.qml", "MenuGroup.qml"], "needs": ["look", "glyph"] },
-    "sidebar": { "files": ["Sidebar.qml"], "needs": ["look", "sheet", "menu"] }
+    "sidebar": { "files": ["Sidebar.qml"], "needs": ["look", "sheet", "menu"] },
+    "menubar": { "files": ["Menubar.qml", "MenubarMenu.qml"], "needs": ["look", "dropdown-menu"] }
   }
 }

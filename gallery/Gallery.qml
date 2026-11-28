@@ -110,6 +110,8 @@ Rectangle {
                 Sidebars { width: sections.width } }
             Section { width: sections.width; title: t`Menu`; summary: t`Links down a column or along a row, under titles; a group opens in place, or in a panel along a row.`
                 NavMenus { width: sections.width } }
+            Section { width: sections.width; title: t`Menubar`; summary: t`A row of menus across the top of an app: each title opens a dropdown menu, the arrows go along them.`
+                Menubars { width: sections.width } }
         }
     }
 }
