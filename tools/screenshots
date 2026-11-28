@@ -13,7 +13,7 @@
 # trimmed (python3 with Pillow) to its sections and a margin: native is
 # taken in overlapping pages PAGE px tall (default 8000, at most PAGES,
 # default 8) and stitched; web is one full page from a window HEIGHT_1440
-# and HEIGHT_390 (default 9000 and 16000) px tall. SETTLE (ms, default
+# and HEIGHT_390 (default 14000 and 16000) px tall. SETTLE (ms, default
 # 1500) is how long each waits for the page to come to rest.
 set -euo pipefail
 
@@ -33,7 +33,7 @@ mkdir -p "$out"
 
 ljos=${LJOS:-ljos}
 settle=${SETTLE:-1500}
-declare -A height=([1440]=${HEIGHT_1440:-9000} [390]=${HEIGHT_390:-16000})
+declare -A height=([1440]=${HEIGHT_1440:-14000} [390]=${HEIGHT_390:-16000})
 # A theme's name in the file name, and as the gallery's `theme` names it.
 declare -A themes=([light]="" [dark]="dark")
 widths=(1440 390)
