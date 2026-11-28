@@ -76,6 +76,16 @@ Rectangle {
                 Fields { width: sections.width } }
             Section { width: sections.width; title: t`Spinner`; summary: t`Turns; with reduced motion it breathes instead.`
                 Spinners { width: sections.width } }
+            Section { width: sections.width; title: t`Select`; summary: t`One of a list, with a label, a hint and an error, as a field has.`
+                Selects { width: sections.width } }
+            Section { width: sections.width; title: t`Checkbox`; summary: t`Ticked, not, or partly; the tick grows in, or fades in with reduced motion.`
+                Checkboxes { width: sections.width } }
+            Section { width: sections.width; title: t`Switch`; summary: t`On or off; with reduced motion the knob fades from end to end instead of sliding.`
+                Switches { width: sections.width } }
+            Section { width: sections.width; title: t`Radio group`; summary: t`One of a list under a label that names the group.`
+                Radios { width: sections.width } }
+            Section { width: sections.width; title: t`Tabs`; summary: t`Border, lift and box; the mark slides, or with reduced motion fades from tab to tab.`
+                TabStrips { width: sections.width } }
             Section { width: sections.width; title: t`Dialog`; summary: t`Escape closes it and the keyboard comes back; an alert dialog asks before what cannot be undone.`
                 Dialogs { width: sections.width } }
             Section { width: sections.width; title: t`Sheet`; summary: t`Slides in from an edge; with reduced motion it fades in where it stops.`
@@ -88,6 +98,12 @@ Rectangle {
                 Popovers { width: sections.width } }
             Section { width: sections.width; title: t`Toast`; summary: t`Short notices in a corner that go by themselves, and wait while you read them.`
                 Toasts { width: sections.width } }
+            Section { width: sections.width; title: t`Avatar`; summary: t`A picture cut to its shape, or the initials; a ring, a status and a group that counts the rest.`
+                Avatars { width: sections.width } }
+            Section { width: sections.width; title: t`Skeleton`; summary: t`Stands in while something loads; a light sweeps across it, or with reduced motion it is a still tint.`
+                Skeletons { width: sections.width } }
+            Section { width: sections.width; title: t`Progress`; summary: t`A bar and a ring; a new value eases in, or with reduced motion the part that changes fades.`
+                ProgressBars { width: sections.width } }
         }
     }
 }

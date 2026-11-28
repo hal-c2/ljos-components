@@ -10,11 +10,19 @@
     "alert": { "files": ["Alert.qml"], "needs": ["look", "glyph"] },
     "input": { "files": ["Input.qml"], "needs": ["look"] },
     "textarea": { "files": ["Textarea.qml"], "needs": ["look"] },
+    "select": { "files": ["Select.qml"], "needs": ["look", "glyph"] },
+    "checkbox": { "files": ["Checkbox.qml"], "needs": ["look", "glyph"] },
+    "switch": { "files": ["Switch.qml"], "needs": ["look"] },
+    "radio-group": { "files": ["Radio.qml", "RadioGroup.qml"], "needs": ["look"] },
+    "tabs": { "files": ["Tab.qml", "Tabs.qml"], "needs": ["look", "glyph"] },
     "dialog": { "files": ["Dialog.qml"], "needs": ["look"] },
     "sheet": { "files": ["Sheet.qml"], "needs": ["look", "button"] },
     "dropdown-menu": { "files": ["DropdownMenu.qml", "DropdownItem.qml", "DropdownSeparator.qml"], "needs": ["look", "glyph"] },
     "tooltip": { "files": ["Tooltip.qml"], "needs": ["look"] },
     "popover": { "files": ["Popover.qml"], "needs": ["look"] },
-    "toast": { "files": ["Toast.qml", "Toaster.qml"], "needs": ["look", "glyph", "button"] }
+    "toast": { "files": ["Toast.qml", "Toaster.qml"], "needs": ["look", "glyph", "button"] },
+    "avatar": { "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"], "needs": ["look"] },
+    "skeleton": { "files": ["Skeleton.qml"], "needs": ["look"] },
+    "progress": { "files": ["Progress.qml", "RadialProgress.qml"], "needs": ["look"] }
   }
 }

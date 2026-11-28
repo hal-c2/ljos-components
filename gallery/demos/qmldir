@@ -1,9 +1,15 @@
 module demos
-Buttons 1.0 Buttons.qml
-Badges 1.0 Badges.qml
-Cards 1.0 Cards.qml
 Alerts 1.0 Alerts.qml
+Avatars 1.0 Avatars.qml
+Badges 1.0 Badges.qml
+Buttons 1.0 Buttons.qml
+Cards 1.0 Cards.qml
+Checkboxes 1.0 Checkboxes.qml
 Fields 1.0 Fields.qml
+ProgressBars 1.0 ProgressBars.qml
+Radios 1.0 Radios.qml
+Selects 1.0 Selects.qml
+Skeletons 1.0 Skeletons.qml
 Spinners 1.0 Spinners.qml
 Dialogs 1.0 Dialogs.qml
 Sheets 1.0 Sheets.qml
@@ -11,3 +17,5 @@ Menus 1.0 Menus.qml
 Tooltips 1.0 Tooltips.qml
 Popovers 1.0 Popovers.qml
 Toasts 1.0 Toasts.qml
+Switches 1.0 Switches.qml
+TabStrips 1.0 TabStrips.qml
