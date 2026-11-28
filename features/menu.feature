@@ -1,0 +1,150 @@
+# Sources: docs/DESIGN.md (Menu / Navbar …); daisyUI's menu (https://daisyui.com/components/menu/),
+# shadcn/ui's sidebar menu (https://ui.shadcn.com/docs/components/sidebar)
+@ljos-only
+Feature: Menu
+  A list of links down a column or along a row, under titles, with groups
+  that open on more links. A screen reader meets a list named by its label
+  with links in it, the one for the page shown read as selected, and a
+  group read as a button that is expanded or not. In a column a group
+  grows open in place; with reduced motion it is open at once and its
+  links fade in. Along a row a group opens in a panel below it.
+
+  Background:
+    Given the files of the directory "../components"
+    And the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 400; height: 400
+          property string log: ""
+          property string pick: ""
+          property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
+          Menu {
+              objectName: "mail"
+              width: 240
+              label: "Mail"
+              MenuTitle { text: "Mail" }
+              MenuLink { objectName: "inbox"; text: "Inbox"; iconName: "inbox"; current: true; color: "primary"; focus: true; onClicked: root.log += "inbox;" }
+              MenuLink { objectName: "sent"; text: "Sent"; onClicked: root.log += "sent;" }
+              MenuGroup {
+                  objectName: "labels"
+                  text: "Labels"
+                  MenuLink { text: "Work"; onClicked: root.log += "work;" }
+                  MenuLink { text: "Family" }
+              }
+          }
+          Menu {
+              objectName: "site"
+              x: 250; y: 300
+              label: "Site"
+              horizontal: true
+              size: "sm"
+              MenuLink { objectName: "docs"; text: "Docs" }
+              MenuGroup {
+                  objectName: "more"
+                  text: "More"
+                  MenuLink { text: "Blog"; onClicked: root.log += "blog;" }
+              }
+          }
+          Menu {
+              objectName: "rail"
+              x: 260; y: 0
+              label: "Rail"
+              compact: true
+              MenuLink { objectName: "home"; text: "Home"; iconName: "house" }
+          }
+      }
+      """
+
+  Scenario: A screen reader meets a list of links, the page shown selected, and a group shut
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "list" named "Mail"
+    And the "link" named "Inbox" is inside the "list" named "Mail"
+    And the "link" named "Inbox" is selected
+    And the "link" named "Sent" is not selected
+    And the accessibility tree has a "heading" named "Mail"
+    And the "button" named "Labels" is expandable
+    And the "button" named "Labels" is not expanded
+    And the accessibility tree has no "link" named "Work"
+
+  Scenario: A click on a link runs it, and Tab goes on to the next
+    When "Main.qml" is loaded
+    And the user clicks the "link" "Sent"
+    Then the property "log" of "root" is "sent;"
+    When the user presses "Tab"
+    Then the accessibility tree's focus is the "button" named "Labels"
+
+  Scenario: Space opens a group in place, and it grows open
+    When "Main.qml" is loaded
+    And the user presses "Tab"
+    And the user presses "Tab"
+    And the user presses "Space"
+    And 60 milliseconds pass
+    Then the property "expanded" of "labels" is true
+    And the property "growing" of "labels" is true
+    And the property "reveal" of "labels" is not 1
+    When 500 milliseconds pass
+    Then the property "reveal" of "labels" is 1
+    And the "button" named "Labels" is expanded
+    And the accessibility tree has a "link" named "Work"
+    When the user clicks the "link" "Work"
+    Then the property "log" of "root" is "work;"
+    When the user clicks the "button" "Labels"
+    And 500 milliseconds pass
+    Then the property "reveal" of "labels" is 0
+    And the accessibility tree has no "link" named "Work"
+
+  Scenario: With reduced motion a group is open at once and its links fade in, and fade before it shuts
+    When the application sets the system setting "reduced motion" to true
+    And "Main.qml" is loaded
+    And the user clicks the "button" "Labels"
+    And 40 milliseconds pass
+    Then the property "growing" of "labels" is false
+    And the property "fading" of "labels" is true
+    And the property "reveal" of "labels" is 1
+    And the property "shown" of "labels" is not 1
+    When 500 milliseconds pass
+    Then the property "shown" of "labels" is 1
+    When the user clicks the "button" "Labels"
+    And 30 milliseconds pass
+    Then the property "reveal" of "labels" is 1
+    And the property "shown" of "labels" is not 1
+    When 500 milliseconds pass
+    Then the property "reveal" of "labels" is 0
+    And the property "shown" of "labels" is 0
+
+  Scenario: Along a row a group opens in a panel below it with the keyboard in it, and Escape shuts it
+    When "Main.qml" is loaded
+    And the user clicks the "button" "More"
+    And 300 milliseconds pass
+    Then the property "expanded" of "more" is true
+    And the accessibility tree has a "link" named "Blog"
+    And the accessibility tree's focus is the "link" named "Blog"
+    When the user presses "Space"
+    Then the property "log" of "root" is "blog;"
+    When the user presses "Escape"
+    And 300 milliseconds pass
+    Then the property "expanded" of "more" is false
+    And the accessibility tree has no "link" named "Blog"
+
+  Scenario: The menu sets how its links are drawn
+    When "Main.qml" is loaded
+    Then the property "vertical" of "docs" is false
+    And the property "size" of "docs" is "sm"
+    And the property "vertical" of "sent" is true
+    And the property "compact" of "home" is true
+    And the property "width" of "home" is 40
+    And the accessibility tree has a "link" named "Home"
+
+  Scenario: A named theme restyles it
+    When "Main.qml" is loaded
+    And the property "pick" of "root" is set to "dark"
+    Then the property "ground" of "inbox" is "#605dff"
+    And the property "ink" of "inbox" is "#edf1fe"
+    When the property "pick" of "root" is set to "cupcake"
+    Then the property "ground" of "inbox" is not "#605dff"

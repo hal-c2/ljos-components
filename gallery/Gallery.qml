@@ -146,6 +146,28 @@ Rectangle {
                 Fabs { width: sections.width } }
             Section { width: sections.width; title: t`Theme controller`; summary: t`A select of the named themes, or one button between light and dark; either restyles everything.`
                 ThemeControllers { width: sections.width } }
+            Section { width: sections.width; title: t`Navbar`; summary: t`A title, links and actions across the top; the centre gives way where there is no room.`
+                Navbars { width: sections.width } }
+            Section { width: sections.width; title: t`Sidebar`; summary: t`Collapses to a rail of icons, and on a phone it is a sheet from the left.`
+                Sidebars { width: sections.width } }
+            Section { width: sections.width; title: t`Menu`; summary: t`Links down a column or along a row, under titles; a group opens in place, or in a panel along a row.`
+                NavMenus { width: sections.width } }
+            Section { width: sections.width; title: t`Menubar`; summary: t`A row of menus across the top of an app: each title opens a dropdown menu, the arrows go along them.`
+                Menubars { width: sections.width } }
+            Section { width: sections.width; title: t`Navigation menu`; summary: t`The links across the top of a site; some open a panel of links with a line about each.`
+                NavigationMenus { width: sections.width } }
+            Section { width: sections.width; title: t`Dock`; summary: t`A bar along the bottom of an app on a phone: places with an icon over a label, the current one marked.`
+                Docks { width: sections.width } }
+            Section { width: sections.width; title: t`Footer`; summary: t`The foot of a page: the site, columns of links under their titles, and a note under them.`
+                Footers { width: sections.width } }
+            Section { width: sections.width; title: t`Hero`; summary: t`The large block at the top of a page: a title, a line under it, what to do next, a picture beside or behind it.`
+                Heroes { width: sections.width } }
+            Section { width: sections.width; title: t`Carousel`; summary: t`Slides one at a time: swipe, the arrows, the dots or the arrow keys go along them.`
+                Carousels { width: sections.width } }
+            Section { width: sections.width; title: t`Scroll area`; summary: t`A box that scrolls what it holds, with thin bars in the theme that show while the pointer is over it.`
+                ScrollAreas { width: sections.width } }
+            Section { width: sections.width; title: t`Mockups`; summary: t`Frames for showing an app on a page: a browser, code, a phone and a window.`
+                Mockups { width: sections.width } }
         }
     }
 }

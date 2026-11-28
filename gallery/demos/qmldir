@@ -40,3 +40,14 @@ Ratings 1.0 Ratings.qml
 Filters 1.0 Filters.qml
 Fabs 1.0 Fabs.qml
 ThemeControllers 1.0 ThemeControllers.qml
+Navbars 1.0 Navbars.qml
+NavMenus 1.0 NavMenus.qml
+Sidebars 1.0 Sidebars.qml
+Menubars 1.0 Menubars.qml
+NavigationMenus 1.0 NavigationMenus.qml
+Docks 1.0 Docks.qml
+Footers 1.0 Footers.qml
+Heroes 1.0 Heroes.qml
+Carousels 1.0 Carousels.qml
+ScrollAreas 1.0 ScrollAreas.qml
+Mockups 1.0 Mockups.qml

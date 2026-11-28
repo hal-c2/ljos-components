@@ -1,0 +1,77 @@
+// A phone drawn around what is put in it, to show a screen of an app on a
+// page: a dark bezel, a camera at the top and a display. daisyUI's
+// mockup-phone.
+//
+// What it holds is live: it takes clicks and the focus as anywhere else.
+// It is drawn on the display's ground and clipped square, inset from the
+// display's rounded corners so they stay round.
+//
+//     MockupPhone {
+//         label: t`Home screen`
+//         Text { anchors.centerIn: parent; text: t`It's Glowtime.` }
+//     }
+import Ljos.Ui
+import Ljos.Core
+import "look.ts" as L
+
+Rectangle {
+    id: phone
+
+    // What a screen reader calls it.
+    property string label: ""
+    default property alias content: body.data
+    // The display's ground; `base` follows the theme, any other colour
+    // fills it.
+    property L.Color color: "base"
+
+    readonly property real bezel: 10
+    readonly property real screenRadius: radius - bezel
+    readonly property real inset: Math.ceil(screenRadius * 0.3)
+    readonly property color screen: color === "base" ? Look.base100 : Look.fill(color)
+    // The colour read on the display.
+    readonly property color ink: Look.content(color)
+    // The size of the display.
+    readonly property real screenWidth: display.width
+    readonly property real screenHeight: display.height
+
+    implicitWidth: 300
+    implicitHeight: 600
+    radius: 48
+    fill: Look.fill("neutral")
+    border.width: 4
+    border.color: Look.mix(Look.fill("neutral"), Look.content("neutral"), 0.15)
+
+    Accessible.role: Accessible.Grouping
+    Accessible.name: label
+
+    Rectangle {
+        id: display
+        x: phone.bezel
+        y: phone.bezel
+        width: phone.width - 2 * phone.bezel
+        height: phone.height - 2 * phone.bezel
+        radius: phone.screenRadius
+        fill: phone.screen
+    }
+
+    Item {
+        id: body
+        objectName: phone.objectName.length > 0 ? phone.objectName + "-body" : ""
+        x: display.x + phone.inset
+        y: display.y + phone.inset + 28
+        width: display.width - 2 * phone.inset
+        height: display.height - 2 * phone.inset - 28
+        clip: true
+    }
+
+    // The camera, over the display.
+    Rectangle {
+        x: (phone.width - width) / 2
+        y: display.y + 10
+        width: Math.min(96, display.width / 3)
+        height: 26
+        radius: 13
+        fill: Look.fill("neutral")
+        Accessible.ignored: true
+    }
+}
