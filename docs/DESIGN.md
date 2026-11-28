@@ -13,6 +13,13 @@ for every component either project lists, where it comes from.
   own; there is no package to upgrade around. Ljós is malleable software, so
   this is also what lets a person or their agent reshape a component in a
   running app: it is just a file of the app.
+- **A module the app names.** The set is the module `Ljos.Components`
+  (`Ljos/Components/qmldir`), and an app writes `import Ljos.Components`
+  beside `import Ljos.Controls`. That is the default, not a claim on the
+  name: because the copy is the app's, it may take the module in under its
+  own name (`tools/add --module MyApp.Ui` puts it in `MyApp/Ui/`). No
+  component names its own module, so a rename touches only the qmldir and
+  the app's imports.
 - **Variants as properties.** `variant: "outline"`, `size: "sm"`, and no
   subclass per look.
 - **Composition.** Bigger parts are built from smaller ones in plain
@@ -30,7 +37,7 @@ for every component either project lists, where it comes from.
   each with the `…-content` colour read on it. `Look` (a singleton) holds
   them, and `color: "primary"` picks one.
 - **A theme list.** daisyUI's 35 themes, converted once by
-  `tools/import-daisyui-themes.py` into `components/themes.ts`. With
+  `tools/import-daisyui-themes.py` into `Ljos/Components/themes.ts`. With
   `Look.theme` empty, the look is Ljós's own (Ljos.Design's colours, light or
   dark as the system is, restyled by a `theme.json`). Naming a theme draws
   everything in it.

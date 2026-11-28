@@ -7,11 +7,11 @@ What a component in this set is made of, and how to check it. Read
 
 A component `Name`:
 
-- `components/Name.qml`, with a header comment: what it is, then one or
-  two lines of use.
-- `components/name.ts` only if it has logic beyond a binding (filtering,
-  dates, sorting). Typed, pure functions.
-- A line in `components/qmldir` and an entry in `registry.json` (its files
+- `Ljos/Components/Name.qml`, with a header comment: what it is, then one
+  or two lines of use.
+- `Ljos/Components/name.ts` only if it has logic beyond a binding
+  (filtering, dates, sorting). Typed, pure functions.
+- A line in `Ljos/Components/qmldir` and an entry in `registry.json` (its files
   and the components it `needs`; `look` always). `tools/add --verify` checks
   both.
 - `gallery/demos/Names.qml`, its demo, in `gallery/demos/qmldir`, and a
@@ -73,10 +73,12 @@ and its Background stages the components:
 
 ```gherkin
   Background:
-    Given the files of the directory "../components"
+    Given the files of the directory "../Ljos"
 ```
 
-so a scenario's `Main.qml` says `import "components"`. Check what a
+so a scenario's `Main.qml` says `import Ljos.Components`, as an app does.
+A component never names its own module (no `import Ljos.Components`
+inside `Ljos/Components/`), so an app can rename it. Check what a
 person and a screen reader get: a click, a key (`Space`, `Return`, `Tab`,
 `Escape`), the accessibility tree (`Then the accessibility tree has a
 "button" named "Save"`), a description, and reduced motion.

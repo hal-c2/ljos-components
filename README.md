@@ -9,7 +9,7 @@ sizes and variants.
 
 ```qml
 import Ljos.Ui
-import "components"
+import Ljos.Components
 
 Card {
     title: t`Storage`
@@ -24,13 +24,24 @@ Card {
 ## Add a component to an app
 
 ```sh
-tools/add button card --to path/to/app      # copies them and what they need into app/components
+tools/add button card --to path/to/app      # copies them and what they need into app/Ljos/Components
 tools/add --list                            # what there is
 ```
 
-The files land in `components/` with a `qmldir`, and the app imports
-`"components"`. From then on they are the app's: change them as you like,
-and a later `tools/add` keeps a file you changed unless you pass `--force`.
+The files land in the app's `Ljos/Components/` with a `qmldir` that says
+`module Ljos.Components`, and the app writes `import Ljos.Components`, the
+way it writes `import Ljos.Controls`. From then on they are the app's:
+change them as you like, and a later `tools/add` keeps a file you changed
+unless you pass `--force`.
+
+`Ljos.Components` is only the default name. An app that owns the module
+may copy it in under its own name and rename it:
+
+```sh
+tools/add button card --to path/to/app --module MyApp.Ui   # app/MyApp/Ui, import MyApp.Ui
+```
+
+No component names its own module, so nothing else changes.
 
 ## Themes
 
@@ -75,7 +86,7 @@ natively and on the web.
 [ljos-web](https://github.com/hal-c2/ljos-web) builds the same gallery
 into a static site. `web/` is its entry (`web/Main.qml`, the gallery
 filling the browser's window) and the fixed part of its `ljos-site.json`;
-`tools/web` puts `web/`, `gallery/` and `components/` in a bundle beside
+`tools/web` puts `web/`, `gallery/` and `Ljos/Components/` in a bundle beside
 the site, lists every file in the manifest and has ljos-web build it:
 
 ```sh
@@ -96,9 +107,10 @@ LJOS=path/to/ljos LJOS_WEB=path/to/ljos-web tools/screenshots
 
 writes `screenshots/{native,web}-{light,dark}-{1440,390}.png`: native
 through `ljos render`, web through Playwright's Chromium from ljos-web's
-`node_modules`. `--only native` needs no ljos-web. Each picture is one tall
-page, trimmed to the gallery (`HEIGHT_1440`, `HEIGHT_390` set how tall it
-is taken, Pillow trims it).
+`node_modules`. `--only native` needs no ljos-web. Each picture is the
+whole gallery, trimmed with Pillow: native is rendered in overlapping
+pages and stitched (`PAGE`, `EDGE`, `PAGES`), web is one full page from a
+window `HEIGHT_1440` or `HEIGHT_390` px tall (`tools/screenshots --help`).
 
 ## Tests
 
@@ -108,7 +120,7 @@ ljos-ui checkout:
 ```sh
 LJOS_UI=path/to/ljos-ui tools/test                 # every feature
 LJOS_UI=path/to/ljos-ui tools/test features/button.feature
-tools/add --verify                                 # registry.json matches components/
+tools/add --verify                                 # registry.json matches Ljos/Components/
 ```
 
 ## Credits and licences
@@ -119,9 +131,9 @@ licences:
 - **shadcn/ui** (MIT, `LICENSES/shadcn.txt`): the model of components as
   owned source, their names, variants and composition.
 - **daisyUI** (MIT, `LICENSES/daisyui.txt`): the semantic colour names,
-  sizes and styles, and the 35 themes in `components/themes.ts`, converted
-  from daisyUI's own files by `tools/import-daisyui-themes.py`.
+  sizes and styles, and the 35 themes in `Ljos/Components/themes.ts`,
+  converted from daisyUI's own files by `tools/import-daisyui-themes.py`.
 - **Lucide** (ISC, `LICENSES/lucide.txt`): the icons in
-  `components/glyphs.ts`, converted by `tools/import-lucide.py`.
+  `Ljos/Components/glyphs.ts`, converted by `tools/import-lucide.py`.
 
 ljos-components is not affiliated with shadcn/ui, daisyUI or Lucide.
