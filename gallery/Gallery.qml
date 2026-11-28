@@ -76,6 +76,8 @@ Rectangle {
                 Fields { width: sections.width } }
             Section { width: sections.width; title: t`Spinner`; summary: t`Turns; with reduced motion it breathes instead.`
                 Spinners { width: sections.width } }
+            Section { width: sections.width; title: t`Table`; summary: t`Sortable columns, striped rows, a header that stays, rows you select.`
+                Tables { width: sections.width } }
         }
     }
 }

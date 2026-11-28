@@ -9,6 +9,7 @@
     "card": { "files": ["Card.qml"], "needs": ["look"] },
     "alert": { "files": ["Alert.qml"], "needs": ["look", "glyph"] },
     "input": { "files": ["Input.qml"], "needs": ["look"] },
-    "textarea": { "files": ["Textarea.qml"], "needs": ["look"] }
+    "textarea": { "files": ["Textarea.qml"], "needs": ["look"] },
+    "table": { "files": ["Table.qml", "table.ts"], "needs": ["look", "glyph"] }
   }
 }
