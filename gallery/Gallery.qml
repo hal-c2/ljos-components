@@ -108,6 +108,8 @@ Rectangle {
                 Separators { width: sections.width } }
             Section { width: sections.width; title: t`Kbd`; summary: t`A key, or a chord of keys, as it is written on the keyboard.`
                 Keys { width: sections.width } }
+            Section { width: sections.width; title: t`Slider`; summary: t`A value along a track; a halo grows round the thumb, or with reduced motion fades in.`
+                Sliders { width: sections.width } }
         }
     }
 }
