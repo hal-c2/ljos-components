@@ -118,6 +118,10 @@ Rectangle {
                 Swaps { width: sections.width } }
             Section { width: sections.width; title: t`Join`; summary: t`Buttons pressed together into one; only the outer corners are round.`
                 Joins { width: sections.width } }
+            Section { width: sections.width; title: t`Input group`; summary: t`A field with a glyph, words or buttons fixed at its ends, in one frame.`
+                InputGroups { width: sections.width } }
+            Section { width: sections.width; title: t`OTP input`; summary: t`A one-time code in a row of boxes; a character pops in, or with reduced motion fades in.`
+                OtpInputs { width: sections.width } }
         }
     }
 }

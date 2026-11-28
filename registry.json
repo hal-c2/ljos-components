@@ -30,6 +30,8 @@
     "toggle": { "files": ["Toggle.qml"], "needs": ["look", "glyph"] },
     "toggle-group": { "files": ["ToggleGroup.qml"], "needs": ["toggle"] },
     "swap": { "files": ["Swap.qml"], "needs": ["look", "glyph"] },
-    "join": { "files": ["Join.qml"], "needs": ["look", "button"] }
+    "join": { "files": ["Join.qml"], "needs": ["look", "button"] },
+    "input-group": { "files": ["InputGroup.qml"], "needs": ["look", "glyph"] },
+    "otp-input": { "files": ["OtpInput.qml"], "needs": ["look"] }
   }
 }
