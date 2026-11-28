@@ -55,6 +55,22 @@
     "hero": { "files": ["Hero.qml"], "needs": ["look"] },
     "carousel": { "files": ["Carousel.qml"], "needs": ["button", "glyph", "look"] },
     "scroll-area": { "files": ["ScrollArea.qml", "ScrollAreaBar.qml"], "needs": ["look"] },
-    "mockup": { "files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"], "needs": ["look"] }
+    "mockup": { "files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"], "needs": ["look"] },
+    "stat": { "files": ["Stat.qml", "Stats.qml"], "needs": ["look", "glyph"] },
+    "status": { "files": ["Status.qml"], "needs": ["look"] },
+    "indicator": { "files": ["Indicator.qml", "indicator.ts"], "needs": ["look"] },
+    "steps": { "files": ["Steps.qml"], "needs": ["look", "glyph"] },
+    "timeline": { "files": ["Timeline.qml", "timeline.ts"], "needs": ["look", "glyph"] },
+    "chat-bubble": { "files": ["ChatBubble.qml", "chat.ts"], "needs": ["look", "avatar"] },
+    "empty": { "files": ["Empty.qml"], "needs": ["look", "glyph", "button", "spinner"] },
+    "item": { "files": ["ListRow.qml", "ItemList.qml"], "needs": ["look", "glyph"] },
+    "roll": { "files": ["Roll.qml"], "needs": ["look"] },
+    "countdown": { "files": ["Countdown.qml"], "needs": ["look", "roll"] },
+    "text-rotate": { "files": ["TextRotate.qml"], "needs": ["look", "roll"] },
+    "diff": { "files": ["Diff.qml"], "needs": ["look", "glyph"] },
+    "stack": { "files": ["Stack.qml"], "needs": [] },
+    "aspect-ratio": { "files": ["AspectRatio.qml"], "needs": [] },
+    "typography": { "files": ["Heading.qml", "Paragraph.qml", "Blockquote.qml", "InlineCode.qml", "typography.ts"], "needs": ["look"] },
+    "link": { "files": ["Link.qml"], "needs": ["look", "typography"] }
   }
 }

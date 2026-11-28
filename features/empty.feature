@@ -1,0 +1,100 @@
+# Sources: docs/DESIGN.md (Empty); shadcn's Empty (https://ui.shadcn.com/docs/components/empty)
+@ljos-only
+Feature: Empty
+  An empty view says why there is nothing and what to do: a screen reader
+  reads a group named by the title, the title a heading and the reason a
+  line in it, and the actions press as buttons do. While loading a spinner
+  turns; with reduced motion it breathes instead of turning. A named theme
+  colours the main action.
+
+  Background:
+    Given the files of the directory "../components"
+
+  Scenario: A screen reader reads the title as a heading and why
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 500; height: 400
+          Empty { width: 500; title: "No messages"; description: "New mail lands here."; actionText: "Compose" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the accessibility tree has a "group" named "No messages"
+    And the "heading" named "No messages" is inside the "group" named "No messages"
+    And the "label" named "New mail lands here." is inside the "group" named "No messages"
+    And the "button" named "Compose" is inside the "group" named "No messages"
+
+  Scenario: The actions say which was pressed
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          id: root
+          objectName: "root"
+          width: 500; height: 400
+          property string pressed: ""
+          Empty {
+              width: 500; title: "No projects"
+              actionText: "New project"; secondaryActionText: "Import"
+              onActionTriggered: root.pressed = "new"
+              onSecondaryActionTriggered: root.pressed = "import"
+          }
+      }
+      """
+    When "Main.qml" is loaded
+    And the user clicks the "button" "Import"
+    Then the property "pressed" of "root" is "import"
+    When the user clicks the "button" "New project"
+    Then the property "pressed" of "root" is "new"
+
+  Scenario: While loading a spinner turns
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 500; height: 400
+          Empty { objectName: "e"; width: 500; status: "loading"; title: "Loading" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "turning" of "e-spinner" is true
+    And the accessibility tree has a "progressindicator" named "Loading"
+
+  Scenario: With reduced motion the spinner breathes instead of turning
+    Given the system setting "reduced motion" is true
+    And the file "Main.qml":
+      """
+      import Ljos.Ui
+      import "components"
+
+      Item {
+          width: 500; height: 400
+          Empty { objectName: "e"; width: 500; status: "loading"; title: "Loading" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "turning" of "e-spinner" is false
+    And the property "breathing" of "e-spinner" is true
+
+  Scenario: A named theme colours the main action
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import "components"
+
+      Item {
+          width: 500; height: 400
+          property Binding pick: Binding { target: Look; property: "theme"; value: "dark" }
+          Empty { objectName: "e"; width: 500; color: "success"; title: "Nothing"; actionText: "Add" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "ground" of "e-action" is "#00d390"

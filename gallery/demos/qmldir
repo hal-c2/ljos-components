@@ -51,3 +51,15 @@ Heroes 1.0 Heroes.qml
 Carousels 1.0 Carousels.qml
 ScrollAreas 1.0 ScrollAreas.qml
 Mockups 1.0 Mockups.qml
+StatRows 1.0 StatRows.qml
+Indicators 1.0 Indicators.qml
+StepRows 1.0 StepRows.qml
+Timelines 1.0 Timelines.qml
+ChatBubbles 1.0 ChatBubbles.qml
+Empties 1.0 Empties.qml
+ListRows 1.0 ListRows.qml
+Countdowns 1.0 Countdowns.qml
+Diffs 1.0 Diffs.qml
+Stacks 1.0 Stacks.qml
+AspectRatios 1.0 AspectRatios.qml
+Typographies 1.0 Typographies.qml

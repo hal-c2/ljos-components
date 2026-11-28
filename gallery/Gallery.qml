@@ -168,6 +168,30 @@ Rectangle {
                 ScrollAreas { width: sections.width } }
             Section { width: sections.width; title: t`Mockups`; summary: t`Frames for showing an app on a page: a browser, code, a phone and a window.`
                 Mockups { width: sections.width } }
+            Section { width: sections.width; title: t`Stat`; summary: t`A figure, what it is and how it moved; side by side in one box, or stacked on a phone.`
+                StatRows { width: sections.width } }
+            Section { width: sections.width; title: t`Indicator and Status`; summary: t`A dot that says how something is, and a mark on the corner of what it marks; a pulsing dot breathes in place with reduced motion.`
+                Indicators { width: sections.width } }
+            Section { width: sections.width; title: t`Steps`; summary: t`Where one is in a process: numbered dots joined by a line, done ones ticked, across or down.`
+                StepRows { width: sections.width } }
+            Section { width: sections.width; title: t`Timeline`; summary: t`Things in the order they happened: a marker each on a line, when beside what, on one side or by turns.`
+                Timelines { width: sections.width } }
+            Section { width: sections.width; title: t`Chat bubble`; summary: t`One message of a conversation: a bubble with a tail toward who said it, the author and time above.`
+                ChatBubbles { width: sections.width } }
+            Section { width: sections.width; title: t`Empty`; summary: t`Where a view has nothing to show yet: an icon in a tile, a title, why, and at most two actions.`
+                Empties { width: sections.width } }
+            Section { width: sections.width; title: t`Item and list`; summary: t`A row of a list: something first, a title over a line, actions at the end; rows in a list with lines between.`
+                ListRows { width: sections.width } }
+            Section { width: sections.width; title: t`Countdown and text rotate`; summary: t`A number whose changing digits roll to the next, and words that take turns in one place; with reduced motion they fade where they are.`
+                Countdowns { width: sections.width } }
+            Section { width: sections.width; title: t`Diff`; summary: t`Two versions laid over each other with a line between; drag it, or the arrow keys, to show more of either.`
+                Diffs { width: sections.width } }
+            Section { width: sections.width; title: t`Stack`; summary: t`Things laid one on another, the first on top and two behind peeking out toward a side; what is on top takes the pointer.`
+                Stacks { width: sections.width } }
+            Section { width: sections.width; title: t`Aspect ratio`; summary: t`Something kept to a shape: its height follows its width, so a picture keeps its shape as the room changes.`
+                AspectRatios { width: sections.width } }
+            Section { width: sections.width; title: t`Typography`; summary: t`Headings at four levels, paragraphs in five kinds, a quote, code among words and links, all from the design's type scale.`
+                Typographies { width: sections.width } }
         }
     }
 }
