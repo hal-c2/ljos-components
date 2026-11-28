@@ -22,6 +22,10 @@ MenuLink 1.0 MenuLink.qml
 MenuTitle 1.0 MenuTitle.qml
 Menubar 1.0 Menubar.qml
 MenubarMenu 1.0 MenubarMenu.qml
+MockupBrowser 1.0 MockupBrowser.qml
+MockupCode 1.0 MockupCode.qml
+MockupPhone 1.0 MockupPhone.qml
+MockupWindow 1.0 MockupWindow.qml
 NavigationItem 1.0 NavigationItem.qml
 NavigationLink 1.0 NavigationLink.qml
 NavigationMenu 1.0 NavigationMenu.qml
@@ -49,3 +53,4 @@ Popover 1.0 Popover.qml
 Toast 1.0 Toast.qml
 Toaster 1.0 Toaster.qml
 Navbar 1.0 Navbar.qml
+WindowDots 1.0 WindowDots.qml

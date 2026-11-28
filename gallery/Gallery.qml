@@ -124,6 +124,8 @@ Rectangle {
                 Carousels { width: sections.width } }
             Section { width: sections.width; title: t`Scroll area`; summary: t`A box that scrolls what it holds, with thin bars in the theme that show while the pointer is over it.`
                 ScrollAreas { width: sections.width } }
+            Section { width: sections.width; title: t`Mockups`; summary: t`Frames for showing an app on a page: a browser, code, a phone and a window.`
+                Mockups { width: sections.width } }
         }
     }
 }
