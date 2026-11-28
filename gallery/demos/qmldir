@@ -6,6 +6,7 @@ Buttons 1.0 Buttons.qml
 Cards 1.0 Cards.qml
 Checkboxes 1.0 Checkboxes.qml
 Fields 1.0 Fields.qml
+ProgressBars 1.0 ProgressBars.qml
 Radios 1.0 Radios.qml
 Selects 1.0 Selects.qml
 Skeletons 1.0 Skeletons.qml

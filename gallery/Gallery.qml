@@ -90,6 +90,8 @@ Rectangle {
                 Avatars { width: sections.width } }
             Section { width: sections.width; title: t`Skeleton`; summary: t`Stands in while something loads; a light sweeps across it, or with reduced motion it is a still tint.`
                 Skeletons { width: sections.width } }
+            Section { width: sections.width; title: t`Progress`; summary: t`A bar and a ring; a new value eases in, or with reduced motion the part that changes fades.`
+                ProgressBars { width: sections.width } }
         }
     }
 }

@@ -16,6 +16,7 @@
     "radio-group": { "files": ["Radio.qml", "RadioGroup.qml"], "needs": ["look"] },
     "tabs": { "files": ["Tab.qml", "Tabs.qml"], "needs": ["look", "glyph"] },
     "avatar": { "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"], "needs": ["look"] },
-    "skeleton": { "files": ["Skeleton.qml"], "needs": ["look"] }
+    "skeleton": { "files": ["Skeleton.qml"], "needs": ["look"] },
+    "progress": { "files": ["Progress.qml", "RadialProgress.qml"], "needs": ["look"] }
   }
 }
