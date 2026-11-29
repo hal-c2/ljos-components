@@ -13,6 +13,11 @@
 //         Image { source: url("one.jpg"); fillMode: Image.PreserveAspectCrop }
 //         Image { source: url("two.jpg"); fillMode: Image.PreserveAspectCrop }
 //     }
+//
+// Its fill and corners (`ground`, `radius`), the pill the dots stand on
+// and the dots (`dotsGround`, `dotsInk`) a using file sets; the arrows are
+// `previousButton` and `nextButton`, to set a knob of. A dot is drawn by
+// `delegate`: it is given `index`, reads `currentIndex` and sets it.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -36,6 +41,49 @@ C.Control {
     // milliseconds; 0 keeps it where it is.
     property int interval: 0
     property L.Size size: "md"
+    // Its fill behind the slides and its corners: the look's until set.
+    property color ground: Look.base200
+    property real radius: Look.radiusBox
+    // The pill the dots stand on, and the dots.
+    property color dotsGround: Look.fill("neutral")
+    property color dotsInk: Look.content("neutral")
+    // The arrows, to set a knob of (`previousButton.color: "primary"`).
+    readonly property alias previousButton: previousButton
+    readonly property alias nextButton: nextButton
+    // Draws each dot.
+    property Component delegate: Component {
+        C.AbstractButton {
+            id: dot
+            required property int index
+            readonly property bool current: index === carousel.currentIndex
+            objectName: carousel.objectName.length > 0 ? carousel.objectName + "-dot-" + index : ""
+            width: 12
+            height: 16
+            focusPolicy: FocusPolicy.None
+            hoverEnabled: true
+            text: t`Slide ${index + 1}`
+            Accessible.role: Accessible.Button
+            Accessible.name: text
+            Accessible.checkable: true
+            Accessible.checked: current
+            onClicked: carousel.currentIndex = index
+
+            background: Item {}
+            contentItem: Item {
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 6
+                    height: 6
+                    radius: 3
+                    fill: carousel.dotsInk
+                    opacity: dot.current ? 1 : dot.hovered ? 0.75 : 0.45
+                    Behavior on opacity {
+                        NumberAnimation { duration: Motion.enterSmallFrequent; easing.type: Easing.OutCubic }
+                    }
+                }
+            }
+        }
+    }
 
     readonly property bool canGoBack: count > 1 && (loop || currentIndex > 0)
     readonly property bool canGoOn: count > 1 && (loop || currentIndex < count - 1)
@@ -89,8 +137,8 @@ C.Control {
     }
 
     background: Rectangle {
-        radius: Look.radiusBox
-        fill: Look.base200
+        radius: carousel.radius
+        fill: carousel.ground
     }
 
     contentItem: Item {
@@ -106,7 +154,7 @@ C.Control {
         Rectangle {
             anchors.fill: parent
             anchors.margins: -2
-            radius: Look.radiusBox + 2
+            radius: carousel.radius + 2
             fill: rgba(0, 0, 0, 0)
             border.width: 2
             border.color: Look.focusRing
@@ -114,6 +162,7 @@ C.Control {
         }
 
         Button {
+            id: previousButton
             objectName: carousel.objectName.length > 0 ? carousel.objectName + "-previous" : ""
             visible: carousel.arrows && carousel.count > 1
             enabled: carousel.canGoBack
@@ -127,6 +176,7 @@ C.Control {
             onClicked: carousel.previous()
         }
         Button {
+            id: nextButton
             objectName: carousel.objectName.length > 0 ? carousel.objectName + "-next" : ""
             visible: carousel.arrows && carousel.count > 1
             enabled: carousel.canGoOn
@@ -146,9 +196,10 @@ C.Control {
             x: (parent.width - width) / 2
             y: parent.height - height - 10
             width: dotRow.width + 12
-            height: 16
-            radius: 8
-            fill: Look.fill("neutral")
+            // As tall as a dot a delegate draws.
+            height: Math.max(16, dotRow.implicitHeight)
+            radius: height / 2
+            fill: carousel.dotsGround
             opacity: 0.85
 
             Row {
@@ -159,37 +210,7 @@ C.Control {
 
                 Repeater {
                     model: carousel.count
-                    C.AbstractButton {
-                        id: dot
-                        required property int index
-                        readonly property bool current: index === carousel.currentIndex
-                        objectName: carousel.objectName.length > 0 ? carousel.objectName + "-dot-" + index : ""
-                        width: 12
-                        height: 16
-                        focusPolicy: FocusPolicy.None
-                        hoverEnabled: true
-                        text: t`Slide ${index + 1}`
-                        Accessible.role: Accessible.Button
-                        Accessible.name: text
-                        Accessible.checkable: true
-                        Accessible.checked: current
-                        onClicked: carousel.currentIndex = index
-
-                        background: Item {}
-                        contentItem: Item {
-                            Rectangle {
-                                anchors.centerIn: parent
-                                width: 6
-                                height: 6
-                                radius: 3
-                                fill: Look.content("neutral")
-                                opacity: dot.current ? 1 : dot.hovered ? 0.75 : 0.45
-                                Behavior on opacity {
-                                    NumberAnimation { duration: Motion.enterSmallFrequent; easing.type: Easing.OutCubic }
-                                }
-                            }
-                        }
-                    }
+                    delegate: carousel.delegate
                 }
             }
         }

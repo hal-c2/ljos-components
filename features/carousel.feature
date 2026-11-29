@@ -119,3 +119,48 @@ Feature: Carousel
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "ground" of "c-next" is "#191e24"
+
+  Rule: A using file changes how a carousel looks without an edit to it
+
+    Scenario: A carousel takes its own colours and corners, and draws its dots as told
+      Given the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        import Ljos.Controls as C
+        Item {
+            width: 600; height: 400
+            Carousel {
+                id: c
+                objectName: "c"; width: 480; height: 270
+                ground: "#101820"; radius: 0; dotsGround: "#ff0000"; dotsInk: "#00ff00"
+                previousButton.color: "primary"
+                Rectangle { fill: "#333333" }
+                Rectangle { fill: "#666666" }
+            }
+            Carousel {
+                id: d
+                objectName: "d"; y: 280; width: 480; height: 100
+                delegate: Component {
+                    C.AbstractButton {
+                        required property int index
+                        objectName: "own-dot-" + index
+                        text: "Go to " + (index + 1)
+                        width: 20; height: 20
+                        onClicked: d.currentIndex = index
+                    }
+                }
+                Rectangle { fill: "#333333" }
+                Rectangle { fill: "#666666" }
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      Then the property "background.fill" of "c" is "#101820"
+      And the property "background.radius" of "c" is 0
+      And the property "color" of "c-previous" is "primary"
+      And the property "contentItem.children.0.fill" of "c-dot-1" is "#00ff00"
+      And the property "parent.parent.fill" of "c-dot-1" is "#ff0000"
+      And the property "text" of "own-dot-1" is "Go to 2"
+      And the property "parent.parent.height" of "own-dot-1" is 20

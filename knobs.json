@@ -1588,5 +1588,100 @@
         "max": 900
       }
     ]
+  },
+  "carousel": {
+    "example": "Carousel {\n    id: slides\n    label: t`Featured`\n    width: 480; height: 270\n    radius: 0\n    dotsGround: \"#101820\"\n    dotsInk: \"#f2aa4c\"\n    previousButton.color: \"primary\"\n    nextButton.color: \"primary\"\n    Image { source: url(\"one.jpg\"); fillMode: Image.PreserveAspectCrop }\n    Image { source: url(\"two.jpg\"); fillMode: Image.PreserveAspectCrop }\n}",
+    "knobs": [
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Its fill behind the slides"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "how": "property",
+        "what": "Its corners",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "name": "dotsGround",
+        "kind": "color",
+        "how": "property",
+        "what": "The pill the dots stand on"
+      },
+      {
+        "name": "dotsInk",
+        "kind": "color",
+        "how": "property",
+        "what": "The dots"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "how": "variant",
+        "what": "How large its arrows are",
+        "type": "L.Size",
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "arrows",
+        "kind": "bool",
+        "how": "property",
+        "what": "The previous and next buttons at its sides"
+      },
+      {
+        "name": "dots",
+        "kind": "bool",
+        "how": "property",
+        "what": "The dots under it"
+      },
+      {
+        "name": "loop",
+        "kind": "bool",
+        "how": "property",
+        "what": "After the last slide comes the first again"
+      },
+      {
+        "name": "interval",
+        "kind": "number",
+        "how": "property",
+        "what": "How long a slide stays before the next comes by itself, in ms; 0 keeps it",
+        "min": 0,
+        "max": 10000
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "previousButton",
+        "kind": "part",
+        "how": "part",
+        "what": "The previous arrow's Button, to set a knob of (`previousButton.color: \"primary\"`)"
+      },
+      {
+        "name": "nextButton",
+        "kind": "part",
+        "how": "part",
+        "what": "The next arrow's Button, to set a knob of"
+      },
+      {
+        "name": "delegate",
+        "kind": "part",
+        "how": "part",
+        "what": "Draws a dot; it is given `index`, reads `currentIndex` and sets it"
+      }
+    ]
   }
 }
