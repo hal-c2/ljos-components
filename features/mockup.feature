@@ -88,3 +88,104 @@ Feature: Mockups
     And 50 milliseconds pass
     Then the property "fill" of "window" is "#1d232a"
     And the property "ink" of "code" is "#e4e4e7"
+
+  Rule: A using file changes how a mockup looks without an edit to it
+
+    Scenario: A browser and a window take their own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Layout
+        import Ljos.Components
+        Item {
+            width: 600; height: 700
+            Column {
+                MockupBrowser {
+                    objectName: "b"; address: "https://ljos.dev"; width: 480; height: 300
+                    ground: "#fff8e6"; ink: "#112233"; line: "#aa5500"; field: "#eeddcc"; dots: "#ff0000"
+                    radius: 4; padding: 10; font.weight: Font.Bold
+                }
+                MockupWindow {
+                    objectName: "w"; label: "Settings"; titled: true; width: 480; height: 300
+                    ground: "#fff8e6"; ink: "#112233"; line: "#aa5500"; dots: "#ff0000"
+                    padding: 10; font.pixelSize: 16
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "b" is "#fff8e6"
+      And the property "border.color" of "b" is "#aa5500"
+      And the property "fill" of "b-rule" is "#aa5500"
+      And the property "radius" of "b" is 4
+      And the property "x" of "b-body" is 10
+      And the property "fill" of "b-address" is "#eeddcc"
+      And the property "children.0.color" of "b-address" is "#112233"
+      And the property "children.0.font.weight" of "b-address" is 700
+      And the property "fill" of "b-dots-0" is "#ff0000"
+      And the property "fill" of "w" is "#fff8e6"
+      And the property "fill" of "w-rule" is "#aa5500"
+      And the property "x" of "w-body" is 10
+      And the property "color" of "w-title" is "#112233"
+      And the property "font.pixelSize" of "w-title" is 16
+      And the property "fill" of "w-dots-2" is "#ff0000"
+
+    Scenario: A phone takes its own display, case, bezel and corners
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 700
+            MockupPhone {
+                objectName: "p"
+                ground: "#101820"; shell: "#333333"; line: "#ff0000"; bezel: 16; radius: 30
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "p" is "#333333"
+      And the property "border.color" of "p" is "#ff0000"
+      And the property "radius" of "p" is 30
+      And the property "fill" of "p-display" is "#101820"
+      And the property "x" of "p-display" is 16
+      And the property "radius" of "p-display" is 14
+
+    Scenario: Code takes its own colours, padding and type, and its lines are the app's own
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Layout
+        import Ljos.Components
+        Item {
+            width: 600; height: 700
+            Column {
+                MockupCode {
+                    objectName: "code"; code: "npm i\ndone"
+                    ground: "#002b36"; ink: "#93a1a1"; dots: "#ff0000"
+                    padding: 12; font.pixelSize: 18
+                }
+                MockupCode {
+                    objectName: "own"; code: "one\ntwo"
+                    delegate: Component {
+                        Rectangle {
+                            required property int index
+                            required property string modelData
+                            objectName: "mine-" + index
+                            width: 100; height: 20
+                            property string shows: modelData
+                        }
+                    }
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "code" is "#002b36"
+      And the property "fill" of "code-line-0" is "#002b36"
+      And the property "children.1.color" of "code-line-1" is "#93a1a1"
+      And the property "children.1.x" of "code-line-1" is 12
+      And the property "children.1.font.pixelSize" of "code-line-1" is 18
+      And the property "fill" of "code-dots-0" is "#ff0000"
+      And the property "shows" of "mine-1" is "two"

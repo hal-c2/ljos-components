@@ -10,6 +10,10 @@
 //         label: t`Home screen`
 //         Text { anchors.centerIn: parent; text: t`It's Glowtime.` }
 //     }
+//     MockupPhone { ground: "#101820"; shell: "#333333"; bezel: 16; radius: 30 }
+//
+// What the look gives (`ground`, `ink`, `shell`, `line`, `bezel`,
+// `radius`) a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import "look.ts" as L
@@ -24,12 +28,18 @@ Rectangle {
     // fills it.
     property L.Color color: "base"
 
-    readonly property real bezel: 10
-    readonly property real screenRadius: radius - bezel
+    // The display's ground, the colour read on it, the case and the
+    // camera, and the case's edge: the look's until set.
+    property color ground: color === "base" ? Look.base100 : Look.fill(color)
+    property color ink: Look.content(color)
+    property color shell: Look.fill("neutral")
+    property color line: Look.mix(Look.fill("neutral"), Look.content("neutral"), 0.15)
+    // How thick the case is round the display.
+    property real bezel: 10
+
+    readonly property real screenRadius: Math.max(0, radius - bezel)
     readonly property real inset: Math.ceil(screenRadius * 0.3)
-    readonly property color screen: color === "base" ? Look.base100 : Look.fill(color)
-    // The colour read on the display.
-    readonly property color ink: Look.content(color)
+    readonly property color screen: ground
     // The size of the display.
     readonly property real screenWidth: display.width
     readonly property real screenHeight: display.height
@@ -37,15 +47,16 @@ Rectangle {
     implicitWidth: 300
     implicitHeight: 600
     radius: 48
-    fill: Look.fill("neutral")
+    fill: shell
     border.width: 4
-    border.color: Look.mix(Look.fill("neutral"), Look.content("neutral"), 0.15)
+    border.color: line
 
     Accessible.role: Accessible.Grouping
     Accessible.name: label
 
     Rectangle {
         id: display
+        objectName: phone.objectName.length > 0 ? phone.objectName + "-display" : ""
         x: phone.bezel
         y: phone.bezel
         width: phone.width - 2 * phone.bezel
@@ -71,7 +82,7 @@ Rectangle {
         width: Math.min(96, display.width / 3)
         height: 26
         radius: 13
-        fill: Look.fill("neutral")
+        fill: phone.shell
         Accessible.ignored: true
     }
 }
