@@ -40,7 +40,7 @@ Feature: Dock
     When "Main.qml" is loaded
     Then the accessibility tree has a "tablist" named "Main"
     And the "tab" named "Inbox" is inside the "tablist" named "Main"
-    And the "tab" named "Home" is checked
+    And the "tab" named "Home" is selected
     And the property "height" of "dock" is 64
     And the property "width" of "dock-1" is at least 133
     And the property "width" of "dock-1" is at most 134
@@ -51,8 +51,8 @@ Feature: Dock
     And 300 milliseconds pass
     Then the property "currentIndex" of "dock" is 2
     And the property "page" of "root" is 2
-    And the "tab" named "Settings" is checked
-    And the "tab" named "Home" is not checked
+    And the "tab" named "Settings" is selected
+    And the "tab" named "Home" is not selected
     And the property "markWidth" of "dock-2" is 24
     And the property "markOpacity" of "dock-0" is 0
 
