@@ -1087,5 +1087,270 @@
         "what": "The titles' type; the words take its family, size and style"
       }
     ]
+  },
+  "command-palette": {
+    "example": "CommandPalette {\n    id: finder\n    commands: [{ id: \"new\", title: t`New file`, group: t`File`, shortcut: \"Ctrl+N\" }]\n    ground: \"#0f172a\"\n    ink: \"#e2e8f0\"\n    line: \"#334155\"\n    radius: 16\n    font.pixelSize: 16\n    onTriggered: (id: string) => app.run(id)\n}",
+    "knobs": [
+      {
+        "name": "commands",
+        "kind": "list",
+        "how": "property",
+        "what": "Its commands: id, title, group, shortcut, keywords"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "placeholder",
+        "kind": "text",
+        "how": "property",
+        "what": "What the empty field says"
+      },
+      {
+        "name": "empty",
+        "kind": "text",
+        "how": "property",
+        "what": "What it says when nothing matches"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Its ground; the current line's follows it"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "What is typed and the commands' titles"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "Its edge and the rule under the field"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "Its corners"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The field's and the commands' type; headings and shortcuts are smaller"
+      },
+      {
+        "name": "delegate",
+        "kind": "part",
+        "how": "part",
+        "what": "A line, given a C.Entry as modelData (a heading when its command is -1)"
+      }
+    ]
+  },
+  "combobox": {
+    "example": "Combobox {\n    label: t`Framework`\n    options: [{ value: \"solid\", label: \"SolidJS\" }, { value: \"svelte\", label: \"Svelte\" }]\n    ground: \"#f8fafc\"\n    line: \"#94a3b8\"\n    radius: 999\n    boxRadius: 12\n    leftPadding: 18\n    onPicked: (value: string) => settings.framework = value\n}",
+    "knobs": [
+      {
+        "name": "options",
+        "kind": "list",
+        "how": "property",
+        "what": "Its options: a value and a label"
+      },
+      {
+        "name": "value",
+        "kind": "text",
+        "how": "property",
+        "what": "The picked option's value"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "placeholderText",
+        "kind": "text",
+        "how": "property",
+        "what": "What the empty field says"
+      },
+      {
+        "name": "empty",
+        "kind": "text",
+        "how": "property",
+        "what": "What the list says when nothing matches"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Its height, type and icon"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The field's and the list's ground; the current option's follows it"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "What is typed, the options and the tick"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The field's and the list's edge"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 999,
+        "how": "property",
+        "what": "The field's corners"
+      },
+      {
+        "name": "boxRadius",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "The list's corners"
+      },
+      {
+        "name": "leftPadding",
+        "kind": "number",
+        "min": 0,
+        "max": 32,
+        "how": "property",
+        "what": "The space before what is typed"
+      },
+      {
+        "name": "rightPadding",
+        "kind": "number",
+        "min": 0,
+        "max": 48,
+        "how": "property",
+        "what": "The space after it, the chevrons in it"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The field's and the options' type"
+      },
+      {
+        "name": "delegate",
+        "kind": "part",
+        "how": "part",
+        "what": "An option, given its index into options as modelData"
+      }
+    ]
+  },
+  "date-picker": {
+    "example": "DatePicker {\n    label: t`Due`\n    today: app.today\n    iconName: \"calendar-days\"\n    chosenGround: \"#0e7c66\"\n    chosenInk: \"#ffffff\"\n    radius: 999\n    boxRadius: 16\n    onPicked: (date: C.PlainDate) => task.due = date\n}",
+    "knobs": [
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "placeholder",
+        "kind": "text",
+        "how": "property",
+        "what": "What the field says without a date"
+      },
+      {
+        "name": "pattern",
+        "kind": "text",
+        "how": "property",
+        "what": "How the date is written (the locale's long pattern)"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Its height, type, icons and days"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The field's, the popover's and the days' ground"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The date, the month and the days"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The field's, the popover's and today's edge"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 999,
+        "how": "property",
+        "what": "The field's, the month buttons' and the days' corners"
+      },
+      {
+        "name": "boxRadius",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "The popover's corners"
+      },
+      {
+        "name": "hoverGround",
+        "kind": "color",
+        "how": "property",
+        "what": "A hovered day's or button's ground"
+      },
+      {
+        "name": "chosenGround",
+        "kind": "color",
+        "how": "property",
+        "what": "The picked day's ground"
+      },
+      {
+        "name": "chosenInk",
+        "kind": "color",
+        "how": "property",
+        "what": "The picked day's number"
+      },
+      {
+        "name": "iconName",
+        "kind": "icon",
+        "how": "property",
+        "what": "The Lucide icon in the field"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The field's and the calendar's type"
+      }
+    ]
   }
 }

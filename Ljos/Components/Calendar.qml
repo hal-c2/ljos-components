@@ -11,6 +11,9 @@
 //         selected: ({ year: 2026, month: 3, day: 15 })
 //         onPicked: (date: C.PlainDate) => selected = date
 //     }
+//
+// Its `ground`, `ink`, `line`, `radius`, the picked day's `chosenGround`
+// and `chosenInk`, and `font` a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -30,6 +33,21 @@ Column {
     property int year: !C.isNone(selected) ? selected.year : !C.isNone(today) ? today.year : 2026
     property int month: !C.isNone(selected) ? selected.month : !C.isNone(today) ? today.month : 1
     property L.Size size: "md"
+    // The buttons' and days' ground (hover is a step deeper), the words'
+    // ink, the buttons' and today's edge, and their corners.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color line: Look.base300
+    property real radius: Look.radiusField
+    // A hovered button's or day's ground, and the keyboard's day.
+    property color hoverGround: Look.base200
+    // The picked day's ground and number.
+    property color chosenGround: Look.primary
+    property color chosenInk: Look.primaryContent
+    // The days' and the month's type; the month is bolder, the weekdays
+    // smaller.
+    property font font
+    font.pixelSize: L.fontSize(size)
     // Laid out right to left. A child that inherits LayoutMirroring reads
     // its own `enabled` as false, so whoever holds the calendar (DatePicker)
     // passes its own mirroring in.
@@ -106,22 +124,24 @@ Column {
             Accessible.role: Accessible.Button
             Accessible.name: t`Previous month`
             background: Rectangle {
-                radius: Look.radiusField
-                fill: previous.hovered ? Look.base200 : Look.base100
+                radius: calendar.radius
+                fill: previous.hovered ? calendar.hoverGround : calendar.ground
                 border.width: previous.visualFocus ? 2 : Look.border
-                border.color: previous.visualFocus ? Look.focusRing : Look.base300
+                border.color: previous.visualFocus ? Look.focusRing : calendar.line
             }
             contentItem: Item {
-                Glyph { objectName: "previous month mark"; anchors.centerIn: parent; name: calendar.mirrored ? "chevron-right" : "chevron-left"; size: L.iconSize(calendar.size); color: Look.baseContent }
+                Glyph { objectName: "previous month mark"; anchors.centerIn: parent; name: calendar.mirrored ? "chevron-right" : "chevron-left"; size: L.iconSize(calendar.size); color: calendar.ink }
             }
         }
 
         Text {
             anchors.centerIn: parent
             text: calendar.title
-            color: Look.baseContent
-            font.size: L.fontSize(calendar.size)
+            color: calendar.ink
+            font.family: calendar.font.family
+            font.pixelSize: calendar.font.pixelSize
             font.weight: Font.DemiBold
+            font.italic: calendar.font.italic
             Accessible.role: Accessible.StaticText
             Accessible.name: text
         }
@@ -139,13 +159,13 @@ Column {
             Accessible.role: Accessible.Button
             Accessible.name: t`Next month`
             background: Rectangle {
-                radius: Look.radiusField
-                fill: next.hovered ? Look.base200 : Look.base100
+                radius: calendar.radius
+                fill: next.hovered ? calendar.hoverGround : calendar.ground
                 border.width: next.visualFocus ? 2 : Look.border
-                border.color: next.visualFocus ? Look.focusRing : Look.base300
+                border.color: next.visualFocus ? Look.focusRing : calendar.line
             }
             contentItem: Item {
-                Glyph { objectName: "next month mark"; anchors.centerIn: parent; name: calendar.mirrored ? "chevron-left" : "chevron-right"; size: L.iconSize(calendar.size); color: Look.baseContent }
+                Glyph { objectName: "next month mark"; anchors.centerIn: parent; name: calendar.mirrored ? "chevron-left" : "chevron-right"; size: L.iconSize(calendar.size); color: calendar.ink }
             }
         }
     }
@@ -197,7 +217,9 @@ Column {
                 verticalAlignment: Text.AlignVCenter
                 text: calendar.names.shortDays[modelData] ?? ""
                 color: Look.muted
-                font.size: L.fontSize("sm") - 1
+                font.family: calendar.font.family
+                font.pixelSize: calendar.font.pixelSize - 3
+                font.italic: calendar.font.italic
                 elide: Text.ElideRight
                 Accessible.role: Accessible.ColumnHeader
                 Accessible.name: calendar.names.days[modelData] ?? ""
@@ -215,6 +237,7 @@ Column {
                 readonly property bool chosen: C.same(modelData, calendar.selected)
                 readonly property bool isToday: C.same(modelData, calendar.today)
                 readonly property bool current: grid.activeFocus && C.same(modelData, calendar.cursor)
+                objectName: calendar.objectName.length > 0 ? `${calendar.objectName}-${modelData.year}-${modelData.month}-${modelData.day}` : ""
 
                 x: calendar.column(index % 7)
                 y: (Math.floor(index / 7) + 1) * calendar.cell
@@ -236,22 +259,24 @@ Column {
                 background: Rectangle {
                     anchors.fill: parent
                     anchors.margins: 1
-                    radius: Look.radiusField
-                    fill: day.chosen ? Look.primary
-                        : day.hovered || day.current ? Look.base200
-                        : Look.base100
+                    radius: calendar.radius
+                    fill: day.chosen ? calendar.chosenGround
+                        : day.hovered || day.current ? calendar.hoverGround
+                        : calendar.ground
                     border.width: day.current ? 2 : day.isToday && !day.chosen ? Look.border : 0
-                    border.color: day.current ? Look.focusRing : Look.base300
+                    border.color: day.current ? Look.focusRing : calendar.line
                     Behavior on fill { ColorAnimation { duration: Motion.enterSmallFrequent; easing.type: Easing.OutCubic } }
                 }
                 contentItem: Text {
                     align: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     text: `${day.modelData.day}`
-                    color: day.chosen ? Look.primaryContent : day.inMonth ? Look.baseContent : Look.muted
+                    color: day.chosen ? calendar.chosenInk : day.inMonth ? calendar.ink : Look.muted
                     opacity: day.inMonth || day.chosen ? 1 : 0.6
-                    font.size: L.fontSize(calendar.size)
-                    font.weight: day.isToday || day.chosen ? Font.DemiBold : Font.Normal
+                    font.family: calendar.font.family
+                    font.pixelSize: calendar.font.pixelSize
+                    font.weight: day.isToday || day.chosen ? Font.DemiBold : calendar.font.weight
+                    font.italic: calendar.font.italic
                     font.features: ({ "tnum": 1 })
                     Accessible.ignored: true
                 }

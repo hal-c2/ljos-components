@@ -302,3 +302,76 @@ Feature: Date picker
     When the user presses the pointer at 234, 98
     And the user releases the pointer at 234, 98
     Then the property "got" of "root" is "2026-3-1"
+
+  Rule: A using file changes how a date picker looks without an edit to it
+
+    Scenario: A date picker takes its own colours, corners, icon and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 400
+            DatePicker {
+                objectName: "picker"
+                x: 20; y: 20
+                date: ({ year: 2026, month: 3, day: 15 })
+                ground: "#102030"
+                ink: "#ff0000"
+                line: "#abcdef"
+                radius: 3
+                boxRadius: 5
+                iconName: "calendar-days"
+                chosenGround: "#00ff00"
+                chosenInk: "#0000ff"
+                font.pixelSize: 20
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "background.fill" of "picker" is "#102030"
+      And the property "background.border.color" of "picker" is "#abcdef"
+      And the property "background.radius" of "picker" is 3
+      And the property "contentItem.children.0.name" of "picker" is "calendar-days"
+      And the property "contentItem.children.1.color" of "picker" is "#ff0000"
+      And the property "contentItem.children.1.font.pixelSize" of "picker" is 20
+      When the method "open" of "popover" is called
+      And 300 milliseconds pass
+      Then the property "background.fill" of "popover" is "#102030"
+      And the property "background.radius" of "popover" is 5
+      And the property "background.fill" of "picker-calendar-2026-3-15" is "#00ff00"
+      And the property "contentItem.color" of "picker-calendar-2026-3-15" is "#0000ff"
+      And the property "contentItem.font.pixelSize" of "picker-calendar-2026-3-16" is 20
+      And the property "contentItem.color" of "picker-calendar-2026-3-16" is "#ff0000"
+      And the property "background.radius" of "picker-calendar-2026-3-16" is 3
+
+    Scenario: A calendar takes its own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 400
+            Calendar {
+                objectName: "cal"
+                selected: ({ year: 2026, month: 3, day: 15 })
+                ground: "#102030"
+                ink: "#ff0000"
+                line: "#abcdef"
+                radius: 3
+                chosenGround: "#00ff00"
+                chosenInk: "#0000ff"
+                font.pixelSize: 20
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "background.fill" of "previous month" is "#102030"
+      And the property "background.border.color" of "previous month" is "#abcdef"
+      And the property "background.radius" of "previous month" is 3
+      And the property "background.fill" of "cal-2026-3-15" is "#00ff00"
+      And the property "contentItem.color" of "cal-2026-3-15" is "#0000ff"
+      And the property "background.fill" of "cal-2026-3-16" is "#102030"
+      And the property "contentItem.color" of "cal-2026-3-16" is "#ff0000"
+      And the property "contentItem.font.pixelSize" of "cal-2026-3-16" is 20

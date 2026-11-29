@@ -12,6 +12,11 @@
 //         today: app.today
 //         onPicked: (date: C.PlainDate) => task.due = date
 //     }
+//
+// Its and its calendar's `ground`, `ink`, `line`, `radius`, `hoverGround`,
+// the popover's `boxRadius`, the picked
+// day's `chosenGround` and `chosenInk`, the field's `iconName` and `font`
+// a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -28,6 +33,20 @@ AbstractButton {
     // Ljós has no clock: the app gives today for the calendar to mark.
     property C.PlainDate today: C.none
     property L.Size size: "md"
+    // The field's, the popover's and the calendar's ground, words, edge and
+    // corners.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color line: Look.base300
+    property real radius: Look.radiusField
+    // The popover's corners.
+    property real boxRadius: Look.radiusBox
+    property color hoverGround: Look.base200
+    // The picked day's ground and number.
+    property color chosenGround: Look.primary
+    property color chosenInk: Look.primaryContent
+    // The Lucide icon in the field.
+    property string iconName: "calendar"
     // The locale's long pattern unless the app writes its own.
     property string pattern: Locale.current.dateFormat(Locale.LongFormat)
     // A day picked: `date` is already it.
@@ -38,6 +57,8 @@ AbstractButton {
 
     implicitWidth: 260
     implicitHeight: L.fieldHeight(size)
+    // The field's type and the calendar's.
+    font.pixelSize: L.fontSize(size)
     hoverEnabled: true
     focusPolicy: FocusPolicy.Strong
     // While it fades out it is still visible but no longer open: a click
@@ -57,17 +78,17 @@ AbstractButton {
     Accessible.expanded: pop.visible
 
     background: Rectangle {
-        radius: Look.radiusField
-        fill: Look.base100
+        radius: picker.radius
+        fill: picker.ground
         border.width: picker.visualFocus || pop.visible ? 2 : Look.border
-        border.color: picker.visualFocus || pop.visible ? Look.focusRing : Look.base300
+        border.color: picker.visualFocus || pop.visible ? Look.focusRing : picker.line
     }
     contentItem: Item {
         Glyph {
             id: mark
             x: picker.mirrored ? parent.width - width - L.padding(picker.size) : L.padding(picker.size)
             anchors.verticalCenter: parent.verticalCenter
-            name: "calendar"
+            name: picker.iconName
             size: L.iconSize(picker.size)
             color: Look.muted
         }
@@ -77,8 +98,8 @@ AbstractButton {
             align: picker.mirrored ? Text.AlignRight : Text.AlignLeft
             anchors.verticalCenter: parent.verticalCenter
             text: picker.text.length > 0 ? picker.text : picker.placeholder
-            color: picker.text.length > 0 ? Look.baseContent : Look.muted
-            font.size: L.fontSize(picker.size)
+            color: picker.text.length > 0 ? picker.ink : Look.muted
+            font: picker.font
             elide: Text.ElideRight
             Accessible.ignored: true
         }
@@ -102,14 +123,23 @@ AbstractButton {
         onClosed: picker.forceActiveFocus()
 
         background: Rectangle {
-            radius: Look.radiusBox
-            fill: Look.base100
+            radius: picker.boxRadius
+            fill: picker.ground
             border.width: Look.border
-            border.color: Look.base300
+            border.color: picker.line
         }
         contentItem: Calendar {
             id: days
+            objectName: picker.objectName.length > 0 ? `${picker.objectName}-calendar` : ""
             size: picker.size
+            ground: picker.ground
+            ink: picker.ink
+            line: picker.line
+            radius: picker.radius
+            hoverGround: picker.hoverGround
+            chosenGround: picker.chosenGround
+            chosenInk: picker.chosenInk
+            font: picker.font
             // Its own LayoutMirroring would read false where inherited.
             mirrored: picker.mirrored
             selected: picker.date

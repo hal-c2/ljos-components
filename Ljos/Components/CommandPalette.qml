@@ -10,6 +10,9 @@
 //         onTriggered: (id: string) => app.run(id)
 //     }
 //     Shortcut { sequence: "Ctrl+K"; onActivated: finder.open() }
+//
+// Its `ground`, `ink`, `line`, `radius` and `font` a using file sets; a
+// line is drawn by `delegate`, given a C.Entry as `modelData`.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -25,6 +28,16 @@ Dialog {
     property string label: t`Command palette`
     property string placeholder: t`Type a command or search…`
     property string empty: t`No results.`
+    // Its ground, the words' ink, its edge and the rule under the field.
+    // The current line's ground follows the ground.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color line: Look.base300
+    property real radius: Look.radiusBox
+    // Draws a line: given a C.Entry as `modelData` (a heading when its
+    // `command` is -1) and its place as `index`. `run(index)` runs it and
+    // `current` is the line the keyboard is on.
+    property Component delegate: lineDefault
     // Return or a click on a command: its id. The palette closes.
     signal triggered(id: string)
 
@@ -53,6 +66,9 @@ Dialog {
     y: Math.round(Math.max(16, ((parent?.height ?? 0) - height) * 0.3))
     padding: 0
     topPadding: 0
+    // The field's and the commands' type; headings and shortcuts are
+    // smaller.
+    font.pixelSize: L.fontSize("md")
 
     // It comes in a little from above and fades; with reduced motion the
     // engine keeps only the fade.
@@ -70,10 +86,10 @@ Dialog {
     }
 
     background: Rectangle {
-        radius: Look.radiusBox
-        fill: Look.base100
+        radius: box.radius
+        fill: box.ground
         border.width: Look.border
-        border.color: Look.base300
+        border.color: box.line
     }
     header: Item {}
     footer: Item {}
@@ -85,8 +101,8 @@ Dialog {
             implicitHeight: L.fieldHeight("lg")
             leftPadding: 40
             rightPadding: 12
-            font.size: L.fontSize("md")
-            color: Look.baseContent
+            font: box.font
+            color: box.ink
             placeholderText: box.placeholder
             placeholderTextColor: Look.muted
             Accessible.name: box.placeholder
@@ -104,9 +120,9 @@ Dialog {
             }
 
             background: Rectangle {
-                fill: Look.base100
-                topLeftRadius: Look.radiusBox
-                topRightRadius: Look.radiusBox
+                fill: box.ground
+                topLeftRadius: box.radius
+                topRightRadius: box.radius
                 Glyph {
                     x: 14
                     anchors.verticalCenter: parent.verticalCenter
@@ -114,7 +130,7 @@ Dialog {
                     size: 16
                     color: Look.muted
                 }
-                Rectangle { y: parent.height - 1; width: parent.width; height: 1; fill: Look.base300 }
+                Rectangle { y: parent.height - 1; width: parent.width; height: 1; fill: box.line }
             }
         }
 
@@ -129,7 +145,7 @@ Dialog {
                 Accessible.role: Accessible.StaticText
                 Accessible.name: text
                 color: Look.muted
-                font.size: L.fontSize("md")
+                font: box.font
             }
 
             ListView {
@@ -145,55 +161,67 @@ Dialog {
                 Accessible.role: Accessible.List
                 Accessible.name: box.label
 
-                delegate: AbstractButton {
-                    id: line
-                    required property C.Entry modelData
-                    required property int index
-                    readonly property bool heading: modelData.command < 0
-                    readonly property C.Command command: box.commands[modelData.command] ?? { id: "", title: "" }
-                    readonly property bool current: index === box.current
+                delegate: box.delegate
+            }
+        }
+    }
 
-                    width: ListView.view.width
-                    height: heading ? 28 : L.fieldHeight("md")
-                    hoverEnabled: !heading
-                    enabled: !heading
-                    focusPolicy: FocusPolicy.None
-                    onClicked: box.run(index)
-                    onHoveredChanged: if (hovered) box.current = index
+    // A line as the palette draws it: a heading, or a command and its
+    // shortcut.
+    Component {
+        id: lineDefault
 
-                    Accessible.role: heading ? Accessible.StaticText : Accessible.ListItem
-                    Accessible.name: heading ? modelData.heading : command.title
-                    Accessible.selectable: !heading
-                    Accessible.selected: current
+        AbstractButton {
+            id: line
+            objectName: box.objectName.length > 0 ? `${box.objectName}-${index}` : ""
+            required property C.Entry modelData
+            required property int index
+            readonly property bool heading: modelData.command < 0
+            readonly property C.Command command: box.commands[modelData.command] ?? { id: "", title: "" }
+            readonly property bool current: index === box.current
 
-                    background: Rectangle {
-                        radius: Look.radiusSelector
-                        fill: line.current ? Look.mix(Look.base100, Look.baseContent, 0.07) : Look.base100
-                    }
-                    contentItem: Item {
-                        Text {
-                            x: 8
-                            width: parent.width - 16 - keys.width
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: line.heading ? line.modelData.heading : line.command.title
-                            color: line.heading ? Look.muted : Look.baseContent
-                            font.size: line.heading ? L.fontSize("sm") - 1 : L.fontSize("md")
-                            font.weight: line.heading ? Font.DemiBold : Font.Normal
-                            elide: Text.ElideRight
-                            Accessible.ignored: true
-                        }
-                        Text {
-                            id: keys
-                            visible: !line.heading && (line.command.shortcut ?? "").length > 0
-                            x: parent.width - width - 8
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: line.command.shortcut ?? ""
-                            color: Look.muted
-                            font.size: L.fontSize("sm") - 1
-                            font.letterSpacing: 1
-                            Accessible.ignored: true
-                        }
-                    }
+            width: ListView.view.width
+            height: heading ? 28 : L.fieldHeight("md")
+            hoverEnabled: !heading
+            enabled: !heading
+            focusPolicy: FocusPolicy.None
+            onClicked: box.run(index)
+            onHoveredChanged: if (hovered) box.current = index
+
+            Accessible.role: heading ? Accessible.StaticText : Accessible.ListItem
+            Accessible.name: heading ? modelData.heading : command.title
+            Accessible.selectable: !heading
+            Accessible.selected: current
+
+            background: Rectangle {
+                radius: Look.radiusSelector
+                fill: line.current ? Look.mix(box.ground, box.ink, 0.07) : box.ground
+            }
+            contentItem: Item {
+                Text {
+                    x: 8
+                    width: parent.width - 16 - keys.width
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: line.heading ? line.modelData.heading : line.command.title
+                    color: line.heading ? Look.muted : box.ink
+                    font.family: box.font.family
+                    font.pixelSize: line.heading ? box.font.pixelSize - 3 : box.font.pixelSize
+                    font.weight: line.heading ? Font.DemiBold : box.font.weight
+                    font.italic: box.font.italic
+                    elide: Text.ElideRight
+                    Accessible.ignored: true
+                }
+                Text {
+                    id: keys
+                    visible: !line.heading && (line.command.shortcut ?? "").length > 0
+                    x: parent.width - width - 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: line.command.shortcut ?? ""
+                    color: Look.muted
+                    font.family: box.font.family
+                    font.pixelSize: box.font.pixelSize - 3
+                    font.letterSpacing: 1
+                    Accessible.ignored: true
                 }
             }
         }

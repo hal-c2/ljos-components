@@ -149,3 +149,65 @@ Feature: Command palette
     When "Main.qml" is loaded
     And the method "open" of "palette" is called
     Then the property "background.fill" of "palette" is "#1d232a"
+
+  Rule: A using file changes how a command palette looks without an edit to it
+
+    Scenario: A palette takes its own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 600; height: 500
+            CommandPalette {
+                objectName: "palette"
+                commands: [{ id: "a", title: "Alpha" }, { id: "b", title: "Beta" }]
+                ground: "#102030"
+                ink: "#ff0000"
+                line: "#abcdef"
+                radius: 3
+                font.pixelSize: 20
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the method "open" of "palette" is called
+      And 300 milliseconds pass
+      Then the property "background.fill" of "palette" is "#102030"
+      And the property "background.border.color" of "palette" is "#abcdef"
+      And the property "background.radius" of "palette" is 3
+      And the property "contentItem.children.0.color" of "palette" is "#ff0000"
+      And the property "contentItem.children.0.font.pixelSize" of "palette" is 20
+      And the property "contentItem.children.0.background.fill" of "palette" is "#102030"
+      And the property "contentItem.children.0.font.pixelSize" of "palette-0" is 20
+      And the property "contentItem.children.0.color" of "palette-0" is "#ff0000"
+      And the property "background.fill" of "palette-1" is "#102030"
+
+    Scenario: A palette's lines are drawn by the app's own delegate
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        import "Ljos/Components/command.ts" as C
+        Item {
+            width: 600; height: 500
+            CommandPalette {
+                objectName: "palette"
+                commands: [{ id: "a", title: "Alpha" }, { id: "b", title: "Beta" }]
+                delegate: Component {
+                    Text {
+                        required property C.Entry modelData
+                        required property int index
+                        objectName: `own-${index}`
+                        text: `#${modelData.command}`
+                    }
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the method "open" of "palette" is called
+      And 300 milliseconds pass
+      Then the property "text" of "own-0" is "#0"
+      And the property "text" of "own-1" is "#1"

@@ -153,3 +153,66 @@ Feature: Combobox
       """
     When "Main.qml" is loaded
     Then the property "background.fill" of "combo" is "#1d232a"
+
+  Rule: A using file changes how a combobox looks without an edit to it
+
+    Scenario: A combobox takes its own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 400
+            Combobox {
+                objectName: "combo"
+                x: 20; y: 20
+                options: [{ value: "a", label: "Apple" }, { value: "b", label: "Banana" }]
+                ground: "#102030"
+                ink: "#ff0000"
+                line: "#abcdef"
+                radius: 3
+                boxRadius: 5
+                font.pixelSize: 20
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the method "show" of "combo" is called
+      And 300 milliseconds pass
+      Then the property "background.fill" of "combo" is "#102030"
+      And the property "background.border.color" of "combo" is "#abcdef"
+      And the property "background.radius" of "combo" is 3
+      And the property "color" of "combo" is "#ff0000"
+      And the property "background.fill" of "options" is "#102030"
+      And the property "background.border.color" of "options" is "#abcdef"
+      And the property "background.radius" of "options" is 5
+      And the property "contentItem.children.0.color" of "combo-0" is "#ff0000"
+      And the property "contentItem.children.0.font.pixelSize" of "combo-0" is 20
+
+    Scenario: A combobox's options are drawn by the app's own delegate
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            width: 400; height: 400
+            Combobox {
+                id: combo
+                objectName: "combo"
+                options: [{ value: "a", label: "Apple" }, { value: "b", label: "Banana" }]
+                delegate: Component {
+                    Text {
+                        required property int modelData
+                        required property int index
+                        objectName: `own-${index}`
+                        text: combo.options[modelData]?.value ?? ""
+                    }
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the method "show" of "combo" is called
+      And 300 milliseconds pass
+      Then the property "text" of "own-1" is "b"

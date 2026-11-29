@@ -11,6 +11,11 @@
 //         options: [{ value: "solid", label: "SolidJS" }, { value: "svelte", label: "Svelte" }]
 //         onPicked: (value: string) => settings.framework = value
 //     }
+//
+// Its and its list's `ground`, `ink`, `line`, `radius` and `boxRadius`,
+// `font`, and
+// `leftPadding`/`rightPadding` a using file sets; an option is drawn by
+// `delegate`, given its index into `options` as `modelData`.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -27,6 +32,19 @@ TextField {
     property string label: ""
     property string empty: t`No results.`
     property L.Size size: "md"
+    // The field's and the list's ground and edge, the field's corners, and
+    // the words' ink. The current option's ground follows
+    // the ground.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color line: Look.base300
+    property real radius: Look.radiusField
+    // The list's corners.
+    property real boxRadius: Look.radiusBox
+    // Draws an option: given its index into `options` as `modelData` and
+    // its place in the list as `index`. `choose(index)` picks it and
+    // `current` is the place the keyboard is on.
+    property Component delegate: optionDefault
     // Return or a click on an option: `value` is already its value.
     signal picked(value: string)
 
@@ -78,8 +96,8 @@ TextField {
     implicitHeight: L.fieldHeight(size)
     leftPadding: L.padding(size)
     rightPadding: L.padding(size) + L.iconSize(size) + 4
-    font.size: L.fontSize(size)
-    color: Look.baseContent
+    font.pixelSize: L.fontSize(size)
+    color: ink
     placeholderText: t`Search…`
     placeholderTextColor: Look.muted
 
@@ -109,10 +127,10 @@ TextField {
     Accessible.expanded: combo.expanded
 
     background: Rectangle {
-        radius: Look.radiusField
-        fill: Look.base100
+        radius: combo.radius
+        fill: combo.ground
         border.width: combo.activeFocus ? 2 : Look.border
-        border.color: combo.activeFocus ? Look.focusRing : Look.base300
+        border.color: combo.activeFocus ? Look.focusRing : combo.line
         Glyph {
             x: parent.width - width - L.padding(combo.size) + 2
             anchors.verticalCenter: parent.verticalCenter
@@ -144,10 +162,10 @@ TextField {
         }
 
         background: Rectangle {
-            radius: Look.radiusBox
-            fill: Look.base100
+            radius: combo.boxRadius
+            fill: combo.ground
             border.width: Look.border
-            border.color: Look.base300
+            border.color: combo.line
         }
         contentItem: Item {
             Text {
@@ -155,7 +173,7 @@ TextField {
                 anchors.centerIn: parent
                 text: combo.empty
                 color: Look.muted
-                font.size: L.fontSize(combo.size)
+                font: combo.font
                 Accessible.role: Accessible.StaticText
                 Accessible.name: text
             }
@@ -173,53 +191,62 @@ TextField {
                 Accessible.name: combo.label
                 Accessible.selectable: true
 
-                delegate: AbstractButton {
-                    id: row
-                    required property int modelData
-                    required property int index
-                    readonly property C.Option option: combo.options[modelData] ?? { value: "", label: "" }
-                    readonly property bool current: index === combo.current
-                    readonly property bool chosen: option.value === combo.value && combo.value.length > 0
+                delegate: combo.delegate
+            }
+        }
+    }
 
-                    width: ListView.view.width
-                    height: L.fieldHeight(combo.size) - 4
-                    hoverEnabled: true
-                    focusPolicy: FocusPolicy.None
-                    onClicked: combo.choose(index)
-                    onHoveredChanged: if (hovered) combo.current = index
+    // An option as the list draws it: its label, and a tick on the
+    // picked one.
+    Component {
+        id: optionDefault
 
-                    Accessible.role: Accessible.ListItem
-                    Accessible.name: option.label
-                    Accessible.selectable: true
-                    Accessible.selected: current
-                    Accessible.checkable: true
-                    Accessible.checked: chosen
+        AbstractButton {
+            id: row
+            objectName: combo.objectName.length > 0 ? `${combo.objectName}-${index}` : ""
+            required property int modelData
+            required property int index
+            readonly property C.Option option: combo.options[modelData] ?? { value: "", label: "" }
+            readonly property bool current: index === combo.current
+            readonly property bool chosen: option.value === combo.value && combo.value.length > 0
 
-                    background: Rectangle {
-                        radius: Look.radiusSelector
-                        fill: row.current ? Look.mix(Look.base100, Look.baseContent, 0.07) : Look.base100
-                    }
-                    contentItem: Item {
-                        Text {
-                            x: 8
-                            width: parent.width - 16 - tick.width - 8
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: row.option.label
-                            color: Look.baseContent
-                            font.size: L.fontSize(combo.size)
-                            elide: Text.ElideRight
-                            Accessible.ignored: true
-                        }
-                        Glyph {
-                            id: tick
-                            x: parent.width - width - 8
-                            anchors.verticalCenter: parent.verticalCenter
-                            visible: row.chosen
-                            name: "check"
-                            size: L.iconSize(combo.size)
-                            color: Look.baseContent
-                        }
-                    }
+            width: ListView.view.width
+            height: L.fieldHeight(combo.size) - 4
+            hoverEnabled: true
+            focusPolicy: FocusPolicy.None
+            onClicked: combo.choose(index)
+            onHoveredChanged: if (hovered) combo.current = index
+
+            Accessible.role: Accessible.ListItem
+            Accessible.name: option.label
+            Accessible.selectable: true
+            Accessible.selected: current
+            Accessible.checkable: true
+            Accessible.checked: chosen
+
+            background: Rectangle {
+                radius: Look.radiusSelector
+                fill: row.current ? Look.mix(combo.ground, combo.ink, 0.07) : combo.ground
+            }
+            contentItem: Item {
+                Text {
+                    x: 8
+                    width: parent.width - 16 - tick.width - 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: row.option.label
+                    color: combo.ink
+                    font: combo.font
+                    elide: Text.ElideRight
+                    Accessible.ignored: true
+                }
+                Glyph {
+                    id: tick
+                    x: parent.width - width - 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: row.chosen
+                    name: "check"
+                    size: L.iconSize(combo.size)
+                    color: combo.ink
                 }
             }
         }
