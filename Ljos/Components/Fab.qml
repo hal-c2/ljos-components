@@ -9,6 +9,12 @@
 // here), which a screen reader meets as a dialog named by `text`.
 //
 //     Fab { text: t`Create`; model: [t`Photo`, t`Note`]; icons: ["image", "pencil"]; onActivated: (i: int) => make(i) }
+//     Fab { text: t`Add`; model: [t`Song`]; ground: "#0e7c66"; labelRadius: 999; font.weight: Font.Bold }
+//
+// A using file sets the button's colours (`ground`, `ink`), the names'
+// plates (`labelGround`, `labelInk`, `labelLine`, `labelRadius`, `font`),
+// a knob of the button itself (`button`), and replaces an action whole
+// (`delegate`).
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -33,6 +39,94 @@ Item {
     // An action was clicked.
     signal activated(index: int)
 
+    // The button's fill and its mark: the look's for its colour until set.
+    property color ground: Look.fill(color)
+    property color ink: Look.content(color)
+    // An action's name plate: its fill, its text, its edge and corners,
+    // and the text's type.
+    property color labelGround: Look.base100
+    property color labelInk: Look.baseContent
+    property color labelLine: Look.base300
+    property real labelRadius: Look.radiusField
+    property font font
+    font.pixelSize: 13
+    // The round button, to set a knob of it (`button.size`).
+    readonly property alias button: main
+    // An action, replaced whole: given `modelData` (its name) and
+    // `index`, it calls `trigger(index)` to run it; `opened` says the
+    // actions show.
+    property Component delegate: Component {
+        Item {
+            id: slot
+            required property string modelData
+            required property int index
+            // Nearest the button first: the last row.
+            readonly property int from: fab.model.length - 1 - index
+            objectName: fab.objectName.length > 0 ? `${fab.objectName}-${index}` : ""
+            // How far it still has to rise, and how far it has faded in.
+            readonly property real lift: line.y
+            readonly property real shown: line.opacity
+            width: line.width
+            height: line.height
+            x: parent.width - width
+
+            Row {
+                id: line
+                spacing: 8
+                y: fab.opened ? 0 : fab.rise
+                opacity: fab.opened ? 1 : 0
+                Behavior on y {
+                    enabled: !Motion.reduced
+                    NumberAnimation { duration: Motion.enterSmall + slot.from * 40; easing.type: Easing.OutCubic }
+                }
+                Behavior on opacity {
+                    NumberAnimation { duration: Motion.enterSmall + slot.from * 40; easing.type: Easing.OutCubic }
+                }
+
+                Rectangle {
+                    visible: fab.labelled
+                    Layout.alignment: Align.VCenter
+                    width: name.implicitWidth + 16
+                    height: name.implicitHeight + 8
+                    radius: fab.labelRadius
+                    fill: fab.labelGround
+                    border.width: Look.border
+                    border.color: fab.labelLine
+                    Accessible.ignored: true
+                    Text {
+                        id: name
+                        anchors.centerIn: parent
+                        text: slot.modelData
+                        color: fab.labelInk
+                        font.family: fab.font.family
+                        font.pixelSize: fab.font.pixelSize
+                        font.weight: fab.font.weight
+                        font.italic: fab.font.italic
+                        Accessible.ignored: true
+                    }
+                }
+                // Over whatever the window shows: an outline on
+                // the page's own ground.
+                Button {
+                    objectName: fab.objectName.length > 0 ? `${fab.objectName}-${slot.index}-button` : ""
+                    Layout.alignment: Align.VCenter
+                    variant: "outline"
+                    text: slot.modelData
+                    iconName: fab.icons[slot.index] ?? ""
+                    size: fab.size === "lg" || fab.size === "xl" ? "md" : fab.size
+                    circle: true
+                    Rectangle {
+                        z: -1
+                        anchors.fill: parent
+                        radius: height / 2
+                        fill: Look.base100
+                    }
+                    onClicked: fab.trigger(slot.index)
+                }
+            }
+        }
+    }
+
     readonly property bool opened: actions.visible
     // Whether the actions rise as they come: not with reduced motion.
     readonly property bool rising: !Motion.reduced
@@ -40,6 +134,11 @@ Item {
 
     function open(): void { actions.open() }
     function close(): void { actions.close() }
+    // Runs an action: closes them and says which.
+    function trigger(index: int): void {
+        actions.close()
+        fab.activated(index)
+    }
 
     implicitWidth: main.implicitWidth
     implicitHeight: main.implicitHeight
@@ -50,6 +149,8 @@ Item {
         text: fab.text
         iconName: fab.opened ? fab.closeIcon : fab.iconName
         color: fab.color
+        ground: fab.ground
+        ink: fab.ink
         size: fab.size
         circle: true
         onClicked: fab.opened ? actions.close() : actions.open()
@@ -78,75 +179,7 @@ Item {
 
                 Repeater {
                     model: fab.model
-                    Item {
-                        id: slot
-                        required property string modelData
-                        required property int index
-                        // Nearest the button first: the last row.
-                        readonly property int from: fab.model.length - 1 - index
-                        objectName: fab.objectName.length > 0 ? `${fab.objectName}-${index}` : ""
-                        // How far it still has to rise, and how far it has faded in.
-                        readonly property real lift: line.y
-                        readonly property real shown: line.opacity
-                        width: line.width
-                        height: line.height
-                        x: stack.width - width
-
-                        Row {
-                            id: line
-                            spacing: 8
-                            y: actions.visible ? 0 : fab.rise
-                            opacity: actions.visible ? 1 : 0
-                            Behavior on y {
-                                enabled: !Motion.reduced
-                                NumberAnimation { duration: Motion.enterSmall + slot.from * 40; easing.type: Easing.OutCubic }
-                            }
-                            Behavior on opacity {
-                                NumberAnimation { duration: Motion.enterSmall + slot.from * 40; easing.type: Easing.OutCubic }
-                            }
-
-                            Rectangle {
-                                visible: fab.labelled
-                                Layout.alignment: Align.VCenter
-                                width: name.implicitWidth + 16
-                                height: name.implicitHeight + 8
-                                radius: Look.radiusField
-                                fill: Look.base100
-                                border.width: Look.border
-                                border.color: Look.base300
-                                Accessible.ignored: true
-                                Text {
-                                    id: name
-                                    anchors.centerIn: parent
-                                    text: slot.modelData
-                                    color: Look.baseContent
-                                    font.size: 13
-                                    Accessible.ignored: true
-                                }
-                            }
-                            // Over whatever the window shows: an outline on
-                            // the page's own ground.
-                            Button {
-                                objectName: fab.objectName.length > 0 ? `${fab.objectName}-${slot.index}-button` : ""
-                                Layout.alignment: Align.VCenter
-                                variant: "outline"
-                                text: slot.modelData
-                                iconName: fab.icons[slot.index] ?? ""
-                                size: fab.size === "lg" || fab.size === "xl" ? "md" : fab.size
-                                circle: true
-                                Rectangle {
-                                    z: -1
-                                    anchors.fill: parent
-                                    radius: height / 2
-                                    fill: Look.base100
-                                }
-                                onClicked: {
-                                    actions.close()
-                                    fab.activated(slot.index)
-                                }
-                            }
-                        }
-                    }
+                    delegate: fab.delegate
                 }
             }
         }

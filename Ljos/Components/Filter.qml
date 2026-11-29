@@ -7,6 +7,11 @@
 // sight (Ljos.Layout's Row has no move transition to slide it).
 //
 //     Filter { label: t`Platform`; model: [t`Linux`, t`macOS`, t`Windows`]; onActivated: (i: int) => show(i) }
+//     Filter { label: t`Size`; model: [t`S`, t`M`, t`L`]; variant: "soft"; spacing: 2; reset.radius: 999 }
+//
+// A using file sets the choices' variant and the gap (`variant`,
+// `spacing`), a knob of the reset button (`reset`), and replaces a
+// choice whole (`delegate`).
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -23,6 +28,40 @@ Row {
     property int currentIndex: -1
     property L.Color color: "primary"
     property L.Size size: "md"
+    // How a choice is drawn (one of Toggle's variants).
+    property string variant: "outline"
+    // The reset button, to set a knob of it (`reset.radius`).
+    readonly property alias reset: resetButton
+    // A choice, replaced whole; it is given `modelData` (its text) and
+    // `index`, is checked while `index === currentIndex`, and calls
+    // `pick(index)`, or `pick(-1)` to show them all.
+    property Component delegate: Component {
+        Toggle {
+            required property string modelData
+            required property int index
+            // Kept while nothing is picked, or while it is.
+            readonly property bool kept: filter.currentIndex < 0 || filter.currentIndex === index
+            objectName: filter.objectName.length > 0 ? `${filter.objectName}-${index}` : ""
+            text: modelData
+            iconName: filter.icons[index] ?? ""
+            color: filter.color
+            variant: filter.variant
+            size: filter.size
+            choice: true
+            checked: index === filter.currentIndex
+            // How far it has gone: scale and opacity, as it leaves.
+            readonly property real going: 1 - opacity
+            opacity: kept ? 1 : 0
+            scale: kept || Motion.reduced ? 1 : 0.85
+            visible: kept || opacity > 0
+            Behavior on opacity { NumberAnimation { duration: Motion.moveSmall; easing.type: Easing.OutCubic } }
+            Behavior on scale {
+                enabled: !Motion.reduced
+                NumberAnimation { duration: Motion.moveSmall; easing.type: Easing.OutCubic }
+            }
+            onToggled: filter.pick(checked ? index : -1)
+        }
+    }
     // What the reset button says to a screen reader.
     property string resetText: t`Show all`
     // A choice was picked, or (-1) all were shown again.
@@ -38,7 +77,7 @@ Row {
     }
 
     Button {
-        id: reset
+        id: resetButton
         objectName: filter.objectName.length > 0 ? `${filter.objectName}-reset` : ""
         readonly property bool wanted: filter.currentIndex >= 0
         text: filter.resetText
@@ -59,30 +98,6 @@ Row {
 
     Repeater {
         model: filter.model
-        Toggle {
-            required property string modelData
-            required property int index
-            // Kept while nothing is picked, or while it is.
-            readonly property bool kept: filter.currentIndex < 0 || filter.currentIndex === index
-            objectName: filter.objectName.length > 0 ? `${filter.objectName}-${index}` : ""
-            text: modelData
-            iconName: filter.icons[index] ?? ""
-            color: filter.color
-            variant: "outline"
-            size: filter.size
-            choice: true
-            checked: index === filter.currentIndex
-            // How far it has gone: scale and opacity, as it leaves.
-            readonly property real going: 1 - opacity
-            opacity: kept ? 1 : 0
-            scale: kept || Motion.reduced ? 1 : 0.85
-            visible: kept || opacity > 0
-            Behavior on opacity { NumberAnimation { duration: Motion.moveSmall; easing.type: Easing.OutCubic } }
-            Behavior on scale {
-                enabled: !Motion.reduced
-                NumberAnimation { duration: Motion.moveSmall; easing.type: Easing.OutCubic }
-            }
-            onToggled: filter.pick(checked ? index : -1)
-        }
+        delegate: filter.delegate
     }
 }

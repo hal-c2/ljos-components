@@ -402,5 +402,184 @@
         "what": "The user picked a number of stars (`onRated`)"
       }
     ]
+  },
+  "filter": {
+    "example": "Filter {\n    label: t`Size`\n    model: [t`S`, t`M`, t`L`]\n    color: \"secondary\"\n    variant: \"soft\"\n    spacing: 2\n    reset.radius: 999\n    onActivated: (i: int) => console.log(i)\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The look's colour of the choice picked"
+      },
+      {
+        "name": "variant",
+        "kind": "choice",
+        "values": [
+          "ghost",
+          "outline",
+          "soft"
+        ],
+        "how": "variant",
+        "what": "How a choice is drawn"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "The choices' and the reset button's size"
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "The gap between the choices"
+      },
+      {
+        "name": "icons",
+        "kind": "icon",
+        "how": "property",
+        "what": "A Lucide icon for each choice, in order"
+      },
+      {
+        "name": "resetText",
+        "kind": "text",
+        "how": "property",
+        "what": "What the reset button says to a screen reader"
+      },
+      {
+        "name": "reset",
+        "kind": "part",
+        "how": "part",
+        "what": "The reset Button, whose knobs a using file sets (`reset.radius: 999`)"
+      },
+      {
+        "name": "delegate",
+        "kind": "part",
+        "how": "part",
+        "what": "A choice, replaced whole; given `modelData` and `index`, it calls `pick(index)`"
+      },
+      {
+        "name": "activated",
+        "kind": "signal",
+        "how": "signal",
+        "what": "A choice was picked, or -1 for all shown again (`onActivated`)"
+      }
+    ]
+  },
+  "fab": {
+    "example": "Fab {\n    text: t`Add`\n    model: [t`Song`, t`Album`]\n    icons: [\"music\", \"disc\"]\n    ground: \"#0e7c66\"\n    labelRadius: 999\n    font.weight: Font.Bold\n    onActivated: (i: int) => console.log(i)\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The look's colour of the button"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "The button's size; the actions are a step smaller"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The button's fill; hover and press follow it"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The button's mark"
+      },
+      {
+        "name": "labelGround",
+        "kind": "color",
+        "how": "property",
+        "what": "An action's name plate"
+      },
+      {
+        "name": "labelInk",
+        "kind": "color",
+        "how": "property",
+        "what": "An action's name"
+      },
+      {
+        "name": "labelLine",
+        "kind": "color",
+        "how": "property",
+        "what": "The edge of an action's name plate"
+      },
+      {
+        "name": "labelRadius",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "The corners of an action's name plate"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The actions' names' type (`font.weight: Font.Bold`)"
+      },
+      {
+        "name": "iconName",
+        "kind": "icon",
+        "how": "property",
+        "what": "The button's Lucide mark while closed"
+      },
+      {
+        "name": "closeIcon",
+        "kind": "icon",
+        "how": "property",
+        "what": "The button's mark while the actions are open"
+      },
+      {
+        "name": "icons",
+        "kind": "icon",
+        "how": "property",
+        "what": "A Lucide icon for each action, in order"
+      },
+      {
+        "name": "labelled",
+        "kind": "bool",
+        "how": "property",
+        "what": "Each action's name beside it"
+      },
+      {
+        "name": "text",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls the button"
+      },
+      {
+        "name": "button",
+        "kind": "part",
+        "how": "part",
+        "what": "The round Button, whose knobs a using file sets (`button.variant: \"soft\"`)"
+      },
+      {
+        "name": "delegate",
+        "kind": "part",
+        "how": "part",
+        "what": "An action, replaced whole; given `modelData` and `index`, it calls `trigger(index)`"
+      },
+      {
+        "name": "activated",
+        "kind": "signal",
+        "how": "signal",
+        "what": "An action was clicked (`onActivated`)"
+      }
+    ]
   }
 }

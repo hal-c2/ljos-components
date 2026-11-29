@@ -190,3 +190,63 @@ Feature: FAB
       """
     When "Main.qml" is loaded
     Then the property "ground" of "f-button" is "#605dff"
+
+  Rule: A using file changes how a floating action button looks without an edit to it
+
+    Scenario: A floating action button takes its own colours, its names' plates and their type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 400
+            Fab {
+                objectName: "f"; x: 300; y: 300; text: "Add"; model: ["Song"]
+                ground: "#0e7c66"; ink: "#fafafa"
+                labelGround: "#222222"; labelInk: "#eeeeee"; labelLine: "#444444"; labelRadius: 999
+                font.weight: Font.Bold
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the user clicks the "button" "Add"
+      And 300 milliseconds pass
+      Then the property "ground" of "f-button" is "#0e7c66"
+      And the property "ink" of "f-button" is "#fafafa"
+      And the property "children.0.children.0.fill" of "f-0" is "#222222"
+      And the property "children.0.children.0.border.color" of "f-0" is "#444444"
+      And the property "children.0.children.0.radius" of "f-0" is 999
+      And the property "children.0.children.0.children.0.color" of "f-0" is "#eeeeee"
+      And the property "children.0.children.0.children.0.font.weight" of "f-0" is 700
+
+    Scenario: A floating action button's actions are replaced by the app's own, and still run
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            id: root
+            objectName: "root"
+            width: 400; height: 400
+            property string log: ""
+            Fab {
+                id: fab
+                objectName: "f"; x: 300; y: 300; text: "Add"; model: ["Song", "Album"]
+                onActivated: (i: int) => root.log += i + ";"
+                delegate: Component {
+                    Button {
+                        required property string modelData
+                        required property int index
+                        text: "Play " + modelData
+                        onClicked: fab.trigger(index)
+                    }
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the user clicks the "button" "Add"
+      And the user clicks the "button" "Play Album"
+      Then the property "log" of "root" is "1;"
+      And the property "opened" of "f" is false

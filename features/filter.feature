@@ -135,3 +135,52 @@ Feature: Filter
       """
     When "Main.qml" is loaded
     Then the property "onGround" of "f-0" is "#605dff"
+
+  Rule: A using file changes how a filter looks without an edit to it
+
+    Scenario: A filter takes its choices' variant, its gap and its reset button's corners
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 500; height: 100
+            Filter {
+                objectName: "f"; label: "Size"; model: ["S", "M", "L"]; currentIndex: 1
+                variant: "soft"; spacing: 2; reset.radius: 0
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "variant" of "f-0" is "soft"
+      And the property "spacing" of "f" is 2
+      And the property "background.topLeftRadius" of "f-reset" is 0
+
+    Scenario: A filter's choices are replaced by the app's own, and still pick
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            width: 500; height: 100
+            Filter {
+                id: pick
+                objectName: "f"; label: "Size"; model: ["S", "M", "L"]
+                delegate: Component {
+                    Button {
+                        required property string modelData
+                        required property int index
+                        objectName: "mine-" + index
+                        text: modelData
+                        variant: index === pick.currentIndex ? "solid" : "ghost"
+                        onClicked: pick.pick(index)
+                    }
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the user clicks the "button" "M"
+      Then the property "currentIndex" of "f" is 1
+      And the property "variant" of "mine-1" is "solid"
