@@ -152,3 +152,54 @@ Feature: Tabs
     When "Main.qml" is loaded
     And 300 milliseconds pass
     Then the property "contentItem.highlightItem.children.0.fill" of "tabs" is "#605dff"
+
+  Rule: A using file changes how tabs look without an edit to them
+
+    Scenario: A strip takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Layout
+        import Ljos.Components
+        Column {
+            width: 400; height: 300
+            Tabs {
+                objectName: "t"; model: ["Day", "Week"]; currentIndex: 0; variant: "box"
+                ink: "#0e7c66"; faint: "#999999"; mark: "#ffcc00"; ground: "#fff8e7"
+                radius: 0; padding: 20; font.pixelSize: 18
+            }
+            Tabs { objectName: "u"; model: ["Day"]; line: "#123456" }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "background.fill" of "t" is "#fff8e7"
+      And the property "background.radius" of "t" is 0
+      And the property "contentItem.highlightItem.children.0.fill" of "t" is "#ffcc00"
+      And the property "contentItem.children.1.color" of "t-0" is "#0e7c66"
+      And the property "contentItem.children.1.color" of "t-1" is "#999999"
+      And the property "contentItem.children.1.font.pixelSize" of "t-0" is 18
+      And the property "leftPadding" of "t-0" is 20
+      And the property "background.children.0.fill" of "u" is "#123456"
+
+    Scenario: A strip's tabs are drawn by the app's own delegate
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Controls
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Tabs {
+                model: ["Day", "Week"]
+                delegate: TabButton {
+                    required property string modelData
+                    required property int index
+                    objectName: "own-" + index
+                    text: modelData + "!"
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "text" of "own-1" is "Week!"

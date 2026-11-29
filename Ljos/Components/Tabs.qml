@@ -10,6 +10,11 @@
 //
 //     Tabs { model: [t`Account`, t`Password`] }
 //     Tabs { model: [t`Day`, t`Week`, t`Month`]; variant: "box"; color: "primary" }
+//     Tabs { model: [t`Day`, t`Week`]; mark: "#0e7c66"; font.pixelSize: 16 }
+//
+// What the look gives (`ink`, `faint`, `mark`, `ground`, `line`,
+// `radius`, `padding`, `font`) a using file sets for the strip and its
+// tabs; a tab is drawn by `delegate`, a Tab until set.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -32,6 +37,47 @@ TabBar {
     // The user chose the tab at `index`.
     signal activated(index: int)
 
+    // The current tab's text and icon, the others', and the current one's
+    // mark (`border`: the line under it; `box`: its ground): the look's for
+    // the colour and variant until set.
+    property color ink: variant === "box" && color !== "base" ? Look.content(color)
+        : color === "base" ? Look.baseContent : Look.ink(color, 4.5)
+    property color faint: Look.muted
+    property color mark: variant === "border" ? (color === "base" ? Look.baseContent : Look.ink(color, 3))
+        : color === "base" ? Look.base100 : Look.fill(color)
+    // The strip's ground (`box`), and the line under it (`border`, `lift`).
+    property color ground: variant === "box" ? Look.base200 : rgba(0, 0, 0, 0)
+    property color line: Look.mix(Look.base300, Look.baseContent, 0.25)
+    // The strip's corners (`box`).
+    property real radius: variant === "box" ? Look.radiusField + 2 : 0
+    // The space either side of each tab's text, and the tabs' type.
+    property real padding: L.padding(size)
+    font.pixelSize: L.fontSize(size)
+    // Draws one tab from its `modelData` (its text) and `index`; a
+    // TabButton, so the strip chooses it.
+    property Component delegate: Tab {
+        required property string modelData
+        required property int index
+        // Named after the strip, so a test or an agent finds each tab.
+        objectName: bar.objectName.length > 0 ? `${bar.objectName}-${index}` : ""
+        text: modelData
+        iconName: bar.icons[index] ?? ""
+        variant: bar.variant
+        size: bar.size
+        color: bar.color
+        sliding: bar.sliding
+        ink: bar.ink
+        faint: bar.faint
+        mark: bar.mark
+        line: bar.line
+        padding: bar.padding
+        font.family: bar.font.family
+        font.pixelSize: bar.font.pixelSize
+        font.weight: bar.font.weight
+        font.italic: bar.font.italic
+        onClicked: bar.activated(index)
+    }
+
     // Whether the mark slides to the current tab; `lift` has no mark of its
     // own to slide, and with reduced motion each tab's own fades instead.
     readonly property bool sliding: !Motion.reduced && variant !== "lift"
@@ -52,19 +98,7 @@ TabBar {
 
     Repeater {
         model: bar.model
-        Tab {
-            required property string modelData
-            required property int index
-            // Named after the strip, so a test or an agent finds each tab.
-            objectName: bar.objectName.length > 0 ? `${bar.objectName}-${index}` : ""
-            text: modelData
-            iconName: bar.icons[index] ?? ""
-            variant: bar.variant
-            size: bar.size
-            color: bar.color
-            sliding: bar.sliding
-            onClicked: bar.activated(index)
-        }
+        delegate: bar.delegate
     }
 
     // A row of the tabs that scrolls when they do not fit and keeps the
@@ -93,15 +127,14 @@ TabBar {
                 width: parent.width
                 height: underline ? 2 : parent.height
                 radius: underline ? 0 : Math.max(0, Look.radiusField - 2)
-                fill: underline ? (bar.color === "base" ? Look.baseContent : Look.ink(bar.color, 3))
-                    : bar.color === "base" ? Look.base100 : Look.fill(bar.color)
+                fill: bar.mark
             }
         }
     }
 
     background: Rectangle {
-        radius: bar.variant === "box" ? Look.radiusField + 2 : 0
-        fill: bar.variant === "box" ? Look.base200 : rgba(0, 0, 0, 0)
+        radius: bar.radius
+        fill: bar.ground
 
         // The line under the strip, for `border` and `lift`.
         Rectangle {
@@ -109,7 +142,7 @@ TabBar {
             y: parent.height - height
             width: parent.width
             height: Math.max(Look.border, 1)
-            fill: Look.mix(Look.base300, Look.baseContent, 0.25)
+            fill: bar.line
         }
     }
 }
