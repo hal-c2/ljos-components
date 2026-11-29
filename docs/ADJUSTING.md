@@ -1206,6 +1206,604 @@ Join {
 | `vertical` | bool | property | Stands the row up |
 | `children` | part | part | What is joined: each Button or Toggle keeps its own colours and corners, only the outer ones rounded |
 
+## input-group
+
+`InputGroup`
+
+```qml
+InputGroup {
+    label: t`Price`
+    prefix: "$"
+    suffix: "USD"
+    ground: "#fff8e6"
+    radius: 999
+    padding: 18
+    font.weight: Font.Bold
+    onAccepted: console.log(text)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | The colour of its edge while it has the keyboard |
+| `size` | choice (`L.Size`) | variant | Height, type size and padding together |
+| `ground` | color | property | The frame's fill |
+| `ink` | color | property | The typed text |
+| `line` | color | property | The frame's edge at rest; focus and an error still take it |
+| `muted` | color | property | The glyphs and words at its ends, and the placeholder |
+| `radius` | number | property | The frame's corners |
+| `padding` | number | property | The space between the frame's edge and what is in it |
+| `font` | font | property | The type of the text and the words at its ends (`font.weight: Font.Bold`) |
+| `startIcon` | icon | property | A Lucide glyph at its start |
+| `endIcon` | icon | property | A Lucide glyph at its end |
+| `prefix` | text | property | A word fixed at its start |
+| `suffix` | text | property | A word fixed at its end |
+| `label` | text | property | The name above it, and what a screen reader calls it |
+| `hint` | text | property | A line of help below it |
+| `error` | text | property | Marks it invalid and says why, in place of the hint |
+| `placeholder` | text | property | What it shows while empty |
+| `actions` | part | part | Buttons and other things put inside its end (its children) |
+| `accepted` | signal | signal | Enter in the field (`onAccepted`) |
+
+## otp-input
+
+`OtpInput`
+
+```qml
+OtpInput {
+    label: t`Code`
+    length: 6
+    groups: [3, 3]
+    ground: "#f4f0ff"
+    radius: 999
+    font.weight: Font.Black
+    onCompleted: (code: string) => console.log(code)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | The colour of the box the next character goes into |
+| `size` | choice (`L.Size`) | variant | The boxes' side and type size |
+| `ground` | color | property | A box's fill |
+| `ink` | color | property | The characters |
+| `line` | color | property | A box's edge at rest; the next box still takes the focus colour |
+| `radius` | number | property | A box's corners |
+| `font` | font | property | The characters' type (`font.weight: Font.Black`) |
+| `length` | number | property | How many characters the code has |
+| `letters` | bool | property | Letters as well as digits |
+| `secret` | bool | property | The characters hidden, as dots |
+| `label` | text | property | What a screen reader calls it |
+| `delegate` | part | part | A box, replaced whole; it is given its place as `modelData`, and reads `text` and `cursor` |
+| `completed` | signal | signal | The code is whole (`onCompleted`, with the code) |
+
+## file-input
+
+`FileInput`
+
+```qml
+FileInput {
+    label: t`Avatar`
+    color: "primary"
+    ground: "#f6f6f0"
+    radius: 0
+    font.italic: true
+    button.radius: 0
+    onChosen: console.log(file)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | The look's colour its button is drawn in |
+| `size` | choice (`L.Size`) | variant | Height, type size and padding together |
+| `ground` | color | property | The frame's fill |
+| `ink` | color | property | The chosen file's name |
+| `line` | color | property | The frame's edge; an error still takes it |
+| `muted` | color | property | "No file chosen" |
+| `radius` | number | property | The frame's corners |
+| `padding` | number | property | The space either side of the file's name |
+| `font` | font | property | The file name's type (`font.italic: true`) |
+| `action` | text | property | What its button says |
+| `label` | text | property | The name above it, and what a screen reader calls it |
+| `hint` | text | property | A line of help below it |
+| `error` | text | property | Marks it invalid and says why, in place of the hint |
+| `multiple` | bool | property | More than one file |
+| `button` | part | part | Its "Choose file" Button, whose knobs a using file sets (`button.radius: 0`) |
+| `chosen` | signal | signal | A file was chosen (`onChosen`; read `file` or `files`) |
+
+## rating
+
+`Rating`
+
+```qml
+Rating {
+    label: t`Taste`
+    icon: "heart"
+    lit: "#e8590c"
+    unlit: "#f1e3d3"
+    spacing: 6
+    onRated: (stars: int) => console.log(stars)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | The look's colour a lit star is drawn in |
+| `size` | choice (`L.Size`) | variant | The stars' size |
+| `lit` | color | property | A lit star |
+| `unlit` | color | property | An unlit star |
+| `spacing` | number | property | The gap between the stars |
+| `icon` | icon | property | The Lucide mark each star is drawn with |
+| `count` | number | property | How many stars |
+| `clearable` | bool | property | A click on the star already picked clears it |
+| `readOnly` | bool | property | Shows a rating that cannot be changed |
+| `label` | text | property | What a screen reader calls it |
+| `delegate` | part | part | A star, replaced whole; given its place as `modelData`, lit while it is below `litCount` |
+| `rated` | signal | signal | The user picked a number of stars (`onRated`) |
+
+## filter
+
+`Filter`
+
+```qml
+Filter {
+    label: t`Size`
+    model: [t`S`, t`M`, t`L`]
+    color: "secondary"
+    variant: "soft"
+    spacing: 2
+    reset.radius: 999
+    onActivated: (i: int) => console.log(i)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | The look's colour of the choice picked |
+| `variant` | choice: `ghost`, `outline`, `soft` | variant | How a choice is drawn |
+| `size` | choice (`L.Size`) | variant | The choices' and the reset button's size |
+| `spacing` | number | property | The gap between the choices |
+| `icons` | icon | property | A Lucide icon for each choice, in order |
+| `resetText` | text | property | What the reset button says to a screen reader |
+| `reset` | part | part | The reset Button, whose knobs a using file sets (`reset.radius: 999`) |
+| `delegate` | part | part | A choice, replaced whole; given `modelData` and `index`, it calls `pick(index)` |
+| `activated` | signal | signal | A choice was picked, or -1 for all shown again (`onActivated`) |
+
+## fab
+
+`Fab`
+
+```qml
+Fab {
+    text: t`Add`
+    model: [t`Song`, t`Album`]
+    icons: ["music", "disc"]
+    ground: "#0e7c66"
+    labelRadius: 999
+    font.weight: Font.Bold
+    onActivated: (i: int) => console.log(i)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | The look's colour of the button |
+| `size` | choice (`L.Size`) | variant | The button's size; the actions are a step smaller |
+| `ground` | color | property | The button's fill; hover and press follow it |
+| `ink` | color | property | The button's mark |
+| `labelGround` | color | property | An action's name plate |
+| `labelInk` | color | property | An action's name |
+| `labelLine` | color | property | The edge of an action's name plate |
+| `labelRadius` | number | property | The corners of an action's name plate |
+| `font` | font | property | The actions' names' type (`font.weight: Font.Bold`) |
+| `iconName` | icon | property | The button's Lucide mark while closed |
+| `closeIcon` | icon | property | The button's mark while the actions are open |
+| `icons` | icon | property | A Lucide icon for each action, in order |
+| `labelled` | bool | property | Each action's name beside it |
+| `text` | text | property | What a screen reader calls the button |
+| `button` | part | part | The round Button, whose knobs a using file sets (`button.variant: "soft"`) |
+| `delegate` | part | part | An action, replaced whole; given `modelData` and `index`, it calls `trigger(index)` |
+| `activated` | signal | signal | An action was clicked (`onActivated`) |
+
+## theme-controller
+
+`ThemeController`, `ThemeSwap`
+
+```qml
+ThemeController {
+    label: t`Theme`
+    themes: ["light", "dark", "cupcake"]
+    names: [t`Day`, t`Night`, t`Cupcake`]
+    size: "sm"
+    ghost: true
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `themes` | text | property | The named themes it offers, in order (all of them unless given) |
+| `names` | text | property | What each theme is called, in the order of `themes` |
+| `systemText` | text | property | What the first entry, the system's own look, is called |
+| `label` | text | property | The name above it, and what a screen reader calls it |
+| `color` | choice (`L.Color`) | variant | The colour of its edge while it has the keyboard (a Select's) |
+| `size` | choice (`L.Size`) | variant | Height, type size and padding together (a Select's) |
+| `ghost` | bool | variant | No edge or fill until hovered (a Select's) |
+| `box` | part | part | The ComboBox inside, whose parts a using file replaces (`box.background`) |
+| `activated` | signal | signal | A theme was picked (`onActivated`); it has already set `Look.theme` |
+
+## navbar
+
+`Navbar`
+
+```qml
+Navbar {
+    title: t`Acme`
+    ground: "#101820"
+    ink: "#f2aa4c"
+    padding: 24
+    font.pixelSize: 22
+    end: [Button { text: t`Sign in`; color: "primary" }]
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | `base` is the page's ground with a line under it; another colour fills the bar |
+| `ground` | color | property | The bar's fill |
+| `ink` | color | property | The title, and the colour to give what is put on it |
+| `line` | color | property | The line under a plain bar |
+| `padding` | number | property | The space before the start and after the end |
+| `radius` | number | property | The bar's corners |
+| `font` | font | property | The title's type (`font.pixelSize: 22`) |
+| `title` | text | property | The name of the site or app at its start |
+| `label` | text | property | What a screen reader calls the bar (the title unless given) |
+| `start` | part | part | What goes at its start, before the title |
+| `center` | part | part | What goes in its centre; it gives way first |
+| `end` | part | part | What goes at its end |
+
+## menu
+
+`Menu`, `MenuLink`, `MenuTitle`, `MenuGroup`
+
+```qml
+Menu {
+    label: t`Mail`
+    ground: "#f3efe6"
+    radius: 4
+    spacing: 6
+    MenuTitle { text: t`Mail`; color: "#8a6d3b" }
+    MenuLink { text: t`Inbox`; iconName: "inbox"; current: true; ground: "#fff4d6"; ink: "#7a4b00"; radius: 999 }
+    MenuGroup { text: t`Labels`; line: "#d9c9a3"; MenuLink { text: t`Work` } }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `size` | choice (`L.Size`) | variant | The size of every link in it |
+| `horizontal` | bool | variant | Along a row instead of down a column |
+| `boxed` | bool | variant | Drawn on a box, or bare on what it lies on |
+| `compact` | bool | variant | Only icons, their text in a tooltip |
+| `ground` | color | property | The box's fill |
+| `radius` | number | property | The box's corners |
+| `padding` | number | property | The space inside the box |
+| `spacing` | number | property | The gap between the links |
+| `label` | text | property | What a screen reader calls the list |
+| `content` | part | part | Its MenuTitle, MenuLink and MenuGroup items, or any item of the app's (its children) |
+| `MenuLink.ground` | color | property | A link's fill (lit while current); hover and press follow it |
+| `MenuLink.ink` | color | property | A link's text and icon |
+| `MenuLink.radius` | number | property | A link's corners |
+| `MenuLink.padding` | number | property | The space at a link's ends and between its icon and text |
+| `MenuLink.font` | font | property | A link's type (`font.weight: Font.Bold`) |
+| `MenuLink.color` | choice (`L.Color`) | variant | The look's colour a current link is lit in |
+| `MenuLink.iconName` | icon | property | A Lucide icon before a link's text |
+| `MenuLink.trailing` | text | property | A count or a key at a link's end |
+| `MenuLink.background` | part | part | A link's plate, replaced whole |
+| `MenuLink.contentItem` | part | part | A link's icon, text and count, replaced whole |
+| `MenuLink.clicked` | signal | signal | A link was followed (`onClicked`) |
+| `MenuTitle.color` | color | property | A title's colour (it is a Text: `font` and `leftPadding` too) |
+| `MenuGroup.ground` | color | property | A group title's fill; hover and press follow it |
+| `MenuGroup.ink` | color | property | A group title's text and icon |
+| `MenuGroup.line` | color | property | The rule its open links hang from |
+| `MenuGroup.panelGround` | color | property | The panel it opens along a row |
+| `MenuGroup.radius` | number | property | A group title's corners |
+| `MenuGroup.padding` | number | property | The space at a group title's ends, and its links' indent |
+| `MenuGroup.font` | font | property | A group title's type |
+
+## sidebar
+
+`Sidebar`
+
+```qml
+Sidebar {
+    id: side
+    label: t`Workspace`
+    ground: "#1f2430"
+    line: "#3a4150"
+    full: 288
+    padding: 12
+    spacing: 16
+    Menu {
+        label: t`Platform`
+        MenuLink { text: t`Home`; iconName: "house"; current: true }
+        MenuLink { text: t`Inbox`; iconName: "inbox" }
+    }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `ground` | color | property | Its fill beside the page (none on a phone, where it is a sheet) |
+| `line` | color | property | The line it meets the page by |
+| `full` | number | property | Its width expanded |
+| `rail` | number | property | Its width as a rail of icons |
+| `padding` | number | property | The space around what it holds |
+| `spacing` | number | property | The gap between its menus |
+| `expanded` | bool | property | Expanded, or narrowed to a rail of icons; `toggle()` flips it |
+| `mobile` | bool | property | A sheet from the left instead of a column (narrower than 768 until set) |
+| `label` | text | property | What a screen reader calls it |
+| `header` | part | part | What goes above its menus |
+| `footer` | part | part | What goes at its foot |
+
+## menubar
+
+`Menubar`, `MenubarMenu`
+
+```qml
+Menubar {
+    label: t`Application`
+    ground: "#f3efe6"
+    line: "#d8cfbd"
+    radius: 0
+    padding: 8
+    MenubarMenu {
+        title: t`File`
+        ink: "#7a4b00"
+        font.weight: Font.DemiBold
+        DropdownItem { text: t`New file` }
+    }
+    MenubarMenu { title: t`Edit`; DropdownItem { text: t`Undo` } }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `ground` | color | property | The bar's fill |
+| `line` | color | property | The bar's edge |
+| `radius` | number | property | The bar's corners |
+| `padding` | number | property | The space before the first title and after the last |
+| `spacing` | number | property | The gap between titles |
+| `size` | choice: `xs`, `sm`, `md`, `lg`, `xl` | variant | How large its titles are |
+| `label` | text | property | What a screen reader calls the bar |
+| `MenubarMenu.ground` | color | property | A title's fill at rest; open, hover and press move it toward its ink |
+| `MenubarMenu.ink` | color | property | A title's text |
+| `MenubarMenu.radius` | number | property | A title's corners |
+| `MenubarMenu.padding` | number | property | The space either side of a title |
+| `MenubarMenu.font` | font | property | A title's type (`font.weight: Font.DemiBold`) |
+| `MenubarMenu.menu` | part | part | The DropdownMenu a title opens, to set a knob of it (`menu.width: 240`) |
+
+## navigation-menu
+
+`NavigationMenu`, `NavigationItem`, `NavigationLink`
+
+```qml
+NavigationMenu {
+    label: t`Main`
+    spacing: 8
+    NavigationItem {
+        title: t`Docs`
+        ink: "#7a4b00"
+        radius: 999
+        columns: 2
+        panelWidth: 520
+        NavigationLink { text: t`Introduction`; description: t`What it is and how it fits.`; muted: "#8a7a5c" }
+        NavigationLink { text: t`Installation`; description: t`How to add it to an app.` }
+    }
+    MenuLink { text: t`Pricing` }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `spacing` | number | property | The gap between its titles |
+| `size` | choice: `xs`, `sm`, `md`, `lg`, `xl` | variant | How large its titles are |
+| `label` | text | property | What a screen reader calls it |
+| `NavigationItem.ground` | color | property | A title's fill at rest; open, hover and press move it toward its ink |
+| `NavigationItem.ink` | color | property | A title's text |
+| `NavigationItem.muted` | color | property | A title's chevron |
+| `NavigationItem.radius` | number | property | A title's corners |
+| `NavigationItem.padding` | number | property | The space either side of a title |
+| `NavigationItem.font` | font | property | A title's type (`font.weight: Font.DemiBold`) |
+| `NavigationItem.spacing` | number | property | The gap between the links in its panel |
+| `NavigationItem.panelWidth` | number | property | How wide its panel is |
+| `NavigationItem.columns` | number | property | How many columns its panel lays its links in |
+| `NavigationItem.panel` | part | part | The Popover it opens, to set a knob of it (`panel.padding: 16`) |
+| `NavigationLink.ground` | color | property | A link's fill at rest; hover and press move it toward its ink |
+| `NavigationLink.ink` | color | property | A link's title and icon |
+| `NavigationLink.muted` | color | property | A link's line about where it leads |
+| `NavigationLink.radius` | number | property | A link's corners |
+| `NavigationLink.padding` | number | property | The space inside a link |
+| `NavigationLink.font` | font | property | A link's title type; its line is a pixel smaller |
+| `NavigationLink.iconName` | icon | property | A Lucide icon before the text |
+| `NavigationLink.description` | text | property | A line about where it leads |
+
+## dock
+
+`Dock`, `DockItem`
+
+```qml
+Dock {
+    label: t`Main`
+    model: [t`Home`, t`Inbox`, t`Settings`]
+    icons: ["house", "inbox", "settings"]
+    ground: "#1f2430"
+    line: "#3a4150"
+    ink: "#f2aa4c"
+    mark: "#f2aa4c"
+    muted: "#8090a0"
+    onActivated: index => app.page = index
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | The current place's text and line; `base` is the text's own |
+| `size` | choice: `xs`, `sm`, `md`, `lg`, `xl` | variant | How tall the bar is and how large its places |
+| `ground` | color | property | The bar's fill |
+| `line` | color | property | The line along its top |
+| `ink` | color | property | The current place's text and icon |
+| `mark` | color | property | The line under the current place's icon |
+| `muted` | color | property | The other places' text and icons |
+| `font` | font | property | The labels' type; the current one is DemiBold |
+| `model` | text | property | The places' labels |
+| `icons` | icon | property | A Lucide icon for each place |
+| `label` | text | property | What a screen reader calls the bar |
+| `delegate` | part | part | Draws a place, a DockItem for each label until set; it is given `modelData` and `index` and calls `activated(index)` |
+| `activated` | signal | signal | The user chose the place at `index` |
+
+## footer
+
+`Footer`, `FooterColumn`, `FooterLink`
+
+```qml
+Footer {
+    label: t`Site`
+    brand: [Text { text: t`Acme Industries` }]
+    note: t`© 2026 Acme Industries`
+    ground: "#101820"
+    ink: "#f2aa4c"
+    padding: 32
+    FooterColumn {
+        title: t`Company`
+        font.pixelSize: 14
+        FooterLink { text: t`About us` }
+        FooterLink { text: t`Jobs` }
+    }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | `base` is the second ground; another colour fills it |
+| `ground` | color | property | Its fill |
+| `ink` | color | property | Its text and links |
+| `line` | color | property | The rule over the note |
+| `padding` | number | property | The space around it all |
+| `spacing` | number | property | The gap between its columns, and under the brand |
+| `font` | font | property | The note's type |
+| `centered` | bool | property | Everything in the middle, for a short footer |
+| `breakpoint` | number | property | Below this width the columns stand one under another |
+| `note` | text | property | A line under it all: the copyright |
+| `label` | text | property | What a screen reader calls it |
+| `brand` | part | part | What stands first: a logo, the site's name, a line about it |
+| `FooterColumn.font` | font | property | A column's title type |
+| `FooterColumn.spacing` | number | property | The gap under a column's title |
+| `FooterColumn.linkSpacing` | number | property | The gap between a column's links |
+| `FooterLink.font` | font | property | A link's type |
+
+## hero
+
+`Hero`
+
+```qml
+Hero {
+    title: t`Hello there`
+    description: t`Provident cupiditate voluptatem et in.`
+    ground: "#101820"
+    ink: "#f2aa4c"
+    padding: 64
+    font.pixelSize: 56
+    actions: [Button { text: t`Get started`; color: "primary" }]
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | `base` is the second ground; another colour fills it |
+| `ground` | color | property | Its fill |
+| `ink` | color | property | Its title and line |
+| `shade` | color | property | The shade over a backdrop |
+| `padding` | number | property | The space around it |
+| `spacing` | number | property | The gap between the figure and the text |
+| `radius` | number | property | Its own corners |
+| `figureRadius` | number | property | The figure's corners |
+| `font` | font | property | The title's type (`font.pixelSize: 56`) |
+| `title` | text | property | The title |
+| `description` | text | property | A line or two under the title |
+| `actions` | part | part | What to do next, under the text |
+| `figure` | text | property | A picture beside the text (a url) |
+| `figureAlt` | text | property | What the figure shows, for a screen reader |
+| `figureSide` | choice: `start`, `end` | property | Which side the figure stands on |
+| `backdrop` | text | property | A picture behind everything, under the shade (a url) |
+| `breakpoint` | number | property | Below this width a figure stands over the text |
+| `minimumHeight` | number | property | The least it is tall |
+
+## carousel
+
+`Carousel`
+
+```qml
+Carousel {
+    id: slides
+    label: t`Featured`
+    width: 480; height: 270
+    radius: 0
+    dotsGround: "#101820"
+    dotsInk: "#f2aa4c"
+    previousButton.color: "primary"
+    nextButton.color: "primary"
+    Image { source: url("one.jpg"); fillMode: Image.PreserveAspectCrop }
+    Image { source: url("two.jpg"); fillMode: Image.PreserveAspectCrop }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `ground` | color | property | Its fill behind the slides |
+| `radius` | number | property | Its corners |
+| `dotsGround` | color | property | The pill the dots stand on |
+| `dotsInk` | color | property | The dots |
+| `size` | choice: `xs`, `sm`, `md`, `lg`, `xl` | variant | How large its arrows are |
+| `arrows` | bool | property | The previous and next buttons at its sides |
+| `dots` | bool | property | The dots under it |
+| `loop` | bool | property | After the last slide comes the first again |
+| `interval` | number | property | How long a slide stays before the next comes by itself, in ms; 0 keeps it |
+| `label` | text | property | What a screen reader calls it |
+| `previousButton` | part | part | The previous arrow's Button, to set a knob of (`previousButton.color: "primary"`) |
+| `nextButton` | part | part | The next arrow's Button, to set a knob of |
+| `delegate` | part | part | Draws a dot; it is given `index`, reads `currentIndex` and sets it |
+
+## scroll-area
+
+`ScrollArea`, `ScrollAreaBar`
+
+```qml
+ScrollArea {
+    label: t`Tags`
+    width: 200; height: 280
+    bordered: true
+    radius: 4
+    ink: "#3366ff"
+    thickness: 8
+    Column { Repeater { model: 50; Text { text: t`v1.2.0-beta.${index}` } } }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `bordered` | bool | property | A line around it, on the base's ground |
+| `ground` | color | property | Its fill (the base's while bordered, none otherwise) |
+| `line` | color | property | The line around it while bordered |
+| `radius` | number | property | Its corners |
+| `ink` | color | property | What the bars' thumbs are a tint of |
+| `thickness` | number | property | How thick the bars are |
+| `showing` | choice: `hover`, `scroll`, `always` | property | When its bars show |
+| `label` | text | property | What a screen reader calls it |
+| `verticalBar` | part | part | The vertical ScrollAreaBar, to set a knob of (`verticalBar.ground: "#eeeeee"`) |
+| `horizontalBar` | part | part | The horizontal ScrollAreaBar, to set a knob of |
+| `ScrollAreaBar.ground` | color | property | A bar's track |
+| `ScrollAreaBar.radius` | number | property | A bar's thumb corners |
+
 ## mockup
 
 `MockupBrowser`, `MockupCode`, `MockupPhone`, `MockupWindow`, `WindowDots`
