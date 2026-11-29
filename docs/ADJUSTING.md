@@ -103,6 +103,512 @@ Button {
 | `contentItem` | part | part | The spinner, icon and text, replaced whole |
 | `clicked` | signal | signal | A press by pointer, Space or a screen reader (`onClicked`) |
 
+## avatar
+
+`Avatar`, `AvatarGroup`
+
+```qml
+Avatar {
+    name: "Ada Lovelace"
+    size: "lg"
+    shape: "rounded"
+    ground: "#0e7c66"
+    ink: "#ffffff"
+    radius: 8
+    font.weight: Font.Bold
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `name` | text | property | Whose it is: its initials, and what a screen reader reads |
+| `source` | text | property | The picture; the initials show until it loads |
+| `size` | choice (`L.Size`) | variant | Its side, from xs to xl |
+| `shape` | choice: `circle`, `rounded`, `square` | variant | Round, rounded or square |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours the initials sit on |
+| `ring` | choice (`L.Color`) | variant | A ring around it in one of the look's colours ("" for none) |
+| `status` | choice: ``, `online`, `offline` | variant | A dot that says online or offline |
+| `ground` | color | property | The ground of the initials |
+| `ink` | color | property | The initials' colour |
+| `line` | color | property | The ring's colour |
+| `radius` | number | property | Its corners, the picture cut to them |
+| `font` | font | property | The initials' family, size, weight and style |
+| `max` | number | property | In an AvatarGroup, how many show before the rest are counted |
+| `spacing` | number | property | In an AvatarGroup, how far they overlap (negative) or stand apart |
+
+## skeleton
+
+`Skeleton`
+
+```qml
+Skeleton {
+    width: 200
+    height: 12
+    ground: "#e7e2d8"
+    radius: 2
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `circle` | bool | property | Round, as a stand-in for an avatar |
+| `ground` | color | property | Its tint; the light that sweeps is mixed from it |
+| `radius` | number | property | Its corners |
+| `running` | bool | property | Whether the light sweeps (still with reduced motion) |
+
+## progress
+
+`Progress`, `RadialProgress`
+
+```qml
+Progress {
+    value: 0.6
+    label: t`Uploading`
+    ink: "#0e7c66"
+    track: "#d7efe9"
+    thickness: 12
+    radius: 2
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `value` | number | property | How far it is, from `from` to `to` |
+| `indeterminate` | bool | property | Not knowing how far: a short fill sweeps (pulses with reduced motion) |
+| `label` | text | property | What a screen reader calls it |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours it fills in |
+| `ink` | color | property | The fill (the ring of a RadialProgress) |
+| `track` | color | property | The track under the fill |
+| `thickness` | number | property | How thick the bar or the ring's line is |
+| `radius` | number | property | The bar's corners (round until set) |
+| `side` | number | property | A RadialProgress's width |
+| `showsValue` | bool | property | Whether a RadialProgress writes the value in its middle |
+| `valueInk` | color | property | The colour of a RadialProgress's value |
+| `font` | font | property | The type of a RadialProgress's value |
+| `background` | part | part | The bar's track, replaced whole |
+| `contentItem` | part | part | The fill (or the ring), replaced whole |
+
+## table
+
+`Table`
+
+```qml
+Table {
+    columns: [{ key: "name", title: t`Name`, sortable: true }, { key: "size", title: t`Size`, align: "end" }]
+    rows: files
+    zebra: true
+    headerGround: "#e6f2ef"
+    stripe: "#f4faf8"
+    line: "#cfe3de"
+    radius: 4
+    padding: 16
+    font.pixelSize: 15
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `columns` | list | property | Its columns: key, title, sortable, align, width |
+| `rows` | list | property | Its rows: a cell under each column's key |
+| `selection` | choice (`T.Selection`) | variant | Whether a click selects none, one or many rows |
+| `zebra` | bool | property | Every other row striped |
+| `pinned` | bool | property | The header stays as the rows scroll |
+| `size` | choice (`L.Size`) | variant | Its rows' height and its type |
+| `ground` | color | property | The rows' ground; hover follows it |
+| `ink` | color | property | The cells' words and a sorted header's |
+| `line` | color | property | Its edge and the rules between rows |
+| `headerGround` | color | property | The header's ground |
+| `stripe` | color | property | A striped row's ground |
+| `selectedGround` | color | property | A selected row's ground |
+| `radius` | number | property | Its corners |
+| `padding` | number | property | The space at either side of a cell's words |
+| `font` | font | property | The cells' type; the header's is a step smaller and bolder |
+| `delegate` | part | part | A cell, given a T.CellData as modelData (column, row, rowIndex, text, width) |
+
+## breadcrumb
+
+`Breadcrumb`
+
+```qml
+Breadcrumb {
+    items: [t`Home`, t`Docs`, t`Components`]
+    iconName: "slash"
+    linkInk: "#0e7c66"
+    spacing: 8
+    font.pixelSize: 15
+    onActivated: (index: int) => stack.go(index)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `items` | list | property | The steps; the last is the page itself |
+| `maxItems` | number | property | More steps than this fold into an ellipsis (0: never) |
+| `size` | choice (`L.Size`) | variant | Its type and icons |
+| `label` | text | property | What a screen reader calls it |
+| `ink` | color | property | The page itself and a hovered link |
+| `linkInk` | color | property | The links at rest and the separators |
+| `iconName` | icon | property | The Lucide icon between the steps |
+| `spacing` | number | property | The space around each separator |
+| `font` | font | property | The links' type; the page itself is at least medium |
+
+## pagination
+
+`Pagination`
+
+```qml
+Pagination {
+    pages: 12
+    page: 4
+    ink: "#0e7c66"
+    line: "#0e7c66"
+    radius: 999
+    font.pixelSize: 15
+    onPageChanged: list.load(page)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `page` | number | property | The current page, from 1 |
+| `pages` | number | property | How many pages there are |
+| `siblings` | number | property | How many pages show either side of the current one |
+| `labels` | bool | property | Whether previous and next say so in words |
+| `size` | choice (`L.Size`) | variant | Its buttons' size |
+| `label` | text | property | What a screen reader calls it |
+| `ink` | color | property | The numbers, the arrows and the words |
+| `line` | color | property | The current page's outline |
+| `radius` | number | property | Every button's corners |
+| `font` | font | property | The numbers' and words' type; the current page's number is bolder |
+
+## accordion
+
+`Accordion`
+
+```qml
+Accordion {
+    sections: [{ title: t`Shipping`, text: t`Two to five days.` }, { title: t`Returns`, text: t`Thirty days.` }]
+    iconName: "plus"
+    ground: "#f4faf8"
+    line: "#cfe3de"
+    font.weight: Font.DemiBold
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `sections` | list | property | Its sections: a title and the words it opens on |
+| `multiple` | bool | property | Whether more than one section can be open |
+| `open` | list | property | Which sections are open |
+| `size` | choice (`L.Size`) | variant | Its type and headers' height |
+| `ground` | color | property | The headers' ground |
+| `ink` | color | property | The titles and the words |
+| `line` | color | property | The rule under each section |
+| `iconName` | icon | property | The Lucide icon that turns as a section opens |
+| `font` | font | property | The titles' type; the words take its family, size and style |
+
+## command-palette
+
+`CommandPalette`
+
+```qml
+CommandPalette {
+    id: finder
+    commands: [{ id: "new", title: t`New file`, group: t`File`, shortcut: "Ctrl+N" }]
+    ground: "#0f172a"
+    ink: "#e2e8f0"
+    line: "#334155"
+    radius: 16
+    font.pixelSize: 16
+    onTriggered: (id: string) => app.run(id)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `commands` | list | property | Its commands: id, title, group, shortcut, keywords |
+| `label` | text | property | What a screen reader calls it |
+| `placeholder` | text | property | What the empty field says |
+| `empty` | text | property | What it says when nothing matches |
+| `ground` | color | property | Its ground; the current line's follows it |
+| `ink` | color | property | What is typed and the commands' titles |
+| `line` | color | property | Its edge and the rule under the field |
+| `radius` | number | property | Its corners |
+| `font` | font | property | The field's and the commands' type; headings and shortcuts are smaller |
+| `delegate` | part | part | A line, given a C.Entry as modelData (a heading when its command is -1) |
+
+## date-picker
+
+`DatePicker`, `Calendar`
+
+```qml
+DatePicker {
+    label: t`Due`
+    today: app.today
+    iconName: "calendar-days"
+    chosenGround: "#0e7c66"
+    chosenInk: "#ffffff"
+    radius: 999
+    boxRadius: 16
+    onPicked: (date: C.PlainDate) => task.due = date
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `label` | text | property | What a screen reader calls it |
+| `placeholder` | text | property | What the field says without a date |
+| `pattern` | text | property | How the date is written (the locale's long pattern) |
+| `size` | choice (`L.Size`) | variant | Its height, type, icons and days |
+| `ground` | color | property | The field's, the popover's and the days' ground |
+| `ink` | color | property | The date, the month and the days |
+| `line` | color | property | The field's, the popover's and today's edge |
+| `radius` | number | property | The field's, the month buttons' and the days' corners |
+| `boxRadius` | number | property | The popover's corners |
+| `hoverGround` | color | property | A hovered day's or button's ground |
+| `chosenGround` | color | property | The picked day's ground |
+| `chosenInk` | color | property | The picked day's number |
+| `iconName` | icon | property | The Lucide icon in the field |
+| `font` | font | property | The field's and the calendar's type |
+
+## combobox
+
+`Combobox`
+
+```qml
+Combobox {
+    label: t`Framework`
+    options: [{ value: "solid", label: "SolidJS" }, { value: "svelte", label: "Svelte" }]
+    ground: "#f8fafc"
+    line: "#94a3b8"
+    radius: 999
+    boxRadius: 12
+    leftPadding: 18
+    onPicked: (value: string) => settings.framework = value
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `options` | list | property | Its options: a value and a label |
+| `value` | text | property | The picked option's value |
+| `label` | text | property | What a screen reader calls it |
+| `placeholderText` | text | property | What the empty field says |
+| `empty` | text | property | What the list says when nothing matches |
+| `size` | choice (`L.Size`) | variant | Its height, type and icon |
+| `ground` | color | property | The field's and the list's ground; the current option's follows it |
+| `ink` | color | property | What is typed, the options and the tick |
+| `line` | color | property | The field's and the list's edge |
+| `radius` | number | property | The field's corners |
+| `boxRadius` | number | property | The list's corners |
+| `leftPadding` | number | property | The space before what is typed |
+| `rightPadding` | number | property | The space after it, the chevrons in it |
+| `font` | font | property | The field's and the options' type |
+| `delegate` | part | part | An option, given its index into options as modelData |
+
+## separator
+
+`Separator`
+
+```qml
+Separator {
+    width: 300
+    text: t`or`
+    line: "#c8102e"
+    thickness: 2
+    ink: "#c8102e"
+    font.weight: Font.DemiBold
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `vertical` | bool | property | Down rather than across |
+| `text` | text | property | A word in the line's middle |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours the line is in |
+| `size` | choice (`L.Size`) | variant | The word's size and the gap around it |
+| `line` | color | property | The line's colour |
+| `thickness` | number | property | How thick the line is |
+| `ink` | color | property | The word's colour |
+| `font` | font | property | The word's family, size, weight and style |
+| `decorative` | bool | property | Only drawn; false reads it to a screen reader as a separator |
+
+## kbd
+
+`Kbd`
+
+```qml
+Kbd {
+    keys: ["Ctrl", "K"]
+    ground: "#1d232a"
+    ink: "#ffffff"
+    line: "#000000"
+    radius: 2
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `text` | text | property | One key's name |
+| `keys` | text | property | Several keys pressed together, with + between |
+| `size` | choice (`L.Size`) | variant | The cap's height and the type's size |
+| `ground` | color | property | Each cap's fill |
+| `ink` | color | property | The key's name |
+| `line` | color | property | Each cap's edge and its thicker foot |
+| `radius` | number | property | Each cap's corners |
+| `font` | font | property | The keys' family (monospace), size, weight and style |
+| `spacing` | number | property | The space between the keys of a chord |
+
+## slider
+
+`Slider`
+
+```qml
+Slider {
+    label: t`Warmth`
+    value: 0.4
+    ink: "#c2410c"
+    thumb: "#fff7ed"
+    thickness: 10
+    knob: 24
+    onMoved: lamp.warmth = value
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `value` | number | property | Where the thumb is, from `from` to `to` |
+| `stepSize` | number | property | How far a step of the keys moves it |
+| `label` | text | property | What a screen reader calls it |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours fills it |
+| `size` | choice (`L.Size`) | variant | Its height, the track's thickness and the thumb's side |
+| `ink` | color | property | The filled track and the thumb's edge |
+| `track` | color | property | The track beyond the value, and the halo |
+| `thumb` | color | property | The thumb's fill |
+| `thickness` | number | property | How thick the track is |
+| `radius` | number | property | The track's corners (round until set) |
+| `knob` | number | property | The thumb's side |
+| `background` | part | part | The track, replaced whole |
+| `handle` | part | part | The thumb, replaced whole |
+| `moved` | signal | signal | The user moved it (`onMoved`) |
+
+## toggle
+
+`Toggle`
+
+```qml
+Toggle {
+    text: t`Bold`
+    iconName: "bold"
+    variant: "outline"
+    ground: "#0e7c66"
+    ink: "#ffffff"
+    radius: 999
+    onToggled: editor.bold = checked
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `text` | text | property | What it says, and what a screen reader reads |
+| `checked` | bool | property | Whether it is on |
+| `color` | choice (`L.Color`) | variant | The colour it takes when on |
+| `variant` | choice: `ghost`, `outline` | variant | No edge, or an outline |
+| `size` | choice (`L.Size`) | variant | Height, type size, padding and icon size together |
+| `ground` | color | property | Its fill when on |
+| `ink` | color | property | Its text and icon |
+| `line` | color | property | The outline's colour |
+| `radius` | number | property | The plate's corners |
+| `padding` | number | property | The space either side of the content |
+| `font` | font | property | The text's family, size, weight and style |
+| `iconName` | icon | property | A Lucide icon before the text |
+| `square` | bool | property | Square, for an icon alone |
+| `background` | part | part | The plate, replaced whole |
+| `contentItem` | part | part | The icon and text, replaced whole |
+| `toggled` | signal | signal | The user flipped it (`onToggled`) |
+
+## toggle-group
+
+`ToggleGroup`
+
+```qml
+ToggleGroup {
+    label: t`View`
+    model: [t`Day`, t`Week`, t`Month`]
+    currentIndex: 0
+    variant: "outline"
+    radius: 999
+    onActivated: (index: int) => view.mode = index
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `model` | text | property | The text of each toggle |
+| `icons` | text | property | A Lucide icon for each toggle |
+| `multiple` | bool | property | Any number on at once, rather than one |
+| `currentIndex` | number | property | Which is on in a group of one choice (-1 for none) |
+| `color` | choice (`L.Color`) | variant | The colour a toggle takes when on |
+| `variant` | choice: `ghost`, `outline` | variant | No edges, or outlines that share their seams |
+| `size` | choice (`L.Size`) | variant | The toggles' size |
+| `radius` | number | property | The corners of the row's outer toggles |
+| `square` | bool | property | Icons alone, the text read by a screen reader |
+| `activated` | signal | signal | The user flipped one: its index (`onActivated`) |
+
+## swap
+
+`Swap`
+
+```qml
+Swap {
+    text: t`Dark mode`
+    iconOff: "sun"
+    iconOn: "moon"
+    effect: "flip"
+    ink: "#c2410c"
+    radius: 999
+    onToggled: Look.theme = checked ? "dark" : "light"
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `text` | text | property | What a screen reader calls it |
+| `iconOff` | icon | property | The Lucide icon shown off |
+| `iconOn` | icon | property | The Lucide icon shown on |
+| `textOff` | text | property | The word shown off, where no icon is given |
+| `textOn` | text | property | The word shown on, where no icon is given |
+| `effect` | choice: `rotate`, `flip`, `fade` | variant | How the marks change places |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours the marks are in |
+| `size` | choice (`L.Size`) | variant | Its size and the marks' |
+| `ink` | color | property | The marks' colour |
+| `ground` | color | property | Its fill at rest (none until set); hover follows it |
+| `radius` | number | property | The plate's corners |
+| `font` | font | property | The words' family, size, weight and style |
+| `checked` | bool | property | Whether the on mark shows |
+| `background` | part | part | The plate, replaced whole |
+| `contentItem` | part | part | The two marks, replaced whole |
+| `toggled` | signal | signal | The user flipped it (`onToggled`) |
+
+## join
+
+`Join`
+
+```qml
+Join {
+    label: t`Pages`
+    Button { text: "1"; radius: 999 }
+    Button { text: "2" }
+    Button { text: "3"; radius: 999 }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `label` | text | property | What a screen reader calls the group |
+| `vertical` | bool | property | Stands the row up |
+| `children` | part | part | What is joined: each Button or Toggle keeps its own colours and corners, only the outer ones rounded |
+
 ## mockup
 
 `MockupBrowser`, `MockupCode`, `MockupPhone`, `MockupWindow`, `WindowDots`
