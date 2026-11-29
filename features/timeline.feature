@@ -71,3 +71,55 @@ Feature: Timeline
       """
     When "Main.qml" is loaded
     Then the property "mark" of "t" is "#00d390"
+
+  Rule: A using file changes how a timeline looks without an edit to it
+
+    Scenario: A timeline takes its own colours, marker, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 600; height: 400
+            Timeline {
+                objectName: "t"; width: 500; boxed: true
+                events: [{ when: "1984", title: "First", done: true }, { when: "1998", title: "Next" }]
+                ground: "#0e7c66"; ink: "#ffffee"; line: "#aa5500"; track: "#dddddd"
+                dot: 32; radius: 2; font.pixelSize: 20
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "t-0-marker" is "#0e7c66"
+      And the property "border.color" of "t-0-marker" is "#aa5500"
+      And the property "width" of "t-0-marker" is 32
+      And the property "children.0.color" of "t-0-marker" is "#ffffee"
+      And the property "border.color" of "t-1-marker" is "#dddddd"
+      And the property "radius" of "t-0-box" is 2
+      And the property "font.pixelSize" of "t-0-title" is 20
+
+    Scenario: An event is replaced by the app's own
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            width: 600; height: 400
+            Timeline {
+                id: line
+                objectName: "t"; width: 500
+                events: [{ when: "1984", title: "First" }, { when: "1998", title: "Next" }]
+                delegate: Component {
+                    Rectangle {
+                        required property int index
+                        objectName: "mine-" + index
+                        width: 100; height: 40
+                        property string says: line.events[index].title
+                    }
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "says" of "mine-1" is "Next"

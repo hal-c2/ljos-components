@@ -105,3 +105,58 @@ Feature: Steps
       """
     When "Main.qml" is loaded
     Then the property "mark" of "s" is "#00d390"
+
+  Rule: A using file changes how steps look without an edit to them
+
+    Scenario: Steps take their own colours, dot and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 700; height: 200
+            Steps {
+                objectName: "s"; width: 600; steps: ["One", "Two", "Three"]; current: 1
+                ground: "#0e7c66"; ink: "#ffffee"; line: "#aa5500"; track: "#dddddd"
+                dot: 40; font.pixelSize: 18
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "contentItem.children.0.fill" of "s-0" is "#0e7c66"
+      And the property "contentItem.children.0.border.color" of "s-0" is "#aa5500"
+      And the property "contentItem.children.0.width" of "s-0" is 40
+      And the property "contentItem.children.0.children.1.color" of "s-0" is "#ffffee"
+      And the property "contentItem.children.0.children.0.color" of "s-1" is "#ffffee"
+      And the property "contentItem.children.0.fill" of "s-2" is "#dddddd"
+      And the property "contentItem.children.1.font.pixelSize" of "s-1" is 18
+
+    Scenario: A step is replaced by the app's own
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            width: 700; height: 200
+            Steps {
+                id: steps
+                objectName: "s"; width: 600; steps: ["One", "Two", "Three"]; current: 1
+                delegate: Component {
+                    Rectangle {
+                        required property int index
+                        required property string modelData
+                        objectName: "mine-" + index
+                        width: 100; height: 40
+                        property bool done: index < steps.current
+                        property string says: modelData
+                    }
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "done" of "mine-0" is true
+      And the property "done" of "mine-2" is false
+      And the property "says" of "mine-1" is "Two"
