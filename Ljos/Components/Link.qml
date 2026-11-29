@@ -6,6 +6,11 @@
 //     Link { text: t`Read the docs`; href: "https://ljos.dev/docs" }
 //     Link { text: t`Forgot your password?`; underline: "hover"; onClicked: page.reset() }
 //
+//     Link { text: t`Docs`; ink: "#0e7c66"; font.weight: Font.Bold }
+//
+// What the look gives (`ink`, `font`) a using file sets; `fontSize` is the
+// font's size until `font.pixelSize` is set.
+//
 // It stands on its own; a link inside a run of words is the text's own
 // (a Text in StyledText with an <a>).
 import Ljos.Ui
@@ -25,12 +30,13 @@ AbstractButton {
     property T.Underline underline: "always"
     property real fontSize: Typography.bodySize
 
-    readonly property color ink: color === "base" ? Look.baseContent : Look.ink(color, 4.5)
+    property color ink: color === "base" ? Look.baseContent : Look.ink(color, 4.5)
     readonly property bool underlined: underline !== "hover" || hovered || visualFocus
 
     hoverEnabled: true
     focusPolicy: FocusPolicy.Strong
     padding: 0
+    font.pixelSize: fontSize
     implicitWidth: label.implicitWidth
     implicitHeight: label.implicitHeight
     opacity: enabled ? (pressed ? 0.7 : 1) : 0.5
@@ -52,7 +58,10 @@ AbstractButton {
         id: label
         text: link.text
         color: link.ink
-        font.size: link.fontSize
+        font.family: link.font.family
+        font.pixelSize: link.font.pixelSize
+        font.weight: link.font.weight
+        font.italic: link.font.italic
         font.underline: link.underlined
         elide: Text.ElideRight
         Accessible.ignored: true

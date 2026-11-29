@@ -179,3 +179,45 @@ Feature: Typography
     Then the property "color" of "h" is "#ecf9ff"
     And the property "ink" of "l" is "#00d390"
     And the property "ink" of "b" is "#ecf9ff"
+
+  Rule: A using file changes how text looks without an edit to it
+
+    Scenario: Headings, paragraphs, quotes, code and links take their own colours, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Layout
+        import Ljos.Components
+        Item {
+            width: 600; height: 600
+            Column {
+                width: 500
+                Heading { objectName: "h"; text: "Title"; color: "#123456"; font.weight: Font.Light }
+                Paragraph { objectName: "p"; text: "Body"; color: "#234567"; font.pixelSize: 19 }
+                Blockquote {
+                    objectName: "q"; width: 500; text: "Quote"; source: "Ada"
+                    ink: "#112233"; line: "#aa5500"; muted: "#776655"; padding: 12; font.pixelSize: 20
+                }
+                InlineCode { objectName: "c"; text: "npm"; ground: "#002b36"; ink: "#93a1a1"; radius: 0; padding: 8; font.pixelSize: 18 }
+                Link { objectName: "l"; text: "Docs"; ink: "#0e7c66"; font.weight: Font.Bold; font.pixelSize: 20 }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "color" of "h" is "#123456"
+      And the property "font.weight" of "h" is 300
+      And the property "color" of "p" is "#234567"
+      And the property "font.pixelSize" of "p" is 19
+      And the property "fill" of "q-bar" is "#aa5500"
+      And the property "color" of "q-words" is "#112233"
+      And the property "x" of "q-words" is 12
+      And the property "font.pixelSize" of "q-words" is 20
+      And the property "color" of "q-source" is "#776655"
+      And the property "fill" of "c" is "#002b36"
+      And the property "radius" of "c" is 0
+      And the property "children.0.color" of "c" is "#93a1a1"
+      And the property "children.0.x" of "c" is 8
+      And the property "children.0.font.pixelSize" of "c" is 18
+      And the property "contentItem.color" of "l" is "#0e7c66"
+      And the property "contentItem.font.weight" of "l" is 700
+      And the property "contentItem.font.pixelSize" of "l" is 20
