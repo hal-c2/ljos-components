@@ -13,6 +13,11 @@
 //         description: t`Provident cupiditate voluptatem et in.`
 //         actions: [Button { text: t`Get started`; color: "primary" }]
 //     }
+//
+// Its fill, its text, the shade over a backdrop, the space around it,
+// the gap between figure and text, the figure's corners and the title's
+// type (`ground`, `ink`, `shade`, `padding`, `spacing`, `figureRadius`,
+// `font`) a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -42,17 +47,29 @@ Rectangle {
     readonly property bool hasBackdrop: backdrop.toString().length > 0
     readonly property bool horizontal: hasFigure && width >= breakpoint
     readonly property bool centered: !hasFigure || !horizontal
-    readonly property real pad: width >= breakpoint ? 48 : 24
-    readonly property color ground: color === "base" ? Look.base200 : Look.fill(color)
-    readonly property color ink: hasBackdrop ? Look.content("neutral")
+    // The space around it, and between the figure and the text: wider in
+    // a wide window.
+    property real padding: width >= breakpoint ? 48 : 24
+    property real spacing: horizontal ? 48 : 24
+    // Its fill, its text, and the shade over a backdrop: from `color`
+    // until set.
+    property color ground: color === "base" ? Look.base200 : Look.fill(color)
+    property color ink: hasBackdrop ? Look.content("neutral")
         : color === "base" ? Look.baseContent : Look.content(color)
+    property color shade: rgba(Look.fill("neutral").r, Look.fill("neutral").g, Look.fill("neutral").b, 0.6)
+    // The figure's corners.
+    property real figureRadius: Look.radiusBox
+    // The title's type; the line under it is 16 pixels.
+    property font font
+    font.pixelSize: width >= breakpoint ? 48 : 36
+    font.weight: Font.Bold
     // Whether each picture has loaded and shows.
     readonly property bool showsFigure: figurePicture.status === Image.Ready
     readonly property bool showsBackdrop: backPicture.status === Image.Ready
     readonly property real figureOpacity: figureFrame.opacity
 
     implicitWidth: 960
-    implicitHeight: Math.max(minimumHeight, body.implicitHeight + 2 * pad)
+    implicitHeight: Math.max(minimumHeight, body.implicitHeight + 2 * padding)
     fill: ground
     clip: true
 
@@ -73,7 +90,7 @@ Rectangle {
     Rectangle {
         visible: hero.hasBackdrop
         anchors.fill: parent
-        fill: rgba(Look.fill("neutral").r, Look.fill("neutral").g, Look.fill("neutral").b, 0.6)
+        fill: hero.shade
     }
 
     Box {
@@ -81,8 +98,8 @@ Rectangle {
         direction: hero.horizontal ? Box.Row : Box.Column
         layoutDirection: hero.horizontal && hero.figureSide === "end" ? Direction.RightToLeft : Direction.LeftToRight
         anchors.centerIn: parent
-        width: Math.min(hero.width - 2 * hero.pad, hero.horizontal ? 1024 : 560)
-        spacing: hero.horizontal ? 48 : 24
+        width: Math.min(hero.width - 2 * hero.padding, hero.horizontal ? 1024 : 560)
+        spacing: hero.spacing
 
         // The figure, its corners cut to the box's radius.
         Item {
@@ -103,7 +120,7 @@ Rectangle {
                 y: 2
                 width: parent.width
                 height: parent.height
-                radius: Look.radiusBox
+                radius: hero.figureRadius
                 fill: rgba(0, 0, 0, Look.dark ? 0.4 : 0.08)
             }
             Image {
@@ -118,7 +135,7 @@ Rectangle {
             Rectangle {
                 id: cut
                 anchors.fill: parent
-                radius: Look.radiusBox
+                radius: hero.figureRadius
                 fill: rgba(0, 0, 0, 1)
                 layer.enabled: true
                 visible: false
@@ -142,8 +159,7 @@ Rectangle {
                 width: words.width
                 text: hero.title
                 color: hero.ink
-                font.size: hero.width >= hero.breakpoint ? 48 : 36
-                font.weight: Font.Bold
+                font: hero.font
                 wrap: Text.WordWrap
                 align: hero.centered ? Text.AlignHCenter : Text.AlignLeft
                 Accessible.role: Accessible.Heading

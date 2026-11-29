@@ -1458,5 +1458,135 @@
         "what": "A link's type"
       }
     ]
+  },
+  "hero": {
+    "example": "Hero {\n    title: t`Hello there`\n    description: t`Provident cupiditate voluptatem et in.`\n    ground: \"#101820\"\n    ink: \"#f2aa4c\"\n    padding: 64\n    font.pixelSize: 56\n    actions: [Button { text: t`Get started`; color: \"primary\" }]\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "how": "variant",
+        "what": "`base` is the second ground; another colour fills it",
+        "type": "L.Color"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Its fill"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "Its title and line"
+      },
+      {
+        "name": "shade",
+        "kind": "color",
+        "how": "property",
+        "what": "The shade over a backdrop"
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "how": "property",
+        "what": "The space around it",
+        "min": 0,
+        "max": 96
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "how": "property",
+        "what": "The gap between the figure and the text",
+        "min": 0,
+        "max": 96
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "how": "property",
+        "what": "Its own corners",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "name": "figureRadius",
+        "kind": "number",
+        "how": "property",
+        "what": "The figure's corners",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The title's type (`font.pixelSize: 56`)"
+      },
+      {
+        "name": "title",
+        "kind": "text",
+        "how": "property",
+        "what": "The title"
+      },
+      {
+        "name": "description",
+        "kind": "text",
+        "how": "property",
+        "what": "A line or two under the title"
+      },
+      {
+        "name": "actions",
+        "kind": "part",
+        "how": "part",
+        "what": "What to do next, under the text"
+      },
+      {
+        "name": "figure",
+        "kind": "text",
+        "how": "property",
+        "what": "A picture beside the text (a url)"
+      },
+      {
+        "name": "figureAlt",
+        "kind": "text",
+        "how": "property",
+        "what": "What the figure shows, for a screen reader"
+      },
+      {
+        "name": "figureSide",
+        "kind": "choice",
+        "how": "property",
+        "what": "Which side the figure stands on",
+        "values": [
+          "start",
+          "end"
+        ]
+      },
+      {
+        "name": "backdrop",
+        "kind": "text",
+        "how": "property",
+        "what": "A picture behind everything, under the shade (a url)"
+      },
+      {
+        "name": "breakpoint",
+        "kind": "number",
+        "how": "property",
+        "what": "Below this width a figure stands over the text",
+        "min": 320,
+        "max": 1200
+      },
+      {
+        "name": "minimumHeight",
+        "kind": "number",
+        "how": "property",
+        "what": "The least it is tall",
+        "min": 0,
+        "max": 900
+      }
+    ]
   }
 }

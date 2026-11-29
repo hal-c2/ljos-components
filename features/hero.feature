@@ -118,3 +118,32 @@ Feature: Hero
     When the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "fill" of "plain" is "#191e24"
+
+  Rule: A using file changes how a hero looks without an edit to it
+
+    Scenario: A hero takes its own colours, measures and type
+      Given the files of the directory "../Ljos"
+      And the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 960; height: 600
+            Hero {
+                objectName: "h"; width: 960
+                title: "Hello there"; description: "A line."
+                ground: "#101820"; ink: "#f2aa4c"; shade: "#ff0000"; padding: 8; spacing: 12; figureRadius: 0
+                font.pixelSize: 64; font.italic: true
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      Then the property "fill" of "h" is "#101820"
+      And the property "children.1.fill" of "h" is "#ff0000"
+      And the property "children.2.width" of "h" is 560
+      And the property "children.2.spacing" of "h" is 12
+      And the property "children.2.children.0.children.2.radius" of "h" is 0
+      And the property "children.2.children.1.children.0.color" of "h" is "#f2aa4c"
+      And the property "children.2.children.1.children.0.font.pixelSize" of "h" is 64
+      And the property "children.2.children.1.children.0.font.italic" of "h" is true
+      And the property "implicitHeight" of "h" is 360
