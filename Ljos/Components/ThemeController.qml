@@ -8,6 +8,10 @@
 // theme.
 //
 //     ThemeController { label: t`Theme`; themes: ["light", "dark", "cupcake"] }
+//     ThemeController { themes: ["light", "dark"]; names: [t`Day`, t`Night`]; size: "sm" }
+//
+// It is a Select: what a Select takes (`size`, `color`, `ghost`, `box`)
+// a using file sets here too; `names` says what each theme is called.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -19,10 +23,13 @@ Select {
     property list<string> themes: Look.themes
     // The first entry: no named theme, the system's own look.
     property string systemText: t`System`
+    // What each theme is called, in the order of `themes`; a theme with
+    // no name here shows its own, with a capital.
+    property list<string> names: []
 
     label: t`Theme`
     // Shown with a capital, as daisyUI's own list does; set stays the name.
-    model: [systemText].concat(themes.map((n: string): string => n.charAt(0).toUpperCase() + n.slice(1)))
+    model: [systemText].concat(themes.map((n: string, i: int): string => names[i] ?? n.charAt(0).toUpperCase() + n.slice(1)))
     currentIndex: themes.indexOf(Look.theme) + 1
 
     function sync(): void {

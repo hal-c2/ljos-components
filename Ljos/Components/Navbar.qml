@@ -13,6 +13,10 @@
 //         center: [Button { text: t`Docs`; variant: "ghost" }]
 //         end: [Button { text: t`Sign in`; color: "primary" }]
 //     }
+//     Navbar { title: t`Acme`; ground: "#101820"; ink: "#f2aa4c"; padding: 24; font.pixelSize: 22 }
+//
+// What the look gives (`ground`, `ink`, `line`, `padding`, `font`, and a
+// Rectangle's own `radius`) a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -33,13 +37,21 @@ Rectangle {
     property alias end: endRow.data
 
     readonly property bool plain: color === "base"
-    readonly property color ground: plain ? Look.base100 : Look.fill(color)
-    readonly property color ink: Look.content(color)
+    // Its fill, the title's colour (and the one to give what is put on
+    // it), and the line under a plain bar: the look's until set.
+    property color ground: plain ? Look.base100 : Look.fill(color)
+    property color ink: Look.content(color)
+    property color line: Look.base300
+    // The space before the start and after the end; less on a phone.
+    property real padding: width < 640 ? 8 : 16
+    // The title's type.
+    property font font
+    font.pixelSize: 18
+    font.weight: Font.DemiBold
     // Whether the centre has room between the start and the end.
     readonly property bool centerShown: centerRow.children.length > 0
-        && (width - centerRow.implicitWidth) / 2 >= lead.x + lead.width + pad
-        && (width + centerRow.implicitWidth) / 2 <= endRow.x - pad
-    readonly property real pad: width < 640 ? 8 : 16
+        && (width - centerRow.implicitWidth) / 2 >= lead.x + lead.width + padding
+        && (width + centerRow.implicitWidth) / 2 <= endRow.x - padding
 
     implicitWidth: 640
     implicitHeight: 64
@@ -53,12 +65,12 @@ Rectangle {
         y: bar.height - height
         width: bar.width
         height: Math.max(Look.border, 1)
-        fill: Look.base300
+        fill: bar.line
     }
 
     Row {
         id: lead
-        x: bar.pad
+        x: bar.padding
         height: bar.height
         spacing: 8
 
@@ -73,8 +85,10 @@ Rectangle {
             visible: bar.title.length > 0
             text: bar.title
             color: bar.ink
-            font.size: 18
-            font.weight: Font.DemiBold
+            font.family: bar.font.family
+            font.pixelSize: bar.font.pixelSize
+            font.weight: bar.font.weight
+            font.italic: bar.font.italic
             elide: Text.ElideRight
             Accessible.role: Accessible.Heading
             Accessible.name: text
@@ -92,7 +106,7 @@ Rectangle {
 
     Row {
         id: endRow
-        x: bar.width - width - bar.pad
+        x: bar.width - width - bar.padding
         anchors.verticalCenter: parent.verticalCenter
         spacing: 8
         visible: children.length > 0

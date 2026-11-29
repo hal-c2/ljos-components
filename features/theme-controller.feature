@@ -138,3 +138,19 @@ Feature: Theme controller
     Then the "button" named "Dark theme" is checked
     # dark's primary, #605dff, lifted to read on its dark ground
     And the property "ink" of "w" is "#7c7cff"
+
+  Rule: A using file changes how a theme controller looks without an edit to it
+
+    Scenario: A theme controller calls its themes by the names given, at the size given
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 500
+            ThemeController { objectName: "c"; width: 300; themes: ["light", "dark", "cupcake"]; names: ["Day", "Night"]; size: "sm" }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "model" of "c" is ["System", "Day", "Night", "Cupcake"]
+      And the property "box.implicitHeight" of "c" is 32

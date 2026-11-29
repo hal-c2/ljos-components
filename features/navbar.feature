@@ -76,3 +76,28 @@ Feature: Navbar
     Then the property "ground" of "bar" is "#1d232a"
     When the property "pick" of "root" is set to "cupcake"
     Then the property "ground" of "bar" is not "#1d232a"
+
+  Rule: A using file changes how a navbar looks without an edit to it
+
+    Scenario: A navbar takes its own colours, padding, corners and type
+      Given the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 200
+            Navbar {
+                objectName: "own"; width: 400; title: "Acme"
+                ground: "#101820"; ink: "#f2aa4c"; line: "#f2aa4c"
+                padding: 24; radius: 12; font.pixelSize: 22; font.weight: Font.Black
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      Then the property "fill" of "own" is "#101820"
+      And the property "radius" of "own" is 12
+      And the property "children.0.fill" of "own" is "#f2aa4c"
+      And the property "children.1.x" of "own" is 24
+      And the property "children.1.children.1.color" of "own" is "#f2aa4c"
+      And the property "children.1.children.1.font.pixelSize" of "own" is 22
+      And the property "children.1.children.1.font.weight" of "own" is 900

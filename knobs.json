@@ -581,5 +581,148 @@
         "what": "An action was clicked (`onActivated`)"
       }
     ]
+  },
+  "theme-controller": {
+    "example": "ThemeController {\n    label: t`Theme`\n    themes: [\"light\", \"dark\", \"cupcake\"]\n    names: [t`Day`, t`Night`, t`Cupcake`]\n    size: \"sm\"\n    ghost: true\n}",
+    "knobs": [
+      {
+        "name": "themes",
+        "kind": "text",
+        "how": "property",
+        "what": "The named themes it offers, in order (all of them unless given)"
+      },
+      {
+        "name": "names",
+        "kind": "text",
+        "how": "property",
+        "what": "What each theme is called, in the order of `themes`"
+      },
+      {
+        "name": "systemText",
+        "kind": "text",
+        "how": "property",
+        "what": "What the first entry, the system's own look, is called"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "The name above it, and what a screen reader calls it"
+      },
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The colour of its edge while it has the keyboard (a Select's)"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Height, type size and padding together (a Select's)"
+      },
+      {
+        "name": "ghost",
+        "kind": "bool",
+        "how": "variant",
+        "what": "No edge or fill until hovered (a Select's)"
+      },
+      {
+        "name": "box",
+        "kind": "part",
+        "how": "part",
+        "what": "The ComboBox inside, whose parts a using file replaces (`box.background`)"
+      },
+      {
+        "name": "activated",
+        "kind": "signal",
+        "how": "signal",
+        "what": "A theme was picked (`onActivated`); it has already set `Look.theme`"
+      }
+    ]
+  },
+  "navbar": {
+    "example": "Navbar {\n    title: t`Acme`\n    ground: \"#101820\"\n    ink: \"#f2aa4c\"\n    padding: 24\n    font.pixelSize: 22\n    end: [Button { text: t`Sign in`; color: \"primary\" }]\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "`base` is the page's ground with a line under it; another colour fills the bar"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The bar's fill"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The title, and the colour to give what is put on it"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The line under a plain bar"
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "min": 0,
+        "max": 48,
+        "how": "property",
+        "what": "The space before the start and after the end"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "The bar's corners"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The title's type (`font.pixelSize: 22`)"
+      },
+      {
+        "name": "title",
+        "kind": "text",
+        "how": "property",
+        "what": "The name of the site or app at its start"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls the bar (the title unless given)"
+      },
+      {
+        "name": "start",
+        "kind": "part",
+        "how": "part",
+        "what": "What goes at its start, before the title"
+      },
+      {
+        "name": "center",
+        "kind": "part",
+        "how": "part",
+        "what": "What goes in its centre; it gives way first"
+      },
+      {
+        "name": "end",
+        "kind": "part",
+        "how": "part",
+        "what": "What goes at its end"
+      }
+    ]
   }
 }
