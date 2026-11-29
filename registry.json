@@ -29,8 +29,30 @@
         {"name": "depth", "kind": "number", "min": 0, "max": 1, "how": "look", "what": "How much shadow and depth the parts take"}
       ]
     },
-    "glyph": {"files": ["Glyph.qml", "glyphs.ts"], "needs": []},
-    "spinner": {"files": ["Spinner.qml"], "needs": ["look", "glyph"]},
+    "glyph": {
+      "files": ["Glyph.qml", "glyphs.ts"],
+      "needs": [],
+      "example": "Glyph {\n    name: \"heart\"\n    size: 24\n    color: \"#e11d48\"\n    strokeWidth: 2\n    filled: true\n}",
+      "knobs": [
+        {"name": "name", "kind": "icon", "how": "property", "what": "Which Lucide icon it draws"},
+        {"name": "size", "kind": "number", "min": 8, "max": 96, "how": "property", "what": "Its width and height"},
+        {"name": "color", "kind": "color", "how": "property", "what": "Its stroke, and its fill when filled"},
+        {"name": "strokeWidth", "kind": "number", "min": 0.5, "max": 4, "how": "property", "what": "The stroke's width; thinner as it grows by default"},
+        {"name": "filled", "kind": "bool", "how": "property", "what": "Filled in rather than drawn as a line"}
+      ]
+    },
+    "spinner": {
+      "files": ["Spinner.qml"],
+      "needs": ["look", "glyph"],
+      "example": "Spinner {\n    size: \"lg\"\n    ink: \"#0e7c66\"\n    iconName: \"loader\"\n}",
+      "knobs": [
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its size, as the other components' icons"},
+        {"name": "tone", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its ink comes from"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its colour"},
+        {"name": "iconName", "kind": "icon", "how": "property", "what": "The mark it turns"},
+        {"name": "running", "kind": "bool", "how": "property", "what": "Turning (or, with reduced motion, breathing)"}
+      ]
+    },
     "button": {
       "files": ["Button.qml"],
       "needs": ["look", "glyph", "spinner"],
@@ -56,22 +78,349 @@
         {"name": "clicked", "kind": "signal", "how": "signal", "what": "A press by pointer, Space or a screen reader (`onClicked`)"}
       ]
     },
-    "badge": {"files": ["Badge.qml"], "needs": ["look", "glyph"]},
-    "card": {"files": ["Card.qml"], "needs": ["look"]},
-    "alert": {"files": ["Alert.qml"], "needs": ["look", "glyph"]},
-    "input": {"files": ["Input.qml"], "needs": ["look"]},
-    "textarea": {"files": ["Textarea.qml"], "needs": ["look"]},
-    "select": {"files": ["Select.qml"], "needs": ["look", "glyph"]},
-    "checkbox": {"files": ["Checkbox.qml"], "needs": ["look", "glyph"]},
-    "switch": {"files": ["Switch.qml"], "needs": ["look"]},
-    "radio-group": {"files": ["Radio.qml", "RadioGroup.qml"], "needs": ["look"]},
-    "tabs": {"files": ["Tab.qml", "Tabs.qml"], "needs": ["look", "glyph"]},
-    "dialog": {"files": ["Dialog.qml"], "needs": ["look"]},
-    "sheet": {"files": ["Sheet.qml"], "needs": ["look", "button"]},
-    "dropdown-menu": {"files": ["DropdownMenu.qml", "DropdownItem.qml", "DropdownSeparator.qml"], "needs": ["look", "glyph"]},
-    "tooltip": {"files": ["Tooltip.qml"], "needs": ["look"]},
-    "popover": {"files": ["Popover.qml"], "needs": ["look"]},
-    "toast": {"files": ["Toast.qml", "Toaster.qml"], "needs": ["look", "glyph", "button"]},
+    "badge": {
+      "files": ["Badge.qml"],
+      "needs": ["look", "glyph"],
+      "example": "Badge {\n    text: t`New`\n    color: \"accent\"\n    ground: \"#0e7c66\"\n    radius: 4\n    padding: 10\n    font.weight: Font.Bold\n}",
+      "knobs": [
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
+        {"name": "variant", "kind": "choice", "type": "L.Variant", "how": "variant", "what": "Solid, soft, outline, dash, ghost or link"},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size, padding and icon size together"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "Its fill"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its text and icon"},
+        {"name": "line", "kind": "color", "how": "property", "what": "Its border"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Its corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The space either side of its text"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its text's family, size, weight and style"},
+        {"name": "iconName", "kind": "icon", "how": "property", "what": "A Lucide icon before the text"},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it says"}
+      ]
+    },
+    "card": {
+      "files": ["Card.qml"],
+      "needs": ["look"],
+      "example": "Card {\n    title: t`Plan`\n    description: t`Everything in one place.`\n    ground: \"#0e7c66\"\n    ink: \"#ffffff\"\n    radius: 4\n    padding: 32\n    font.pixelSize: 22\n}",
+      "knobs": [
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its padding together"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "What it is drawn on"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its title"},
+        {"name": "faint", "kind": "color", "how": "property", "what": "Its description"},
+        {"name": "line", "kind": "color", "how": "property", "what": "Its border"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Its corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 64, "how": "property", "what": "The space inside its edge"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its title's type; the description takes its family"},
+        {"name": "bordered", "kind": "bool", "how": "property", "what": "A border round it"},
+        {"name": "dashed", "kind": "bool", "how": "property", "what": "The border dashed"},
+        {"name": "title", "kind": "text", "how": "property", "what": "Its title"},
+        {"name": "description", "kind": "text", "how": "property", "what": "The line under the title"},
+        {"name": "content", "kind": "part", "how": "part", "what": "What it holds, below the description (its default property)"},
+        {"name": "actions", "kind": "part", "how": "part", "what": "Buttons at its foot"}
+      ]
+    },
+    "alert": {
+      "files": ["Alert.qml"],
+      "needs": ["look", "glyph"],
+      "example": "Alert {\n    color: \"warning\"\n    title: t`Low space`\n    text: t`Free 2 GB to keep syncing.`\n    ground: \"#fff7e0\"\n    mark: \"#b45309\"\n    radius: 0\n    padding: 12\n}",
+      "knobs": [
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
+        {"name": "variant", "kind": "choice", "type": "L.Variant", "how": "variant", "what": "Solid, soft, outline, dash, ghost or link"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "What it is drawn on"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its title and text"},
+        {"name": "mark", "kind": "color", "how": "property", "what": "Its icon"},
+        {"name": "line", "kind": "color", "how": "property", "what": "Its border"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Its corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The space inside its edge"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its text's type; the title takes its family and size, DemiBold"},
+        {"name": "iconName", "kind": "icon", "how": "property", "what": "Its icon; one for its colour by default"},
+        {"name": "title", "kind": "text", "how": "property", "what": "Its title"},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it says"},
+        {"name": "actions", "kind": "part", "how": "part", "what": "Buttons at its end (its default property)"}
+      ]
+    },
+    "input": {
+      "files": ["Input.qml"],
+      "needs": ["look"],
+      "example": "Input {\n    label: t`Email`\n    placeholder: t`you@example.com`\n    ground: \"#f4f4f5\"\n    line: \"#0e7c66\"\n    radius: 999\n    padding: 14\n    font.pixelSize: 16\n    onAccepted: console.log(text)\n}",
+      "knobs": [
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together"},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The field's fill"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "What is typed, and the label"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The field's edge at rest"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The field's corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "The space inside the field"},
+        {"name": "font", "kind": "font", "how": "property", "what": "What is typed; the label and hint take its family"},
+        {"name": "label", "kind": "text", "how": "property", "what": "Above the field, and what a screen reader names it"},
+        {"name": "hint", "kind": "text", "how": "property", "what": "Below the field"},
+        {"name": "error", "kind": "text", "how": "property", "what": "Below the field in the error colour, in place of the hint"},
+        {"name": "placeholder", "kind": "text", "how": "property", "what": "Shown while it is empty"},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it holds"},
+        {"name": "readOnly", "kind": "bool", "how": "property", "what": "Can be read and copied, not changed"},
+        {"name": "echoMode", "kind": "choice", "values": ["TextInput.Normal", "TextInput.Password", "TextInput.NoEcho", "TextInput.PasswordEchoOnEdit"], "how": "property", "what": "How what is typed shows (TextInput.Password hides it)"},
+        {"name": "background", "kind": "part", "how": "part", "what": "The field's plate, replaced whole"},
+        {"name": "accepted", "kind": "signal", "how": "signal", "what": "Return in the field (`onAccepted`)"}
+      ]
+    },
+    "textarea": {
+      "files": ["Textarea.qml"],
+      "needs": ["look"],
+      "example": "Textarea {\n    label: t`Notes`\n    rows: 5\n    ground: \"#f4f4f5\"\n    radius: 4\n    padding: 12\n    font.family: \"Serif\"\n}",
+      "knobs": [
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Type size and padding together"},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The field's fill"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "What is typed, and the label"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The field's edge at rest"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The field's corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "The space inside the field"},
+        {"name": "font", "kind": "font", "how": "property", "what": "What is typed; the label and hint take its family"},
+        {"name": "rows", "kind": "number", "min": 1, "max": 20, "how": "property", "what": "How many lines tall it is"},
+        {"name": "label", "kind": "text", "how": "property", "what": "Above the field, and what a screen reader names it"},
+        {"name": "hint", "kind": "text", "how": "property", "what": "Below the field"},
+        {"name": "error", "kind": "text", "how": "property", "what": "Below the field in the error colour, in place of the hint"},
+        {"name": "placeholder", "kind": "text", "how": "property", "what": "Shown while it is empty"},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it holds"},
+        {"name": "readOnly", "kind": "bool", "how": "property", "what": "Can be read and copied, not changed"},
+        {"name": "background", "kind": "part", "how": "part", "what": "The field's plate, replaced whole"}
+      ]
+    },
+    "select": {
+      "files": ["Select.qml"],
+      "needs": ["look", "glyph"],
+      "example": "Select {\n    label: t`Size`\n    model: [t`Small`, t`Medium`, t`Large`]\n    ground: \"#f4f4f5\"\n    radius: 999\n    padding: 14\n    font.pixelSize: 16\n    onActivated: index => console.log(index)\n}",
+      "knobs": [
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together"},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is"},
+        {"name": "ghost", "kind": "bool", "how": "property", "what": "No fill or edge until hovered"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The box's fill; hover follows it"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The chosen text and the label"},
+        {"name": "faint", "kind": "color", "how": "property", "what": "The placeholder and the arrow"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The box's edge at rest"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The box's corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "The space inside the box"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The chosen text and the rows; the label and hint take its family"},
+        {"name": "label", "kind": "text", "how": "property", "what": "Above the box, and what a screen reader names it"},
+        {"name": "hint", "kind": "text", "how": "property", "what": "Below the box"},
+        {"name": "error", "kind": "text", "how": "property", "what": "Below the box in the error colour, in place of the hint"},
+        {"name": "placeholder", "kind": "text", "how": "property", "what": "Shown while nothing is chosen"},
+        {"name": "background", "kind": "part", "how": "part", "what": "The box's plate, replaced whole"},
+        {"name": "contentItem", "kind": "part", "how": "part", "what": "The chosen text, replaced whole"},
+        {"name": "indicator", "kind": "part", "how": "part", "what": "The arrow, replaced whole"},
+        {"name": "delegate", "kind": "part", "how": "part", "what": "Each row of the list"},
+        {"name": "activated", "kind": "signal", "how": "signal", "what": "A row was chosen (`onActivated: index => …`)"}
+      ]
+    },
+    "checkbox": {
+      "files": ["Checkbox.qml"],
+      "needs": ["look", "glyph"],
+      "example": "Checkbox {\n    text: t`Remember me`\n    mark: \"#0e7c66\"\n    markInk: \"#ffffff\"\n    radius: 999\n    font.pixelSize: 16\n}",
+      "knobs": [
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Box size and type size together"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The box unticked; hover follows it"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The box's edge unticked"},
+        {"name": "mark", "kind": "color", "how": "property", "what": "The box ticked"},
+        {"name": "markInk", "kind": "color", "how": "property", "what": "The tick"},
+        {"name": "markLine", "kind": "color", "how": "property", "what": "The box's edge ticked"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its text"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "what": "The box's corners"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its text's type"},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it says, and what a screen reader names it"},
+        {"name": "hint", "kind": "text", "how": "property", "what": "A line under the text"},
+        {"name": "toggled", "kind": "signal", "how": "signal", "what": "Ticked or unticked by the user (`onToggled`)"}
+      ]
+    },
+    "switch": {
+      "files": ["Switch.qml"],
+      "needs": ["look"],
+      "example": "Switch {\n    text: t`Wi-Fi`\n    mark: \"#0e7c66\"\n    thumb: \"#999999\"\n    radius: 4\n    font.weight: Font.DemiBold\n}",
+      "knobs": [
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Track size and type size together"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The track off; hover follows it"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The track's edge off"},
+        {"name": "thumb", "kind": "color", "how": "property", "what": "The knob off"},
+        {"name": "mark", "kind": "color", "how": "property", "what": "The track on"},
+        {"name": "markInk", "kind": "color", "how": "property", "what": "The knob on"},
+        {"name": "markLine", "kind": "color", "how": "property", "what": "The track's edge on"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its text"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 20, "how": "property", "what": "The track's corners"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its text's type"},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it says, and what a screen reader names it"},
+        {"name": "hint", "kind": "text", "how": "property", "what": "A line under the text"},
+        {"name": "toggled", "kind": "signal", "how": "signal", "what": "Turned on or off by the user (`onToggled`)"}
+      ]
+    },
+    "radio-group": {
+      "files": ["Radio.qml", "RadioGroup.qml"],
+      "needs": ["look"],
+      "example": "RadioGroup {\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        text: modelData\n        mark: \"#0e7c66\"\n    }\n    onActivated: index => console.log(index)\n}",
+      "knobs": [
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Each radio's size and type size"},
+        {"name": "horizontal", "kind": "bool", "how": "property", "what": "Its radios in a row"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Each radio's text; the label takes its family"},
+        {"name": "label", "kind": "text", "how": "property", "what": "Above it, and what a screen reader names it"},
+        {"name": "hint", "kind": "text", "how": "property", "what": "Below it"},
+        {"name": "error", "kind": "text", "how": "property", "what": "Below it in the error colour, in place of the hint"},
+        {"name": "delegate", "kind": "part", "how": "part", "what": "Each choice: a Radio with modelData and index; a radio given `chosen` is ticked as currentIndex says"},
+        {"name": "activated", "kind": "signal", "how": "signal", "what": "A choice was made (`onActivated: index => …`)"},
+        {"name": "Radio.ground", "kind": "color", "how": "property", "what": "A radio's circle unticked (on a Radio, or in the delegate)"},
+        {"name": "Radio.line", "kind": "color", "how": "property", "what": "A radio's edge"},
+        {"name": "Radio.mark", "kind": "color", "how": "property", "what": "A radio's dot"},
+        {"name": "Radio.ink", "kind": "color", "how": "property", "what": "A radio's text"}
+      ]
+    },
+    "tabs": {
+      "files": ["Tab.qml", "Tabs.qml"],
+      "needs": ["look", "glyph"],
+      "example": "Tabs {\n    model: [t`Day`, t`Week`, t`Month`]\n    variant: \"box\"\n    ground: \"#f4f4f5\"\n    mark: \"#0e7c66\"\n    radius: 999\n    padding: 20\n    onActivated: index => console.log(index)\n}",
+      "knobs": [
+        {"name": "variant", "kind": "choice", "values": ["border", "lift", "box"], "how": "variant", "what": "Underlined, lifted or boxed"},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The current tab's text"},
+        {"name": "faint", "kind": "color", "how": "property", "what": "The other tabs' text"},
+        {"name": "mark", "kind": "color", "how": "property", "what": "The current tab's underline or box"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The bar's fill (box)"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The bar's line, and a lifted tab's edge"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The bar's and the tabs' corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The space either side of each tab's text"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The tabs' text; the current one is DemiBold"},
+        {"name": "label", "kind": "text", "how": "property", "what": "What a screen reader names it"},
+        {"name": "icons", "kind": "icon", "how": "property", "what": "A Lucide icon for each tab, in the model's order"},
+        {"name": "delegate", "kind": "part", "how": "part", "what": "Each tab: a Tab with modelData and index"},
+        {"name": "activated", "kind": "signal", "how": "signal", "what": "A tab was chosen (`onActivated: index => …`)"}
+      ]
+    },
+    "dialog": {
+      "files": ["Dialog.qml"],
+      "needs": ["look"],
+      "example": "Dialog {\n    id: confirm\n    title: t`Delete the project?`\n    description: t`Its files go with it.`\n    alert: true\n    ground: \"#ffffff\"\n    radius: 4\n    padding: 32\n    font.pixelSize: 22\n    actions: [\n        Button { text: t`Cancel`; variant: \"ghost\"; onClicked: confirm.reject() },\n        Button { text: t`Delete`; color: \"error\"; onClicked: confirm.accept() }\n    ]\n}",
+      "knobs": [
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its width"},
+        {"name": "alert", "kind": "bool", "how": "property", "what": "Only Escape or an action closes it; read as an alert dialog"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "What it is drawn on"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its title"},
+        {"name": "faint", "kind": "color", "how": "property", "what": "Its description"},
+        {"name": "line", "kind": "color", "how": "property", "what": "Its border"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Its corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 64, "how": "property", "what": "The space inside its edge"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its title's type; the description takes its family"},
+        {"name": "title", "kind": "text", "how": "property", "what": "Its title, and what a screen reader names it"},
+        {"name": "description", "kind": "text", "how": "property", "what": "The line under the title"},
+        {"name": "content", "kind": "part", "how": "part", "what": "What it holds (its default property)"},
+        {"name": "actions", "kind": "part", "how": "part", "what": "Buttons at its foot"},
+        {"name": "accepted", "kind": "signal", "how": "signal", "what": "`accept()` was called (`onAccepted`)"},
+        {"name": "rejected", "kind": "signal", "how": "signal", "what": "Closed by Escape, a press outside or `reject()` (`onRejected`)"}
+      ]
+    },
+    "sheet": {
+      "files": ["Sheet.qml"],
+      "needs": ["look", "button"],
+      "example": "Sheet {\n    id: filters\n    side: \"left\"\n    title: t`Filters`\n    ground: \"#fafafa\"\n    padding: 32\n    font.pixelSize: 22\n    actions: [Button { text: t`Apply`; color: \"primary\"; onClicked: filters.accept() }]\n}",
+      "knobs": [
+        {"name": "side", "kind": "choice", "values": ["left", "right", "top", "bottom"], "how": "variant", "what": "The edge it comes from"},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "How far it reaches in"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "What it is drawn on"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its title"},
+        {"name": "faint", "kind": "color", "how": "property", "what": "Its description"},
+        {"name": "line", "kind": "color", "how": "property", "what": "Its inner edge"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 64, "how": "property", "what": "The space inside its edge"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its title's type; the description takes its family"},
+        {"name": "title", "kind": "text", "how": "property", "what": "Its title, and what a screen reader names it"},
+        {"name": "description", "kind": "text", "how": "property", "what": "The line under the title"},
+        {"name": "content", "kind": "part", "how": "part", "what": "What it holds (its default property)"},
+        {"name": "actions", "kind": "part", "how": "part", "what": "Buttons at its foot"},
+        {"name": "accepted", "kind": "signal", "how": "signal", "what": "`accept()` was called (`onAccepted`)"},
+        {"name": "rejected", "kind": "signal", "how": "signal", "what": "Closed by Escape, the shade or its close button (`onRejected`)"}
+      ]
+    },
+    "dropdown-menu": {
+      "files": ["DropdownMenu.qml", "DropdownItem.qml", "DropdownSeparator.qml"],
+      "needs": ["look", "glyph"],
+      "example": "DropdownMenu {\n    id: options\n    title: t`Options`\n    ground: \"#18181b\"\n    radius: 4\n    DropdownItem { text: t`Copy`; iconName: \"copy\"; shortcut: \"Ctrl+C\"; ink: \"#ffffff\"; litGround: \"#3f3f46\" }\n    DropdownSeparator { line: \"#3f3f46\" }\n    DropdownItem { text: t`Delete`; iconName: \"trash\"; destructive: true }\n}",
+      "knobs": [
+        {"name": "ground", "kind": "color", "how": "property", "what": "What the menu is drawn on"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The menu's border"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The menu's corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The space round its rows"},
+        {"name": "title", "kind": "text", "how": "property", "what": "What a screen reader names it"},
+        {"name": "delegate", "kind": "part", "how": "part", "what": "The row it makes for an Action given to it"},
+        {"name": "DropdownItem.ink", "kind": "color", "how": "property", "what": "A row's text and check"},
+        {"name": "DropdownItem.faint", "kind": "color", "how": "property", "what": "A row's icon"},
+        {"name": "DropdownItem.keysInk", "kind": "color", "how": "property", "what": "A row's keys"},
+        {"name": "DropdownItem.ground", "kind": "color", "how": "property", "what": "A row at rest"},
+        {"name": "DropdownItem.litGround", "kind": "color", "how": "property", "what": "A row the pointer or the keys are on"},
+        {"name": "DropdownItem.radius", "kind": "number", "min": 0, "max": 20, "how": "property", "what": "A row's corners"},
+        {"name": "DropdownItem.padding", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The space either side of a row's content"},
+        {"name": "DropdownItem.font", "kind": "font", "how": "property", "what": "A row's text; the keys take its family"},
+        {"name": "DropdownItem.iconName", "kind": "icon", "how": "property", "what": "A Lucide icon before a row's text"},
+        {"name": "DropdownItem.shortcut", "kind": "text", "how": "property", "what": "The keys that run a row"},
+        {"name": "DropdownItem.destructive", "kind": "bool", "how": "property", "what": "A row in the error colour"},
+        {"name": "DropdownItem.checkable", "kind": "bool", "how": "property", "what": "A row that toggles, with a check"},
+        {"name": "DropdownItem.triggered", "kind": "signal", "how": "signal", "what": "A row was run (`onTriggered`)"},
+        {"name": "DropdownSeparator.line", "kind": "color", "how": "property", "what": "A separator's colour"}
+      ]
+    },
+    "tooltip": {
+      "files": ["Tooltip.qml"],
+      "needs": ["look"],
+      "example": "Button {\n    iconName: \"copy\"; square: true; text: t`Copy`\n    Tooltip {\n        text: t`Copy the link`\n        side: \"bottom\"\n        ground: \"#0e7c66\"\n        radius: 2\n        padding: 8\n        font.pixelSize: 14\n    }\n}",
+      "knobs": [
+        {"name": "side", "kind": "choice", "values": ["top", "bottom", "left", "right"], "how": "variant", "what": "Which side of the control it shows on"},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "What it is drawn on"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its text"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 20, "how": "property", "what": "Its corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The space round its text; the sides take 4 more"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its text's type"},
+        {"name": "delay", "kind": "number", "min": 0, "max": 2000, "how": "property", "what": "How long the pointer or keyboard rests before it shows, in ms"},
+        {"name": "gap", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The space between it and the control"},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it says"}
+      ]
+    },
+    "popover": {
+      "files": ["Popover.qml"],
+      "needs": ["look"],
+      "example": "Button {\n    id: dims\n    text: t`Dimensions`\n    onClicked: sizes.opened ? sizes.close() : sizes.open()\n    Popover {\n        id: sizes\n        title: t`Dimensions`\n        description: t`Set the size of the layer.`\n        ground: \"#fafafa\"\n        radius: 4\n        padding: 24\n        Input { width: parent.width; label: t`Width`; text: \"100%\" }\n    }\n}",
+      "knobs": [
+        {"name": "edge", "kind": "choice", "values": ["Edge.Bottom", "Edge.Top", "Edge.Left", "Edge.Right"], "how": "variant", "what": "The side it opens on"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "What it is drawn on"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its title"},
+        {"name": "faint", "kind": "color", "how": "property", "what": "Its description"},
+        {"name": "line", "kind": "color", "how": "property", "what": "Its border"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Its corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The space inside its edge"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its title's type; the description takes its family"},
+        {"name": "title", "kind": "text", "how": "property", "what": "Its title, and what a screen reader names it"},
+        {"name": "description", "kind": "text", "how": "property", "what": "The line under the title"},
+        {"name": "content", "kind": "part", "how": "part", "what": "What it holds (its default property)"}
+      ]
+    },
+    "toast": {
+      "files": ["Toast.qml", "Toaster.qml"],
+      "needs": ["look", "glyph", "button"],
+      "example": "Toaster {\n    id: toaster\n    position: \"top-center\"\n    delegate: Toast {\n        required property int noticeKey\n        required property string noticeTitle\n        key: noticeKey\n        title: noticeTitle\n        ground: \"#18181b\"\n        ink: \"#ffffff\"\n        radius: 999\n        onGone: toaster.drop(key)\n    }\n}",
+      "knobs": [
+        {"name": "position", "kind": "choice", "values": ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"], "how": "variant", "what": "Where the stack shows"},
+        {"name": "duration", "kind": "number", "min": 0, "max": 20000, "how": "property", "what": "How long a notice stays, in ms, unless given its own"},
+        {"name": "limit", "kind": "number", "min": 1, "max": 10, "how": "property", "what": "How many show at once"},
+        {"name": "margin", "kind": "number", "min": 0, "max": 64, "how": "property", "what": "The space between the stack and the window's edges"},
+        {"name": "hotkey", "kind": "text", "how": "property", "what": "The keys that take the keyboard to the newest notice"},
+        {"name": "delegate", "kind": "part", "how": "part", "what": "What each notice is made from: a Toast taking the notice* roles, calling drop(key) when gone"},
+        {"name": "acted", "kind": "signal", "how": "signal", "what": "A notice's action was pressed (`onActed: (key, action) => …`)"},
+        {"name": "Toast.ground", "kind": "color", "how": "property", "what": "A notice's fill"},
+        {"name": "Toast.ink", "kind": "color", "how": "property", "what": "A notice's title"},
+        {"name": "Toast.faint", "kind": "color", "how": "property", "what": "The line under the title"},
+        {"name": "Toast.mark", "kind": "color", "how": "property", "what": "A notice's icon"},
+        {"name": "Toast.line", "kind": "color", "how": "property", "what": "A notice's border"},
+        {"name": "Toast.radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "A notice's corners"},
+        {"name": "Toast.padding", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The space inside a notice"},
+        {"name": "Toast.font", "kind": "font", "how": "property", "what": "A notice's title; the line under it takes its family"},
+        {"name": "Toast.iconName", "kind": "icon", "how": "property", "what": "A notice's icon; one for its colour by default"}
+      ]
+    },
     "avatar": {
       "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"],
       "needs": ["look"],

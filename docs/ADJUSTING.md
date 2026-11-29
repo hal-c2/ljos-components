@@ -23,6 +23,11 @@ How a knob is reached:
 - **signal**: behaviour, through the handler of a signal it gives
   (`onClicked`, `onAccepted`).
 
+A knob named `Type.name` (`Radio.mark`, `Toast.ground`) is set on that
+part (each `Radio`, a toast of a `Toaster`'s delegate), not on the
+component. A container's `font` (a dialog's, a card's) is its title's
+type; the words under it take only its family.
+
 Every component also takes the look's theme (`Look.theme: "dracula"`)
 and what any item takes (size, anchors, `Layout.*`, `visible`,
 `opacity`).
@@ -66,6 +71,48 @@ Window {
 | `border` | number | look | The width of every line |
 | `depth` | number | look | How much shadow and depth the parts take |
 
+## glyph
+
+`Glyph`
+
+```qml
+Glyph {
+    name: "heart"
+    size: 24
+    color: "#e11d48"
+    strokeWidth: 2
+    filled: true
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `name` | icon | property | Which Lucide icon it draws |
+| `size` | number | property | Its width and height |
+| `color` | color | property | Its stroke, and its fill when filled |
+| `strokeWidth` | number | property | The stroke's width; thinner as it grows by default |
+| `filled` | bool | property | Filled in rather than drawn as a line |
+
+## spinner
+
+`Spinner`
+
+```qml
+Spinner {
+    size: "lg"
+    ink: "#0e7c66"
+    iconName: "loader"
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `size` | choice (`L.Size`) | variant | Its size, as the other components' icons |
+| `tone` | choice (`L.Color`) | variant | Which of the look's colours its ink comes from |
+| `ink` | color | property | Its colour |
+| `iconName` | icon | property | The mark it turns |
+| `running` | bool | property | Turning (or, with reduced motion, breathing) |
+
 ## button
 
 `Button`
@@ -102,6 +149,556 @@ Button {
 | `background` | part | part | The plate, replaced whole |
 | `contentItem` | part | part | The spinner, icon and text, replaced whole |
 | `clicked` | signal | signal | A press by pointer, Space or a screen reader (`onClicked`) |
+
+## badge
+
+`Badge`
+
+```qml
+Badge {
+    text: t`New`
+    color: "accent"
+    ground: "#0e7c66"
+    radius: 4
+    padding: 10
+    font.weight: Font.Bold
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | Which of the look's colours it is drawn in |
+| `variant` | choice (`L.Variant`) | variant | Solid, soft, outline, dash, ghost or link |
+| `size` | choice (`L.Size`) | variant | Height, type size, padding and icon size together |
+| `ground` | color | property | Its fill |
+| `ink` | color | property | Its text and icon |
+| `line` | color | property | Its border |
+| `radius` | number | property | Its corners |
+| `padding` | number | property | The space either side of its text |
+| `font` | font | property | Its text's family, size, weight and style |
+| `iconName` | icon | property | A Lucide icon before the text |
+| `text` | text | property | What it says |
+
+## card
+
+`Card`
+
+```qml
+Card {
+    title: t`Plan`
+    description: t`Everything in one place.`
+    ground: "#0e7c66"
+    ink: "#ffffff"
+    radius: 4
+    padding: 32
+    font.pixelSize: 22
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `size` | choice (`L.Size`) | variant | Its padding together |
+| `ground` | color | property | What it is drawn on |
+| `ink` | color | property | Its title |
+| `faint` | color | property | Its description |
+| `line` | color | property | Its border |
+| `radius` | number | property | Its corners |
+| `padding` | number | property | The space inside its edge |
+| `font` | font | property | Its title's type; the description takes its family |
+| `bordered` | bool | property | A border round it |
+| `dashed` | bool | property | The border dashed |
+| `title` | text | property | Its title |
+| `description` | text | property | The line under the title |
+| `content` | part | part | What it holds, below the description (its default property) |
+| `actions` | part | part | Buttons at its foot |
+
+## alert
+
+`Alert`
+
+```qml
+Alert {
+    color: "warning"
+    title: t`Low space`
+    text: t`Free 2 GB to keep syncing.`
+    ground: "#fff7e0"
+    mark: "#b45309"
+    radius: 0
+    padding: 12
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | Which of the look's colours it is drawn in |
+| `variant` | choice (`L.Variant`) | variant | Solid, soft, outline, dash, ghost or link |
+| `ground` | color | property | What it is drawn on |
+| `ink` | color | property | Its title and text |
+| `mark` | color | property | Its icon |
+| `line` | color | property | Its border |
+| `radius` | number | property | Its corners |
+| `padding` | number | property | The space inside its edge |
+| `font` | font | property | Its text's type; the title takes its family and size, DemiBold |
+| `iconName` | icon | property | Its icon; one for its colour by default |
+| `title` | text | property | Its title |
+| `text` | text | property | What it says |
+| `actions` | part | part | Buttons at its end (its default property) |
+
+## input
+
+`Input`
+
+```qml
+Input {
+    label: t`Email`
+    placeholder: t`you@example.com`
+    ground: "#f4f4f5"
+    line: "#0e7c66"
+    radius: 999
+    padding: 14
+    font.pixelSize: 16
+    onAccepted: console.log(text)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `size` | choice (`L.Size`) | variant | Height, type size and padding together |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours its focus edge is |
+| `ground` | color | property | The field's fill |
+| `ink` | color | property | What is typed, and the label |
+| `line` | color | property | The field's edge at rest |
+| `radius` | number | property | The field's corners |
+| `padding` | number | property | The space inside the field |
+| `font` | font | property | What is typed; the label and hint take its family |
+| `label` | text | property | Above the field, and what a screen reader names it |
+| `hint` | text | property | Below the field |
+| `error` | text | property | Below the field in the error colour, in place of the hint |
+| `placeholder` | text | property | Shown while it is empty |
+| `text` | text | property | What it holds |
+| `readOnly` | bool | property | Can be read and copied, not changed |
+| `echoMode` | choice: `TextInput.Normal`, `TextInput.Password`, `TextInput.NoEcho`, `TextInput.PasswordEchoOnEdit` | property | How what is typed shows (TextInput.Password hides it) |
+| `background` | part | part | The field's plate, replaced whole |
+| `accepted` | signal | signal | Return in the field (`onAccepted`) |
+
+## textarea
+
+`Textarea`
+
+```qml
+Textarea {
+    label: t`Notes`
+    rows: 5
+    ground: "#f4f4f5"
+    radius: 4
+    padding: 12
+    font.family: "Serif"
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `size` | choice (`L.Size`) | variant | Type size and padding together |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours its focus edge is |
+| `ground` | color | property | The field's fill |
+| `ink` | color | property | What is typed, and the label |
+| `line` | color | property | The field's edge at rest |
+| `radius` | number | property | The field's corners |
+| `padding` | number | property | The space inside the field |
+| `font` | font | property | What is typed; the label and hint take its family |
+| `rows` | number | property | How many lines tall it is |
+| `label` | text | property | Above the field, and what a screen reader names it |
+| `hint` | text | property | Below the field |
+| `error` | text | property | Below the field in the error colour, in place of the hint |
+| `placeholder` | text | property | Shown while it is empty |
+| `text` | text | property | What it holds |
+| `readOnly` | bool | property | Can be read and copied, not changed |
+| `background` | part | part | The field's plate, replaced whole |
+
+## select
+
+`Select`
+
+```qml
+Select {
+    label: t`Size`
+    model: [t`Small`, t`Medium`, t`Large`]
+    ground: "#f4f4f5"
+    radius: 999
+    padding: 14
+    font.pixelSize: 16
+    onActivated: index => console.log(index)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `size` | choice (`L.Size`) | variant | Height, type size and padding together |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours its focus edge is |
+| `ghost` | bool | property | No fill or edge until hovered |
+| `ground` | color | property | The box's fill; hover follows it |
+| `ink` | color | property | The chosen text and the label |
+| `faint` | color | property | The placeholder and the arrow |
+| `line` | color | property | The box's edge at rest |
+| `radius` | number | property | The box's corners |
+| `padding` | number | property | The space inside the box |
+| `font` | font | property | The chosen text and the rows; the label and hint take its family |
+| `label` | text | property | Above the box, and what a screen reader names it |
+| `hint` | text | property | Below the box |
+| `error` | text | property | Below the box in the error colour, in place of the hint |
+| `placeholder` | text | property | Shown while nothing is chosen |
+| `background` | part | part | The box's plate, replaced whole |
+| `contentItem` | part | part | The chosen text, replaced whole |
+| `indicator` | part | part | The arrow, replaced whole |
+| `delegate` | part | part | Each row of the list |
+| `activated` | signal | signal | A row was chosen (`onActivated: index => …`) |
+
+## checkbox
+
+`Checkbox`
+
+```qml
+Checkbox {
+    text: t`Remember me`
+    mark: "#0e7c66"
+    markInk: "#ffffff"
+    radius: 999
+    font.pixelSize: 16
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | Which of the look's colours it is drawn in |
+| `size` | choice (`L.Size`) | variant | Box size and type size together |
+| `ground` | color | property | The box unticked; hover follows it |
+| `line` | color | property | The box's edge unticked |
+| `mark` | color | property | The box ticked |
+| `markInk` | color | property | The tick |
+| `markLine` | color | property | The box's edge ticked |
+| `ink` | color | property | Its text |
+| `radius` | number | property | The box's corners |
+| `font` | font | property | Its text's type |
+| `text` | text | property | What it says, and what a screen reader names it |
+| `hint` | text | property | A line under the text |
+| `toggled` | signal | signal | Ticked or unticked by the user (`onToggled`) |
+
+## switch
+
+`Switch`
+
+```qml
+Switch {
+    text: t`Wi-Fi`
+    mark: "#0e7c66"
+    thumb: "#999999"
+    radius: 4
+    font.weight: Font.DemiBold
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | Which of the look's colours it is drawn in |
+| `size` | choice (`L.Size`) | variant | Track size and type size together |
+| `ground` | color | property | The track off; hover follows it |
+| `line` | color | property | The track's edge off |
+| `thumb` | color | property | The knob off |
+| `mark` | color | property | The track on |
+| `markInk` | color | property | The knob on |
+| `markLine` | color | property | The track's edge on |
+| `ink` | color | property | Its text |
+| `radius` | number | property | The track's corners |
+| `font` | font | property | Its text's type |
+| `text` | text | property | What it says, and what a screen reader names it |
+| `hint` | text | property | A line under the text |
+| `toggled` | signal | signal | Turned on or off by the user (`onToggled`) |
+
+## radio-group
+
+`Radio`, `RadioGroup`
+
+```qml
+RadioGroup {
+    label: t`Plan`
+    model: [t`Free`, t`Pro`, t`Team`]
+    currentIndex: 0
+    font.pixelSize: 16
+    delegate: Radio {
+        required property string modelData
+        text: modelData
+        mark: "#0e7c66"
+    }
+    onActivated: index => console.log(index)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `color` | choice (`L.Color`) | variant | Which of the look's colours it is drawn in |
+| `size` | choice (`L.Size`) | variant | Each radio's size and type size |
+| `horizontal` | bool | property | Its radios in a row |
+| `font` | font | property | Each radio's text; the label takes its family |
+| `label` | text | property | Above it, and what a screen reader names it |
+| `hint` | text | property | Below it |
+| `error` | text | property | Below it in the error colour, in place of the hint |
+| `delegate` | part | part | Each choice: a Radio with modelData and index; a radio given `chosen` is ticked as currentIndex says |
+| `activated` | signal | signal | A choice was made (`onActivated: index => …`) |
+| `Radio.ground` | color | property | A radio's circle unticked (on a Radio, or in the delegate) |
+| `Radio.line` | color | property | A radio's edge |
+| `Radio.mark` | color | property | A radio's dot |
+| `Radio.ink` | color | property | A radio's text |
+
+## tabs
+
+`Tab`, `Tabs`
+
+```qml
+Tabs {
+    model: [t`Day`, t`Week`, t`Month`]
+    variant: "box"
+    ground: "#f4f4f5"
+    mark: "#0e7c66"
+    radius: 999
+    padding: 20
+    onActivated: index => console.log(index)
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `variant` | choice: `border`, `lift`, `box` | variant | Underlined, lifted or boxed |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours it is drawn in |
+| `size` | choice (`L.Size`) | variant | Height, type size and padding together |
+| `ink` | color | property | The current tab's text |
+| `faint` | color | property | The other tabs' text |
+| `mark` | color | property | The current tab's underline or box |
+| `ground` | color | property | The bar's fill (box) |
+| `line` | color | property | The bar's line, and a lifted tab's edge |
+| `radius` | number | property | The bar's and the tabs' corners |
+| `padding` | number | property | The space either side of each tab's text |
+| `font` | font | property | The tabs' text; the current one is DemiBold |
+| `label` | text | property | What a screen reader names it |
+| `icons` | icon | property | A Lucide icon for each tab, in the model's order |
+| `delegate` | part | part | Each tab: a Tab with modelData and index |
+| `activated` | signal | signal | A tab was chosen (`onActivated: index => …`) |
+
+## dialog
+
+`Dialog`
+
+```qml
+Dialog {
+    id: confirm
+    title: t`Delete the project?`
+    description: t`Its files go with it.`
+    alert: true
+    ground: "#ffffff"
+    radius: 4
+    padding: 32
+    font.pixelSize: 22
+    actions: [
+        Button { text: t`Cancel`; variant: "ghost"; onClicked: confirm.reject() },
+        Button { text: t`Delete`; color: "error"; onClicked: confirm.accept() }
+    ]
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `size` | choice (`L.Size`) | variant | Its width |
+| `alert` | bool | property | Only Escape or an action closes it; read as an alert dialog |
+| `ground` | color | property | What it is drawn on |
+| `ink` | color | property | Its title |
+| `faint` | color | property | Its description |
+| `line` | color | property | Its border |
+| `radius` | number | property | Its corners |
+| `padding` | number | property | The space inside its edge |
+| `font` | font | property | Its title's type; the description takes its family |
+| `title` | text | property | Its title, and what a screen reader names it |
+| `description` | text | property | The line under the title |
+| `content` | part | part | What it holds (its default property) |
+| `actions` | part | part | Buttons at its foot |
+| `accepted` | signal | signal | `accept()` was called (`onAccepted`) |
+| `rejected` | signal | signal | Closed by Escape, a press outside or `reject()` (`onRejected`) |
+
+## sheet
+
+`Sheet`
+
+```qml
+Sheet {
+    id: filters
+    side: "left"
+    title: t`Filters`
+    ground: "#fafafa"
+    padding: 32
+    font.pixelSize: 22
+    actions: [Button { text: t`Apply`; color: "primary"; onClicked: filters.accept() }]
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `side` | choice: `left`, `right`, `top`, `bottom` | variant | The edge it comes from |
+| `size` | choice (`L.Size`) | variant | How far it reaches in |
+| `ground` | color | property | What it is drawn on |
+| `ink` | color | property | Its title |
+| `faint` | color | property | Its description |
+| `line` | color | property | Its inner edge |
+| `padding` | number | property | The space inside its edge |
+| `font` | font | property | Its title's type; the description takes its family |
+| `title` | text | property | Its title, and what a screen reader names it |
+| `description` | text | property | The line under the title |
+| `content` | part | part | What it holds (its default property) |
+| `actions` | part | part | Buttons at its foot |
+| `accepted` | signal | signal | `accept()` was called (`onAccepted`) |
+| `rejected` | signal | signal | Closed by Escape, the shade or its close button (`onRejected`) |
+
+## dropdown-menu
+
+`DropdownMenu`, `DropdownItem`, `DropdownSeparator`
+
+```qml
+DropdownMenu {
+    id: options
+    title: t`Options`
+    ground: "#18181b"
+    radius: 4
+    DropdownItem { text: t`Copy`; iconName: "copy"; shortcut: "Ctrl+C"; ink: "#ffffff"; litGround: "#3f3f46" }
+    DropdownSeparator { line: "#3f3f46" }
+    DropdownItem { text: t`Delete`; iconName: "trash"; destructive: true }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `ground` | color | property | What the menu is drawn on |
+| `line` | color | property | The menu's border |
+| `radius` | number | property | The menu's corners |
+| `padding` | number | property | The space round its rows |
+| `title` | text | property | What a screen reader names it |
+| `delegate` | part | part | The row it makes for an Action given to it |
+| `DropdownItem.ink` | color | property | A row's text and check |
+| `DropdownItem.faint` | color | property | A row's icon |
+| `DropdownItem.keysInk` | color | property | A row's keys |
+| `DropdownItem.ground` | color | property | A row at rest |
+| `DropdownItem.litGround` | color | property | A row the pointer or the keys are on |
+| `DropdownItem.radius` | number | property | A row's corners |
+| `DropdownItem.padding` | number | property | The space either side of a row's content |
+| `DropdownItem.font` | font | property | A row's text; the keys take its family |
+| `DropdownItem.iconName` | icon | property | A Lucide icon before a row's text |
+| `DropdownItem.shortcut` | text | property | The keys that run a row |
+| `DropdownItem.destructive` | bool | property | A row in the error colour |
+| `DropdownItem.checkable` | bool | property | A row that toggles, with a check |
+| `DropdownItem.triggered` | signal | signal | A row was run (`onTriggered`) |
+| `DropdownSeparator.line` | color | property | A separator's colour |
+
+## tooltip
+
+`Tooltip`
+
+```qml
+Button {
+    iconName: "copy"; square: true; text: t`Copy`
+    Tooltip {
+        text: t`Copy the link`
+        side: "bottom"
+        ground: "#0e7c66"
+        radius: 2
+        padding: 8
+        font.pixelSize: 14
+    }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `side` | choice: `top`, `bottom`, `left`, `right` | variant | Which side of the control it shows on |
+| `color` | choice (`L.Color`) | variant | Which of the look's colours it is drawn in |
+| `ground` | color | property | What it is drawn on |
+| `ink` | color | property | Its text |
+| `radius` | number | property | Its corners |
+| `padding` | number | property | The space round its text; the sides take 4 more |
+| `font` | font | property | Its text's type |
+| `delay` | number | property | How long the pointer or keyboard rests before it shows, in ms |
+| `gap` | number | property | The space between it and the control |
+| `text` | text | property | What it says |
+
+## popover
+
+`Popover`
+
+```qml
+Button {
+    id: dims
+    text: t`Dimensions`
+    onClicked: sizes.opened ? sizes.close() : sizes.open()
+    Popover {
+        id: sizes
+        title: t`Dimensions`
+        description: t`Set the size of the layer.`
+        ground: "#fafafa"
+        radius: 4
+        padding: 24
+        Input { width: parent.width; label: t`Width`; text: "100%" }
+    }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `edge` | choice: `Edge.Bottom`, `Edge.Top`, `Edge.Left`, `Edge.Right` | variant | The side it opens on |
+| `ground` | color | property | What it is drawn on |
+| `ink` | color | property | Its title |
+| `faint` | color | property | Its description |
+| `line` | color | property | Its border |
+| `radius` | number | property | Its corners |
+| `padding` | number | property | The space inside its edge |
+| `font` | font | property | Its title's type; the description takes its family |
+| `title` | text | property | Its title, and what a screen reader names it |
+| `description` | text | property | The line under the title |
+| `content` | part | part | What it holds (its default property) |
+
+## toast
+
+`Toast`, `Toaster`
+
+```qml
+Toaster {
+    id: toaster
+    position: "top-center"
+    delegate: Toast {
+        required property int noticeKey
+        required property string noticeTitle
+        key: noticeKey
+        title: noticeTitle
+        ground: "#18181b"
+        ink: "#ffffff"
+        radius: 999
+        onGone: toaster.drop(key)
+    }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `position` | choice: `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right` | variant | Where the stack shows |
+| `duration` | number | property | How long a notice stays, in ms, unless given its own |
+| `limit` | number | property | How many show at once |
+| `margin` | number | property | The space between the stack and the window's edges |
+| `hotkey` | text | property | The keys that take the keyboard to the newest notice |
+| `delegate` | part | part | What each notice is made from: a Toast taking the notice* roles, calling drop(key) when gone |
+| `acted` | signal | signal | A notice's action was pressed (`onActed: (key, action) => …`) |
+| `Toast.ground` | color | property | A notice's fill |
+| `Toast.ink` | color | property | A notice's title |
+| `Toast.faint` | color | property | The line under the title |
+| `Toast.mark` | color | property | A notice's icon |
+| `Toast.line` | color | property | A notice's border |
+| `Toast.radius` | number | property | A notice's corners |
+| `Toast.padding` | number | property | The space inside a notice |
+| `Toast.font` | font | property | A notice's title; the line under it takes its family |
+| `Toast.iconName` | icon | property | A notice's icon; one for its colour by default |
 
 ## avatar
 

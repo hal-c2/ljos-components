@@ -52,6 +52,11 @@ How a knob is reached:
 - **signal**: behaviour, through the handler of a signal it gives
   (`onClicked`, `onAccepted`).
 
+A knob named `Type.name` (`Radio.mark`, `Toast.ground`) is set on that
+part (each `Radio`, a toast of a `Toaster`'s delegate), not on the
+component. A container's `font` (a dialog's, a card's) is its title's
+type; the words under it take only its family.
+
 Every component also takes the look's theme (`Look.theme: "dracula"`)
 and what any item takes (size, anchors, `Layout.*`, `visible`,
 `opacity`).
