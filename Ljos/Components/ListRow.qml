@@ -9,6 +9,12 @@
 //               Avatar { name: "Ada Lovelace"; size: "sm" }
 //               actions: Button { text: t`Invite`; size: "sm"; variant: "outline" } }
 //
+//     ListRow { text: t`Ada`; variant: "outline"; ground: "#fff8e6"; radius: 4; padding: 8; font.weight: Font.Bold }
+//
+// What the look gives (`ground`, `ink`, `muted`, `line`, `radius`,
+// `padding`, `font`) a using file sets; its plate and what is in it are
+// parts to replace (`background`, `contentItem`).
+//
 // DECISION: named ListRow and ItemList, not Item and List: `Item` is the
 // base of every visual type and a component that shadowed it would break
 // every file that imports the module.
@@ -36,13 +42,30 @@ ItemDelegate {
     default property alias leading: leadSlot.data
     property alias actions: actionRow.data
 
-    readonly property real pad: size === "sm" ? 10 : 16
+    // Its ground, the title, the line under it and the box's line: the
+    // look's until set; the pointer's tint goes over the ground.
+    property color ground: variant === "muted" ? Look.base200 : Look.base100
+    property color ink: Look.baseContent
+    property color muted: Look.muted
+    property color line: Look.base300
+    property real radius: variant === "default" ? Look.radiusField : Look.radiusBox
+
+    // The room above and below what it holds; the sides are `leftPadding`
+    // and `rightPadding`.
+    padding: size === "sm" ? 10 : 16
+    topPadding: padding
+    bottomPadding: padding
+    // The title's type.
+    font.pixelSize: size === "sm" ? Typography.bodySize : Typography.bodyStrongSize
+    font.weight: Font.DemiBold
+
+    readonly property real pad: topPadding
     readonly property color tint: !interactive ? rgba(0, 0, 0, 0)
         : pressed ? Look.mix(Look.base200, Look.baseContent, 0.08)
         : hovered || highlighted ? Look.base200 : rgba(0, 0, 0, 0)
 
     implicitWidth: 320
-    implicitHeight: Math.max(column.height, leadBox.height, actionRow.height) + 2 * pad
+    implicitHeight: Math.max(column.height, leadBox.height, actionRow.height) + topPadding + bottomPadding
     hoverEnabled: interactive
     focusPolicy: interactive ? FocusPolicy.Strong : FocusPolicy.None
     // In an ItemList, rows are as wide as the list.
@@ -54,10 +77,10 @@ ItemDelegate {
 
     background: Rectangle {
         id: ground
-        radius: row.variant === "default" ? Look.radiusField : Look.radiusBox
-        fill: row.variant === "muted" ? Look.base200 : Look.base100
+        radius: row.radius
+        fill: row.ground
         border.width: row.variant === "outline" ? Look.border : 0
-        border.color: Look.base300
+        border.color: row.line
 
         Rectangle {
             anchors.fill: parent
@@ -114,20 +137,24 @@ ItemDelegate {
             spacing: 2
 
             Text {
+                objectName: row.objectName.length > 0 ? `${row.objectName}-title` : ""
                 width: parent.width
                 text: row.text
-                color: Look.baseContent
-                font.size: row.size === "sm" ? Typography.bodySize : Typography.bodyStrongSize
-                font.weight: Font.DemiBold
+                color: row.ink
+                font.family: row.font.family
+                font.pixelSize: row.font.pixelSize
+                font.weight: row.font.weight
+                font.italic: row.font.italic
                 align: row.mirrored ? Text.AlignRight : Text.AlignLeft
                 elide: Text.ElideRight
                 Accessible.ignored: true
             }
             Text {
+                objectName: row.objectName.length > 0 ? `${row.objectName}-description` : ""
                 visible: text.length > 0
                 width: parent.width
                 text: row.description
-                color: Look.muted
+                color: row.muted
                 font.size: row.size === "sm" ? Typography.captionSize : Typography.bodySize
                 align: row.mirrored ? Text.AlignRight : Text.AlignLeft
                 wrap: Text.WordWrap

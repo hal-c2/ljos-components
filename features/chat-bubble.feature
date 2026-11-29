@@ -97,3 +97,29 @@ Feature: Chat bubble
       """
     When "Main.qml" is loaded
     Then the property "ground" of "b" is "#00d390"
+
+  Rule: A using file changes how a chat bubble looks without an edit to it
+
+    Scenario: A bubble takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 500; height: 300
+            ChatBubble {
+                objectName: "b"; width: 500; text: "Hi"; entering: false
+                ground: "#0e7c66"; ink: "#ffffee"; muted: "#776655"; author: "Ada"; time: "12:45"
+                radius: 4; padding: 20; font.weight: Font.Bold
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "b-bubble" is "#0e7c66"
+      And the property "topLeftRadius" of "b-bubble" is 4
+      And the property "bottomRightRadius" of "b-bubble" is 4
+      And the property "bottomLeftRadius" of "b-bubble" is 0
+      And the property "children.0.color" of "b-bubble" is "#ffffee"
+      And the property "children.0.x" of "b-bubble" is 20
+      And the property "children.0.font.weight" of "b-bubble" is 700
+      And the property "color" of "b-time" is "#776655"

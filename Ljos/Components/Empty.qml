@@ -11,6 +11,11 @@
 //         description: t`New mail lands here.`
 //         actionText: t`Compose`; onActionTriggered: compose()
 //     }
+//     Empty { title: t`No files`; bordered: true; ground: "#fff8e6"; radius: 4; font.weight: Font.Bold }
+//
+// What the look gives (`ground`, `ink`, `muted`, `line`, `radius`,
+// `padding`, `font`) a using file sets, and its well and what is in it are
+// parts to replace (`background`, `contentItem`).
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -27,19 +32,31 @@ C.EmptyState {
     // look's line in dashes around it.
     property bool bordered: false
 
+    // The well's ground and its dashed line (with `bordered`), the
+    // title's colour and the line's under it: the look's until set.
+    property color ground: Look.base100
+    property color line: Look.base300
+    property color ink: Look.baseContent
+    property color muted: Look.muted
+    // The well's corners.
+    property real radius: Look.radiusBox
+
     readonly property bool loading: status === "loading"
 
     padding: bordered ? 32 : 0
+    // The title's type.
+    font.pixelSize: Typography.subtitleSize
+    font.weight: Font.DemiBold
 
     Accessible.role: Accessible.Grouping
     Accessible.name: title
 
     background: Rectangle {
         visible: empty.bordered
-        radius: Look.radiusBox
-        fill: Look.base100
+        radius: empty.radius
+        fill: empty.ground
         border.width: Math.max(Look.border, 1)
-        border.color: Look.base300
+        border.color: empty.line
         border.dash: L.dashes
     }
 
@@ -94,9 +111,11 @@ C.EmptyState {
                     Layout.alignment: Align.HCenter
                     width: Math.min(implicitWidth, empty.maximumTextWidth, column.width)
                     text: empty.title
-                    color: Look.baseContent
-                    font.size: Typography.subtitleSize
-                    font.weight: Font.DemiBold
+                    color: empty.ink
+                    font.family: empty.font.family
+                    font.pixelSize: empty.font.pixelSize
+                    font.weight: empty.font.weight
+                    font.italic: empty.font.italic
                     align: Text.AlignHCenter
                     elide: Text.ElideRight
                     Accessible.role: Accessible.Heading
@@ -110,7 +129,7 @@ C.EmptyState {
                     Layout.alignment: Align.HCenter
                     width: Math.min(implicitWidth, empty.maximumTextWidth, column.width)
                     text: empty.description
-                    color: Look.muted
+                    color: empty.muted
                     font.size: Typography.bodySize
                     align: Text.AlignHCenter
                     wrap: Text.WordWrap

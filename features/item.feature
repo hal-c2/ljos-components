@@ -94,3 +94,63 @@ Feature: Item and list
       """
     When "Main.qml" is loaded
     Then the property "tint" of "r" is "#191e24"
+
+  Rule: A using file changes how a row or a list looks without an edit to it
+
+    Scenario: A row takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 500; height: 400
+            ListRow {
+                objectName: "r"; width: 400; text: "Ada"; description: "Owner"; variant: "outline"
+                ground: "#fff8e6"; ink: "#112233"; line: "#aa5500"; muted: "#776655"
+                radius: 4; padding: 6; font.weight: Font.Black
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "background.fill" of "r" is "#fff8e6"
+      And the property "background.border.color" of "r" is "#aa5500"
+      And the property "background.radius" of "r" is 4
+      And the property "topPadding" of "r" is 6
+      And the property "color" of "r-title" is "#112233"
+      And the property "font.weight" of "r-title" is 900
+      And the property "color" of "r-description" is "#776655"
+
+    Scenario: A row keeps its height and its sides as they were until set
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 500; height: 400
+            ListRow { objectName: "r"; width: 400; text: "Ada"; description: "x" }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "height" of "r" is 66
+      And the property "leftPadding" of "r" is 12
+
+    Scenario: A list takes its own colours and corners
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 500; height: 400
+            ItemList {
+                objectName: "l"; width: 400
+                ground: "#fff8e6"; line: "#aa5500"; radius: 4
+                ListRow { text: "Ada" }
+                ListRow { text: "Grace" }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "l" is "#fff8e6"
+      And the property "border.color" of "l" is "#aa5500"
+      And the property "radius" of "l" is 4
+      And the property "fill" of "l-line-0" is "#aa5500"

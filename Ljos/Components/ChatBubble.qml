@@ -8,6 +8,11 @@
 //                  Avatar { name: "Ada"; size: "sm" } }
 //     ChatBubble { side: "end"; color: "primary"; text: t`It did.`; footer: t`Seen` }
 //
+//     ChatBubble { text: t`On my way`; ground: "#0e7c66"; ink: "#ffffff"; radius: 8; padding: 16 }
+//
+// What the look gives (`ground`, `ink`, `muted`, `radius`, `padding`,
+// `font`) a using file sets.
+//
 // A new bubble rises a little into place as it fades in; with reduced
 // motion it only fades.
 import Ljos.Ui
@@ -39,13 +44,23 @@ Item {
     readonly property bool atRight: (side === "end") !== LayoutMirroring.enabled
     // daisyUI's bubble is base-300 on the base; Ljós's own base-300 is the
     // line colour, so take a third of the way to it, as Skeleton does.
-    readonly property color ground: color !== "base" ? Look.fill(color)
+    property color ground: color !== "base" ? Look.fill(color)
         : Look.named ? Look.base300 : Look.mix(Look.base200, Look.base300, 0.35)
-    readonly property color ink: Look.content(color)
+    // The message's colour, and the time's and the line's below: the
+    // look's until set.
+    property color ink: Look.content(color)
+    property color muted: Look.muted
+    // The bubble's corners; the one its tail grows from stays square.
+    property real radius: 16
+    // Room between the bubble's edge and the message.
+    property real padding: 12
+    // The message's type.
+    property font font
+    font.pixelSize: Typography.bodySize
     // How far below its place it still is, and how much it shows.
     property real rise: entering ? 12 : 0
     readonly property real shown: body.opacity
-    readonly property real pad: 12
+    readonly property real pad: padding
     readonly property real beside: avatarSlot.children.length > 0 ? avatarSlot.childrenRect.width + 8 : 0
 
     implicitWidth: beside + Math.min(maximumBubbleWidth, message.implicitWidth + 2 * pad) + (tail ? 8 : 0)
@@ -98,8 +113,9 @@ Item {
                     Accessible.ignored: true
                 }
                 Text {
+                    objectName: root.objectName.length > 0 ? `${root.objectName}-time` : ""
                     text: root.time
-                    color: Look.muted
+                    color: root.muted
                     font.size: Typography.captionSize
                     Accessible.ignored: true
                 }
@@ -107,12 +123,13 @@ Item {
 
             Rectangle {
                 id: bubble
+                objectName: root.objectName.length > 0 ? `${root.objectName}-bubble` : ""
                 width: Math.min(root.maximumBubbleWidth, root.width - column.edge, message.implicitWidth + 2 * root.pad)
                 height: message.height + 2 * root.pad - 4
-                radius: 16
+                radius: root.radius
                 // The corner the tail grows from is square.
-                bottomLeftRadius: root.tail && !root.atRight ? 0 : 16
-                bottomRightRadius: root.tail && root.atRight ? 0 : 16
+                bottomLeftRadius: root.tail && !root.atRight ? 0 : root.radius
+                bottomRightRadius: root.tail && root.atRight ? 0 : root.radius
                 fill: root.ground
 
                 Text {
@@ -122,7 +139,10 @@ Item {
                     width: bubble.width - 2 * root.pad
                     text: root.text
                     color: root.ink
-                    font.size: Typography.bodySize
+                    font.family: root.font.family
+                    font.pixelSize: root.font.pixelSize
+                    font.weight: root.font.weight
+                    font.italic: root.font.italic
                     wrap: Text.WordWrap
                     Accessible.ignored: true
                 }
@@ -150,7 +170,7 @@ Item {
                 visible: root.footer.length > 0
                 Layout.alignment: root.atRight ? Align.Right : Align.Left
                 text: root.footer
-                color: Look.muted
+                color: root.muted
                 font.size: Typography.captionSize
                 Accessible.ignored: true
             }

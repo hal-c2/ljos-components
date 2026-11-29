@@ -93,3 +93,28 @@ Feature: Empty
       """
     When "Main.qml" is loaded
     Then the property "ground" of "e-action" is "#00d390"
+
+  Rule: A using file changes how an empty state looks without an edit to it
+
+    Scenario: An empty state takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 600; height: 400
+            Empty {
+                objectName: "e"; bordered: true; title: "Nothing"; description: "Why"
+                ground: "#fff8e6"; line: "#aa5500"; ink: "#112233"; muted: "#776655"
+                radius: 4; padding: 10; font.weight: Font.Black
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "background.fill" of "e" is "#fff8e6"
+      And the property "background.border.color" of "e" is "#aa5500"
+      And the property "background.radius" of "e" is 4
+      And the property "leftPadding" of "e" is 10
+      And the property "color" of "title" is "#112233"
+      And the property "font.weight" of "title" is 900
+      And the property "color" of "description" is "#776655"
