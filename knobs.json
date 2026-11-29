@@ -1254,5 +1254,97 @@
         "what": "A line about where it leads"
       }
     ]
+  },
+  "dock": {
+    "example": "Dock {\n    label: t`Main`\n    model: [t`Home`, t`Inbox`, t`Settings`]\n    icons: [\"house\", \"inbox\", \"settings\"]\n    ground: \"#1f2430\"\n    line: \"#3a4150\"\n    ink: \"#f2aa4c\"\n    mark: \"#f2aa4c\"\n    muted: \"#8090a0\"\n    onActivated: index => app.page = index\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "how": "variant",
+        "what": "The current place's text and line; `base` is the text's own",
+        "type": "L.Color"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "how": "variant",
+        "what": "How tall the bar is and how large its places",
+        "type": "L.Size",
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The bar's fill"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The line along its top"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The current place's text and icon"
+      },
+      {
+        "name": "mark",
+        "kind": "color",
+        "how": "property",
+        "what": "The line under the current place's icon"
+      },
+      {
+        "name": "muted",
+        "kind": "color",
+        "how": "property",
+        "what": "The other places' text and icons"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The labels' type; the current one is DemiBold"
+      },
+      {
+        "name": "model",
+        "kind": "text",
+        "how": "property",
+        "what": "The places' labels"
+      },
+      {
+        "name": "icons",
+        "kind": "icon",
+        "how": "property",
+        "what": "A Lucide icon for each place"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls the bar"
+      },
+      {
+        "name": "delegate",
+        "kind": "part",
+        "how": "part",
+        "what": "Draws a place, a DockItem for each label until set; it is given `modelData` and `index` and calls `activated(index)`"
+      },
+      {
+        "name": "activated",
+        "kind": "signal",
+        "how": "signal",
+        "what": "The user chose the place at `index`"
+      }
+    ]
   }
 }

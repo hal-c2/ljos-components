@@ -14,6 +14,12 @@
 //         icons: ["house", "inbox", "settings"]
 //         onActivated: index => app.page = index
 //     }
+//
+// Its fill and edge (`ground`, `line`), the current place's text and line
+// (`ink`, `mark`), the others' (`muted`) and the labels' type (`font`) a
+// using file sets. A place is drawn by `delegate`, a DockItem for each
+// label until set: it is given `modelData` and `index`, and calls
+// `activated(index)` when chosen.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -34,6 +40,35 @@ TabBar {
     property list<string> icons: []
     // The user chose the place at `index`.
     signal activated(index: int)
+    // Its fill and the line along its top.
+    property color ground: Look.base100
+    property color line: Look.base300
+    // The current place's text and icon, the line under it, and the other
+    // places' text and icons: from `color` until set.
+    property color ink: color === "base" ? Look.baseContent : Look.ink(color, 4.5)
+    property color mark: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    property color muted: Look.muted
+    font.pixelSize: L.fontSize(size) - 1
+    // Draws each place.
+    property Component delegate: Component {
+        DockItem {
+            required property string modelData
+            required property int index
+            objectName: dock.objectName.length > 0 ? `${dock.objectName}-${index}` : ""
+            text: modelData
+            iconName: dock.icons[index] ?? ""
+            size: dock.size
+            color: dock.color
+            ink: dock.ink
+            line: dock.mark
+            muted: dock.muted
+            font: dock.font
+            growing: dock.growing
+            width: dock.width / Math.max(dock.count, 1)
+            height: dock.height
+            onClicked: dock.activated(index)
+        }
+    }
 
     // Whether the line grows in, or (with reduced motion) fades in.
     readonly property bool growing: !Motion.reduced
@@ -51,27 +86,15 @@ TabBar {
 
     Repeater {
         model: dock.model
-        DockItem {
-            required property string modelData
-            required property int index
-            objectName: dock.objectName.length > 0 ? `${dock.objectName}-${index}` : ""
-            text: modelData
-            iconName: dock.icons[index] ?? ""
-            size: dock.size
-            color: dock.color
-            growing: dock.growing
-            width: dock.width / Math.max(dock.count, 1)
-            height: dock.height
-            onClicked: dock.activated(index)
-        }
+        delegate: dock.delegate
     }
 
     background: Rectangle {
-        fill: Look.base100
+        fill: dock.ground
         Rectangle {
             width: parent.width
             height: Math.max(Look.border, 1)
-            fill: Look.base300
+            fill: dock.line
         }
     }
 }

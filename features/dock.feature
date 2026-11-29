@@ -87,3 +87,45 @@ Feature: Dock
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "ink" of "dock-0" is "#ecf9ff"
+
+  Rule: A using file changes how a dock looks without an edit to it
+
+    Scenario: A dock takes its own colours and type, and draws its places as told
+      Given the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            width: 400; height: 400
+            Dock {
+                objectName: "d"; y: 336; width: 400
+                model: ["Home", "Inbox"]
+                icons: ["house", "inbox"]
+                ground: "#1f2430"; line: "#ff0000"; ink: "#f2aa4c"; mark: "#00ff00"; muted: "#8090a0"
+                font.italic: true
+            }
+            Dock {
+                objectName: "e"; y: 260; width: 400
+                model: ["Home", "Inbox"]
+                delegate: Component {
+                    DockItem {
+                        required property string modelData
+                        required property int index
+                        objectName: `e-${index}`
+                        text: modelData + " Page"
+                        width: 200; height: 64
+                    }
+                }
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "background.fill" of "d" is "#1f2430"
+      And the property "background.children.0.fill" of "d" is "#ff0000"
+      And the property "shown" of "d-0" is "#f2aa4c"
+      And the property "shown" of "d-1" is "#8090a0"
+      And the property "line" of "d-0" is "#00ff00"
+      And the property "font.italic" of "d-1" is true
+      And the property "text" of "e-1" is "Inbox Page"
