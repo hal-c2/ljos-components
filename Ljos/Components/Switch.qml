@@ -6,6 +6,11 @@
 //
 //     Switch { text: t`Wi-Fi`; checked: true; color: "success" }
 //     Switch { text: t`Dark mode`; size: "sm" }
+//     Switch { text: t`Sync`; mark: "#0e7c66"; radius: 2 }
+//
+// What the look gives (`ground`, `ink`, `line`, `thumb`, `mark`,
+// `markInk`, `markLine`, `radius`, `font`) a using file sets; the track
+// and the text are parts it can replace (`indicator`, `contentItem`).
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -20,9 +25,20 @@ Switch {
     // Read with its name by a screen reader.
     property string hint: ""
 
-    readonly property color mark: color === "base" ? Look.baseContent : Look.fill(color)
-    readonly property color markInk: color === "base" ? Look.base100 : Look.content(color)
+    // Off: the track's fill and edge (hover follows the fill), and the
+    // knob. On: the track's fill, the knob and the edge. And the text.
+    // The look's until set.
+    property color ground: Look.base100
+    readonly property color hoverGround: Look.mix(ground, Look.base200, 0.6)
+    property color line: Look.mix(Look.base300, Look.baseContent, 0.4)
+    property color thumb: Look.muted
+    property color mark: color === "base" ? Look.baseContent : Look.fill(color)
+    property color markInk: color === "base" ? Look.base100 : Look.content(color)
+    property color markLine: Look.ink(color === "base" ? "neutral" : color, 3)
+    property color ink: Look.baseContent
     readonly property real knobSide: Math.round(L.selectorSize(size) * 0.8) - 4
+    // The track's corners; the knob's are 4 less.
+    property real radius: Math.min(Look.radiusSelector + 2, (knobSide + 8) / 2)
     readonly property real trackWidth: 2 * knobSide + 8
     // How it changes: the knob slides, or with reduced motion two knobs
     // cross-fade in place. `knobX` is where the sliding knob is; `onKnob`
@@ -38,6 +54,7 @@ Switch {
     implicitHeight: L.fieldHeight(size)
     implicitWidth: text.length > 0 ? label.implicitWidth : trackWidth
     opacity: enabled ? 1 : 0.5
+    font.pixelSize: L.fontSize(size)
 
     Accessible.role: Accessible.Switch
     Accessible.name: text
@@ -49,13 +66,12 @@ Switch {
         y: (toggle.height - height) / 2
         width: toggle.trackWidth
         height: toggle.knobSide + 8
-        radius: Math.min(Look.radiusSelector + 2, height / 2)
+        radius: toggle.radius
         // Off it is the base with a line's edge; on, the colour.
         fill: toggle.checked ? toggle.mark
-            : toggle.hovered ? Look.mix(Look.base100, Look.base200, 0.6) : Look.base100
+            : toggle.hovered ? toggle.hoverGround : toggle.ground
         border.width: Math.max(Look.border, 1)
-        border.color: toggle.checked ? Look.ink(toggle.color === "base" ? "neutral" : toggle.color, 3)
-            : Look.mix(Look.base300, Look.baseContent, 0.4)
+        border.color: toggle.checked ? toggle.markLine : toggle.line
         Behavior on fill { ColorAnimation { duration: Motion.moveSmall; easing.type: Easing.OutCubic } }
 
         readonly property real offX: 4
@@ -71,7 +87,7 @@ Switch {
             width: toggle.knobSide
             height: toggle.knobSide
             radius: track.knobRadius
-            fill: toggle.checked ? toggle.markInk : Look.muted
+            fill: toggle.checked ? toggle.markInk : toggle.thumb
             Behavior on x { NumberAnimation { duration: Motion.moveSmall; easing.type: Easing.OutCubic } }
             Behavior on fill { ColorAnimation { duration: Motion.moveSmall; easing.type: Easing.OutCubic } }
         }
@@ -84,7 +100,7 @@ Switch {
             width: toggle.knobSide
             height: toggle.knobSide
             radius: track.knobRadius
-            fill: Look.muted
+            fill: toggle.thumb
             opacity: toggle.checked ? 0 : 1
             Behavior on opacity { NumberAnimation { duration: Motion.moveSmall; easing.type: Easing.InOutCubic } }
         }
@@ -117,8 +133,11 @@ Switch {
         leftPadding: toggle.mirrored ? 0 : toggle.trackWidth + toggle.spacing
         rightPadding: toggle.mirrored ? toggle.trackWidth + toggle.spacing : 0
         text: toggle.text
-        color: Look.baseContent
-        font.size: L.fontSize(toggle.size)
+        color: toggle.ink
+        font.family: toggle.font.family
+        font.pixelSize: toggle.font.pixelSize
+        font.weight: toggle.font.weight
+        font.italic: toggle.font.italic
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
         Accessible.ignored: true

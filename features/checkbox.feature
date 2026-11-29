@@ -137,3 +137,36 @@ Feature: Checkbox
     When "Main.qml" is loaded
     And 300 milliseconds pass
     Then the property "indicator.fill" of "agree" is "#605dff"
+
+  Rule: A using file changes how a checkbox looks without an edit to it
+
+    Scenario: A checkbox takes its own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Layout
+        import Ljos.Components
+        Column {
+            width: 300; height: 200
+            Checkbox {
+                objectName: "off"; text: "Off"
+                ground: "#fff8e7"; line: "#123456"; ink: "#0e7c66"; radius: 0
+                font.pixelSize: 18; font.weight: Font.Bold
+            }
+            Checkbox {
+                objectName: "on"; text: "On"; checked: true
+                mark: "#0e7c66"; markInk: "#ffcc00"; markLine: "#654321"
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "indicator.fill" of "off" is "#fff8e7"
+      And the property "indicator.border.color" of "off" is "#123456"
+      And the property "indicator.radius" of "off" is 0
+      And the property "contentItem.color" of "off" is "#0e7c66"
+      And the property "contentItem.font.pixelSize" of "off" is 18
+      And the property "contentItem.font.weight" of "off" is 700
+      And the property "indicator.fill" of "on" is "#0e7c66"
+      And the property "indicator.border.color" of "on" is "#654321"
+      And the property "indicator.children.0.color" of "on" is "#ffcc00"

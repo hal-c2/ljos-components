@@ -5,6 +5,10 @@
 //
 //     RadioGroup { label: t`Billing`; model: [t`Monthly`, t`Yearly`]; currentIndex: 0 }
 //     RadioGroup { label: t`Size`; model: ["S", "M", "L"]; horizontal: true; color: "primary" }
+//
+// `font` is the choices' type (the label is set in its family); a choice
+// is drawn by `delegate`, a Radio until set, given `modelData`, `index`
+// and, where it declares it, `chosen`.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Controls
@@ -25,6 +29,31 @@ Column {
     property L.Size size: "md"
     // The choices side by side, wrapping where they do not fit.
     property bool horizontal: false
+    // The choices' type.
+    property font font
+    font.pixelSize: L.fontSize(size)
+    // Draws one choice from its `modelData` and `index`, and whether it is
+    // `chosen` where it has that property; choosing it is the delegate's to do (set `currentIndex`
+    // and call `activated`).
+    property Component delegate: Radio {
+        required property string modelData
+        required property int index
+        property bool chosen: false
+        width: group.horizontal ? implicitWidth : group.width
+        text: modelData
+        color: group.color
+        size: group.size
+        font.family: group.font.family
+        font.pixelSize: group.font.pixelSize
+        font.weight: group.font.weight
+        font.italic: group.font.italic
+        checked: chosen
+        ButtonGroup.group: choices
+        onToggled: if (checked) {
+            group.currentIndex = index
+            group.activated(index)
+        }
+    }
     signal activated(index: int)
 
     readonly property bool invalid: error.length > 0
@@ -38,6 +67,7 @@ Column {
         visible: group.label.length > 0
         text: group.label
         color: Look.baseContent
+        font.family: group.font.family
         font.size: L.fontSize(group.size)
         font.weight: Font.Medium
         Accessible.ignored: true
@@ -52,19 +82,12 @@ Column {
 
         Repeater {
             model: group.model
-            Radio {
-                required property string modelData
-                required property int index
-                width: group.horizontal ? implicitWidth : group.width
-                text: modelData
-                color: group.color
-                size: group.size
-                checked: index === group.currentIndex
-                ButtonGroup.group: choices
-                onToggled: if (checked) {
-                    group.currentIndex = index
-                    group.activated(index)
-                }
+            delegate: group.delegate
+            // `chosen` is no role of the model: each choice is given it as
+            // it is made, following `currentIndex`.
+            onItemAdded: (index: int, item: Item) => {
+                if ("chosen" in item)
+                    item.chosen = bind(() => index === group.currentIndex)
             }
         }
     }

@@ -134,3 +134,54 @@ Feature: Radio group
       """
     When "Main.qml" is loaded
     Then the property "mark" of "yearly" is "#ff627d"
+
+  Rule: A using file changes how a radio looks without an edit to it
+
+    Scenario: A radio takes its own colours and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Layout
+        import Ljos.Components
+        Column {
+            width: 300; height: 200
+            Radio {
+                objectName: "off"; text: "Off"
+                ground: "#fff8e7"; line: "#123456"; ink: "#0e7c66"; font.pixelSize: 18
+            }
+            Radio { objectName: "on"; text: "On"; checked: true; mark: "#0e7c66" }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "indicator.fill" of "off" is "#fff8e7"
+      And the property "indicator.border.color" of "off" is "#123456"
+      And the property "contentItem.color" of "off" is "#0e7c66"
+      And the property "contentItem.font.pixelSize" of "off" is 18
+      And the property "indicator.border.color" of "on" is "#0e7c66"
+      And the property "indicator.children.0.fill" of "on" is "#0e7c66"
+
+    Scenario: A group's choices are drawn by the app's own delegate
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            RadioGroup {
+                objectName: "plan"; width: 300; label: "Plan"; model: ["Monthly", "Yearly"]; currentIndex: 1
+                font.pixelSize: 18
+                delegate: Text {
+                    required property string modelData
+                    required property int index
+                    property bool chosen: false
+                    text: (chosen ? "* " : "") + modelData
+                }
+            }
+            RadioGroup { objectName: "sized"; width: 300; model: ["A"]; font.pixelSize: 18 }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "children.1.children.1.text" of "plan" is "* Yearly"
+      And the property "children.1.children.0.text" of "plan" is "Monthly"
+      And the property "children.1.children.0.font.pixelSize" of "sized" is 18

@@ -5,6 +5,11 @@
 //
 //     Checkbox { text: t`Remember me`; checked: true }
 //     Checkbox { text: t`I agree`; color: "primary"; hint: t`You can leave at any time.` }
+//     Checkbox { text: t`Keep`; mark: "#0e7c66"; radius: 0; font.weight: Font.Bold }
+//
+// What the look gives (`ground`, `ink`, `line`, `mark`, `markInk`,
+// `markLine`, `radius`, `font`) a using file sets; the box and the text
+// are parts it can replace (`indicator`, `contentItem`).
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -20,10 +25,20 @@ CheckBox {
     property string hint: ""
 
     readonly property bool marked: checkState !== CheckState.Unchecked
-    // A box in `base` is ticked in the text's colour, as daisyUI's is.
-    readonly property color mark: color === "base" ? Look.baseContent : Look.fill(color)
-    readonly property color markInk: color === "base" ? Look.base100 : Look.content(color)
+    // The box's fill and edge unticked (hover follows the fill), and the
+    // text: the look's until set.
+    property color ground: Look.base100
+    readonly property color hoverGround: Look.mix(ground, Look.base200, 0.6)
+    property color line: Look.mix(Look.base300, Look.baseContent, 0.4)
+    property color ink: Look.baseContent
+    // Ticked: the box's fill, the tick, and the edge (a line's 3:1 on the
+    // base). A box in `base` is ticked in the text's colour, as daisyUI's is.
+    property color mark: color === "base" ? Look.baseContent : Look.fill(color)
+    property color markInk: color === "base" ? Look.base100 : Look.content(color)
+    property color markLine: Look.ink(color === "base" ? "neutral" : color, 3)
     readonly property real side: Math.round(L.selectorSize(size) * 0.8)
+    // The box's corners.
+    property real radius: Math.min(Look.radiusSelector, side / 4)
     // How the tick shows: it grows in, or with reduced motion only fades
     // in at its full size.
     readonly property real tickScale: tick.scale
@@ -35,6 +50,7 @@ CheckBox {
     implicitHeight: L.fieldHeight(size)
     implicitWidth: text.length > 0 ? label.implicitWidth : side
     opacity: enabled ? 1 : 0.5
+    font.pixelSize: L.fontSize(size)
 
     Accessible.role: Accessible.CheckBox
     Accessible.name: text
@@ -46,13 +62,12 @@ CheckBox {
         y: (box.height - height) / 2
         width: box.side
         height: box.side
-        radius: Math.min(Look.radiusSelector, width / 4)
+        radius: box.radius
         fill: box.marked ? box.mark
-            : box.hovered ? Look.mix(Look.base100, Look.base200, 0.6) : Look.base100
+            : box.hovered ? box.hoverGround : box.ground
         border.width: Math.max(Look.border, 1)
         // The edge has a line's 3:1 on the base, checked or not.
-        border.color: box.marked ? Look.ink(box.color === "base" ? "neutral" : box.color, 3)
-            : Look.mix(Look.base300, Look.baseContent, 0.4)
+        border.color: box.marked ? box.markLine : box.line
         Behavior on fill { ColorAnimation { duration: Motion.enterSmallFrequent } }
 
         Glyph {
@@ -88,8 +103,11 @@ CheckBox {
         leftPadding: box.mirrored ? 0 : box.side + box.spacing
         rightPadding: box.mirrored ? box.side + box.spacing : 0
         text: box.text
-        color: Look.baseContent
-        font.size: L.fontSize(box.size)
+        color: box.ink
+        font.family: box.font.family
+        font.pixelSize: box.font.pixelSize
+        font.weight: box.font.weight
+        font.italic: box.font.italic
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
         Accessible.ignored: true
