@@ -24,8 +24,8 @@ Feature: Separator and Kbd
       }
       """
     When "Main.qml" is loaded
-    Then the accessibility tree has no "splitter" named "Plain"
-    And the accessibility tree has a "splitter" named "or"
+    Then the accessibility tree has no "separator" named "Plain"
+    And the accessibility tree has a "separator" named "or"
 
   Scenario: The word sits in the line's middle, the line on either side
     Given the file "Main.qml":
