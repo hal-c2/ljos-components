@@ -14,7 +14,7 @@ Rectangle {
 
     property string text: ""
     property L.Color color: "base"
-    // Badges take `solid`, `soft`, `outline` and `ghost`.
+    // Badges take `solid`, `soft`, `outline`, `dash` and `ghost`.
     property L.Variant variant: "solid"
     property L.Size size: "md"
     property string iconName: ""
@@ -30,8 +30,10 @@ Rectangle {
         : variant === "soft" ? Look.soft(color)
         : variant === "ghost" ? Look.base200
         : rgba(0, 0, 0, 0)
-    border.width: variant === "outline" || (variant === "solid" && color === "base") ? Look.border : 0
-    border.color: variant === "outline" ? ink : Look.base300
+    readonly property bool lined: variant === "outline" || variant === "dash"
+    border.width: lined ? Math.max(Look.border, 1) : variant === "solid" && color === "base" ? Look.border : 0
+    border.color: lined ? ink : Look.base300
+    border.dash: variant === "dash" ? L.dashes : L.solidLine
 
     Accessible.role: Accessible.StaticText
     Accessible.name: text

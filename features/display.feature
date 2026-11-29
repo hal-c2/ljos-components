@@ -58,6 +58,29 @@ Feature: Badges, cards, alerts and spinners
     Then the accessibility tree has a "alert" named "Not saved. The disk is full."
     And the accessibility tree has a "label" named "A new version is out."
 
+  Scenario: A dash badge, alert and card draw their borders in dashes
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Layout
+      import Ljos.Components
+      Column {
+          objectName: "root"
+          width: 400; height: 400
+          Badge { objectName: "badge"; text: "Draft"; color: "info"; variant: "dash" }
+          Badge { objectName: "solid"; text: "New"; color: "info" }
+          Alert { objectName: "alert"; width: 380; color: "info"; variant: "dash"; text: "Kept here only." }
+          Card { objectName: "card"; width: 300; dashed: true; title: "New project" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "border.dash" of "badge" is [3, 3]
+    And the property "border.width" of "badge" is 1
+    And the property "border.dash" of "solid" is []
+    And the property "border.dash" of "alert" is [3, 3]
+    And the property "border.dash" of "card" is [3, 3]
+    And the accessibility tree has a "label" named "Draft"
+
   Scenario: A spinner says it is loading
     Given the file "Main.qml":
       """

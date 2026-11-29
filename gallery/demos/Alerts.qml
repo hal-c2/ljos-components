@@ -10,6 +10,7 @@ Column {
     Alert { width: demo.alertWidth; color: "info"; text: t`A new version is ready.` }
     Alert { width: demo.alertWidth; color: "success"; title: t`Saved`; text: t`Your changes are in.` }
     Alert { width: demo.alertWidth; color: "warning"; title: t`Low space`; text: t`Free 2 GB to keep syncing.` }
+    Alert { width: demo.alertWidth; color: "info"; variant: "dash"; text: t`Drafts are kept on this device only.` }
     Alert {
         width: demo.alertWidth
         color: "error"

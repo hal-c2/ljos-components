@@ -1,4 +1,4 @@
-// A button in one of the look's colours, in one of five variants, at one
+// A button in one of the look's colours, in one of six variants, at one
 // of five sizes, with an icon and a busy state. Built on AbstractButton,
 // so Space presses it (Enter too once AbstractButton takes it), Tab reaches it and a screen reader reads it
 // as a button with its text.
@@ -38,6 +38,8 @@ AbstractButton {
 
     readonly property bool solid: variant === "solid"
     readonly property bool bare: variant === "ghost" || variant === "link"
+    // A line in the ink around no ground: `outline`, and `dash` in dashes.
+    readonly property bool lined: variant === "outline" || variant === "dash"
     readonly property color ground: solid ? Look.fill(color)
         : variant === "soft" ? Look.soft(color)
         : rgba(0, 0, 0, 0)
@@ -45,7 +47,7 @@ AbstractButton {
         : variant === "ghost" ? Look.baseContent
         : Look.ink(color, 4.5)
     // Hover and press move a filled ground away from its ink, and give an
-    // outline or a ghost the faint ground of its colour.
+    // outline, a dash or a ghost the faint ground of its colour.
     readonly property color shown: !enabled ? ground
         : solid || variant === "soft"
             ? (pressed ? Look.shade(ground, ink, 0.16) : hovered ? Look.shade(ground, ink, 0.08) : ground)
@@ -80,8 +82,9 @@ AbstractButton {
         bottomLeftRadius: L.jointRadius(button.joint, button.jointVertical, "bottomLeft", r)
         bottomRightRadius: L.jointRadius(button.joint, button.jointVertical, "bottomRight", r)
         fill: button.shown
-        border.width: button.variant === "outline" || (button.solid && button.color === "base") ? Look.border : 0
-        border.color: button.variant === "outline" ? button.ink : Look.base300
+        border.width: button.lined ? Math.max(Look.border, 1) : button.solid && button.color === "base" ? Look.border : 0
+        border.color: button.lined ? button.ink : Look.base300
+        border.dash: button.variant === "dash" ? L.dashes : L.solidLine
         Behavior on fill { ColorAnimation { duration: Motion.enterSmallFrequent } }
 
         // The keyboard's place, drawn outside the button so it shows on

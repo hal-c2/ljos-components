@@ -21,15 +21,19 @@ export type Color =
 // How a coloured component is drawn: daisyUI's styles, which also cover
 // shadcn's button variants (`default` is solid, `outline`, `ghost`,
 // `link`; `secondary` is the colour `secondary`; `destructive` is `error`).
-// daisyUI's `dash` needs a dashed border, which Ljós's Rectangle does not
-// draw yet (docs/DESIGN.md).
-export type Variant = "solid" | "soft" | "outline" | "ghost" | "link"
+// `dash` is `outline` with its line in dashes.
+export type Variant = "solid" | "soft" | "outline" | "dash" | "ghost" | "link"
 
 export const sizes: readonly Size[] = ["xs", "sm", "md", "lg", "xl"]
 export const colors: readonly Color[] = [
     "base", "neutral", "primary", "secondary", "accent", "info", "success", "warning", "error",
 ]
-export const variants: readonly Variant[] = ["solid", "soft", "outline", "ghost", "link"]
+export const variants: readonly Variant[] = ["solid", "soft", "outline", "dash", "ghost", "link"]
+
+// A `dash` border's pattern, in border widths (Rectangle's `border.dash`),
+// and the solid line's: no dashes.
+export const dashes: number[] = [3, 3]
+export const solidLine: number[] = []
 
 function step(size: Size): number {
     return sizes.indexOf(size)

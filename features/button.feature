@@ -58,6 +58,25 @@ Feature: Button
     And an assistive technology asks the "button" named "Send" to press
     Then the property "presses" of "root" is 1
 
+  Scenario: A dash button draws its line in dashes, an outline button in one line
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Layout
+      import Ljos.Components
+      Row {
+          objectName: "root"
+          width: 300; height: 200
+          Button { objectName: "dash"; text: "Draft"; color: "primary"; variant: "dash" }
+          Button { objectName: "outline"; text: "Plain"; color: "primary"; variant: "outline" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "background.border.dash" of "dash" is [3, 3]
+    And the property "background.border.width" of "dash" is 1
+    And the property "background.border.dash" of "outline" is []
+    And the property "background.border.width" of "outline" is 1
+
   Scenario: Space presses the focused button
     Given the file "Main.qml":
       """

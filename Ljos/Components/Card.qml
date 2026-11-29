@@ -23,6 +23,9 @@ Rectangle {
     // A border and no shadow (daisyUI's `card-border`), or the look's
     // depth: a shadow under a raised card.
     property bool bordered: true
+    // The border in dashes (daisyUI's `card-dash`): a place to drop
+    // something, or a card not made yet.
+    property bool dashed: false
     default property alias content: body.data
     property alias actions: actionRow.data
 
@@ -32,8 +35,9 @@ Rectangle {
     implicitHeight: column.height + 2 * pad
     radius: Look.radiusBox
     fill: Look.base100
-    border.width: bordered ? Look.border : 0
+    border.width: dashed ? Math.max(Look.border, 1) : bordered ? Look.border : 0
     border.color: Look.base300
+    border.dash: dashed ? L.dashes : L.solidLine
 
     Accessible.role: Accessible.Grouping
     Accessible.name: title

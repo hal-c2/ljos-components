@@ -24,4 +24,11 @@ Flow {
         Input { width: parent.width; label: t`Email`; placeholder: "ann@example.com" }
         actions: [Button { text: t`Send`; color: "primary"; size: "sm" }]
     }
+    Card {
+        width: demo.cardWidth
+        dashed: true
+        title: t`New project`
+        description: t`Start from a template or an empty page.`
+        actions: [Button { text: t`Create`; variant: "dash"; color: "primary"; size: "sm" }]
+    }
 }

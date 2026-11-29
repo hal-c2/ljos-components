@@ -23,8 +23,8 @@ C.EmptyState {
 
     // The main action's colour.
     property L.Color color: "primary"
-    // Inside a dashed-looking well, as shadcn's outlined Empty: a box with
-    // the look's line around it.
+    // Inside a dashed well, as shadcn's outlined Empty: a box with the
+    // look's line in dashes around it.
     property bool bordered: false
 
     readonly property bool loading: status === "loading"
@@ -38,8 +38,9 @@ C.EmptyState {
         visible: empty.bordered
         radius: Look.radiusBox
         fill: Look.base100
-        border.width: Look.border
+        border.width: Math.max(Look.border, 1)
         border.color: Look.base300
+        border.dash: L.dashes
     }
 
     contentItem: Component {

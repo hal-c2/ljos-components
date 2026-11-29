@@ -16,7 +16,7 @@ Rectangle {
     property string text: ""
     // `base`, `info`, `success`, `warning` or `error`.
     property L.Color color: "base"
-    // Alerts take `solid`, `soft` and `outline`.
+    // Alerts take `solid`, `soft`, `outline` and `dash`.
     property L.Variant variant: "soft"
     // The icon before the text; each colour has its own unless set.
     property string iconName: color === "info" ? "info"
@@ -34,10 +34,11 @@ Rectangle {
     implicitHeight: Math.max(row.height, 24) + 32
     radius: Look.radiusBox
     fill: variant === "solid" ? Look.fill(color)
-        : variant === "outline" ? rgba(0, 0, 0, 0)
+        : variant === "outline" || variant === "dash" ? rgba(0, 0, 0, 0)
         : Look.soft(color)
-    border.width: Look.border
+    border.width: variant === "dash" ? Math.max(Look.border, 1) : Look.border
     border.color: variant === "solid" ? Look.fill(color) : Look.mix(Look.base300, Look.fill(color), 0.5)
+    border.dash: variant === "dash" ? L.dashes : L.solidLine
 
     Accessible.role: urgent ? Accessible.AlertMessage : Accessible.StaticText
     Accessible.name: title.length > 0 ? title + ". " + text : text

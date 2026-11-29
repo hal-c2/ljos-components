@@ -156,7 +156,7 @@ Order of work is order of use, as the brief lists it.
 | Typography | typography | link | Composed | Text styles from `Typography` |
 | Resizable | resizable | — | Primitive | needs SplitView (a splitter role and its keys) |
 | Mask | — | mask | Composed | MultiEffect's `maskSource` clips to any shape (as Avatar does) |
-| Dash variant | — | `*-dash` | Primitive | needs a dashed Rectangle border |
+| Dash variant | — | `*-dash` | Composed | `variant: "dash"` (Button, Badge, Alert), Card's `dashed`: Rectangle's `border.dash` |
 | Chart | chart | — | Later | a charting set of its own; Shape covers a sparkline |
 | Hover 3D / hover gallery / aura | — | hover-3d, hover-gallery, aura | Later | pointer-only effects, nothing for a keyboard or a phone |
 | Direction | direction | — | Later | right-to-left is the runtime's, not a component's |
@@ -166,8 +166,6 @@ Order of work is order of use, as the brief lists it.
 
 To ask of ljos-ui as branch + PR, each with its feature scenario first:
 
-- **A dashed border** on Rectangle (`border.dash`): daisyUI's `dash` style.
-  ShapePath already dashes; a Rectangle does not.
 - **RangeSlider**: two thumbs, each its own Slider node for a screen
   reader. A two-thumb range composed of two Sliders would read as two
   unrelated values.
