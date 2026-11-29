@@ -24,8 +24,12 @@ import Ljos.Controls as C
 C.Menu {
     id: menu
 
-    // What it is drawn on.
-    readonly property color surface: Look.base100
+    // What it is drawn on, and its edge. A using file sets either;
+    // `surface` reads what it is drawn on.
+    property color ground: Look.base100
+    property color line: Look.base300
+    readonly property color surface: ground
+    property real radius: Look.radiusBox
     // What it grows from as it opens: a little smaller, or its own size
     // with reduced motion, where it only fades in.
     readonly property real enterScale: Motion.reduced ? 1 : Motion.enterScale
@@ -43,10 +47,10 @@ C.Menu {
         id: plate
         implicitWidth: 220
         implicitHeight: 40
-        radius: Look.radiusBox
-        fill: menu.surface
+        radius: menu.radius
+        fill: menu.ground
         border.width: Look.border
-        border.color: Look.base300
+        border.color: menu.line
 
         Rectangle {
             visible: Look.depth > 0

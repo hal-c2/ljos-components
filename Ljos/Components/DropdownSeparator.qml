@@ -4,6 +4,11 @@ import Ljos.Core
 import Ljos.Controls as C
 
 C.MenuSeparator {
+    id: sep
+
+    // The line's colour.
+    property color line: Look.base300
+
     topPadding: 4
     bottomPadding: 4
     leftPadding: 0
@@ -12,6 +17,6 @@ C.MenuSeparator {
     contentItem: Rectangle {
         implicitWidth: 188
         implicitHeight: 1
-        fill: Look.base300
+        fill: sep.line
     }
 }

@@ -103,3 +103,43 @@ Feature: Dropdown menu
     And the property "pick" of "root" is set to "dark"
     Then the property "surface" of "m" is "#1d232a"
     And the property "ink" of "del" is "#ff627d"
+
+  Rule: A using file changes how a dropdown menu looks without an edit to it
+
+    Scenario: A menu, its rows and its separators take their own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            width: 500; height: 400
+            DropdownMenu {
+                id: own
+                objectName: "own"
+                title: "Options"
+                ground: "#0e7c66"; line: "#123456"; radius: 0
+                DropdownItem {
+                    objectName: "row"; text: "Copy"; iconName: "copy"; shortcut: "Ctrl+C"
+                    ink: "#ffffff"; faint: "#dddddd"; keysInk: "#cccccc"; ground: "#111111"; litGround: "#222222"
+                    radius: 0; padding: 12; font.pixelSize: 18
+                }
+                DropdownSeparator { objectName: "sep"; line: "#abcdef" }
+                Component.onCompleted: own.open()
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "background.fill" of "own" is "#0e7c66"
+      And the property "surface" of "own" is "#0e7c66"
+      And the property "background.border.color" of "own" is "#123456"
+      And the property "background.radius" of "own" is 0
+      And the property "background.fill" of "row" is "#111111"
+      And the property "background.radius" of "row" is 0
+      And the property "leftPadding" of "row" is 12
+      And the property "contentItem.children.0.color" of "row" is "#dddddd"
+      And the property "contentItem.children.1.color" of "row" is "#ffffff"
+      And the property "contentItem.children.1.font.pixelSize" of "row" is 18
+      And the property "contentItem.children.2.color" of "row" is "#cccccc"
+      And the property "contentItem.fill" of "sep" is "#abcdef"

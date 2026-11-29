@@ -12,18 +12,26 @@ import Ljos.Controls as C
 C.MenuItem {
     id: row
 
-    readonly property color ink: destructive ? Look.fill("error") : Look.baseContent
-    readonly property color faint: destructive ? Look.fill("error") : Look.muted
+    // Its text and check; its icon; its keys; what it is drawn on at rest
+    // and while lit. A using file sets any of them.
+    property color ink: destructive ? Look.fill("error") : Look.baseContent
+    property color faint: destructive ? Look.fill("error") : Look.muted
+    property color keysInk: Look.muted
+    property color ground: rgba(0, 0, 0, 0)
+    property color litGround: destructive ? Look.soft("error") : Look.mix(Look.base100, Look.baseContent, 0.1)
+    property real radius: Look.radiusField
     // The row the pointer or the keys are on.
     readonly property bool lit: highlighted || hovered || visualFocus
-    readonly property color ground: !lit ? rgba(0, 0, 0, 0)
-        : destructive ? Look.soft("error")
-        : Look.mix(Look.base100, Look.baseContent, 0.1)
+    readonly property color shown: lit ? litGround : ground
 
     implicitWidth: leftPadding + rightPadding + implicitContentWidth
     implicitHeight: 32
-    leftPadding: 8
-    rightPadding: 8
+    padding: 8
+    leftPadding: padding
+    rightPadding: padding
+    topPadding: 0
+    bottomPadding: 0
+    font.pixelSize: 14
     spacing: 8
 
     indicator: Item {}
@@ -51,7 +59,7 @@ C.MenuItem {
             height: line.height
             text: row.text
             color: row.ink
-            font.size: 14
+            font: row.font
             elide: Text.ElideRight
             verticalAlignment: Text.AlignVCenter
             Accessible.ignored: true
@@ -62,8 +70,9 @@ C.MenuItem {
             x: line.width - width - (row.checkable ? 16 + row.spacing : 0)
             height: line.height
             text: row.shortcut
-            color: Look.muted
-            font.size: 12
+            color: row.keysInk
+            font.family: row.font.family
+            font.pixelSize: 12
             verticalAlignment: Text.AlignVCenter
             Accessible.ignored: true
         }
@@ -79,7 +88,7 @@ C.MenuItem {
 
     background: Rectangle {
         implicitHeight: 32
-        radius: Look.radiusField
-        fill: row.ground
+        radius: row.radius
+        fill: row.shown
     }
 }
