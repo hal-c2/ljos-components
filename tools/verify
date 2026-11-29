@@ -9,6 +9,8 @@ and need exists, and the qmldir names every type.
 
 import json
 import pathlib
+import re
+import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
@@ -46,13 +48,34 @@ def problems(catalogue: dict) -> list[str]:
         for line in type_lines(entry):
             if line not in qmldir:
                 out.append(f"Ljos/Components/qmldir lacks `{line}`")
+    for name, entry in reg.items():
+        text = "\n".join((SOURCE / f).read_text() for f in entry["files"] if (SOURCE / f).exists())
+        for knob in entry.get("knobs", []):
+            word = knob["name"].split(".")[0]
+            if word not in INHERITED and not re.search(rf"\b{re.escape(word)}\b", text):
+                out.append(f"{name}: the knob `{word}` is nowhere in its files, nor what its controls give")
     return out
+
+
+# What the Ljos.Controls and Ljos.Ui types the components are built on
+# give them, which a knob may name though no file of theirs says it.
+INHERITED = {
+    "text", "font", "padding", "leftPadding", "rightPadding", "topPadding", "bottomPadding",
+    "spacing", "background", "contentItem", "indicator", "enabled", "checked", "checkable",
+    "clicked", "pressed", "released", "toggled", "pressAndHold", "doubleClicked",
+    "fill", "radius", "border", "opened", "closed", "aboutToShow", "aboutToHide",
+    "accepted", "rejected", "activated", "moved", "value", "from", "to", "stepSize",
+    "currentIndex", "model", "placeholderText", "textEdited", "editingFinished",
+}
 
 
 def main() -> None:
     if len(sys.argv) > 1:
         sys.exit(__doc__)
     found = problems(json.loads((HERE / "registry.json").read_text()))
+    done = subprocess.run([str(HERE / "tools" / "adjusting"), "--check"], capture_output=True, text=True)
+    if done.returncode:
+        found.append((done.stdout + done.stderr).strip())
     for p in found:
         print(f"tools/verify: {p}")
     sys.exit(1 if found else 0)

@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Writes docs/ADJUSTING.md from the knobs of registry.json.
+
+    tools/adjusting           # writes it, and lays registry.json out
+    tools/adjusting --check   # fails when either is not as it would write
+
+Each component's `knobs` say what a using file changes and how, without an
+edit to the component. A knob is:
+
+    { "name": "ground", "kind": "color", "how": "property",
+      "what": "Its fill at rest; hover and press follow it" }
+
+`kind` is what it takes (color, choice, number, bool, text, font, icon,
+part, signal); a `choice` names its `values` (or `type`, a type of
+look.ts such as "L.Color"), a `number` may say `min`, `max` and `step`.
+`how` is one of property, variant, look, part, signal. ljos.dev turns the
+knobs of kind color, choice, number, bool and text into live controls.
+"""
+
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent.parent
+OUT = HERE / "docs" / "ADJUSTING.md"
+KINDS = {"color", "choice", "number", "bool", "text", "font", "icon", "part", "signal"}
+HOWS = {"property", "variant", "look", "part", "signal"}
+
+HEAD = """# Adjusting a component in place
+
+<!-- Written by tools/adjusting from registry.json: change the knobs there. -->
+
+Every component of `Ljos.Components` is changed from the file that uses
+it. Nothing here needs an edit of a component; one that does is a gap,
+fixed in the component (or in Ljós) with a scenario first.
+
+How a knob is reached:
+
+- **property**: set it on the component (`ground: "#0e7c66"`). Colours
+  default to the look and follow the theme until set; a set colour keeps
+  the states derived from it (hover, press).
+- **variant**: one of a few named ways to draw it (`variant: "outline"`,
+  `size: "sm"`, `color: "primary"`).
+- **look**: for every component at once, through `Look` (`Look.theme`,
+  the radii, the border) or the app's `theme.json`.
+- **part**: a part replaced whole by an item of the app's
+  (`background: Rectangle { … }`, `delegate: Component { … }`); the
+  component still lays it out and gives it its state.
+- **signal**: behaviour, through the handler of a signal it gives
+  (`onClicked`, `onAccepted`).
+
+Every component also takes the look's theme (`Look.theme: "dracula"`)
+and what any item takes (size, anchors, `Layout.*`, `visible`,
+`opacity`).
+"""
+
+
+def render(catalogue: dict) -> str:
+    out = [HEAD]
+    for name, entry in catalogue["components"].items():
+        knobs = entry.get("knobs", [])
+        if not knobs:
+            continue
+        types = ", ".join(f"`{f[:-4]}`" for f in entry["files"] if f.endswith(".qml"))
+        out.append(f"\n## {entry.get('title', name)}\n\n{types}\n")
+        if entry.get("example"):
+            out.append(f"\n```qml\n{entry['example']}\n```\n")
+        out.append("\n| Knob | Takes | How | What it changes |\n|---|---|---|---|\n")
+        for k in knobs:
+            takes = k["kind"]
+            if k.get("values"):
+                takes += ": " + ", ".join(f"`{v}`" for v in k["values"])
+            elif k.get("type"):
+                takes += f" (`{k['type']}`)"
+            out.append(f"| `{k['name']}` | {takes} | {k['how']} | {k['what']} |\n")
+    return "".join(out)
+
+
+def one(value) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def layout(catalogue: dict) -> str:
+    """registry.json as it is kept: a component a line, its example and
+    each of its knobs a line of their own."""
+    lines = ["{"]
+    for key in catalogue:
+        if key != "components":
+            lines.append(f"  {one(key)}: {one(catalogue[key])},")
+    lines.append('  "components": {')
+    names = list(catalogue["components"])
+    for i, name in enumerate(names):
+        entry = catalogue["components"][name]
+        end = "," if i < len(names) - 1 else ""
+        plain = {k: v for k, v in entry.items() if k not in ("example", "knobs")}
+        if len(plain) == len(entry):
+            lines.append(f"    {one(name)}: {one(entry)}{end}")
+            continue
+        lines.append(f"    {one(name)}: {{")
+        rest = [f"      {one(k)}: {one(v)}" for k, v in plain.items()]
+        if "example" in entry:
+            rest.append(f'      "example": {one(entry["example"])}')
+        if "knobs" in entry:
+            knobs = ",\n".join(f"        {one(k)}" for k in entry["knobs"])
+            rest.append(f'      "knobs": [\n{knobs}\n      ]')
+        lines.append(",\n".join(rest))
+        lines.append(f"    }}{end}")
+    lines.append("  }")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def problems(catalogue: dict) -> list[str]:
+    out: list[str] = []
+    for name, entry in catalogue["components"].items():
+        for k in entry.get("knobs", []):
+            for field in ("name", "kind", "how", "what"):
+                if field not in k:
+                    out.append(f"{name}: a knob has no {field}: {k}")
+            if k.get("kind") not in KINDS:
+                out.append(f"{name}.{k.get('name')}: kind {k.get('kind')!r} is none of {sorted(KINDS)}")
+            if k.get("how") not in HOWS:
+                out.append(f"{name}.{k.get('name')}: how {k.get('how')!r} is none of {sorted(HOWS)}")
+            if k.get("kind") == "choice" and not (k.get("values") or k.get("type")):
+                out.append(f"{name}.{k.get('name')}: a choice names its values or type")
+    return out
+
+
+def main() -> None:
+    registry = HERE / "registry.json"
+    catalogue = json.loads(registry.read_text())
+    found = problems(catalogue)
+    for p in found:
+        print(f"tools/adjusting: {p}")
+    if found:
+        sys.exit(1)
+    text = render(catalogue)
+    laid = layout(catalogue)
+    if sys.argv[1:] == ["--check"]:
+        if not OUT.exists() or OUT.read_text() != text:
+            sys.exit("tools/adjusting: docs/ADJUSTING.md is not what registry.json says; run tools/adjusting")
+        if registry.read_text() != laid:
+            sys.exit("tools/adjusting: registry.json is not laid out as it keeps it; run tools/adjusting")
+        return
+    if sys.argv[1:]:
+        sys.exit(__doc__)
+    OUT.write_text(text)
+    registry.write_text(laid)
+
+
+if __name__ == "__main__":
+    main()

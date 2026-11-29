@@ -42,6 +42,32 @@ A component `Name`:
   `size: L.Size` (`"md"` default). Measures from `look.ts`
   (`L.fieldHeight(size)` …).
 
+## Adjusting
+
+A using file changes a component without editing it (docs/ADJUSTING.md
+lists how, per component). So every component:
+
+- Takes its colours as properties that default to the look:
+  `ground` (its fill), `ink` (its text and icons), `line` (its border),
+  named so in every component, plain `property color` bound to the
+  look's colour for its `color` and `variant`, never `readonly`. Hover,
+  press and the like are derived from them, readonly, so a set colour
+  keeps its states.
+- Takes its corners as `radius` (bound to `Look.radius*`), the space
+  inside as `padding`, its type as `font` (a Control's own `padding` and
+  `font`, which its parts read; a Rectangle-rooted one declares them),
+  and its icon as `iconName` where it draws one.
+- Lets a part be replaced whole: a Control's `background`, `contentItem`
+  and `indicator`; for a part it repeats (a row, an item, a cell) a
+  `delegate: Component` that defaults to its own, with the same
+  properties given to it (`modelData`, `index`, and the state it draws).
+- Says what happens as signals (`clicked`, `accepted`, `activated` …),
+  and exposes the state a handler needs.
+- Lists these as its `knobs` in registry.json; `tools/adjusting` writes
+  docs/ADJUSTING.md from them, ljos.dev makes live controls of them,
+  and a scenario under its feature's "Rule: A using file changes …"
+  sets the knobs and reads them back.
+
 ## Behaviour
 
 - Build on the Ljos.Controls control that already has the behaviour

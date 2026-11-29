@@ -124,3 +124,44 @@ Feature: Button
       """
     When "Main.qml" is loaded
     Then the property "ground" of "save" is "#605dff"
+
+  Rule: A using file changes how a button looks without an edit to it
+
+    Scenario: A button takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            Button {
+                objectName: "book"; text: "Book"
+                ground: "#0e7c66"; ink: "#ffffff"; radius: 999
+                padding: 20; font.weight: Font.Bold
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "background.fill" of "book" is "#0e7c66"
+      And the property "contentItem.children.0.children.2.color" of "book" is "#ffffff"
+      And the property "background.topLeftRadius" of "book" is 999
+      And the property "leftPadding" of "book" is 20
+      And the property "font.weight" of "book" is 700
+      And the property "contentItem.children.0.children.2.font.weight" of "book" is 700
+
+    Scenario: A button's plate is replaced by the app's own
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            Button {
+                objectName: "own"; text: "Own"
+                background: Rectangle { objectName: "plate"; fill: "#123456" }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "background.fill" of "own" is "#123456"

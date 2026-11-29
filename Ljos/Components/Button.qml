@@ -6,6 +6,11 @@
 //     Button { text: t`Save`; color: "primary" }
 //     Button { text: t`Delete`; color: "error"; variant: "outline"; size: "sm" }
 //     Button { text: t`Saving`; color: "primary"; loading: true }
+//     Button { text: t`Book`; ground: "#0e7c66"; radius: 999; padding: 20 }
+//
+// What the look gives (`ground`, `ink`, `line`, `radius`, `padding`,
+// `font`) a using file sets; the plate and the content are parts it can
+// replace (`background`, `contentItem`).
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -40,12 +45,18 @@ AbstractButton {
     readonly property bool bare: variant === "ghost" || variant === "link"
     // A line in the ink around no ground: `outline`, and `dash` in dashes.
     readonly property bool lined: variant === "outline" || variant === "dash"
-    readonly property color ground: solid ? Look.fill(color)
+    // Its fill at rest, its text and icon, and the line of an outline or a
+    // dash: the look's for the colour and variant until set; hover and
+    // press follow what is set.
+    property color ground: solid ? Look.fill(color)
         : variant === "soft" ? Look.soft(color)
         : rgba(0, 0, 0, 0)
-    readonly property color ink: solid ? Look.content(color)
+    property color ink: solid ? Look.content(color)
         : variant === "ghost" ? Look.baseContent
         : Look.ink(color, 4.5)
+    property color line: lined ? ink : Look.base300
+    // The plate's corners; a circle is round whatever it says.
+    property real radius: Look.radiusField
     // Hover and press move a filled ground away from its ink, and give an
     // outline, a dash or a ghost the faint ground of its colour.
     readonly property color shown: !enabled ? ground
@@ -60,9 +71,14 @@ AbstractButton {
     enabled: !loading
     opacity: enabled || loading ? 1 : 0.5
 
+    // The space either side of the content; the height is the size's.
+    padding: L.padding(size)
+    font.pixelSize: L.fontSize(size)
+    font.weight: Font.DemiBold
+
     implicitHeight: L.fieldHeight(size)
     implicitWidth: square || circle ? implicitHeight
-        : Math.max(implicitHeight, content.implicitWidth + 2 * L.padding(size))
+        : Math.max(implicitHeight, content.implicitWidth + leftPadding + rightPadding)
     Layout.fillWidth: wide
 
     Accessible.role: Accessible.Button
@@ -76,14 +92,14 @@ AbstractButton {
 
     background: Rectangle {
         id: plate
-        readonly property real r: button.circle ? height / 2 : Look.radiusField
+        readonly property real r: button.circle ? height / 2 : button.radius
         topLeftRadius: L.jointRadius(button.joint, button.jointVertical, "topLeft", r)
         topRightRadius: L.jointRadius(button.joint, button.jointVertical, "topRight", r)
         bottomLeftRadius: L.jointRadius(button.joint, button.jointVertical, "bottomLeft", r)
         bottomRightRadius: L.jointRadius(button.joint, button.jointVertical, "bottomRight", r)
         fill: button.shown
         border.width: button.lined ? Math.max(Look.border, 1) : button.solid && button.color === "base" ? Look.border : 0
-        border.color: button.lined ? button.ink : Look.base300
+        border.color: button.line
         border.dash: button.variant === "dash" ? L.dashes : L.solidLine
         Behavior on fill { ColorAnimation { duration: Motion.enterSmallFrequent } }
 
@@ -128,9 +144,11 @@ AbstractButton {
                 visible: !button.square && !button.circle && button.text.length > 0
                 text: button.text
                 color: button.ink
-                font.size: L.fontSize(button.size)
-                font.weight: Font.DemiBold
-                font.underline: button.variant === "link"
+                font.family: button.font.family
+                font.pixelSize: button.font.pixelSize
+                font.weight: button.font.weight
+                font.italic: button.font.italic
+                font.underline: button.variant === "link" || button.font.underline
                 Layout.alignment: Align.VCenter
             }
         }

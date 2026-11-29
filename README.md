@@ -49,6 +49,28 @@ taking that version's directory in its place.
 - **In Ljós Studio**: open the app's folder with the directory in it;
   Studio reads it as part of the project.
 
+## Change how they look
+
+Each component is changed from the file that uses it, with no edit to
+the component: its colour, variant and size, its own colours and
+measures (`ground`, `ink`, `radius`, `padding`, `font`), a part replaced
+whole (`background`, `contentItem`, a `delegate`), the theme for
+everything (`Look.theme`), and its signals for behaviour.
+
+```qml
+Button {
+    text: t`Book`
+    ground: "#0e7c66"          // its own fill; hover and press follow it
+    radius: 999
+    padding: 20
+    font.weight: Font.Bold
+}
+```
+
+`docs/ADJUSTING.md` lists, for every component, what can be changed and
+how. Something that can only be changed by editing a component is a bug
+here: say so in an issue.
+
 ## Themes
 
 `Look` holds every colour a component draws with, under daisyUI's names
