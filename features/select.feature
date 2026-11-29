@@ -123,3 +123,47 @@ Feature: Select
     When "Main.qml" is loaded
     And 300 milliseconds pass
     Then the property "box.background.fill" of "country" is "#1d232a"
+
+  Rule: A using file changes how a select looks without an edit to it
+
+    Scenario: A select takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Select {
+                objectName: "country"; width: 300; label: "Country"; model: ["Iceland"]; currentIndex: 0
+                ground: "#fff8e7"; ink: "#0e7c66"; faint: "#999999"; line: "#123456"
+                radius: 0; padding: 20; font.pixelSize: 18
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "box.background.fill" of "country" is "#fff8e7"
+      And the property "box.background.border.color" of "country" is "#123456"
+      And the property "box.background.radius" of "country" is 0
+      And the property "box.contentItem.color" of "country" is "#0e7c66"
+      And the property "box.contentItem.font.pixelSize" of "country" is 18
+      And the property "box.indicator.color" of "country" is "#999999"
+      And the property "box.leftPadding" of "country" is 20
+
+    Scenario: A select's parts are replaced by the app's own
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Select {
+                objectName: "own"; width: 300; label: "Own"; model: ["A"]
+                background: Rectangle { fill: "#123456" }
+                indicator: Rectangle { width: 8; height: 8; fill: "#654321" }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "box.background.fill" of "own" is "#123456"
+      And the property "box.indicator.fill" of "own" is "#654321"

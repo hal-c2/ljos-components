@@ -81,3 +81,65 @@ Feature: Input and Textarea
     And the user presses "Return"
     And the user types "two"
     Then the property "text" of "notes" is "one\ntwo"
+
+  Rule: A using file changes how an input or a text area looks without an edit to it
+
+    Scenario: An input takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Input {
+                objectName: "email"; label: "Email"; text: "a@b.is"
+                ground: "#fff8e7"; ink: "#0e7c66"; line: "#123456"
+                radius: 0; padding: 20; font.pixelSize: 18; font.family: "Serif"
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "field.background.fill" of "email" is "#fff8e7"
+      And the property "field.background.border.color" of "email" is "#123456"
+      And the property "field.background.radius" of "email" is 0
+      And the property "field.color" of "email" is "#0e7c66"
+      And the property "field.leftPadding" of "email" is 20
+      And the property "field.rightPadding" of "email" is 20
+      And the property "field.font.pixelSize" of "email" is 18
+      And the property "field.font.family" of "email" is "Serif"
+      And the property "children.0.font.family" of "email" is "Serif"
+
+    Scenario: An input's field edge is replaced by the app's own
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Input { objectName: "own"; label: "Own"; background: Rectangle { fill: "#123456" } }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "field.background.fill" of "own" is "#123456"
+
+    Scenario: A text area takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Textarea {
+                objectName: "note"; label: "Note"; text: "Hi"
+                ground: "#fff8e7"; ink: "#0e7c66"; line: "#123456"
+                radius: 0; padding: 20; font.pixelSize: 18
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "field.background.fill" of "note" is "#fff8e7"
+      And the property "field.background.border.color" of "note" is "#123456"
+      And the property "field.background.radius" of "note" is 0
+      And the property "field.color" of "note" is "#0e7c66"
+      And the property "field.topPadding" of "note" is 20
+      And the property "field.font.pixelSize" of "note" is 18

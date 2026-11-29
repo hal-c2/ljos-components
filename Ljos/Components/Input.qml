@@ -3,6 +3,10 @@
 // read with it; the field is marked invalid while there is one.
 //
 //     Input { label: t`Email`; placeholder: "you@example.com"; error: Check.email(text) }
+//     Input { label: t`Name`; ground: "#fff8e7"; radius: 0; padding: 16 }
+//
+// What the look gives (`ground`, `ink`, `line`, `radius`, `padding`,
+// `font`) a using file sets, and it can replace the field's `background`.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Controls
@@ -24,6 +28,19 @@ Column {
     property L.Size size: "md"
     property L.Color color: "base"
     readonly property alias field: field
+    // The field's fill, its text, and its edge at rest (the keyboard's
+    // and an error's edges stay the look's): the look's until set.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color line: Look.mix(Look.base300, Look.baseContent, 0.25)
+    // The field's corners, and the space inside it either side of the text.
+    property real radius: Look.radiusField
+    property real padding: L.padding(size) * 0.75
+    // The type of the text; the label and the hint are set in its family.
+    property font font
+    font.pixelSize: L.fontSize(size)
+    // The field's edge and fill, replaced whole.
+    property alias background: field.background
     signal accepted()
 
     readonly property bool invalid: error.length > 0
@@ -35,6 +52,7 @@ Column {
         visible: input.label.length > 0
         text: input.label
         color: Look.baseContent
+        font.family: input.font.family
         font.size: L.fontSize(input.size)
         font.weight: Font.Medium
         Accessible.ignored: true
@@ -44,10 +62,13 @@ Column {
         id: field
         width: input.width
         implicitHeight: L.fieldHeight(input.size)
-        leftPadding: L.padding(input.size) * 0.75
-        rightPadding: L.padding(input.size) * 0.75
-        font.size: L.fontSize(input.size)
-        color: Look.baseContent
+        leftPadding: input.padding
+        rightPadding: input.padding
+        font.family: input.font.family
+        font.pixelSize: input.font.pixelSize
+        font.weight: input.font.weight
+        font.italic: input.font.italic
+        color: input.ink
         placeholderTextColor: Look.muted
         enabled: input.enabled
         onAccepted: input.accepted()
@@ -56,12 +77,12 @@ Column {
         Accessible.description: input.invalid ? input.error : input.hint
 
         background: Rectangle {
-            radius: Look.radiusField
-            fill: Look.base100
+            radius: input.radius
+            fill: input.ground
             border.width: field.activeFocus ? 2 : Look.border
             border.color: input.invalid ? Look.ink("error", 3)
                 : field.activeFocus ? (input.color === "base" ? Look.focusRing : Look.ink(input.color, 3))
-                : Look.mix(Look.base300, Look.baseContent, 0.25)
+                : input.line
         }
     }
 
@@ -70,6 +91,7 @@ Column {
         width: input.width
         text: input.invalid ? input.error : input.hint
         color: input.invalid ? Look.ink("error", 4.5) : Look.muted
+        font.family: input.font.family
         font.size: L.fontSize(input.size) - 1
         wrap: Text.WordWrap
         Accessible.ignored: true
