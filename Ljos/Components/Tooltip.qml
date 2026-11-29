@@ -33,8 +33,14 @@ Item {
     // Whether it should show, and whether it does.
     readonly property bool wanted: text.length > 0 && (hover.hovered || parent.activeFocus)
     readonly property bool shown: note.visible
-    readonly property color ground: color === "base" ? Look.base200 : Look.fill(color)
-    readonly property color ink: Look.content(color)
+    // What it is drawn on and its text. A using file sets either, or
+    // its corners, padding (the sides take 4 more) and type.
+    property color ground: color === "base" ? Look.base200 : Look.fill(color)
+    property color ink: Look.content(color)
+    property real radius: Look.radiusField
+    property real padding: 6
+    property font font
+    font.pixelSize: 12
     // How far it comes from as it shows: a few pixels toward the control,
     // or none with reduced motion.
     readonly property real travel: Motion.reduced ? 0 : 4
@@ -70,9 +76,9 @@ Item {
             : tip.side === "bottom" ? tip.height + tip.gap - shift
             : (tip.height - height) / 2
         margins: 4
-        padding: 6
-        leftPadding: 10
-        rightPadding: 10
+        padding: tip.padding
+        leftPadding: tip.padding + 4
+        rightPadding: tip.padding + 4
 
         enter: Transition {
             NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Motion.enterSmallFrequent; easing.type: Easing.OutCubic }
@@ -82,11 +88,11 @@ Item {
         contentItem: Text {
             text: tip.text
             color: tip.ink
-            font.size: 12
+            font: tip.font
             wrap: Text.WordWrap
         }
         background: Rectangle {
-            radius: Look.radiusField
+            radius: tip.radius
             fill: tip.ground
         }
     }

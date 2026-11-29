@@ -92,3 +92,29 @@ Feature: Tooltip
     When "Main.qml" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "ground" of "tip" is "#09090b"
+
+  Rule: A using file changes how a tooltip looks without an edit to it
+
+    Scenario: A tooltip takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Button {
+                x: 100; y: 100; text: "Copy"
+                Tooltip {
+                    objectName: "tip"; text: "Copy the link"
+                    ground: "#0e7c66"; ink: "#ffffff"; radius: 0; padding: 12; font.pixelSize: 18
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "background.fill" of "note" is "#0e7c66"
+      And the property "background.radius" of "note" is 0
+      And the property "topPadding" of "note" is 12
+      And the property "leftPadding" of "note" is 16
+      And the property "contentItem.color" of "note" is "#ffffff"
+      And the property "contentItem.font.pixelSize" of "note" is 18
