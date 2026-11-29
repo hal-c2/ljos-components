@@ -148,3 +148,63 @@ Feature: Toast
     And the method "undoable" of "root" is called
     And 300 milliseconds pass
     Then the property "fill" of "toast1" is "#1d232a"
+
+  Rule: A using file changes how a toast looks without an edit to it
+
+    Scenario: A toast takes its own colours, icon, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 500; height: 300
+            Toast {
+                objectName: "own"; title: "Saved"; description: "Your note is safe."; duration: 0
+                ground: "#0e7c66"; ink: "#ffffff"; faint: "#dddddd"; mark: "#ffcc00"; line: "#123456"
+                iconName: "check"; radius: 0; padding: 10; font.pixelSize: 18
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "own" is "#0e7c66"
+      And the property "border.color" of "own" is "#123456"
+      And the property "radius" of "own" is 0
+      And the property "children.0.x" of "own" is 10
+      And the property "children.0.children.0.color" of "own" is "#ffcc00"
+      And the property "children.0.children.0.name" of "own" is "check"
+      And the property "children.0.children.1.children.0.color" of "own" is "#ffffff"
+      And the property "children.0.children.1.children.0.font.pixelSize" of "own" is 18
+      And the property "children.0.children.1.children.1.color" of "own" is "#dddddd"
+
+    Scenario: A toaster makes its notices from the using file's own toast
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            id: root
+            objectName: "root"
+            width: 500; height: 400
+            function saved() { toaster.show("Saved", "Your note is safe.", "success", "", 0) }
+            Toaster {
+                id: toaster
+                objectName: "toaster"
+                delegate: Toast {
+                    required property int noticeKey
+                    required property string noticeTitle
+                    objectName: "mine" + noticeKey
+                    key: noticeKey
+                    title: noticeTitle
+                    ground: "#0e7c66"
+                    onGone: toaster.drop(key)
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the method "saved" of "root" is called
+      And 300 milliseconds pass
+      Then the property "count" of "toaster" is 1
+      And the property "fill" of "mine1" is "#0e7c66"
+      And the property "title" of "mine1" is "Saved"

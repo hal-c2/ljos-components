@@ -30,6 +30,41 @@ Item {
     // Space between the stack and the window's edges.
     property real margin: 16
 
+    // What each notice is made from. A using file gives its own Toast,
+    // which takes the roles it needs (noticeKey, noticeTitle, noticeText,
+    // noticeColor, noticeAction, noticeDuration, noticeLeaving), sets its
+    // own width and `held`, and calls `drop(key)` once it has gone.
+    property Component delegate: Toast {
+        required property int noticeKey
+        required property string noticeTitle
+        required property string noticeText
+        required property string noticeColor
+        required property string noticeAction
+        required property int noticeDuration
+        required property bool noticeLeaving
+        objectName: "toast" + noticeKey
+        key: noticeKey
+        title: noticeTitle
+        description: noticeText
+        color: noticeColor
+        action: noticeAction
+        duration: noticeDuration
+        width: stack.width
+        held: toaster.held
+        onActed: toaster.acted(key, action)
+        onGone: toaster.drop(key)
+        onNoticeLeavingChanged: if (noticeLeaving) leave()
+        Connections {
+            target: toaster
+            function onReachedChanged() {
+                if (toaster.reached === noticeKey) {
+                    reach()
+                    toaster.reached = 0
+                }
+            }
+        }
+    }
+
     // An action on a notice was pressed: which notice, and what it said.
     signal acted(int key, string action)
 
@@ -139,36 +174,7 @@ Item {
 
             Repeater {
                 model: notices
-                Toast {
-                    required property int noticeKey
-                    required property string noticeTitle
-                    required property string noticeText
-                    required property string noticeColor
-                    required property string noticeAction
-                    required property int noticeDuration
-                    required property bool noticeLeaving
-                    objectName: "toast" + noticeKey
-                    key: noticeKey
-                    title: noticeTitle
-                    description: noticeText
-                    color: noticeColor
-                    action: noticeAction
-                    duration: noticeDuration
-                    width: stack.width
-                    held: toaster.held
-                    onActed: toaster.acted(key, action)
-                    onGone: toaster.drop(key)
-                    onNoticeLeavingChanged: if (noticeLeaving) leave()
-                    Connections {
-                        target: toaster
-                        function onReachedChanged() {
-                            if (toaster.reached === noticeKey) {
-                                reach()
-                                toaster.reached = 0
-                            }
-                        }
-                    }
-                }
+                delegate: toaster.delegate
             }
         }
     }

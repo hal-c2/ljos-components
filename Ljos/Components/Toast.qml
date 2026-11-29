@@ -33,12 +33,23 @@ Rectangle {
     readonly property bool focused: close.activeFocus || act.activeFocus
     readonly property bool waiting: held || focused
     readonly property bool departing: going.running
-    readonly property string iconName: color === "info" ? "info"
+    property string iconName: color === "info" ? "info"
         : color === "success" ? "circle-check"
         : color === "warning" ? "triangle-alert"
         : color === "error" ? "circle-x"
         : "bell"
-    readonly property color mark: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    // Its icon, what it is drawn on, its edge, its title and the line
+    // under it. A using file sets any of them, or its padding and the
+    // title's type (the line under it takes its family).
+    property color mark: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    property color ground: color === "base" ? Look.base100 : Look.mix(Look.base100, Look.fill(color), Look.dark ? 0.16 : 0.1)
+    property color line: color === "base" ? Look.base300 : Look.mix(Look.base300, Look.fill(color), 0.5)
+    property color ink: Look.baseContent
+    property color faint: Look.muted
+    property real padding: 16
+    property font font
+    font.pixelSize: 14
+    font.weight: Font.DemiBold
     // How far below its place it comes in from: a little, or nowhere with
     // reduced motion, where it only fades.
     readonly property real travel: Motion.reduced ? 0 : 16
@@ -56,11 +67,11 @@ Rectangle {
     }
 
     implicitWidth: 356
-    implicitHeight: Math.max(row.height, 24) + 32
+    implicitHeight: Math.max(row.height, 24) + 2 * padding
     radius: Look.radiusBox
-    fill: color === "base" ? Look.base100 : Look.mix(Look.base100, Look.fill(color), Look.dark ? 0.16 : 0.1)
+    fill: ground
     border.width: Look.border
-    border.color: color === "base" ? Look.base300 : Look.mix(Look.base300, Look.fill(color), 0.5)
+    border.color: line
     opacity: 0
     transform: Translate { y: toast.rise }
 
@@ -89,9 +100,9 @@ Rectangle {
 
     Row {
         id: row
-        x: 16
-        y: 16
-        width: toast.width - 32
+        x: toast.padding
+        y: toast.padding
+        width: toast.width - 2 * toast.padding
         spacing: 12
 
         Glyph {
@@ -107,9 +118,8 @@ Rectangle {
             Text {
                 width: parent.width
                 text: toast.title
-                color: Look.baseContent
-                font.size: 14
-                font.weight: Font.DemiBold
+                color: toast.ink
+                font: toast.font
                 wrap: Text.WordWrap
                 Accessible.ignored: true
             }
@@ -117,8 +127,9 @@ Rectangle {
                 visible: toast.description.length > 0
                 width: parent.width
                 text: toast.description
-                color: Look.muted
-                font.size: 13
+                color: toast.faint
+                font.family: toast.font.family
+                font.pixelSize: 13
                 wrap: Text.WordWrap
                 Accessible.ignored: true
             }
