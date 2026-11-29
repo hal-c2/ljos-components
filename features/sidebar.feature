@@ -111,3 +111,28 @@ Feature: Sidebar
     Then the property "fill" of "side" is "#191e24"
     When the property "pick" of "root" is set to "cupcake"
     Then the property "fill" of "side" is not "#191e24"
+
+  Rule: A using file changes how a sidebar looks without an edit to it
+
+    Scenario: A sidebar takes its own fill, edge, widths and spacing
+      Given the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 600; height: 400
+            Sidebar {
+                objectName: "s"; height: 400; mobile: false
+                ground: "#f3efe6"; line: "#ff0000"; full: 300; rail: 64; padding: 12; spacing: 20
+                Menu { label: "One"; MenuLink { text: "Home" } }
+                Menu { label: "Two"; MenuLink { text: "Inbox" } }
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      And 600 milliseconds pass
+      Then the property "fill" of "s" is "#f3efe6"
+      And the property "width" of "s" is 300
+      And the property "children.0.fill" of "s" is "#ff0000"
+      And the property "children.1.x" of "sidebar-panel" is 12
+      And the property "children.1.spacing" of "sidebar-panel" is 20

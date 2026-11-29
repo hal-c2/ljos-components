@@ -919,5 +919,185 @@
         "what": "A group title's type"
       }
     ]
+  },
+  "sidebar": {
+    "example": "Sidebar {\n    id: side\n    label: t`Workspace`\n    ground: \"#1f2430\"\n    line: \"#3a4150\"\n    full: 288\n    padding: 12\n    spacing: 16\n    Menu {\n        label: t`Platform`\n        MenuLink { text: t`Home`; iconName: \"house\"; current: true }\n        MenuLink { text: t`Inbox`; iconName: \"inbox\" }\n    }\n}",
+    "knobs": [
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Its fill beside the page (none on a phone, where it is a sheet)"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The line it meets the page by"
+      },
+      {
+        "name": "full",
+        "kind": "number",
+        "how": "property",
+        "what": "Its width expanded",
+        "min": 160,
+        "max": 400
+      },
+      {
+        "name": "rail",
+        "kind": "number",
+        "how": "property",
+        "what": "Its width as a rail of icons",
+        "min": 40,
+        "max": 96
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "how": "property",
+        "what": "The space around what it holds",
+        "min": 0,
+        "max": 32
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "how": "property",
+        "what": "The gap between its menus",
+        "min": 0,
+        "max": 32
+      },
+      {
+        "name": "expanded",
+        "kind": "bool",
+        "how": "property",
+        "what": "Expanded, or narrowed to a rail of icons; `toggle()` flips it"
+      },
+      {
+        "name": "mobile",
+        "kind": "bool",
+        "how": "property",
+        "what": "A sheet from the left instead of a column (narrower than 768 until set)"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "header",
+        "kind": "part",
+        "how": "part",
+        "what": "What goes above its menus"
+      },
+      {
+        "name": "footer",
+        "kind": "part",
+        "how": "part",
+        "what": "What goes at its foot"
+      }
+    ]
+  },
+  "menubar": {
+    "example": "Menubar {\n    label: t`Application`\n    ground: \"#f3efe6\"\n    line: \"#d8cfbd\"\n    radius: 0\n    padding: 8\n    MenubarMenu {\n        title: t`File`\n        ink: \"#7a4b00\"\n        font.weight: Font.DemiBold\n        DropdownItem { text: t`New file` }\n    }\n    MenubarMenu { title: t`Edit`; DropdownItem { text: t`Undo` } }\n}",
+    "knobs": [
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The bar's fill"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The bar's edge"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "how": "property",
+        "what": "The bar's corners",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "how": "property",
+        "what": "The space before the first title and after the last",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "how": "property",
+        "what": "The gap between titles",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "how": "variant",
+        "what": "How large its titles are",
+        "type": "L.Size",
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls the bar"
+      },
+      {
+        "name": "MenubarMenu.ground",
+        "kind": "color",
+        "how": "property",
+        "what": "A title's fill at rest; open, hover and press move it toward its ink"
+      },
+      {
+        "name": "MenubarMenu.ink",
+        "kind": "color",
+        "how": "property",
+        "what": "A title's text"
+      },
+      {
+        "name": "MenubarMenu.radius",
+        "kind": "number",
+        "how": "property",
+        "what": "A title's corners",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "name": "MenubarMenu.padding",
+        "kind": "number",
+        "how": "property",
+        "what": "The space either side of a title",
+        "min": 0,
+        "max": 32
+      },
+      {
+        "name": "MenubarMenu.font",
+        "kind": "font",
+        "how": "property",
+        "what": "A title's type (`font.weight: Font.DemiBold`)"
+      },
+      {
+        "name": "MenubarMenu.menu",
+        "kind": "part",
+        "how": "part",
+        "what": "The DropdownMenu a title opens, to set a knob of it (`menu.width: 240`)"
+      }
+    ]
   }
 }

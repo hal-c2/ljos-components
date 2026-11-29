@@ -113,3 +113,36 @@ Feature: Menubar
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "fill" of "bar" is "#1d232a"
+
+  Rule: A using file changes how a menu bar looks without an edit to it
+
+    Scenario: A menu bar and its titles take their own colours and measures
+      Given the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 200
+            Menubar {
+                objectName: "b"
+                ground: "#f3efe6"; line: "#ff0000"; radius: 0; padding: 10; spacing: 8
+                MenubarMenu {
+                    objectName: "file"; title: "File"
+                    ground: "#fff4d6"; ink: "#7a4b00"; radius: 999; padding: 20; font.italic: true
+                    DropdownItem { text: "New" }
+                }
+                MenubarMenu { title: "Edit"; DropdownItem { text: "Undo" } }
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      Then the property "fill" of "b" is "#f3efe6"
+      And the property "border.color" of "b" is "#ff0000"
+      And the property "radius" of "b" is 0
+      And the property "children.0.x" of "b" is 10
+      And the property "children.0.spacing" of "b" is 8
+      And the property "background.fill" of "file" is "#fff4d6"
+      And the property "background.radius" of "file" is 999
+      And the property "leftPadding" of "file" is 20
+      And the property "contentItem.children.0.color" of "file" is "#7a4b00"
+      And the property "contentItem.children.0.font.italic" of "file" is true

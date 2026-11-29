@@ -16,6 +16,10 @@
 //         Menu { MenuLink { text: t`Home`; iconName: "house"; current: true } }
 //     }
 //     Button { iconName: "panel-left"; text: t`Toggle sidebar`; square: true; onClicked: side.toggle() }
+//
+// Its fill, its edge, the space inside, the gap between its menus and its
+// two widths (`ground`, `line`, `padding`, `spacing`, `full`, `rail`) a
+// using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -36,9 +40,16 @@ Rectangle {
     property alias footer: footColumn.data
     default property alias content: body.data
 
-    readonly property real full: 256
-    // A link of md size, the margins and the line.
-    readonly property real rail: 58
+    // Its width expanded, and as a rail: a link of md size, the margins
+    // and the line.
+    property real full: 256
+    property real rail: 58
+    // Its fill and the line it meets the page by: the look's until set.
+    property color ground: Look.base200
+    property color line: Look.base300
+    // The space around what it holds, and the gap between its menus.
+    property real padding: 8
+    property real spacing: 8
     // How it changes width: narrowing and widening, or (with reduced
     // motion) at once while what it holds fades in.
     readonly property bool growing: !Motion.reduced
@@ -54,7 +65,7 @@ Rectangle {
     // it goes on reading the window's width: a hidden item's Window does
     // not follow it.
     clip: true
-    fill: mobile ? rgba(0, 0, 0, 0) : Look.base200
+    fill: mobile ? rgba(0, 0, 0, 0) : ground
 
     Accessible.role: Accessible.Grouping
     Accessible.name: label
@@ -70,7 +81,7 @@ Rectangle {
         x: side.width - width
         width: Math.max(Look.border, 1)
         height: side.height
-        fill: Look.base300
+        fill: side.line
         visible: !side.mobile
     }
 
@@ -107,25 +118,25 @@ Rectangle {
         Box {
             id: headColumn
             direction: Box.Column
-            x: 8
-            y: 8
-            width: panel.width - 16 - Look.border
+            x: side.padding
+            y: side.padding
+            width: panel.width - 2 * side.padding - Look.border
             spacing: 4
         }
         Box {
             id: body
             direction: Box.Column
-            x: 8
-            y: headColumn.y + headColumn.height + (headColumn.children.length > 0 ? 8 : 0)
-            width: panel.width - 16 - Look.border
-            spacing: 8
+            x: side.padding
+            y: headColumn.y + headColumn.height + (headColumn.children.length > 0 ? side.spacing : 0)
+            width: panel.width - 2 * side.padding - Look.border
+            spacing: side.spacing
         }
         Box {
             id: footColumn
             direction: Box.Column
-            x: 8
-            y: panel.height - height - 8
-            width: panel.width - 16 - Look.border
+            x: side.padding
+            y: panel.height - height - side.padding
+            width: panel.width - 2 * side.padding - Look.border
             spacing: 4
         }
     }
