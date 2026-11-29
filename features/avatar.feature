@@ -135,3 +135,27 @@ Feature: Avatar
       """
     When "Main.qml" is loaded
     Then the property "children.1.children.0.fill" of "a" is "#605dff"
+
+  Rule: A using file changes how an avatar looks without an edit to it
+
+    Scenario: An avatar takes its own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 200; height: 200
+            Avatar {
+                objectName: "ada"; name: "Ada Lovelace"; ring: "primary"
+                ground: "#0e7c66"; ink: "#ffffff"; line: "#ff8800"; radius: 6
+                font.weight: Font.Bold
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "children.1.children.0.fill" of "ada" is "#0e7c66"
+      And the property "children.1.children.0.radius" of "ada" is 6
+      And the property "children.1.children.2.radius" of "ada" is 6
+      And the property "children.1.children.0.children.0.color" of "ada" is "#ffffff"
+      And the property "children.1.children.0.children.0.font.weight" of "ada" is 700
+      And the property "children.0.border.color" of "ada" is "#ff8800"

@@ -6,6 +6,9 @@
 //     Separator { width: parent.width }
 //     Separator { width: parent.width; text: t`or`; color: "primary" }
 //     Separator { vertical: true; height: 24 }
+//     Separator { width: parent.width; text: t`or`; line: "#c8102e"; thickness: 2 }
+//
+// Its `line`, `thickness`, the word's `ink` and `font` a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -25,8 +28,12 @@ Item {
 
     // A plain line is faint, as daisyUI's; a coloured one is a line's 3:1
     // on the base.
-    readonly property color line: color === "base" ? Look.mix(Look.base100, Look.baseContent, 0.15) : Look.ink(color, 3)
-    readonly property real thickness: Math.max(Look.border, 1)
+    property color line: color === "base" ? Look.mix(Look.base100, Look.baseContent, 0.15) : Look.ink(color, 3)
+    property real thickness: Math.max(Look.border, 1)
+    // The word's colour and type.
+    property color ink: Look.muted
+    property font font
+    font.pixelSize: L.fontSize(size) - 1
     readonly property bool worded: text.length > 0
     readonly property real gap: worded ? L.padding(size) / 2 : 0
 
@@ -54,8 +61,11 @@ Item {
         visible: separator.worded
         anchors.centerIn: parent
         text: separator.text
-        color: Look.muted
-        font.size: L.fontSize(separator.size) - 1
+        color: separator.ink
+        font.family: separator.font.family
+        font.pixelSize: separator.font.pixelSize
+        font.weight: separator.font.weight
+        font.italic: separator.font.italic
         Accessible.ignored: true
     }
     Rectangle {

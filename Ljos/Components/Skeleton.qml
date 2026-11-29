@@ -6,6 +6,7 @@
 //
 //     Skeleton { width: 200; height: 16 }
 //     Skeleton { width: 48; height: 48; circle: true }
+//     Skeleton { width: 200; height: 12; ground: "#e7e2d8"; radius: 2 }
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -28,7 +29,10 @@ Item {
     // daisyUI's skeleton is base-300. Ljós's own look has no such step: its
     // base-300 is the line colour, too heavy for a stand-in, so take a
     // third of the way to it from the surface.
-    readonly property color tint: Look.named ? Look.base300 : Look.mix(Look.base200, Look.base300, 0.35)
+    // Set, it is the ground; the light that sweeps is a mix of it and the
+    // page.
+    property color ground: Look.named ? Look.base300 : Look.mix(Look.base200, Look.base300, 0.35)
+    readonly property color tint: ground
 
     implicitWidth: 120
     implicitHeight: 16

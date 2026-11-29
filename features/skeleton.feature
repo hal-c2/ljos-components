@@ -107,3 +107,19 @@ Feature: Skeleton
       """
     When "Main.qml" is loaded
     Then the property "tint" of "s" is "#15191e"
+
+  Rule: A using file changes how a skeleton looks without an edit to it
+
+    Scenario: A skeleton takes its own ground and corners
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 200
+            Skeleton { objectName: "s"; width: 200; ground: "#123456"; radius: 3 }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "children.0.children.0.fill" of "s" is "#123456"
+      And the property "children.1.radius" of "s" is 3

@@ -6,6 +6,10 @@
 //
 //     Avatar { name: "Ada Lovelace"; source: "ada.png" }
 //     Avatar { name: "Grace Hopper"; size: "lg"; status: "online"; ring: "primary" }
+//     Avatar { name: "Alan Turing"; ground: "#0e7c66"; ink: "#ffffff"; radius: 8 }
+//
+// What the look gives (`ground` and `ink` of the initials, `line` of the
+// ring, `radius`, `font`) a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -36,8 +40,18 @@ Item {
     // Whether the picture is shown, rather than the initials.
     readonly property bool showsPicture: picture.status === Image.Ready
     readonly property real pictureOpacity: face.opacity
-    readonly property real radius: shape === "circle" ? side / 2
+    // The initials' ground and ink, and the ring's line: the look's for
+    // `color` and `ring` until set.
+    property color ground: Look.fill(color)
+    property color ink: Look.content(color)
+    property color line: ring.length > 0 ? Look.fill(ring) : rgba(0, 0, 0, 0)
+    // Its corners: the shape's until set.
+    property real radius: shape === "circle" ? side / 2
         : shape === "rounded" ? Math.min(side / 2, Math.max(Look.radiusBox, Math.round(side / 5))) : 0
+    // The initials' type.
+    property font font
+    font.pixelSize: Math.round(side * 0.4)
+    font.weight: Font.Medium
     readonly property real ringGap: ring.length > 0 ? 4 : 0
 
     implicitWidth: side + 2 * ringGap
@@ -53,7 +67,7 @@ Item {
         radius: avatar.radius + avatar.ringGap
         fill: rgba(0, 0, 0, 0)
         border.width: 2
-        border.color: avatar.ring.length > 0 ? Look.fill(avatar.ring) : rgba(0, 0, 0, 0)
+        border.color: avatar.line
     }
 
     Item {
@@ -67,13 +81,15 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: avatar.radius
-            fill: Look.fill(avatar.color)
+            fill: avatar.ground
             Text {
                 anchors.centerIn: parent
                 text: avatar.initials
-                color: Look.content(avatar.color)
-                font.size: Math.round(avatar.side * 0.4)
-                font.weight: Font.Medium
+                color: avatar.ink
+                font.family: avatar.font.family
+                font.pixelSize: avatar.font.pixelSize
+                font.weight: avatar.font.weight
+                font.italic: avatar.font.italic
                 Accessible.ignored: true
             }
         }

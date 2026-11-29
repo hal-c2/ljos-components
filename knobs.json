@@ -1,0 +1,268 @@
+{
+  "avatar": {
+    "example": "Avatar {\n    name: \"Ada Lovelace\"\n    size: \"lg\"\n    shape: \"rounded\"\n    ground: \"#0e7c66\"\n    ink: \"#ffffff\"\n    radius: 8\n    font.weight: Font.Bold\n}",
+    "knobs": [
+      {
+        "name": "name",
+        "kind": "text",
+        "how": "property",
+        "what": "Whose it is: its initials, and what a screen reader reads"
+      },
+      {
+        "name": "source",
+        "kind": "text",
+        "how": "property",
+        "what": "The picture; the initials show until it loads"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Its side, from xs to xl"
+      },
+      {
+        "name": "shape",
+        "kind": "choice",
+        "values": [
+          "circle",
+          "rounded",
+          "square"
+        ],
+        "how": "variant",
+        "what": "Round, rounded or square"
+      },
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "Which of the look's colours the initials sit on"
+      },
+      {
+        "name": "ring",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "A ring around it in one of the look's colours (\"\" for none)"
+      },
+      {
+        "name": "status",
+        "kind": "choice",
+        "values": [
+          "",
+          "online",
+          "offline"
+        ],
+        "how": "variant",
+        "what": "A dot that says online or offline"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The ground of the initials"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The initials' colour"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The ring's colour"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 48,
+        "how": "property",
+        "what": "Its corners, the picture cut to them"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The initials' family, size, weight and style"
+      },
+      {
+        "name": "max",
+        "kind": "number",
+        "min": 0,
+        "max": 10,
+        "how": "property",
+        "what": "In an AvatarGroup, how many show before the rest are counted"
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "min": -24,
+        "max": 8,
+        "how": "property",
+        "what": "In an AvatarGroup, how far they overlap (negative) or stand apart"
+      }
+    ]
+  },
+  "skeleton": {
+    "example": "Skeleton {\n    width: 200\n    height: 12\n    ground: \"#e7e2d8\"\n    radius: 2\n}",
+    "knobs": [
+      {
+        "name": "circle",
+        "kind": "bool",
+        "how": "property",
+        "what": "Round, as a stand-in for an avatar"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Its tint; the light that sweeps is mixed from it"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 32,
+        "how": "property",
+        "what": "Its corners"
+      },
+      {
+        "name": "running",
+        "kind": "bool",
+        "how": "property",
+        "what": "Whether the light sweeps (still with reduced motion)"
+      }
+    ]
+  },
+  "separator": {
+    "example": "Separator {\n    width: 300\n    text: t`or`\n    line: \"#c8102e\"\n    thickness: 2\n    ink: \"#c8102e\"\n    font.weight: Font.DemiBold\n}",
+    "knobs": [
+      {
+        "name": "vertical",
+        "kind": "bool",
+        "how": "property",
+        "what": "Down rather than across"
+      },
+      {
+        "name": "text",
+        "kind": "text",
+        "how": "property",
+        "what": "A word in the line's middle"
+      },
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "Which of the look's colours the line is in"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "The word's size and the gap around it"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The line's colour"
+      },
+      {
+        "name": "thickness",
+        "kind": "number",
+        "min": 1,
+        "max": 8,
+        "how": "property",
+        "what": "How thick the line is"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The word's colour"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The word's family, size, weight and style"
+      },
+      {
+        "name": "decorative",
+        "kind": "bool",
+        "how": "property",
+        "what": "Only drawn; false reads it to a screen reader as a separator"
+      }
+    ]
+  },
+  "kbd": {
+    "example": "Kbd {\n    keys: [\"Ctrl\", \"K\"]\n    ground: \"#1d232a\"\n    ink: \"#ffffff\"\n    line: \"#000000\"\n    radius: 2\n}",
+    "knobs": [
+      {
+        "name": "text",
+        "kind": "text",
+        "how": "property",
+        "what": "One key's name"
+      },
+      {
+        "name": "keys",
+        "kind": "text",
+        "how": "property",
+        "what": "Several keys pressed together, with + between"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "The cap's height and the type's size"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Each cap's fill"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The key's name"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "Each cap's edge and its thicker foot"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 12,
+        "how": "property",
+        "what": "Each cap's corners"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The keys' family (monospace), size, weight and style"
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "min": 0,
+        "max": 16,
+        "how": "property",
+        "what": "The space between the keys of a chord"
+      }
+    ]
+  }
+}

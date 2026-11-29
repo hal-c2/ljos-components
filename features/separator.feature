@@ -93,3 +93,47 @@ Feature: Separator and Kbd
     When "Main.qml" is loaded
     Then the property "line" of "s" is "#605dff"
     And the property "fill" of "k-0" is "#191e24"
+
+  Rule: A using file changes how a separator or a key looks without an edit to it
+
+    Scenario: A separator takes its own line, thickness, ink and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            Separator {
+                objectName: "s"; width: 300; text: "or"
+                line: "#ff0000"; ink: "#00ff00"; thickness: 3; font.pixelSize: 20
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "children.0.fill" of "s" is "#ff0000"
+      And the property "children.0.height" of "s" is 3
+      And the property "children.1.color" of "s" is "#00ff00"
+      And the property "children.1.font.pixelSize" of "s" is 20
+
+    Scenario: A key takes its own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            Kbd {
+                objectName: "k"; text: "Esc"
+                ground: "#222222"; ink: "#eeeeee"; line: "#ff8800"; radius: 2
+                font.family: "serif"; font.pixelSize: 18
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "k-0" is "#222222"
+      And the property "border.color" of "k-0" is "#ff8800"
+      And the property "children.0.fill" of "k-0" is "#ff8800"
+      And the property "radius" of "k-0" is 2
+      And the property "children.1.color" of "k-0" is "#eeeeee"
+      And the property "children.1.font.family" of "k-0" is "serif"
+      And the property "children.1.font.pixelSize" of "k-0" is 18
