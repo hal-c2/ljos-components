@@ -6,6 +6,11 @@
 //
 //     Countdown { value: seconds; digits: 2; label: t`Seconds` }
 //
+//     Countdown { value: seconds; ink: "#0e7c66"; font.pixelSize: 32; font.weight: Font.Light }
+//
+// What the look gives (`ink`, `font`) a using file sets; `fontSize` is the
+// font's size until `font.pixelSize` is set.
+//
 // Digits are one width, so the number does not shift as it counts.
 import Ljos.Ui
 import Ljos.Core
@@ -32,6 +37,10 @@ Item {
     readonly property bool rolling: !Motion.reduced
     // The width each digit takes, that of the widest.
     readonly property real cell: zero.implicitWidth
+    // The digits' type.
+    property font font
+    font.pixelSize: fontSize
+    font.weight: Font.Bold
 
     implicitWidth: text.length * cell
     implicitHeight: zero.implicitHeight
@@ -43,8 +52,10 @@ Item {
         id: zero
         visible: false
         text: "0"
-        font.size: root.fontSize
-        font.weight: Font.Bold
+        font.family: root.font.family
+        font.pixelSize: root.font.pixelSize
+        font.weight: root.font.weight
+        font.italic: root.font.italic
         Accessible.ignored: true
     }
 
@@ -58,8 +69,10 @@ Item {
                 width: root.cell
                 text: root.text[index] ?? ""
                 color: root.ink
-                font.size: root.fontSize
-                font.weight: Font.Bold
+                font.family: root.font.family
+                font.pixelSize: root.font.pixelSize
+                font.weight: root.font.weight
+                font.italic: root.font.italic
             }
         }
     }

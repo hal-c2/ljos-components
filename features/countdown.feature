@@ -144,3 +144,27 @@ Feature: Countdown and text rotate
     When "Main.qml" is loaded
     Then the property "ink" of "c" is "#00d390"
     And the property "ink" of "r" is "#ff627d"
+
+  Rule: A using file changes how a countdown or rotating words look without an edit to them
+
+    Scenario: A countdown and rotating words take their own colour and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Countdown { objectName: "c"; value: 7; ink: "#123456"; font.pixelSize: 20; font.weight: Font.Light }
+            TextRotate {
+                objectName: "r"; y: 100; words: ["a", "b"]
+                ink: "#654321"; font.pixelSize: 22; font.weight: Font.Black
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "color" of "c-0" is "#123456"
+      And the property "font.pixelSize" of "c-0" is 20
+      And the property "font.weight" of "c-0" is 300
+      And the property "color" of "r-word" is "#654321"
+      And the property "font.pixelSize" of "r-word" is 22
+      And the property "font.weight" of "r-word" is 900

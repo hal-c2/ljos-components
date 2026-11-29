@@ -6,6 +6,11 @@
 // than one that changes under it.
 //
 //     Row { Text { text: t`Made for ` } TextRotate { words: [t`designers`, t`teams`, t`agents`] } }
+//
+//     TextRotate { words: [t`fast`, t`small`]; ink: "#0e7c66"; font.pixelSize: 24 }
+//
+// What the look gives (`ink`, `font`) a using file sets; `fontSize` and
+// `fontWeight` are the font's until it is set.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -26,12 +31,16 @@ Item {
     property int fontWeight: Font.DemiBold
 
     readonly property string word: words[current] ?? ""
-    readonly property color ink: color === "base" ? Look.baseContent : Look.ink(color, 4.5)
+    property color ink: color === "base" ? Look.baseContent : Look.ink(color, 4.5)
     readonly property bool paused: hover.hovered
     // Whether it is moving on by itself now.
     readonly property bool turning: running && !paused && words.length > 1
     // Whether a change rolls, or with reduced motion fades.
     readonly property bool rolling: !Motion.reduced
+    // The words' type.
+    property font font
+    font.pixelSize: fontSize
+    font.weight: fontWeight
 
     implicitWidth: widest.implicitWidth
     implicitHeight: roll.implicitHeight
@@ -57,8 +66,10 @@ Item {
             Text {
                 required property string modelData
                 text: modelData
-                font.size: root.fontSize
-                font.weight: root.fontWeight
+                font.family: root.font.family
+                font.pixelSize: root.font.pixelSize
+                font.weight: root.font.weight
+                font.italic: root.font.italic
                 Accessible.ignored: true
             }
         }
@@ -71,7 +82,9 @@ Item {
         text: root.word
         align: root.LayoutMirroring.enabled ? Text.AlignRight : Text.AlignLeft
         color: root.ink
-        font.size: root.fontSize
-        font.weight: root.fontWeight
+        font.family: root.font.family
+        font.pixelSize: root.font.pixelSize
+        font.weight: root.font.weight
+        font.italic: root.font.italic
     }
 }
