@@ -72,3 +72,28 @@ Feature: Breadcrumb
       """
     When "Main.qml" is loaded
     Then the property "color" of "current page" is "#ecf9ff"
+
+  Rule: A using file changes how a breadcrumb looks without an edit to it
+
+    Scenario: A breadcrumb takes its own colours, separator, spacing and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 200
+            Breadcrumb {
+                objectName: "b"; width: 400
+                items: ["Home", "Docs", "Report"]
+                ink: "#111111"; linkInk: "#0e7c66"; iconName: "slash"; spacing: 10
+                font.pixelSize: 20
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "color" of "current page" is "#111111"
+      And the property "font.pixelSize" of "current page" is 20
+      And the property "children.0.children.0.children.0.contentItem.children.0.color" of "b" is "#0e7c66"
+      And the property "children.0.children.0.children.0.contentItem.children.0.font.pixelSize" of "b" is 20
+      And the property "children.0.children.0.children.2.name" of "b" is "slash"
+      And the property "children.0.spacing" of "b" is 10

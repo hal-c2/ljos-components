@@ -7,6 +7,10 @@
 //         items: [t`Home`, t`Documents`, t`Reports`]
 //         onActivated: (index: int) => stack.go(index)
 //     }
+//     Breadcrumb { items: [t`Home`, t`Docs`]; iconName: "slash"; linkInk: "#0e7c66" }
+//
+// The page's `ink`, the links' `linkInk`, the separator's `iconName`,
+// `spacing` and `font` a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -23,6 +27,15 @@ Item {
     property int maxItems: 0
     property L.Size size: "md"
     property string label: t`Breadcrumb`
+    // The page itself, and a hovered link; the links at rest.
+    property color ink: Look.baseContent
+    property color linkInk: Look.muted
+    // The Lucide icon between the steps.
+    property string iconName: "chevron-right"
+    property real spacing: 4
+    // The links' type; the page itself is at least medium.
+    property font font
+    font.pixelSize: L.fontSize(size)
     // A click, Return or Space on a link: its index into `items`.
     signal activated(index: int)
 
@@ -39,7 +52,7 @@ Item {
     Flow {
         id: trail
         width: crumbs.width
-        spacing: 4
+        spacing: crumbs.spacing
 
         Repeater {
             model: crumbs.shown
@@ -50,7 +63,7 @@ Item {
                 required property int index
                 readonly property bool folded: modelData === B.gap
                 readonly property bool last: index === crumbs.shown.length - 1
-                spacing: 4
+                spacing: crumbs.spacing
                 height: L.fieldHeight(crumbs.size) * 0.75
 
                 AbstractButton {
@@ -98,9 +111,12 @@ Item {
                             visible: !step.folded
                             anchors.centerIn: parent
                             text: step.folded ? "" : crumbs.items[step.modelData] ?? ""
-                            color: link.hovered ? Look.baseContent : Look.muted
-                            font.size: L.fontSize(crumbs.size)
-                            font.underline: link.hovered
+                            color: link.hovered ? crumbs.ink : crumbs.linkInk
+                            font.family: crumbs.font.family
+                            font.pixelSize: crumbs.font.pixelSize
+                            font.weight: crumbs.font.weight
+                            font.italic: crumbs.font.italic
+                            font.underline: link.hovered || crumbs.font.underline
                             Behavior on color { ColorAnimation { duration: Motion.enterSmallFrequent } }
                             Accessible.ignored: true
                         }
@@ -109,7 +125,7 @@ Item {
                             anchors.centerIn: parent
                             name: "ellipsis"
                             size: L.iconSize(crumbs.size)
-                            color: Look.muted
+                            color: crumbs.linkInk
                         }
                     }
                 }
@@ -120,9 +136,11 @@ Item {
                     visible: step.last && !step.folded
                     Layout.alignment: Align.VCenter
                     text: crumbs.items[step.modelData] ?? ""
-                    color: Look.baseContent
-                    font.size: L.fontSize(crumbs.size)
-                    font.weight: Font.Medium
+                    color: crumbs.ink
+                    font.family: crumbs.font.family
+                    font.pixelSize: crumbs.font.pixelSize
+                    font.weight: Math.max(crumbs.font.weight, Font.Medium)
+                    font.italic: crumbs.font.italic
                     Accessible.role: Accessible.StaticText
                     Accessible.name: text
                     Accessible.description: t`Current page`
@@ -130,9 +148,9 @@ Item {
                 Glyph {
                     visible: !step.last
                     Layout.alignment: Align.VCenter
-                    name: "chevron-right"
+                    name: crumbs.iconName
                     size: L.iconSize(crumbs.size) - 2
-                    color: Look.muted
+                    color: crumbs.linkInk
                     Accessible.ignored: true
                 }
             }

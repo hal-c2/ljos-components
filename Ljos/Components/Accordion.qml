@@ -9,6 +9,9 @@
 //                    { title: t`Is it styled?`, text: t`It follows the theme.` }]
 //         multiple: false
 //     }
+//
+// The headers' `ground`, the words' `ink`, the rules' `line`, the
+// marker's `iconName` and the titles' `font` a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -26,6 +29,16 @@ Column {
     // The open sections' indices.
     property list<int> open: []
     property L.Size size: "md"
+    // The headers' ground, the titles' and words' ink, the rule under each
+    // section, and the Lucide icon that turns as it opens.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color line: Look.base300
+    property string iconName: "chevron-down"
+    // The titles' type; the words take its family, size and style.
+    property font font
+    font.pixelSize: L.fontSize(size)
+    font.weight: Font.Medium
 
     // How long a section takes to open and to close, in milliseconds; with
     // reduced motion, how long its words take to fade.
@@ -84,7 +97,7 @@ Column {
                 Accessible.expanded: item.expanded
 
                 background: Rectangle {
-                    fill: Look.base100
+                    fill: accordion.ground
                     Rectangle {
                         anchors.fill: parent
                         anchors.margins: 2
@@ -102,10 +115,12 @@ Column {
                         width: parent.width - chevron.width - 16
                         anchors.verticalCenter: parent.verticalCenter
                         text: item.modelData.title
-                        color: Look.baseContent
-                        font.size: L.fontSize(accordion.size)
-                        font.weight: Font.Medium
-                        font.underline: head.hovered
+                        color: accordion.ink
+                        font.family: accordion.font.family
+                        font.pixelSize: accordion.font.pixelSize
+                        font.weight: accordion.font.weight
+                        font.italic: accordion.font.italic
+                        font.underline: head.hovered || accordion.font.underline
                         wrap: Text.WordWrap
                         Accessible.ignored: true
                     }
@@ -113,7 +128,7 @@ Column {
                         id: chevron
                         x: parent.width - width - 4
                         anchors.verticalCenter: parent.verticalCenter
-                        name: "chevron-down"
+                        name: accordion.iconName
                         size: L.iconSize(accordion.size)
                         color: Look.muted
                         rotation: item.expanded ? 180 : 0
@@ -149,8 +164,10 @@ Column {
                     width: drawer.width - 8
                     bottomPadding: 16
                     text: item.modelData.text
-                    color: Look.baseContent
-                    font.size: L.fontSize(accordion.size)
+                    color: accordion.ink
+                    font.family: accordion.font.family
+                    font.pixelSize: accordion.font.pixelSize
+                    font.italic: accordion.font.italic
                     wrap: Text.WordWrap
                     // With reduced motion the words fade in as the height
                     // grows, so less moves and the change still reads.
@@ -160,7 +177,7 @@ Column {
                     Accessible.name: text
                 }
             }
-            Rectangle { width: item.width; height: 1; fill: Look.base300 }
+            Rectangle { width: item.width; height: 1; fill: accordion.line }
 
             function focusHead(): void {
                 head.forceActiveFocus()

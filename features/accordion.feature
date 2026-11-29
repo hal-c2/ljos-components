@@ -116,3 +116,29 @@ Feature: Accordion
       """
     When "Main.qml" is loaded
     Then the property "color" of "body text 0" is "#ecf9ff"
+
+  Rule: A using file changes how an accordion looks without an edit to it
+
+    Scenario: An accordion takes its own colours, icon and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Accordion {
+                objectName: "acc"; width: 300
+                sections: [{ title: "Q", text: "A" }]
+                open: [0]
+                ground: "#fafafa"; ink: "#111111"; line: "#ff8800"; iconName: "plus"
+                font.weight: Font.Bold
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "children.0.background.fill" of "section 0" is "#fafafa"
+      And the property "children.0.contentItem.children.0.color" of "section 0" is "#111111"
+      And the property "children.0.contentItem.children.0.font.weight" of "section 0" is 700
+      And the property "children.0.contentItem.children.1.name" of "section 0" is "plus"
+      And the property "color" of "body text 0" is "#111111"
+      And the property "children.2.fill" of "section 0" is "#ff8800"

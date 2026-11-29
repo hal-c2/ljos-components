@@ -11,6 +11,10 @@
 //         rows: [{ id: "INV001", amount: 250 }, { id: "INV002", amount: 150 }]
 //         selection: "multiple"; zebra: true
 //     }
+//
+// What the look gives (`ground`, `ink`, `line`, `headerGround`,
+// `stripe`, `selectedGround`, `radius`, `padding`, `font`) a using file
+// sets; a cell is drawn by `delegate`, given a T.CellData as `modelData`.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -35,6 +39,23 @@ Rectangle {
     // scrolls away with them.
     property bool pinned: true
     property L.Size size: "md"
+    // Its ground, the cells' ink, and its edge and the rules between rows;
+    // the header's ground, the striped rows' and a selected row's. Hover
+    // follows the ground.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color line: Look.base300
+    property color headerGround: Look.base200
+    property color stripe: Look.base200
+    property color selectedGround: Look.soft("primary")
+    // The space at either side of a cell's words.
+    property real padding: L.padding(size) * 0.75
+    // The cells' type; the header's is a step smaller and bolder.
+    property font font
+    font.pixelSize: L.fontSize(size)
+    // Draws a cell: given a T.CellData as `modelData` and the column's
+    // index as `index`; it sizes itself (`modelData.width` wide).
+    property Component delegate: cellDefault
     // Return on a row: the index into `rows`.
     signal activated(index: int)
 
@@ -53,7 +74,7 @@ Rectangle {
     implicitWidth: 480
     implicitHeight: rowHeight * (order.length + 1) + 2 * Look.border
     radius: Look.radiusBox
-    fill: Look.base100
+    fill: ground
     clip: true
 
     Accessible.role: Accessible.Table
@@ -69,7 +90,7 @@ Rectangle {
             width: table.inner
             height: aside ? 0 : table.rowHeight
             visible: !aside
-            fill: Look.base200
+            fill: table.headerGround
             topLeftRadius: Math.max(0, table.radius - Look.border)
             topRightRadius: topLeftRadius
             z: 2
@@ -98,7 +119,7 @@ Rectangle {
                             : sortable ? t`Sortable` : ""
 
                         background: Rectangle {
-                            fill: head.hovered ? Look.shade(Look.base200, Look.baseContent, 0.05) : Look.base200
+                            fill: head.hovered ? Look.shade(table.headerGround, table.ink, 0.05) : table.headerGround
                             Behavior on fill { ColorAnimation { duration: Motion.enterSmallFrequent } }
                             Rectangle {
                                 anchors.fill: parent
@@ -114,16 +135,18 @@ Rectangle {
                             Row {
                                 id: words
                                 x: head.modelData.align === "end"
-                                    ? head.width - width - L.padding(table.size) * 0.75
-                                    : L.padding(table.size) * 0.75
+                                    ? head.width - width - table.padding
+                                    : table.padding
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 4
                                 layoutDirection: head.modelData.align === "end" ? Direction.RightToLeft : Direction.LeftToRight
                                 Text {
                                     text: head.modelData.title
-                                    color: head.direction.length > 0 ? Look.baseContent : Look.muted
-                                    font.size: L.fontSize(table.size) - 1
+                                    color: head.direction.length > 0 ? table.ink : Look.muted
+                                    font.family: table.font.family
+                                    font.pixelSize: table.font.pixelSize - 1
                                     font.weight: Font.DemiBold
+                                    font.italic: table.font.italic
                                     Layout.alignment: Align.VCenter
                                 }
                                 Glyph {
@@ -131,7 +154,7 @@ Rectangle {
                                     name: head.direction === "ascending" ? "arrow-up"
                                         : head.direction === "descending" ? "arrow-down" : "arrow-up-down"
                                     size: L.iconSize(table.size) - 2
-                                    color: head.direction.length > 0 ? Look.baseContent : Look.muted
+                                    color: head.direction.length > 0 ? table.ink : Look.muted
                                     Layout.alignment: Align.VCenter
                                 }
                             }
@@ -139,7 +162,41 @@ Rectangle {
                     }
                 }
             }
-            Rectangle { y: parent.height - 1; width: parent.width; height: 1; fill: Look.base300 }
+            Rectangle { y: parent.height - 1; width: parent.width; height: 1; fill: table.line }
+        }
+    }
+
+    // A cell as the table draws it: its words, elided, at the column's end
+    // for an `align: "end"` column, in tabular figures there.
+    Component {
+        id: cellDefault
+
+        Item {
+            id: cell
+            required property T.CellData modelData
+            required property int index
+            objectName: table.objectName.length > 0 ? `${table.objectName}-${modelData.rowIndex}-${index}` : ""
+            width: modelData.width
+            height: table.rowHeight
+            Accessible.role: Accessible.Cell
+            Accessible.name: words.text
+
+            Text {
+                id: words
+                x: table.padding
+                width: cell.width - 2 * x
+                anchors.verticalCenter: parent.verticalCenter
+                text: cell.modelData.text
+                align: cell.modelData.column.align === "end" ? Text.AlignRight : Text.AlignLeft
+                color: table.ink
+                font.family: table.font.family
+                font.pixelSize: table.font.pixelSize
+                font.weight: table.font.weight
+                font.italic: table.font.italic
+                font.features: cell.modelData.column.align === "end" ? ({ "tnum": 1 }) : ({})
+                elide: Text.ElideRight
+                Accessible.ignored: true
+            }
         }
     }
 
@@ -218,15 +275,15 @@ Rectangle {
             Accessible.selected: chosen
 
             background: Rectangle {
-                fill: line.chosen ? Look.soft("primary")
-                    : line.hovered ? Look.shade(Look.base100, Look.baseContent, 0.04)
-                    : table.zebra && line.index % 2 === 1 ? Look.base200
-                    : Look.base100
+                fill: line.chosen ? table.selectedGround
+                    : line.hovered ? Look.shade(table.ground, table.ink, 0.04)
+                    : table.zebra && line.index % 2 === 1 ? table.stripe
+                    : table.ground
                 Behavior on fill { ColorAnimation { duration: Motion.enterSmallFrequent } }
                 Rectangle {
                     visible: line.index < table.order.length - 1
                     y: parent.height - 1; width: parent.width; height: 1
-                    fill: Look.base300
+                    fill: table.line
                 }
                 Rectangle {
                     anchors.fill: parent
@@ -239,31 +296,8 @@ Rectangle {
             }
             contentItem: Row {
                 Repeater {
-                    model: table.columns
-
-                    Item {
-                        id: cell
-                        required property T.Column modelData
-                        required property int index
-                        width: table.widths[index] ?? 0
-                        height: table.rowHeight
-                        Accessible.role: Accessible.Cell
-                        Accessible.name: words.text
-
-                        Text {
-                            id: words
-                            x: L.padding(table.size) * 0.75
-                            width: cell.width - 2 * x
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: T.text(line.row, cell.modelData.key)
-                            align: cell.modelData.align === "end" ? Text.AlignRight : Text.AlignLeft
-                            color: Look.baseContent
-                            font.size: L.fontSize(table.size)
-                            font.features: cell.modelData.align === "end" ? ({ "tnum": 1 }) : ({})
-                            elide: Text.ElideRight
-                            Accessible.ignored: true
-                        }
-                    }
+                    model: T.cells(line.row, line.modelData, table.columns, table.widths)
+                    delegate: table.delegate
                 }
             }
         }
@@ -279,6 +313,6 @@ Rectangle {
         radius: table.radius
         fill: rgba(0, 0, 0, 0)
         border.width: Look.border
-        border.color: Look.base300
+        border.color: table.line
     }
 }

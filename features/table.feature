@@ -119,3 +119,63 @@ Feature: Table
       """
     When "Main.qml" is loaded
     Then the property "fill" of "t" is "#1d232a"
+
+  Rule: A using file changes how a table looks without an edit to it
+
+    Scenario: A table takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Table {
+                objectName: "t"
+                width: 300; height: 200
+                columns: [{ key: "a", title: "A" }]
+                rows: [{ a: "x" }]
+                ground: "#fafafa"; ink: "#111111"; line: "#ff8800"; headerGround: "#eeeeee"
+                radius: 2; padding: 20; font.pixelSize: 18
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "fill" of "t" is "#fafafa"
+      And the property "children.2.border.color" of "t" is "#ff8800"
+      And the property "children.2.radius" of "t" is 2
+      And the property "children.0.item.fill" of "t" is "#eeeeee"
+      And the property "children.0.color" of "t-0-0" is "#111111"
+      And the property "children.0.x" of "t-0-0" is 20
+      And the property "children.0.font.pixelSize" of "t-0-0" is 18
+
+    Scenario: A table's cells are drawn by the app's own delegate
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        import "Ljos/Components/table.ts" as T
+        Item {
+            width: 400; height: 300
+            Table {
+                objectName: "t"
+                width: 300; height: 200
+                columns: [{ key: "a", title: "A" }, { key: "b", title: "B" }]
+                rows: [{ a: "x", b: 2 }]
+                delegate: Component {
+                    Text {
+                        required property T.CellData modelData
+                        required property int index
+                        objectName: `own-${modelData.rowIndex}-${index}`
+                        width: modelData.width
+                        text: modelData.text.toUpperCase()
+                    }
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "text" of "own-0-0" is "X"
+      And the property "text" of "own-0-1" is "2"
+      And the property "width" of "own-0-1" is at least 100

@@ -782,5 +782,310 @@
         "what": "What is joined: each Button or Toggle keeps its own colours and corners, only the outer ones rounded"
       }
     ]
+  },
+  "table": {
+    "example": "Table {\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: files\n    zebra: true\n    headerGround: \"#e6f2ef\"\n    stripe: \"#f4faf8\"\n    line: \"#cfe3de\"\n    radius: 4\n    padding: 16\n    font.pixelSize: 15\n}",
+    "knobs": [
+      {
+        "name": "columns",
+        "kind": "list",
+        "how": "property",
+        "what": "Its columns: key, title, sortable, align, width"
+      },
+      {
+        "name": "rows",
+        "kind": "list",
+        "how": "property",
+        "what": "Its rows: a cell under each column's key"
+      },
+      {
+        "name": "selection",
+        "kind": "choice",
+        "type": "T.Selection",
+        "how": "variant",
+        "what": "Whether a click selects none, one or many rows"
+      },
+      {
+        "name": "zebra",
+        "kind": "bool",
+        "how": "property",
+        "what": "Every other row striped"
+      },
+      {
+        "name": "pinned",
+        "kind": "bool",
+        "how": "property",
+        "what": "The header stays as the rows scroll"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Its rows' height and its type"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The rows' ground; hover follows it"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The cells' words and a sorted header's"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "Its edge and the rules between rows"
+      },
+      {
+        "name": "headerGround",
+        "kind": "color",
+        "how": "property",
+        "what": "The header's ground"
+      },
+      {
+        "name": "stripe",
+        "kind": "color",
+        "how": "property",
+        "what": "A striped row's ground"
+      },
+      {
+        "name": "selectedGround",
+        "kind": "color",
+        "how": "property",
+        "what": "A selected row's ground"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "Its corners"
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "min": 0,
+        "max": 32,
+        "how": "property",
+        "what": "The space at either side of a cell's words"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The cells' type; the header's is a step smaller and bolder"
+      },
+      {
+        "name": "delegate",
+        "kind": "part",
+        "how": "part",
+        "what": "A cell, given a T.CellData as modelData (column, row, rowIndex, text, width)"
+      }
+    ]
+  },
+  "breadcrumb": {
+    "example": "Breadcrumb {\n    items: [t`Home`, t`Docs`, t`Components`]\n    iconName: \"slash\"\n    linkInk: \"#0e7c66\"\n    spacing: 8\n    font.pixelSize: 15\n    onActivated: (index: int) => stack.go(index)\n}",
+    "knobs": [
+      {
+        "name": "items",
+        "kind": "list",
+        "how": "property",
+        "what": "The steps; the last is the page itself"
+      },
+      {
+        "name": "maxItems",
+        "kind": "number",
+        "min": 0,
+        "max": 8,
+        "how": "property",
+        "what": "More steps than this fold into an ellipsis (0: never)"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Its type and icons"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The page itself and a hovered link"
+      },
+      {
+        "name": "linkInk",
+        "kind": "color",
+        "how": "property",
+        "what": "The links at rest and the separators"
+      },
+      {
+        "name": "iconName",
+        "kind": "icon",
+        "how": "property",
+        "what": "The Lucide icon between the steps"
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "The space around each separator"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The links' type; the page itself is at least medium"
+      }
+    ]
+  },
+  "pagination": {
+    "example": "Pagination {\n    pages: 12\n    page: 4\n    ink: \"#0e7c66\"\n    line: \"#0e7c66\"\n    radius: 999\n    font.pixelSize: 15\n    onPageChanged: list.load(page)\n}",
+    "knobs": [
+      {
+        "name": "page",
+        "kind": "number",
+        "min": 1,
+        "max": 12,
+        "how": "property",
+        "what": "The current page, from 1"
+      },
+      {
+        "name": "pages",
+        "kind": "number",
+        "min": 1,
+        "max": 50,
+        "how": "property",
+        "what": "How many pages there are"
+      },
+      {
+        "name": "siblings",
+        "kind": "number",
+        "min": 0,
+        "max": 3,
+        "how": "property",
+        "what": "How many pages show either side of the current one"
+      },
+      {
+        "name": "labels",
+        "kind": "bool",
+        "how": "property",
+        "what": "Whether previous and next say so in words"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Its buttons' size"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The numbers, the arrows and the words"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The current page's outline"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 999,
+        "how": "property",
+        "what": "Every button's corners"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The numbers' and words' type; the current page's number is bolder"
+      }
+    ]
+  },
+  "accordion": {
+    "example": "Accordion {\n    sections: [{ title: t`Shipping`, body: t`Two to five days.` }, { title: t`Returns`, body: t`Thirty days.` }]\n    iconName: \"plus\"\n    ground: \"#f4faf8\"\n    line: \"#cfe3de\"\n    font.weight: Font.DemiBold\n}",
+    "knobs": [
+      {
+        "name": "sections",
+        "kind": "list",
+        "how": "property",
+        "what": "Its sections: a title and the words it opens on"
+      },
+      {
+        "name": "multiple",
+        "kind": "bool",
+        "how": "property",
+        "what": "Whether more than one section can be open"
+      },
+      {
+        "name": "open",
+        "kind": "list",
+        "how": "property",
+        "what": "Which sections are open"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Its type and headers' height"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The headers' ground"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The titles and the words"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The rule under each section"
+      },
+      {
+        "name": "iconName",
+        "kind": "icon",
+        "how": "property",
+        "what": "The Lucide icon that turns as a section opens"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The titles' type; the words take its family, size and style"
+      }
+    ]
   }
 }

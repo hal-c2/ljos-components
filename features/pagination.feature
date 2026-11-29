@@ -77,3 +77,26 @@ Feature: Pagination
       """
     When "Main.qml" is loaded
     Then the property "ink" of "previous" is "#ecf9ff"
+
+  Rule: A using file changes how a pager looks without an edit to it
+
+    Scenario: A pager takes its own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 600; height: 200
+            Pagination {
+                objectName: "pg"; pages: 5; page: 2
+                ink: "#ff0000"; line: "#00ff00"; radius: 2; font.pixelSize: 20
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "ink" of "previous" is "#ff0000"
+      And the property "background.topLeftRadius" of "previous" is 2
+      And the property "contentItem.color" of "pg-1" is "#ff0000"
+      And the property "contentItem.font.pixelSize" of "pg-1" is 20
+      And the property "background.border.color" of "pg-2" is "#00ff00"
+      And the property "background.topLeftRadius" of "pg-2" is 2

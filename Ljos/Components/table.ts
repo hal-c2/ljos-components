@@ -20,6 +20,27 @@ export interface Column {
     readonly width?: number
 }
 
+// What a cell's delegate is given as its `modelData`: the column, the row
+// and its index into `rows`, the text the cell reads, and the column's
+// width.
+export interface CellData {
+    readonly column: Column
+    readonly row: Row
+    readonly rowIndex: number
+    readonly text: string
+    readonly width: number
+}
+
+export function cells(row: Row, rowIndex: number, columns: readonly Column[], widths: readonly number[]): readonly CellData[] {
+    const out: CellData[] = []
+    let i = 0
+    for (const column of columns) {
+        out.push({ column, row, rowIndex, text: text(row, column.key), width: widths[i] ?? 0 })
+        i++
+    }
+    return out
+}
+
 export type Direction = "ascending" | "descending"
 
 export interface Sort {
