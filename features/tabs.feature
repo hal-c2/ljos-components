@@ -25,8 +25,8 @@ Feature: Tabs
     When "Main.qml" is loaded
     Then the accessibility tree has a "tablist" named "Settings"
     And the "tab" named "Account" is inside the "tablist" named "Settings"
-    And the "tab" named "Account" is checked
-    And the "tab" named "Password" is not checked
+    And the "tab" named "Account" is selected
+    And the "tab" named "Password" is not selected
 
   Scenario: A click chooses a tab
     Given the file "Main.qml":

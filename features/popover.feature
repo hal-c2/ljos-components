@@ -47,9 +47,8 @@ Feature: Popover
     Then the property "visible" of "p" is true
     And the property "y" of "p" is at least 40
     And the property "activeFocus" of "dims" is false
-    # A reader meets a dialog; its name, the title, waits on ljos-ui
-    # carrying a popup's Accessible.name to its node.
-    And the "textinput" named "Width" is inside the "dialog" named ""
+    # A reader meets a dialog named by its title.
+    And the "textinput" named "Width" is inside the "dialog" named "Dimensions"
 
   Scenario: Escape closes it and the keyboard goes back to its control
     When "Main.qml" is loaded
