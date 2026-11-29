@@ -6,6 +6,11 @@
 //
 //     Toggle { text: t`Favourite`; iconName: "star"; square: true }
 //     Toggle { text: t`Wrap`; variant: "outline"; checked: true }
+//     Toggle { text: t`Bold`; ground: "#0e7c66"; ink: "#ffffff"; radius: 999 }
+//
+// Its ground when on, `ink`, `line`, `radius`, `padding` and `font` a
+// using file sets; the plate and the content are parts (`background`,
+// `contentItem`).
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -34,17 +39,26 @@ AbstractButton {
     property L.Joint joint: ""
     property bool jointVertical: false
 
-    readonly property color onGround: color === "base" ? Look.mix(Look.base100, Look.baseContent, 0.12) : Look.fill(color)
-    readonly property color ink: checked && color !== "base" ? Look.content(color) : Look.baseContent
+    // Its ground when on, its text and icon (the colour's content while on,
+    // until set), and the outline's line.
+    property color ground: color === "base" ? Look.mix(Look.base100, Look.baseContent, 0.12) : Look.fill(color)
+    readonly property color onGround: ground
+    property color ink: checked && color !== "base" ? Look.content(color) : Look.baseContent
+    property color line: Look.mix(Look.base300, Look.baseContent, 0.25)
+    property real radius: Look.radiusField
     // How far the on ground shows, 0 to 1: it fades in and out.
     readonly property real shownOn: on.opacity
 
     checkable: true
     hoverEnabled: true
     opacity: enabled ? 1 : 0.5
+    // The space either side of the content; the height is the size's.
+    padding: L.padding(size) * 0.75
+    font.pixelSize: L.fontSize(size)
+    font.weight: Font.Medium
     implicitHeight: L.fieldHeight(size)
     implicitWidth: square ? implicitHeight
-        : Math.max(implicitHeight, row.implicitWidth + 2 * L.padding(size) * 0.75)
+        : Math.max(implicitHeight, row.implicitWidth + leftPadding + rightPadding)
 
     Accessible.role: choice ? Accessible.RadioButton : Accessible.Button
     Accessible.name: text
@@ -57,14 +71,14 @@ AbstractButton {
 
     background: Rectangle {
         id: plate
-        readonly property real r: Look.radiusField
+        readonly property real r: toggle.radius
         topLeftRadius: L.jointRadius(toggle.joint, toggle.jointVertical, "topLeft", r)
         topRightRadius: L.jointRadius(toggle.joint, toggle.jointVertical, "topRight", r)
         bottomLeftRadius: L.jointRadius(toggle.joint, toggle.jointVertical, "bottomLeft", r)
         bottomRightRadius: L.jointRadius(toggle.joint, toggle.jointVertical, "bottomRight", r)
         fill: toggle.hovered && !toggle.checked ? Look.base200 : rgba(0, 0, 0, 0)
         border.width: toggle.variant === "outline" ? Math.max(Look.border, 1) : 0
-        border.color: Look.mix(Look.base300, Look.baseContent, 0.25)
+        border.color: toggle.line
         Behavior on fill { ColorAnimation { duration: Motion.enterSmallFrequent } }
 
         Rectangle {
@@ -76,7 +90,7 @@ AbstractButton {
             topRightRadius: plate.topRightRadius
             bottomLeftRadius: plate.bottomLeftRadius
             bottomRightRadius: plate.bottomRightRadius
-            fill: toggle.onGround
+            fill: toggle.ground
             opacity: toggle.checked ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: Motion.enterSmallFrequent; easing.type: Easing.OutCubic } }
         }
@@ -110,8 +124,10 @@ AbstractButton {
                 visible: !toggle.square && toggle.text.length > 0
                 text: toggle.text
                 color: toggle.ink
-                font.size: L.fontSize(toggle.size)
-                font.weight: Font.Medium
+                font.family: toggle.font.family
+                font.pixelSize: toggle.font.pixelSize
+                font.weight: toggle.font.weight
+                font.italic: toggle.font.italic
                 Layout.alignment: Align.VCenter
             }
         }

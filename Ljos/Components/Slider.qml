@@ -7,6 +7,10 @@
 //
 //     Slider { label: t`Volume`; from: 0; to: 100; value: 40 }
 //     Slider { label: t`Brightness`; color: "primary"; size: "sm"; stepSize: 0.1 }
+//     Slider { label: t`Warmth`; ink: "#c2410c"; thumb: "#fff7ed"; thickness: 10; knob: 24 }
+//
+// Its fill and thumb edge (`ink`), `track`, `thumb`, `radius`, `thickness`
+// and `knob` a using file sets; `background` and `handle` are parts.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -24,9 +28,14 @@ Slider {
     property L.Size size: "md"
 
     // A line on the base: 3:1 against it in every theme.
-    readonly property color mark: color === "base" ? Look.baseContent : Look.ink(color, 3)
-    readonly property real thickness: [4, 4, 6, 8, 10][L.sizes.indexOf(size)] ?? 6
-    readonly property real knob: L.selectorSize(size) - 4
+    property color ink: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    readonly property color mark: ink
+    property color track: Look.mix(Look.base100, ink, 0.2)
+    property color thumb: Look.base100
+    // The track's height, its corners, and the thumb's side.
+    property real thickness: [4, 4, 6, 8, 10][L.sizes.indexOf(size)] ?? 6
+    property real radius: thickness / 2
+    property real knob: L.selectorSize(size) - 4
     // How the halo shows: it grows in, or with reduced motion only fades.
     readonly property bool lit: pressed || visualFocus || hovered
     readonly property real haloScale: halo.scale
@@ -48,8 +57,8 @@ Slider {
         y: slider.topPadding + (slider.horizontal ? (slider.availableHeight - height) / 2 : 0)
         width: slider.horizontal ? slider.availableWidth : slider.thickness
         height: slider.horizontal ? slider.thickness : slider.availableHeight
-        radius: slider.thickness / 2
-        fill: Look.mix(Look.base100, slider.mark, 0.2)
+        radius: slider.radius
+        fill: slider.track
 
         // Filled from the start (the bottom, standing up) to the value.
         Rectangle {
@@ -91,7 +100,7 @@ Slider {
         Rectangle {
             anchors.fill: parent
             radius: width / 2
-            fill: Look.base100
+            fill: slider.thumb
             border.width: 2
             border.color: slider.mark
         }

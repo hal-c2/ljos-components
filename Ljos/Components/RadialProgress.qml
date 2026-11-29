@@ -6,6 +6,10 @@
 //
 //     RadialProgress { value: 0.7; label: t`Storage used` }
 //     RadialProgress { value: 0.25; side: 120; thickness: 6; color: "success" }
+//     RadialProgress { value: 0.5; ink: "#0e7c66"; track: "#d7efe9"; font.pixelSize: 22 }
+//
+// Its ring (`ink`), `track`, the value's `valueInk` and `font` a using file
+// sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -25,7 +29,11 @@ ProgressBar {
     property bool showsValue: true
 
     // A line on the base: 3:1 against it in every theme.
-    readonly property color mark: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    property color ink: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    readonly property color mark: ink
+    property color track: Look.mix(Look.base100, ink, 0.2)
+    // The value written in the middle.
+    property color valueInk: Look.baseContent
     // How it shows a change of value, as Progress: it eases, or with
     // reduced motion the part that changes fades. `shown` is how much of
     // the ring is filled now, 0 to 1.
@@ -66,6 +74,8 @@ ProgressBar {
     implicitHeight: side
     padding: 0
     indeterminate: false
+    font.pixelSize: Math.max(11, Math.round(side * 0.2))
+    font.weight: Font.Medium
 
     Accessible.name: label
 
@@ -85,7 +95,7 @@ ProgressBar {
             anchors.fill: parent
             // The track.
             ShapePath {
-                strokeColor: Look.mix(Look.base100, ring.mark, 0.2)
+                strokeColor: ring.track
                 strokeWidth: ring.thickness
                 fillColor: rgba(0, 0, 0, 0)
                 PathAngleArc {
@@ -138,9 +148,11 @@ ProgressBar {
             visible: ring.showsValue
             anchors.centerIn: parent
             text: ring.valueText
-            color: Look.baseContent
-            font.size: Math.max(11, Math.round(ring.side * 0.2))
-            font.weight: Font.Medium
+            color: ring.valueInk
+            font.family: ring.font.family
+            font.pixelSize: ring.font.pixelSize
+            font.weight: ring.font.weight
+            font.italic: ring.font.italic
             Accessible.ignored: true
         }
     }

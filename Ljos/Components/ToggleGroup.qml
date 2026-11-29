@@ -30,6 +30,8 @@ Row {
     property L.Size size: "md"
     // Glyphs only, the text read by a screen reader.
     property bool square: false
+    // The corners of the row's outer toggles.
+    property real radius: Look.radiusField
     signal activated(index: int)
 
     property list<int> picked: currentIndex >= 0 && !multiple ? [currentIndex] : []
@@ -52,6 +54,7 @@ Row {
             color: group.color
             variant: group.variant
             size: group.size
+            radius: group.radius
             choice: !group.multiple
             joint: L.jointAt(index, group.model.length)
             checked: group.multiple ? group.picked.includes(index) : index === group.currentIndex

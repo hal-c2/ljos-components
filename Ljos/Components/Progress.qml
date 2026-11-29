@@ -7,6 +7,9 @@
 //
 //     Progress { value: 0.4; label: t`Uploading` }
 //     Progress { indeterminate: true; color: "primary" }
+//     Progress { value: 0.6; ink: "#0e7c66"; track: "#d7efe9"; radius: 2 }
+//
+// Its fill (`ink`), `track`, `radius` and `thickness` a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -22,7 +25,12 @@ ProgressBar {
     property real thickness: 8
 
     // A line on the base: 3:1 against it in every theme.
-    readonly property color mark: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    property color ink: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    readonly property color mark: ink
+    // The track under the fill.
+    property color track: Look.mix(Look.base100, ink, 0.2)
+    // The track's and the fill's corners: round until set.
+    property real radius: thickness / 2
     // How it shows a change of value: it eases, or with reduced motion the
     // part that changes fades. `shown` is the length the fill has now, 0 to
     // 1 of the track; `fade` how far the change has faded, 0 to 1.
@@ -76,8 +84,8 @@ ProgressBar {
     background: Rectangle {
         implicitWidth: 200
         implicitHeight: bar.thickness
-        radius: bar.thickness / 2
-        fill: Look.mix(Look.base100, bar.mark, 0.2)
+        radius: bar.radius
+        fill: bar.track
     }
 
     contentItem: Item {
@@ -100,7 +108,7 @@ ProgressBar {
                 width: length * track.width
                 height: track.height
                 // Round at its end too, as the track.
-                radius: height / 2
+                radius: bar.radius
                 fill: bar.mark
             }
             // With reduced motion, the part that changes: fading in where
@@ -123,7 +131,7 @@ ProgressBar {
                 width: track.width * (Motion.reduced ? 1 / 3 : 1 / 4)
                 height: track.height
                 x: bar.mirrored ? track.width - width - along : (bar.sweeping ? along : 0)
-                radius: height / 2
+                radius: bar.radius
                 fill: bar.mark
                 NumberAnimation on phase {
                     running: bar.sweeping
@@ -144,7 +152,7 @@ ProgressBar {
         Rectangle {
             id: cut
             anchors.fill: parent
-            radius: bar.thickness / 2
+            radius: bar.radius
             fill: rgba(0, 0, 0, 1)
             layer.enabled: true
             visible: false

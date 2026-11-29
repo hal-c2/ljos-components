@@ -125,3 +125,28 @@ Feature: Slider
     When "Main.qml" is loaded
     Then the property "mark" of "s" is "#605dff"
     And the property "fill" of "filled" is "#605dff"
+
+  Rule: A using file changes how a slider looks without an edit to it
+
+    Scenario: A slider takes its own colours, corners and sizes
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            Slider {
+                objectName: "s"; label: "Volume"; value: 0.5
+                ink: "#ff0000"; track: "#00ff00"; thumb: "#0000ff"
+                radius: 1; thickness: 10; knob: 30
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "background.fill" of "s" is "#00ff00"
+      And the property "background.radius" of "s" is 1
+      And the property "background.height" of "s" is 10
+      And the property "fill" of "filled" is "#ff0000"
+      And the property "handle.width" of "s" is 30
+      And the property "handle.children.1.fill" of "s" is "#0000ff"
+      And the property "handle.children.1.border.color" of "s" is "#ff0000"

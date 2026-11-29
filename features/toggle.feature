@@ -175,3 +175,61 @@ Feature: Toggle, toggle group and swap
       """
     When "Main.qml" is loaded
     Then the property "onGround" of "t" is "#605dff"
+
+  Rule: A using file changes how a toggle or a swap looks without an edit to it
+
+    Scenario: A toggle takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            Toggle {
+                objectName: "t"; text: "Wrap"; checked: true; variant: "outline"
+                ground: "#0e7c66"; ink: "#ffffff"; line: "#ff8800"; radius: 2
+                padding: 20; font.weight: Font.Bold
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "background.children.0.fill" of "t" is "#0e7c66"
+      And the property "background.border.color" of "t" is "#ff8800"
+      And the property "background.topLeftRadius" of "t" is 2
+      And the property "leftPadding" of "t" is 20
+      And the property "contentItem.children.0.children.1.color" of "t" is "#ffffff"
+      And the property "contentItem.children.0.children.1.font.weight" of "t" is 700
+
+    Scenario: A toggle group gives its toggles its corners
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            ToggleGroup { objectName: "g"; model: ["Day", "Week"]; radius: 12 }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "background.topLeftRadius" of "g-0" is 12
+      And the property "background.topRightRadius" of "g-1" is 12
+
+    Scenario: A swap takes its own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            Swap {
+                objectName: "w"; text: "Mode"; textOff: "Off"; textOn: "On"
+                ground: "#00ff00"; ink: "#ff0000"; radius: 2; font.weight: Font.Bold
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "background.fill" of "w" is "#00ff00"
+      And the property "background.radius" of "w" is 2
+      And the property "contentItem.children.0.children.1.color" of "w" is "#ff0000"
+      And the property "contentItem.children.0.children.1.font.weight" of "w" is 700

@@ -264,5 +264,523 @@
         "what": "The space between the keys of a chord"
       }
     ]
+  },
+  "progress": {
+    "example": "Progress {\n    value: 0.6\n    label: t`Uploading`\n    ink: \"#0e7c66\"\n    track: \"#d7efe9\"\n    thickness: 12\n    radius: 2\n}",
+    "knobs": [
+      {
+        "name": "value",
+        "kind": "number",
+        "min": 0,
+        "max": 1,
+        "how": "property",
+        "what": "How far it is, from `from` to `to`"
+      },
+      {
+        "name": "indeterminate",
+        "kind": "bool",
+        "how": "property",
+        "what": "Not knowing how far: a short fill sweeps (pulses with reduced motion)"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "Which of the look's colours it fills in"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The fill (the ring of a RadialProgress)"
+      },
+      {
+        "name": "track",
+        "kind": "color",
+        "how": "property",
+        "what": "The track under the fill"
+      },
+      {
+        "name": "thickness",
+        "kind": "number",
+        "min": 2,
+        "max": 24,
+        "how": "property",
+        "what": "How thick the bar or the ring's line is"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 12,
+        "how": "property",
+        "what": "The bar's corners (round until set)"
+      },
+      {
+        "name": "side",
+        "kind": "number",
+        "min": 32,
+        "max": 200,
+        "how": "property",
+        "what": "A RadialProgress's width"
+      },
+      {
+        "name": "showsValue",
+        "kind": "bool",
+        "how": "property",
+        "what": "Whether a RadialProgress writes the value in its middle"
+      },
+      {
+        "name": "valueInk",
+        "kind": "color",
+        "how": "property",
+        "what": "The colour of a RadialProgress's value"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The type of a RadialProgress's value"
+      },
+      {
+        "name": "background",
+        "kind": "part",
+        "how": "part",
+        "what": "The bar's track, replaced whole"
+      },
+      {
+        "name": "contentItem",
+        "kind": "part",
+        "how": "part",
+        "what": "The fill (or the ring), replaced whole"
+      }
+    ]
+  },
+  "slider": {
+    "example": "Slider {\n    label: t`Warmth`\n    value: 0.4\n    ink: \"#c2410c\"\n    thumb: \"#fff7ed\"\n    thickness: 10\n    knob: 24\n    onMoved: lamp.warmth = value\n}",
+    "knobs": [
+      {
+        "name": "value",
+        "kind": "number",
+        "min": 0,
+        "max": 1,
+        "how": "property",
+        "what": "Where the thumb is, from `from` to `to`"
+      },
+      {
+        "name": "stepSize",
+        "kind": "number",
+        "min": 0,
+        "max": 1,
+        "how": "property",
+        "what": "How far a step of the keys moves it"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "Which of the look's colours fills it"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Its height, the track's thickness and the thumb's side"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The filled track and the thumb's edge"
+      },
+      {
+        "name": "track",
+        "kind": "color",
+        "how": "property",
+        "what": "The track beyond the value, and the halo"
+      },
+      {
+        "name": "thumb",
+        "kind": "color",
+        "how": "property",
+        "what": "The thumb's fill"
+      },
+      {
+        "name": "thickness",
+        "kind": "number",
+        "min": 2,
+        "max": 20,
+        "how": "property",
+        "what": "How thick the track is"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 10,
+        "how": "property",
+        "what": "The track's corners (round until set)"
+      },
+      {
+        "name": "knob",
+        "kind": "number",
+        "min": 8,
+        "max": 40,
+        "how": "property",
+        "what": "The thumb's side"
+      },
+      {
+        "name": "background",
+        "kind": "part",
+        "how": "part",
+        "what": "The track, replaced whole"
+      },
+      {
+        "name": "handle",
+        "kind": "part",
+        "how": "part",
+        "what": "The thumb, replaced whole"
+      },
+      {
+        "name": "moved",
+        "kind": "signal",
+        "how": "signal",
+        "what": "The user moved it (`onMoved`)"
+      }
+    ]
+  },
+  "toggle": {
+    "example": "Toggle {\n    text: t`Bold`\n    iconName: \"bold\"\n    variant: \"outline\"\n    ground: \"#0e7c66\"\n    ink: \"#ffffff\"\n    radius: 999\n    onToggled: editor.bold = checked\n}",
+    "knobs": [
+      {
+        "name": "text",
+        "kind": "text",
+        "how": "property",
+        "what": "What it says, and what a screen reader reads"
+      },
+      {
+        "name": "checked",
+        "kind": "bool",
+        "how": "property",
+        "what": "Whether it is on"
+      },
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The colour it takes when on"
+      },
+      {
+        "name": "variant",
+        "kind": "choice",
+        "values": [
+          "ghost",
+          "outline"
+        ],
+        "how": "variant",
+        "what": "No edge, or an outline"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Height, type size, padding and icon size together"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Its fill when on"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "Its text and icon"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The outline's colour"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "The plate's corners"
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "min": 0,
+        "max": 32,
+        "how": "property",
+        "what": "The space either side of the content"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The text's family, size, weight and style"
+      },
+      {
+        "name": "iconName",
+        "kind": "icon",
+        "how": "property",
+        "what": "A Lucide icon before the text"
+      },
+      {
+        "name": "square",
+        "kind": "bool",
+        "how": "property",
+        "what": "Square, for an icon alone"
+      },
+      {
+        "name": "background",
+        "kind": "part",
+        "how": "part",
+        "what": "The plate, replaced whole"
+      },
+      {
+        "name": "contentItem",
+        "kind": "part",
+        "how": "part",
+        "what": "The icon and text, replaced whole"
+      },
+      {
+        "name": "toggled",
+        "kind": "signal",
+        "how": "signal",
+        "what": "The user flipped it (`onToggled`)"
+      }
+    ]
+  },
+  "toggle-group": {
+    "example": "ToggleGroup {\n    label: t`View`\n    model: [t`Day`, t`Week`, t`Month`]\n    currentIndex: 0\n    variant: \"outline\"\n    radius: 999\n    onActivated: (index: int) => view.mode = index\n}",
+    "knobs": [
+      {
+        "name": "model",
+        "kind": "text",
+        "how": "property",
+        "what": "The text of each toggle"
+      },
+      {
+        "name": "icons",
+        "kind": "text",
+        "how": "property",
+        "what": "A Lucide icon for each toggle"
+      },
+      {
+        "name": "multiple",
+        "kind": "bool",
+        "how": "property",
+        "what": "Any number on at once, rather than one"
+      },
+      {
+        "name": "currentIndex",
+        "kind": "number",
+        "min": -1,
+        "max": 10,
+        "how": "property",
+        "what": "Which is on in a group of one choice (-1 for none)"
+      },
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The colour a toggle takes when on"
+      },
+      {
+        "name": "variant",
+        "kind": "choice",
+        "values": [
+          "ghost",
+          "outline"
+        ],
+        "how": "variant",
+        "what": "No edges, or outlines that share their seams"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "The toggles' size"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "The corners of the row's outer toggles"
+      },
+      {
+        "name": "square",
+        "kind": "bool",
+        "how": "property",
+        "what": "Icons alone, the text read by a screen reader"
+      },
+      {
+        "name": "activated",
+        "kind": "signal",
+        "how": "signal",
+        "what": "The user flipped one: its index (`onActivated`)"
+      }
+    ]
+  },
+  "swap": {
+    "example": "Swap {\n    text: t`Dark mode`\n    iconOff: \"sun\"\n    iconOn: \"moon\"\n    effect: \"flip\"\n    ink: \"#c2410c\"\n    radius: 999\n    onToggled: Look.theme = checked ? \"dark\" : \"light\"\n}",
+    "knobs": [
+      {
+        "name": "text",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "iconOff",
+        "kind": "icon",
+        "how": "property",
+        "what": "The Lucide icon shown off"
+      },
+      {
+        "name": "iconOn",
+        "kind": "icon",
+        "how": "property",
+        "what": "The Lucide icon shown on"
+      },
+      {
+        "name": "textOff",
+        "kind": "text",
+        "how": "property",
+        "what": "The word shown off, where no icon is given"
+      },
+      {
+        "name": "textOn",
+        "kind": "text",
+        "how": "property",
+        "what": "The word shown on, where no icon is given"
+      },
+      {
+        "name": "effect",
+        "kind": "choice",
+        "values": [
+          "rotate",
+          "flip",
+          "fade"
+        ],
+        "how": "variant",
+        "what": "How the marks change places"
+      },
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "Which of the look's colours the marks are in"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Its size and the marks'"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The marks' colour"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Its fill at rest (none until set); hover follows it"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "The plate's corners"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The words' family, size, weight and style"
+      },
+      {
+        "name": "checked",
+        "kind": "bool",
+        "how": "property",
+        "what": "Whether the on mark shows"
+      },
+      {
+        "name": "background",
+        "kind": "part",
+        "how": "part",
+        "what": "The plate, replaced whole"
+      },
+      {
+        "name": "contentItem",
+        "kind": "part",
+        "how": "part",
+        "what": "The two marks, replaced whole"
+      },
+      {
+        "name": "toggled",
+        "kind": "signal",
+        "how": "signal",
+        "what": "The user flipped it (`onToggled`)"
+      }
+    ]
+  },
+  "join": {
+    "example": "Join {\n    label: t`Pages`\n    Button { text: \"1\"; radius: 999 }\n    Button { text: \"2\" }\n    Button { text: \"3\"; radius: 999 }\n}",
+    "knobs": [
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls the group"
+      },
+      {
+        "name": "vertical",
+        "kind": "bool",
+        "how": "property",
+        "what": "Stands the row up"
+      },
+      {
+        "name": "children",
+        "kind": "part",
+        "how": "part",
+        "what": "What is joined: each Button or Toggle keeps its own colours and corners, only the outer ones rounded"
+      }
+    ]
   }
 }

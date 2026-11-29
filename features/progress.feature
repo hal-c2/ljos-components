@@ -150,3 +150,32 @@ Feature: Progress
     When "Main.qml" is loaded
     Then the property "mark" of "p" is "#605dff"
     And the property "mark" of "r" is "#605dff"
+
+  Rule: A using file changes how a progress bar looks without an edit to it
+
+    Scenario: A bar and a ring take their own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Progress { objectName: "p"; value: 0.5; ink: "#ff0000"; track: "#00ff00"; radius: 2 }
+            RadialProgress {
+                objectName: "r"; y: 40; value: 0.5
+                ink: "#ff0000"; track: "#00ff00"; valueInk: "#0000ff"; font.pixelSize: 30
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      # The ring eases from nothing to its value before its arc shows.
+      And 1000 milliseconds pass
+      Then the property "background.fill" of "p" is "#00ff00"
+      And the property "background.radius" of "p" is 2
+      And the property "contentItem.children.0.children.0.fill" of "p" is "#ff0000"
+      And the property "contentItem.children.0.children.0.radius" of "p" is 2
+      And the property "contentItem.children.1.radius" of "p" is 2
+      And the property "contentItem.children.0.data.0.strokeColor" of "r" is "#00ff00"
+      And the property "contentItem.children.0.data.1.strokeColor" of "r" is "#ff0000"
+      And the property "contentItem.children.2.color" of "r" is "#0000ff"
+      And the property "contentItem.children.2.font.pixelSize" of "r" is 30
