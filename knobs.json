@@ -1683,5 +1683,93 @@
         "what": "Draws a dot; it is given `index`, reads `currentIndex` and sets it"
       }
     ]
+  },
+  "scroll-area": {
+    "example": "ScrollArea {\n    label: t`Tags`\n    width: 200; height: 280\n    bordered: true\n    radius: 4\n    ink: \"#3366ff\"\n    thickness: 8\n    Column { Repeater { model: 50; Text { text: t`v1.2.0-beta.${index}` } } }\n}",
+    "knobs": [
+      {
+        "name": "bordered",
+        "kind": "bool",
+        "how": "property",
+        "what": "A line around it, on the base's ground"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Its fill (the base's while bordered, none otherwise)"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The line around it while bordered"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "how": "property",
+        "what": "Its corners",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "What the bars' thumbs are a tint of"
+      },
+      {
+        "name": "thickness",
+        "kind": "number",
+        "how": "property",
+        "what": "How thick the bars are",
+        "min": 4,
+        "max": 24
+      },
+      {
+        "name": "showing",
+        "kind": "choice",
+        "how": "property",
+        "what": "When its bars show",
+        "values": [
+          "hover",
+          "scroll",
+          "always"
+        ]
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "verticalBar",
+        "kind": "part",
+        "how": "part",
+        "what": "The vertical ScrollAreaBar, to set a knob of (`verticalBar.ground: \"#eeeeee\"`)"
+      },
+      {
+        "name": "horizontalBar",
+        "kind": "part",
+        "how": "part",
+        "what": "The horizontal ScrollAreaBar, to set a knob of"
+      },
+      {
+        "name": "ScrollAreaBar.ground",
+        "kind": "color",
+        "how": "property",
+        "what": "A bar's track"
+      },
+      {
+        "name": "ScrollAreaBar.radius",
+        "kind": "number",
+        "how": "property",
+        "what": "A bar's thumb corners",
+        "min": 0,
+        "max": 12
+      }
+    ]
   }
 }

@@ -86,3 +86,31 @@ Feature: Scroll area
     When the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "thumbFill" of "a-vertical" is "#666e75"
+
+  Rule: A using file changes how a scroll area looks without an edit to it
+
+    Scenario: A scroll area and its bars take their own colours and measures
+      Given the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 400
+            ScrollArea {
+                objectName: "s"; width: 200; height: 200
+                bordered: true; showing: "always"
+                ground: "#f3efe6"; line: "#ff0000"; radius: 0; ink: "#0000ff"; thickness: 14
+                verticalBar.ground: "#00ff00"
+                Rectangle { width: 180; height: 800 }
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "background.fill" of "s" is "#f3efe6"
+      And the property "background.border.color" of "s" is "#ff0000"
+      And the property "background.radius" of "s" is 0
+      And the property "width" of "s-vertical" is 14
+      And the property "background.fill" of "s-vertical" is "#00ff00"
+      And the property "thumbFill" of "s-vertical" is not "#666e75"
+      And the property "contentItem.fill" of "s-vertical" is "#8383fd"

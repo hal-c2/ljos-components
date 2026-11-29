@@ -4,6 +4,10 @@
 // It fades in as it shows and out a while after, never at once: the
 // notches of a wheel would make it flicker. A fade moves nothing, so
 // reduced motion keeps it.
+//
+// The colour its thumb is a tint of (`ink`), its track (`ground`), how
+// thick it is and its thumb's corners (`thickness`, `radius`) a using
+// file sets, or the ScrollArea it is in.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -23,14 +27,22 @@ C.ScrollBar {
             || (showing === "hover" && areaHovered))
     // How opaque the thumb is drawn now.
     readonly property real thumbOpacity: thumb.opacity
+    // What the thumb is a tint of (at rest a light one that still reads
+    // on the grounds, under the pointer a deeper one), and the track: the
+    // look's until set.
+    property color ink: Look.baseContent
+    property color ground: rgba(0, 0, 0, 0)
+    // How thick the bar is, and the thumb's corners.
+    property real thickness: 10
+    property real radius: Math.min(thumb.width, thumb.height) / 2
     readonly property color thumbFill: pressed || hovered
-        ? Look.mix(Look.base100, Look.baseContent, 0.55)
-        : Look.reach(Look.mix(Look.base100, Look.baseContent, 0.3), Look.baseContent, [Look.base100, Look.base200], 3)
+        ? Look.mix(Look.base100, ink, 0.55)
+        : Look.reach(Look.mix(Look.base100, ink, 0.3), ink, [Look.base100, Look.base200], 3)
 
     padding: 2
     hoverEnabled: true
-    implicitWidth: 10
-    implicitHeight: 10
+    implicitWidth: thickness
+    implicitHeight: thickness
     minimumSize: vertical ? 20 / Math.max(1, height) : 20 / Math.max(1, width)
 
     Accessible.role: Accessible.ScrollBar
@@ -66,10 +78,10 @@ C.ScrollBar {
         }
     }
 
-    background: Item {}
+    background: Rectangle { fill: bar.ground }
     contentItem: Rectangle {
         id: thumb
-        radius: Math.min(width, height) / 2
+        radius: bar.radius
         fill: bar.thumbFill
         opacity: 0
         Behavior on fill { ColorAnimation { duration: Motion.enterSmallFrequent } }

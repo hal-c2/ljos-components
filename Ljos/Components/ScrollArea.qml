@@ -13,6 +13,11 @@
 //         bordered: true
 //         Column { Repeater { model: 50; Text { text: "v1.2.0-beta." + index } } }
 //     }
+//
+// Its fill, line and corners when bordered (`ground`, `line`, `radius`),
+// what its bars' thumbs are a tint of and how thick they are (`ink`,
+// `thickness`) a using file sets; the bars are `verticalBar` and
+// `horizontalBar`, to set a knob of.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Controls as C
@@ -27,6 +32,18 @@ C.ScrollView {
     // When its bars show: "hover", "scroll" or "always".
     property string showing: "hover"
 
+    // Its fill, its line and its corners: the look's while bordered, until
+    // set.
+    property color ground: bordered ? Look.base100 : rgba(0, 0, 0, 0)
+    property color line: Look.base300
+    property real radius: bordered ? Look.radiusBox : 0
+    // What the bars' thumbs are a tint of, and how thick the bars are.
+    property color ink: Look.baseContent
+    property real thickness: 10
+    // The bars, to set a knob of.
+    readonly property alias verticalBar: down
+    readonly property alias horizontalBar: across
+
     readonly property real verticalBarOpacity: down.thumbOpacity
     readonly property real horizontalBarOpacity: across.thumbOpacity
 
@@ -37,10 +54,10 @@ C.ScrollView {
     Accessible.name: label
 
     background: Rectangle {
-        radius: area.bordered ? Look.radiusBox : 0
-        fill: area.bordered ? Look.base100 : rgba(0, 0, 0, 0)
+        radius: area.radius
+        fill: area.ground
         border.width: area.bordered ? Math.max(Look.border, 1) : 0
-        border.color: Look.base300
+        border.color: area.line
     }
 
     C.ScrollBar.vertical: ScrollAreaBar {
@@ -50,6 +67,8 @@ C.ScrollView {
         x: area.mirrored ? area.leftPadding : area.width - width - area.rightPadding
         y: area.topPadding
         height: area.availableHeight
+        ink: area.ink
+        thickness: area.thickness
         showing: area.showing
         areaHovered: area.hovered
     }
@@ -61,6 +80,8 @@ C.ScrollView {
         x: area.leftPadding
         y: area.height - height - area.bottomPadding
         width: area.availableWidth
+        ink: area.ink
+        thickness: area.thickness
         showing: area.showing
         areaHovered: area.hovered
     }
