@@ -6,6 +6,9 @@
 //         FooterLink { text: t`Terms of use` }
 //         FooterLink { text: t`Privacy policy` }
 //     }
+//
+// Its title's type is `font`; the gap under the title is `spacing` and
+// between its links `linkSpacing`.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -19,6 +22,13 @@ Column {
     property color ink: Look.baseContent
     property bool centered: false
     readonly property bool inFooter: true
+    // The title's type.
+    property font font
+    font.pixelSize: 13
+    font.weight: Font.DemiBold
+    font.letterSpacing: 0.5
+    // The gap between its links.
+    property real linkSpacing: centered ? 16 : 8
 
     spacing: 10
 
@@ -30,9 +40,7 @@ Column {
         text: column.title.toUpperCase()
         color: column.ink
         opacity: 0.6
-        font.size: 13
-        font.weight: Font.DemiBold
-        font.letterSpacing: 0.5
+        font: column.font
         Accessible.role: Accessible.Heading
         Accessible.name: column.title
         Layout.alignment: column.centered ? Align.HCenter : Align.Left
@@ -40,7 +48,7 @@ Column {
     Box {
         id: links
         direction: column.centered ? Box.Row : Box.Column
-        spacing: column.centered ? 16 : 8
+        spacing: column.linkSpacing
         Layout.alignment: column.centered ? Align.HCenter : Align.Left
     }
 

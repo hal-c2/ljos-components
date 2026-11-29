@@ -1346,5 +1346,117 @@
         "what": "The user chose the place at `index`"
       }
     ]
+  },
+  "footer": {
+    "example": "Footer {\n    label: t`Site`\n    brand: [Text { text: t`Acme Industries` }]\n    note: t`© 2026 Acme Industries`\n    ground: \"#101820\"\n    ink: \"#f2aa4c\"\n    padding: 32\n    FooterColumn {\n        title: t`Company`\n        font.pixelSize: 14\n        FooterLink { text: t`About us` }\n        FooterLink { text: t`Jobs` }\n    }\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "how": "variant",
+        "what": "`base` is the second ground; another colour fills it",
+        "type": "L.Color"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "Its fill"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "Its text and links"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The rule over the note"
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "how": "property",
+        "what": "The space around it all",
+        "min": 0,
+        "max": 80
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "how": "property",
+        "what": "The gap between its columns, and under the brand",
+        "min": 0,
+        "max": 80
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The note's type"
+      },
+      {
+        "name": "centered",
+        "kind": "bool",
+        "how": "property",
+        "what": "Everything in the middle, for a short footer"
+      },
+      {
+        "name": "breakpoint",
+        "kind": "number",
+        "how": "property",
+        "what": "Below this width the columns stand one under another",
+        "min": 320,
+        "max": 1200
+      },
+      {
+        "name": "note",
+        "kind": "text",
+        "how": "property",
+        "what": "A line under it all: the copyright"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "brand",
+        "kind": "part",
+        "how": "part",
+        "what": "What stands first: a logo, the site's name, a line about it"
+      },
+      {
+        "name": "FooterColumn.font",
+        "kind": "font",
+        "how": "property",
+        "what": "A column's title type"
+      },
+      {
+        "name": "FooterColumn.spacing",
+        "kind": "number",
+        "how": "property",
+        "what": "The gap under a column's title",
+        "min": 0,
+        "max": 32
+      },
+      {
+        "name": "FooterColumn.linkSpacing",
+        "kind": "number",
+        "how": "property",
+        "what": "The gap between a column's links",
+        "min": 0,
+        "max": 32
+      },
+      {
+        "name": "FooterLink.font",
+        "kind": "font",
+        "how": "property",
+        "what": "A link's type"
+      }
+    ]
   }
 }

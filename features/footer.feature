@@ -79,3 +79,39 @@ Feature: Footer
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "fill" of "foot" is "#191e24"
+
+  Rule: A using file changes how a footer looks without an edit to it
+
+    Scenario: A footer, its columns and links take their own colours and measures
+      Given the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 800; height: 600
+            Footer {
+                objectName: "f"; width: 800
+                note: "© 2026"
+                ground: "#101820"; ink: "#f2aa4c"; line: "#ff0000"; padding: 16; spacing: 64
+                font.italic: true
+                FooterColumn {
+                    objectName: "c"; title: "Company"; linkSpacing: 20
+                    font.pixelSize: 18
+                    FooterLink { objectName: "about"; text: "About us"; font.weight: Font.Bold }
+                    FooterLink { text: "Jobs" }
+                }
+                FooterColumn { title: "Legal"; FooterLink { text: "Terms" } }
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      Then the property "fill" of "f" is "#101820"
+      And the property "children.0.x" of "f" is 16
+      And the property "children.0.children.0.spacing" of "f" is 64
+      And the property "children.0.children.1.fill" of "f" is "#ff0000"
+      And the property "children.0.children.2.color" of "f" is "#f2aa4c"
+      And the property "children.0.children.2.font.italic" of "f" is true
+      And the property "children.0.font.pixelSize" of "c" is 18
+      And the property "children.1.spacing" of "c" is 20
+      And the property "contentItem.color" of "about" is "#f2aa4c"
+      And the property "contentItem.font.weight" of "about" is 700

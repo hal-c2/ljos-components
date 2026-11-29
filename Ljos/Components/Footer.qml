@@ -16,6 +16,11 @@
 //             FooterLink { text: t`Jobs` }
 //         }
 //     }
+//
+// Its fill, its text, the rule over the note, the space around it all,
+// the gap between its columns and the note's type (`ground`, `ink`,
+// `line`, `padding`, `spacing`, `font`) a using file sets; its columns
+// and links take its ink.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -39,12 +44,21 @@ Rectangle {
     property real breakpoint: 640
 
     readonly property bool horizontal: width >= breakpoint
-    readonly property real pad: horizontal ? 40 : 24
-    readonly property color ground: color === "base" ? Look.base200 : Look.fill(color)
-    readonly property color ink: color === "base" ? Look.baseContent : Look.content(color)
+    // The space around it all, and between its columns: wider where they
+    // stand side by side.
+    property real padding: horizontal ? 40 : 24
+    property real spacing: horizontal ? 40 : 24
+    // Its fill, its text and links, and the rule over the note: from
+    // `color` until set.
+    property color ground: color === "base" ? Look.base200 : Look.fill(color)
+    property color ink: color === "base" ? Look.baseContent : Look.content(color)
+    property color line: color === "base" ? Look.base300 : rgba(ink.r, ink.g, ink.b, 0.2)
+    // The note's type.
+    property font font
+    font.pixelSize: 13
 
     implicitWidth: 720
-    implicitHeight: all.implicitHeight + 2 * pad
+    implicitHeight: all.implicitHeight + 2 * padding
     fill: ground
 
     Accessible.role: Accessible.Grouping
@@ -52,16 +66,16 @@ Rectangle {
 
     Column {
         id: all
-        x: foot.pad
-        y: foot.pad
-        width: foot.width - 2 * foot.pad
+        x: foot.padding
+        y: foot.padding
+        width: foot.width - 2 * foot.padding
         spacing: 24
 
         Box {
             id: top
             direction: foot.horizontal && !foot.centered ? Box.Row : Box.Column
             width: all.width
-            spacing: foot.horizontal ? 40 : 24
+            spacing: foot.spacing
 
             Column {
                 id: brandColumn
@@ -72,7 +86,7 @@ Rectangle {
             Box {
                 id: columns
                 direction: foot.horizontal || foot.centered ? Box.Row : Box.Column
-                spacing: foot.horizontal ? 40 : 24
+                spacing: foot.spacing
                 Layout.alignment: foot.centered ? Align.HCenter : Align.Left
             }
         }
@@ -81,7 +95,7 @@ Rectangle {
             visible: foot.note.length > 0
             width: all.width
             height: Math.max(Look.border, 1)
-            fill: foot.color === "base" ? Look.base300 : rgba(foot.ink.r, foot.ink.g, foot.ink.b, 0.2)
+            fill: foot.line
         }
         Text {
             visible: foot.note.length > 0
@@ -89,7 +103,7 @@ Rectangle {
             text: foot.note
             color: foot.ink
             opacity: 0.7
-            font.size: 13
+            font: foot.font
             wrap: Text.WordWrap
             align: foot.centered ? Text.AlignHCenter : Text.AlignLeft
         }
