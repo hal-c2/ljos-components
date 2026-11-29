@@ -134,3 +134,20 @@ Feature: Indicator and Status
       """
     When "Main.qml" is loaded
     Then the property "mark" of "s" is "#ff627d"
+
+  Rule: A using file changes how a status looks without an edit to it
+
+    Scenario: A status takes its own colour and corners
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 200; height: 100
+            Status { objectName: "s"; ground: "#123456"; radius: 2; width: 20; height: 20 }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "s-dot" is "#123456"
+      And the property "radius" of "s-dot" is 2
+      And the property "mark" of "s" is "#123456"

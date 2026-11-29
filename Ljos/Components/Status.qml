@@ -6,6 +6,10 @@
 //
 //     Status { color: "success"; label: t`Online` }
 //     Status { color: "error"; pulse: true; label: t`Server down` }
+//     Status { ground: "#0e7c66"; radius: 2; width: 12; height: 12 }
+//
+// What the look gives (`ground`, `radius`) a using file sets; its size is
+// `size`, or a width and a height.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -20,8 +24,12 @@ Item {
     // A ring goes out from the dot, over and over, to draw the eye.
     property bool pulse: false
 
-    // A mark on the base: 3:1 against it in every theme.
-    readonly property color mark: color === "base" ? Look.muted : Look.ink(color, 3)
+    // The dot's colour and the ring's: a mark on the base, 3:1 against it
+    // in every theme, until set.
+    property color ground: color === "base" ? Look.muted : Look.ink(color, 3)
+    // The dot's corners: round until set.
+    property real radius: width / 2
+    readonly property color mark: ground
     readonly property real side: [6, 8, 10, 12, 16][L.sizes.indexOf(size)] ?? 10
     // How it draws the eye: the ring grows out, or with reduced motion the
     // dot breathes where it is.
@@ -40,7 +48,7 @@ Item {
     Rectangle {
         id: ring
         anchors.fill: parent
-        radius: width / 2
+        radius: status.radius
         fill: status.mark
         visible: status.pinging
         opacity: 0
@@ -54,8 +62,9 @@ Item {
     }
     Rectangle {
         id: dot
+        objectName: status.objectName.length > 0 ? `${status.objectName}-dot` : ""
         anchors.fill: parent
-        radius: width / 2
+        radius: status.radius
         fill: status.mark
         SequentialAnimation on opacity {
             running: status.breathing

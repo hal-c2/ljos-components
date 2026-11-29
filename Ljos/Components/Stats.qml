@@ -7,6 +7,9 @@
 //         Stat { title: t`Downloads`; value: "31K" }
 //         Stat { title: t`New users`; value: "4,200" }
 //     }
+//     Stats { ground: "#fff8e6"; line: "#e0c9a6"; radius: 4; Stat { title: t`Views`; value: "9" } }
+//
+// What the look gives (`ground`, `line`, `radius`) a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -17,13 +20,17 @@ Rectangle {
     property string label: ""
     property bool vertical: false
     default property alias stats: grid.data
+    // Its ground, and its border and the lines between: the look's until
+    // set.
+    property color ground: Look.base100
+    property color line: Look.base300
 
     implicitWidth: grid.implicitWidth
     implicitHeight: grid.implicitHeight
     radius: Look.radiusBox
-    fill: Look.base100
+    fill: ground
     border.width: Look.border
-    border.color: Look.base300
+    border.color: line
 
     Accessible.role: Accessible.Grouping
     Accessible.name: label
@@ -41,6 +48,7 @@ Rectangle {
         model: Math.max(0, grid.children.length - 1)
         Rectangle {
             required property int index
+            objectName: stats.objectName.length > 0 ? `${stats.objectName}-line-${index}` : ""
             readonly property real afterX: grid.children[index + 1]?.x ?? 0
             readonly property real afterY: grid.children[index + 1]?.y ?? 0
             readonly property real afterWidth: grid.children[index + 1]?.width ?? 0
@@ -48,7 +56,7 @@ Rectangle {
             y: stats.vertical ? afterY : 16
             width: stats.vertical ? stats.width - 32 : Look.border
             height: stats.vertical ? Look.border : stats.height - 32
-            fill: Look.base300
+            fill: stats.line
         }
     }
 }

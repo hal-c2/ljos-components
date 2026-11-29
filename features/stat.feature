@@ -93,3 +93,35 @@ Feature: Stat
       """
     When "Main.qml" is loaded
     Then the property "valueInk" of "s" is "#00d390"
+
+  Rule: A using file changes how a stat looks without an edit to it
+
+    Scenario: Stats and a stat take their own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 700; height: 300
+            Stats {
+                objectName: "ss"; width: 600
+                ground: "#fff8e6"; line: "#aa5500"; radius: 4
+                Stat {
+                    objectName: "s"; title: "Users"; value: "4,200"; description: "Up"
+                    ink: "#0e7c66"; muted: "#776655"; padding: 10; font.pixelSize: 50
+                }
+                Stat { objectName: "t"; title: "Views"; value: "9" }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "ss" is "#fff8e6"
+      And the property "border.color" of "ss" is "#aa5500"
+      And the property "radius" of "ss" is 4
+      And the property "fill" of "ss-line-0" is "#aa5500"
+      And the property "color" of "s-value" is "#0e7c66"
+      And the property "font.pixelSize" of "s-value" is 50
+      And the property "color" of "s-title" is "#776655"
+      And the property "color" of "s-description" is "#776655"
+      And the property "children.0.x" of "s" is 10
+      And the property "children.0.y" of "s" is 10
