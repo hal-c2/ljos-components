@@ -1099,5 +1099,160 @@
         "what": "The DropdownMenu a title opens, to set a knob of it (`menu.width: 240`)"
       }
     ]
+  },
+  "navigation-menu": {
+    "example": "NavigationMenu {\n    label: t`Main`\n    spacing: 8\n    NavigationItem {\n        title: t`Docs`\n        ink: \"#7a4b00\"\n        radius: 999\n        columns: 2\n        panelWidth: 520\n        NavigationLink { text: t`Introduction`; description: t`What it is and how it fits.`; muted: \"#8a7a5c\" }\n        NavigationLink { text: t`Installation`; description: t`How to add it to an app.` }\n    }\n    MenuLink { text: t`Pricing` }\n}",
+    "knobs": [
+      {
+        "name": "spacing",
+        "kind": "number",
+        "how": "property",
+        "what": "The gap between its titles",
+        "min": 0,
+        "max": 32
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "how": "variant",
+        "what": "How large its titles are",
+        "type": "L.Size",
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "NavigationItem.ground",
+        "kind": "color",
+        "how": "property",
+        "what": "A title's fill at rest; open, hover and press move it toward its ink"
+      },
+      {
+        "name": "NavigationItem.ink",
+        "kind": "color",
+        "how": "property",
+        "what": "A title's text"
+      },
+      {
+        "name": "NavigationItem.muted",
+        "kind": "color",
+        "how": "property",
+        "what": "A title's chevron"
+      },
+      {
+        "name": "NavigationItem.radius",
+        "kind": "number",
+        "how": "property",
+        "what": "A title's corners",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "name": "NavigationItem.padding",
+        "kind": "number",
+        "how": "property",
+        "what": "The space either side of a title",
+        "min": 0,
+        "max": 32
+      },
+      {
+        "name": "NavigationItem.font",
+        "kind": "font",
+        "how": "property",
+        "what": "A title's type (`font.weight: Font.DemiBold`)"
+      },
+      {
+        "name": "NavigationItem.spacing",
+        "kind": "number",
+        "how": "property",
+        "what": "The gap between the links in its panel",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "name": "NavigationItem.panelWidth",
+        "kind": "number",
+        "how": "property",
+        "what": "How wide its panel is",
+        "min": 200,
+        "max": 900
+      },
+      {
+        "name": "NavigationItem.columns",
+        "kind": "number",
+        "how": "property",
+        "what": "How many columns its panel lays its links in",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "name": "NavigationItem.panel",
+        "kind": "part",
+        "how": "part",
+        "what": "The Popover it opens, to set a knob of it (`panel.padding: 16`)"
+      },
+      {
+        "name": "NavigationLink.ground",
+        "kind": "color",
+        "how": "property",
+        "what": "A link's fill at rest; hover and press move it toward its ink"
+      },
+      {
+        "name": "NavigationLink.ink",
+        "kind": "color",
+        "how": "property",
+        "what": "A link's title and icon"
+      },
+      {
+        "name": "NavigationLink.muted",
+        "kind": "color",
+        "how": "property",
+        "what": "A link's line about where it leads"
+      },
+      {
+        "name": "NavigationLink.radius",
+        "kind": "number",
+        "how": "property",
+        "what": "A link's corners",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "name": "NavigationLink.padding",
+        "kind": "number",
+        "how": "property",
+        "what": "The space inside a link",
+        "min": 0,
+        "max": 32
+      },
+      {
+        "name": "NavigationLink.font",
+        "kind": "font",
+        "how": "property",
+        "what": "A link's title type; its line is a pixel smaller"
+      },
+      {
+        "name": "NavigationLink.iconName",
+        "kind": "icon",
+        "how": "property",
+        "what": "A Lucide icon before the text"
+      },
+      {
+        "name": "NavigationLink.description",
+        "kind": "text",
+        "how": "property",
+        "what": "A line about where it leads"
+      }
+    ]
   }
 }

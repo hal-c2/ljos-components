@@ -16,6 +16,9 @@
 //         }
 //         MenuLink { text: t`Pricing` }
 //     }
+//
+// The gap between its titles is `spacing`; each NavigationItem and
+// NavigationLink takes its own colours and measures.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -34,6 +37,8 @@ Item {
     // The title the arrow keys took the keyboard to, or -1.
     property int focusIndex: -1
     readonly property bool inNavigation: true
+    // The gap between its titles.
+    property real spacing: 4
 
     implicitWidth: row.implicitWidth
     implicitHeight: L.fieldHeight(size)
@@ -44,7 +49,7 @@ Item {
     Row {
         id: row
         height: nav.height
-        spacing: 4
+        spacing: nav.spacing
     }
 
     // Tells each item its place and which is open or has the keyboard, and

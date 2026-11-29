@@ -9,6 +9,10 @@
 //         NavigationLink { text: t`Alert`; description: t`A message that wants to be read.` }
 //         NavigationLink { text: t`Dialog`; description: t`A window over the page.` }
 //     }
+//
+// What the look gives its title (`ground`, `ink`, `muted` for the chevron,
+// `radius`, `padding`, `font`) a using file sets; the gap between the
+// links in its panel is `spacing`, and the Popover itself is `panel`.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -36,14 +40,30 @@ C.AbstractButton {
     property L.Size size: "md"
     readonly property bool inNavigationItem: true
     readonly property bool isOpen: panel.visible
-    // The panel, for a test or an agent.
+    // The panel, for a test, an agent or a using file to set a knob of.
     readonly property alias panel: panel
+    // The title's fill at rest (open, hover and press move it toward the
+    // ink), its text, its chevron and its corners: the look's until set.
+    property color ground: rgba(0, 0, 0, 0)
+    property color ink: Look.baseContent
+    property color muted: Look.muted
+    property real radius: Look.radiusField
+    readonly property color shown: isOpen || pressed ? (ground.a === 0 ? Look.mix(Look.base100, ink, 0.1) : Look.shade(ground, ink, 0.1))
+        : hovered ? (ground.a === 0 ? Look.mix(Look.base100, ink, 0.06) : Look.shade(ground, ink, 0.06))
+        : ground
+    // The space either side of the title, and between the panel's links.
+    padding: L.padding(size) * 0.75
+    topPadding: 0
+    bottomPadding: 0
+    spacing: 4
+    font.pixelSize: L.fontSize(size)
+    font.weight: Font.Medium
 
     text: title
     hoverEnabled: true
     focusPolicy: FocusPolicy.Strong
     implicitHeight: L.fieldHeight(size)
-    implicitWidth: words.implicitWidth + chevron.width + 6 + 2 * L.padding(size) * 0.75
+    implicitWidth: words.implicitWidth + chevron.width + 6 + leftPadding + rightPadding
 
     Accessible.role: Accessible.Button
     Accessible.name: title
@@ -88,14 +108,12 @@ C.AbstractButton {
     }
 
     background: Rectangle {
-        radius: Look.radiusField
-        fill: trigger.isOpen || trigger.pressed ? Look.mix(Look.base100, Look.baseContent, 0.1)
-            : trigger.hovered ? Look.mix(Look.base100, Look.baseContent, 0.06)
-            : rgba(0, 0, 0, 0)
+        radius: trigger.radius
+        fill: trigger.shown
         Rectangle {
             anchors.fill: parent
             anchors.margins: -2
-            radius: Look.radiusField + 2
+            radius: trigger.radius + 2
             fill: rgba(0, 0, 0, 0)
             border.width: 2
             border.color: Look.focusRing
@@ -109,9 +127,11 @@ C.AbstractButton {
             Text {
                 id: words
                 text: trigger.title
-                color: Look.baseContent
-                font.size: L.fontSize(trigger.size)
-                font.weight: Font.Medium
+                color: trigger.ink
+                font.family: trigger.font.family
+                font.pixelSize: trigger.font.pixelSize
+                font.weight: trigger.font.weight
+                font.italic: trigger.font.italic
                 Accessible.ignored: true
                 Layout.alignment: Align.VCenter
             }
@@ -119,7 +139,7 @@ C.AbstractButton {
                 id: chevron
                 name: "chevron-down"
                 size: 12
-                color: Look.muted
+                color: trigger.muted
                 rotation: trigger.isOpen ? 180 : 0
                 Layout.alignment: Align.VCenter
                 Behavior on rotation {
@@ -153,7 +173,7 @@ C.AbstractButton {
         Flow {
             id: grid
             width: trigger.across - 16
-            spacing: 4
+            spacing: trigger.spacing
         }
     }
 

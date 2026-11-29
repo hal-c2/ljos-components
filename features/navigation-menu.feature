@@ -116,3 +116,43 @@ Feature: Navigation menu
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "surface" of "start-panel" is "#1d232a"
+
+  Rule: A using file changes how a navigation menu looks without an edit to it
+
+    Scenario: A navigation menu, its titles and its links take their own colours and measures
+      Given the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 600; height: 400
+            NavigationMenu {
+                objectName: "n"; spacing: 12
+                NavigationItem {
+                    objectName: "docs"; title: "Docs"
+                    ground: "#fff4d6"; ink: "#7a4b00"; muted: "#ff0000"; radius: 999; padding: 20; spacing: 9; font.italic: true
+                    NavigationLink {
+                        objectName: "intro"; text: "Introduction"; description: "What it is."
+                        ground: "#f3efe6"; ink: "#003366"; muted: "#00ff00"; radius: 0; padding: 14; font.pixelSize: 16
+                    }
+                }
+                NavigationItem { title: "Blog" }
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "children.0.spacing" of "n" is 12
+      And the property "background.fill" of "docs" is "#fff4d6"
+      And the property "background.radius" of "docs" is 999
+      And the property "leftPadding" of "docs" is 20
+      And the property "contentItem.children.0.children.0.color" of "docs" is "#7a4b00"
+      And the property "contentItem.children.0.children.0.font.italic" of "docs" is true
+      And the property "contentItem.children.0.children.1.color" of "docs" is "#ff0000"
+      And the property "parent.spacing" of "intro" is 9
+      And the property "background.fill" of "intro" is "#f3efe6"
+      And the property "background.radius" of "intro" is 0
+      And the property "contentItem.x" of "intro" is 14
+      And the property "contentItem.children.0.children.1.children.0.color" of "intro" is "#003366"
+      And the property "contentItem.children.0.children.1.children.0.font.pixelSize" of "intro" is 16
+      And the property "contentItem.children.0.children.1.children.1.color" of "intro" is "#00ff00"
