@@ -1029,7 +1029,7 @@
     ]
   },
   "accordion": {
-    "example": "Accordion {\n    sections: [{ title: t`Shipping`, body: t`Two to five days.` }, { title: t`Returns`, body: t`Thirty days.` }]\n    iconName: \"plus\"\n    ground: \"#f4faf8\"\n    line: \"#cfe3de\"\n    font.weight: Font.DemiBold\n}",
+    "example": "Accordion {\n    sections: [{ title: t`Shipping`, text: t`Two to five days.` }, { title: t`Returns`, text: t`Thirty days.` }]\n    iconName: \"plus\"\n    ground: \"#f4faf8\"\n    line: \"#cfe3de\"\n    font.weight: Font.DemiBold\n}",
     "knobs": [
       {
         "name": "sections",
