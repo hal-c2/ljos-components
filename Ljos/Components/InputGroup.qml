@@ -8,6 +8,10 @@
 //     InputGroup { label: t`Search`; startIcon: "search"; placeholder: t`Find a file` }
 //     InputGroup { label: t`Site`; prefix: "https://"; suffix: ".com" }
 //     InputGroup { label: t`Link`; text: url; Button { text: t`Copy`; iconName: "copy"; square: true; variant: "ghost"; size: "sm" } }
+//     InputGroup { label: t`Price`; prefix: "$"; ground: "#fff8e6"; radius: 999; padding: 18 }
+//
+// What the look gives (`ground`, `ink`, `line`, `muted`, `radius`,
+// `padding`, `font`) a using file sets; the focus and error edges stay.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -37,6 +41,18 @@ Column {
     // Buttons and other things put at the end, inside the frame.
     default property alias actions: ends.data
     readonly property alias field: field
+    // The frame's fill, the typed text, the edge at rest, and the glyphs
+    // and words at the ends: the look's until set. Focus and an error
+    // still take the edge.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color line: Look.mix(Look.base300, Look.baseContent, 0.25)
+    property color muted: Look.muted
+    property real radius: Look.radiusField
+    // The space between the frame's edge and what is in it.
+    property real padding: L.padding(size) * 0.75
+    property font font
+    font.pixelSize: L.fontSize(size)
     // The frame's edge, as it is now (it fades to the focus colour).
     readonly property color edge: frame.border.color
     signal accepted()
@@ -62,19 +78,19 @@ Column {
         id: frame
         width: group.width
         height: L.fieldHeight(group.size)
-        radius: Look.radiusField
-        fill: Look.base100
+        radius: group.radius
+        fill: group.ground
         border.width: field.activeFocus ? 2 : Math.max(Look.border, 1)
         border.color: group.invalid ? Look.ink("error", 3)
             : field.activeFocus ? (group.color === "base" ? Look.focusRing : Look.ink(group.color, 3))
-            : Look.mix(Look.base300, Look.baseContent, 0.25)
+            : group.line
         Behavior on border.color { ColorAnimation { duration: Motion.enterSmallFrequent } }
 
         Row {
             id: line
             anchors.fill: parent
-            anchors.leftMargin: L.padding(group.size) * 0.75
-            anchors.rightMargin: ends.children.length > 0 ? 4 : L.padding(group.size) * 0.75
+            anchors.leftMargin: group.padding
+            anchors.rightMargin: ends.children.length > 0 ? 4 : group.padding
             spacing: L.padding(group.size) / 2
 
             Glyph {
@@ -82,15 +98,18 @@ Column {
                 visible: group.startIcon.length > 0
                 name: group.startIcon
                 size: L.iconSize(group.size)
-                color: Look.muted
+                color: group.muted
                 Layout.alignment: Align.VCenter
             }
             Text {
                 id: prefixText
                 visible: group.prefix.length > 0
                 text: group.prefix
-                color: Look.muted
-                font.size: L.fontSize(group.size)
+                color: group.muted
+                font.family: group.font.family
+                font.pixelSize: group.font.pixelSize
+                font.weight: group.font.weight
+                font.italic: group.font.italic
                 Layout.alignment: Align.VCenter
                 Accessible.ignored: true
             }
@@ -106,9 +125,12 @@ Column {
                 height: line.height
                 leftPadding: 0
                 rightPadding: 0
-                font.size: L.fontSize(group.size)
-                color: Look.baseContent
-                placeholderTextColor: Look.muted
+                font.family: group.font.family
+                font.pixelSize: group.font.pixelSize
+                font.weight: group.font.weight
+                font.italic: group.font.italic
+                color: group.ink
+                placeholderTextColor: group.muted
                 enabled: group.enabled
                 onAccepted: group.accepted()
                 background: Item {}
@@ -121,8 +143,11 @@ Column {
                 id: suffixText
                 visible: group.suffix.length > 0
                 text: group.suffix
-                color: Look.muted
-                font.size: L.fontSize(group.size)
+                color: group.muted
+                font.family: group.font.family
+                font.pixelSize: group.font.pixelSize
+                font.weight: group.font.weight
+                font.italic: group.font.italic
                 Layout.alignment: Align.VCenter
                 Accessible.ignored: true
             }
@@ -131,7 +156,7 @@ Column {
                 visible: group.endIcon.length > 0
                 name: group.endIcon
                 size: L.iconSize(group.size)
-                color: Look.muted
+                color: group.muted
                 Layout.alignment: Align.VCenter
             }
             Row {

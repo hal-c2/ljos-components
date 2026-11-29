@@ -1,0 +1,216 @@
+{
+  "input-group": {
+    "example": "InputGroup {\n    label: t`Price`\n    prefix: \"$\"\n    suffix: \"USD\"\n    ground: \"#fff8e6\"\n    radius: 999\n    padding: 18\n    font.weight: Font.Bold\n    onAccepted: console.log(text)\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The colour of its edge while it has the keyboard"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Height, type size and padding together"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The frame's fill"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The typed text"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The frame's edge at rest; focus and an error still take it"
+      },
+      {
+        "name": "muted",
+        "kind": "color",
+        "how": "property",
+        "what": "The glyphs and words at its ends, and the placeholder"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "The frame's corners"
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "The space between the frame's edge and what is in it"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The type of the text and the words at its ends (`font.weight: Font.Bold`)"
+      },
+      {
+        "name": "startIcon",
+        "kind": "icon",
+        "how": "property",
+        "what": "A Lucide glyph at its start"
+      },
+      {
+        "name": "endIcon",
+        "kind": "icon",
+        "how": "property",
+        "what": "A Lucide glyph at its end"
+      },
+      {
+        "name": "prefix",
+        "kind": "text",
+        "how": "property",
+        "what": "A word fixed at its start"
+      },
+      {
+        "name": "suffix",
+        "kind": "text",
+        "how": "property",
+        "what": "A word fixed at its end"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "The name above it, and what a screen reader calls it"
+      },
+      {
+        "name": "hint",
+        "kind": "text",
+        "how": "property",
+        "what": "A line of help below it"
+      },
+      {
+        "name": "error",
+        "kind": "text",
+        "how": "property",
+        "what": "Marks it invalid and says why, in place of the hint"
+      },
+      {
+        "name": "placeholder",
+        "kind": "text",
+        "how": "property",
+        "what": "What it shows while empty"
+      },
+      {
+        "name": "actions",
+        "kind": "part",
+        "how": "part",
+        "what": "Buttons and other things put inside its end (its children)"
+      },
+      {
+        "name": "accepted",
+        "kind": "signal",
+        "how": "signal",
+        "what": "Enter in the field (`onAccepted`)"
+      }
+    ]
+  },
+  "otp-input": {
+    "example": "OtpInput {\n    label: t`Code`\n    length: 6\n    groups: [3, 3]\n    ground: \"#f4f0ff\"\n    radius: 999\n    font.weight: Font.Black\n    onCompleted: (code: string) => console.log(code)\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The colour of the box the next character goes into"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "The boxes' side and type size"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "A box's fill"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The characters"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "A box's edge at rest; the next box still takes the focus colour"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "A box's corners"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The characters' type (`font.weight: Font.Black`)"
+      },
+      {
+        "name": "length",
+        "kind": "number",
+        "min": 1,
+        "max": 10,
+        "how": "property",
+        "what": "How many characters the code has"
+      },
+      {
+        "name": "letters",
+        "kind": "bool",
+        "how": "property",
+        "what": "Letters as well as digits"
+      },
+      {
+        "name": "secret",
+        "kind": "bool",
+        "how": "property",
+        "what": "The characters hidden, as dots"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "delegate",
+        "kind": "part",
+        "how": "part",
+        "what": "A box, replaced whole; it is given its place as `modelData`, and reads `text` and `cursor`"
+      },
+      {
+        "name": "completed",
+        "kind": "signal",
+        "how": "signal",
+        "what": "The code is whole (`onCompleted`, with the code)"
+      }
+    ]
+  }
+}

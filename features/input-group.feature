@@ -153,3 +153,79 @@ Feature: Input group and OTP input
     And 400 milliseconds pass
     Then the property "next" of "o-0" is true
     And the property "border.color" of "o-0" is "#605dff"
+
+  Rule: A using file changes how an input group or an OTP input looks without an edit to it
+
+    Scenario: An input group takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 200
+            InputGroup {
+                objectName: "g"; label: "Price"; prefix: "$"; text: "12"
+                ground: "#fff8e6"; ink: "#112233"; line: "#aa5500"; muted: "#776655"
+                radius: 999; padding: 18; font.weight: Font.Bold
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "children.1.fill" of "g" is "#fff8e6"
+      And the property "children.1.border.color" of "g" is "#aa5500"
+      And the property "children.1.radius" of "g" is 999
+      And the property "children.1.children.0.anchors.leftMargin" of "g" is 18
+      And the property "children.1.children.0.children.1.color" of "g" is "#776655"
+      And the property "children.1.children.0.children.1.font.weight" of "g" is 700
+      And the property "field.color" of "g" is "#112233"
+      And the property "field.font.weight" of "g" is 700
+
+    Scenario: An OTP input takes its own colours, corners and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 500; height: 200
+            OtpInput {
+                objectName: "o"; label: "Code"; length: 4; text: "12"
+                ground: "#f4f0ff"; ink: "#220044"; line: "#8844cc"
+                radius: 999; font.weight: Font.Black
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "fill" of "o-0" is "#f4f0ff"
+      And the property "border.color" of "o-3" is "#8844cc"
+      And the property "radius" of "o-0" is 999
+      And the property "children.0.color" of "o-0" is "#220044"
+      And the property "children.0.font.weight" of "o-0" is 900
+
+    Scenario: An OTP input's boxes are replaced by the app's own
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            width: 500; height: 200
+            OtpInput {
+                id: code
+                objectName: "o"; label: "Code"; length: 4; groups: [2, 2]; text: "123"
+                delegate: Component {
+                    Rectangle {
+                        required property int modelData
+                        objectName: "mine-" + modelData
+                        width: 30; height: 30
+                        fill: "#123456"
+                        property string shows: code.text.charAt(modelData)
+                    }
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "mine-3" is "#123456"
+      And the property "shows" of "mine-2" is "3"
