@@ -39,14 +39,19 @@ Dialog {
     default property alias content: body.data
     property alias actions: actionRow.data
 
-    readonly property real pad: 24
     readonly property real widest: [320, 384, 512, 640, 768][L.sizes.indexOf(size)] ?? 512
     // What it grows from as it opens: a little smaller, or its own size
     // with reduced motion, where it only fades in.
     readonly property real enterScale: Motion.reduced ? 1 : Motion.enterScale
     readonly property bool zooming: !Motion.reduced
-    // What it is drawn on.
-    readonly property color surface: Look.base100
+    // What it is drawn on, its title, its description and its edge. A
+    // using file sets any of them; `surface` reads what it is drawn on.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color faint: Look.muted
+    property color line: Look.base300
+    readonly property color surface: ground
+    property real radius: Look.radiusBox
 
     parent: Overlay.overlay
     anchors.centerIn: parent
@@ -55,9 +60,12 @@ Dialog {
     modal: true
     focus: true
     closePolicy: alert ? Popup.CloseOnEscape : Popup.CloseOnEscape | Popup.CloseOnPressOutside
-    padding: pad
-    topPadding: pad
-    bottomPadding: pad
+    padding: 24
+    topPadding: padding
+    bottomPadding: padding
+    // The title's type; the description takes its family.
+    font.pixelSize: 18
+    font.weight: Font.DemiBold
 
     // The popup's node is named by its title. Its description, and an
     // alert dialog's own role, wait on ljos-ui carrying a popup's
@@ -78,10 +86,10 @@ Dialog {
 
     background: Rectangle {
         id: plate
-        radius: Look.radiusBox
-        fill: dialog.surface
+        radius: dialog.radius
+        fill: dialog.ground
         border.width: Look.border
-        border.color: Look.base300
+        border.color: dialog.line
 
         Rectangle {
             visible: Look.depth > 0
@@ -102,9 +110,8 @@ Dialog {
             visible: dialog.title.length > 0
             width: column.width
             text: dialog.title
-            color: Look.baseContent
-            font.size: 18
-            font.weight: Font.DemiBold
+            color: dialog.ink
+            font: dialog.font
             wrap: Text.WordWrap
             Accessible.ignored: true
         }
@@ -112,8 +119,9 @@ Dialog {
             visible: dialog.description.length > 0
             width: column.width
             text: dialog.description
-            color: Look.muted
-            font.size: 14
+            color: dialog.faint
+            font.family: dialog.font.family
+            font.pixelSize: 14
             wrap: Text.WordWrap
             Accessible.ignored: true
         }

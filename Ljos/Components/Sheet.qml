@@ -44,7 +44,13 @@ C.Dialog {
     // Which of the two it does as it comes and goes.
     readonly property bool sliding: !Motion.reduced
     readonly property bool fading: Motion.reduced
-    readonly property color surface: Look.base100
+    // What it is drawn on, its title, its description and its edge. A
+    // using file sets any of them; `surface` reads what it is drawn on.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color faint: Look.muted
+    property color line: Look.base300
+    readonly property color surface: ground
 
     // How much of it is still out past its edge: 1 hidden, 0 in place.
     // Only a slide moves it; under reduced motion it stays 0.
@@ -66,8 +72,11 @@ C.Dialog {
     modal: true
     focus: true
     padding: 24
-    topPadding: 24
-    bottomPadding: 24
+    topPadding: padding
+    bottomPadding: padding
+    // The title's type; the description takes its family.
+    font.pixelSize: 18
+    font.weight: Font.DemiBold
 
     Accessible.name: title
     Accessible.description: description
@@ -88,7 +97,7 @@ C.Dialog {
     footer: Item {}
 
     background: Rectangle {
-        fill: sheet.surface
+        fill: sheet.ground
         // The edge it meets the window by is square; the one inside, a
         // line on the shade.
         Rectangle {
@@ -96,7 +105,7 @@ C.Dialog {
             y: sheet.side === "bottom" ? 0 : sheet.side === "top" ? parent.height - Look.border : 0
             width: sheet.across ? Look.border : parent.width
             height: sheet.across ? parent.height : Look.border
-            fill: Look.base300
+            fill: sheet.line
         }
     }
 
@@ -117,9 +126,8 @@ C.Dialog {
                     visible: sheet.title.length > 0
                     width: heading.width
                     text: sheet.title
-                    color: Look.baseContent
-                    font.size: 18
-                    font.weight: Font.DemiBold
+                    color: sheet.ink
+                    font: sheet.font
                     wrap: Text.WordWrap
                     Accessible.ignored: true
                 }
@@ -127,8 +135,9 @@ C.Dialog {
                     visible: sheet.description.length > 0
                     width: heading.width
                     text: sheet.description
-                    color: Look.muted
-                    font.size: 14
+                    color: sheet.faint
+                    font.family: sheet.font.family
+                    font.pixelSize: 14
                     wrap: Text.WordWrap
                     Accessible.ignored: true
                 }

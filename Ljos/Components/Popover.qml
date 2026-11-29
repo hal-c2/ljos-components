@@ -35,7 +35,14 @@ C.Popover {
     property string description: ""
     default property alias content: body.data
 
-    readonly property color surface: Look.base100
+    // What it is drawn on, its title, its description and its edge. A
+    // using file sets any of them; `surface` reads what it is drawn on.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color faint: Look.muted
+    property color line: Look.base300
+    readonly property color surface: ground
+    property real radius: Look.radiusBox
     readonly property real enterScale: Motion.reduced ? 1 : Motion.enterScale
     readonly property bool zooming: !Motion.reduced
 
@@ -43,8 +50,11 @@ C.Popover {
     gap: 6
     margins: 8
     padding: 16
-    topPadding: 16
-    bottomPadding: 16
+    topPadding: padding
+    bottomPadding: padding
+    // The title's type; the description takes its family.
+    font.pixelSize: 15
+    font.weight: Font.DemiBold
 
     // ljos-ui does not carry a popup's Accessible properties to its node
     // yet; these are what a reader should hear once it does.
@@ -58,10 +68,10 @@ C.Popover {
 
     background: Rectangle {
         id: plate
-        radius: Look.radiusBox
-        fill: pop.surface
+        radius: pop.radius
+        fill: pop.ground
         border.width: Look.border
-        border.color: Look.base300
+        border.color: pop.line
 
         Rectangle {
             visible: Look.depth > 0
@@ -82,9 +92,8 @@ C.Popover {
             visible: pop.title.length > 0
             width: column.width
             text: pop.title
-            color: Look.baseContent
-            font.size: 15
-            font.weight: Font.DemiBold
+            color: pop.ink
+            font: pop.font
             wrap: Text.WordWrap
             Accessible.ignored: true
         }
@@ -92,8 +101,9 @@ C.Popover {
             visible: pop.description.length > 0
             width: column.width
             text: pop.description
-            color: Look.muted
-            font.size: 13
+            color: pop.faint
+            font.family: pop.font.family
+            font.pixelSize: 13
             wrap: Text.WordWrap
             Accessible.ignored: true
         }

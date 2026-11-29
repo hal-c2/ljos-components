@@ -122,3 +122,34 @@ Feature: Sheet
     When "Main.qml" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "surface" of "s" is "#1d232a"
+
+  Rule: A using file changes how a sheet looks without an edit to it
+
+    Scenario: A sheet takes its own colours, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            width: 600; height: 500
+            Sheet {
+                id: own
+                objectName: "own"
+                title: "Filters"; description: "Narrow the list."
+                ground: "#0e7c66"; ink: "#ffffff"; faint: "#dddddd"; line: "#123456"
+                padding: 12; font.pixelSize: 22
+                Component.onCompleted: own.open()
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And 600 milliseconds pass
+      Then the property "background.fill" of "own" is "#0e7c66"
+      And the property "surface" of "own" is "#0e7c66"
+      And the property "background.children.0.fill" of "own" is "#123456"
+      And the property "leftPadding" of "own" is 12
+      And the property "topPadding" of "own" is 12
+      And the property "contentItem.children.0.children.0.children.0.color" of "own" is "#ffffff"
+      And the property "contentItem.children.0.children.0.children.0.font.pixelSize" of "own" is 22
+      And the property "contentItem.children.0.children.0.children.1.color" of "own" is "#dddddd"
