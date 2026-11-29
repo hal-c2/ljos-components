@@ -7,6 +7,10 @@
 // reader reads, and a tooltip shows it).
 //
 //     MenuLink { text: t`Inbox`; iconName: "inbox"; current: true; trailing: "12" }
+//     MenuLink { text: t`Drafts`; ground: "#fff4d6"; ink: "#7a4b00"; radius: 999; padding: 16 }
+//
+// What the look gives (`ground`, `ink`, `radius`, `padding`, `font`) a
+// using file sets; hover and press follow the colours set.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -34,20 +38,31 @@ C.AbstractButton {
     // The Menu, Sidebar or group it is in sets the above.
     readonly property bool inMenu: true
 
-    readonly property real step: L.padding(size) * 0.75
-    readonly property color ground: current
+    // Its fill and its text and icon: lit while current, bare otherwise,
+    // until set. Hover and press tint what is set with its ink.
+    property color ground: current
         ? (color === "base" ? Look.mix(Look.base200, Look.baseContent, 0.1) : Look.fill(color))
-        : pressed ? rgba(Look.baseContent.r, Look.baseContent.g, Look.baseContent.b, 0.12)
-        : hovered ? rgba(Look.baseContent.r, Look.baseContent.g, Look.baseContent.b, 0.07)
         : rgba(0, 0, 0, 0)
-    readonly property color ink: current ? Look.content(color) : Look.baseContent
+    property color ink: current ? Look.content(color) : Look.baseContent
+    property real radius: Look.radiusField
+    readonly property color shown: current ? ground
+        : pressed ? (ground.a === 0 ? rgba(ink.r, ink.g, ink.b, 0.12) : Look.shade(ground, ink, 0.12))
+        : hovered ? (ground.a === 0 ? rgba(ink.r, ink.g, ink.b, 0.07) : Look.shade(ground, ink, 0.07))
+        : ground
+    // The space at its start and end, and between its icon and text.
+    padding: L.padding(size) * 0.75
+    topPadding: 0
+    bottomPadding: 0
+    readonly property real step: leftPadding
+    font.pixelSize: L.fontSize(size)
+    font.weight: current ? Font.DemiBold : Font.Normal
 
     hoverEnabled: true
     opacity: enabled ? 1 : 0.5
     implicitHeight: L.fieldHeight(size)
     readonly property real iconPart: iconName.length > 0 ? L.iconSize(size) + step : 0
     readonly property real endPart: trailing.length > 0 ? end.implicitWidth + step : 0
-    implicitWidth: compact ? implicitHeight : 2 * step + iconPart + label.implicitWidth + endPart
+    implicitWidth: compact ? implicitHeight : leftPadding + rightPadding + iconPart + label.implicitWidth + endPart
     Layout.fillWidth: vertical && !compact
 
     Accessible.role: Accessible.Link
@@ -61,14 +76,14 @@ C.AbstractButton {
     C.ToolTip.delay: 300
 
     background: Rectangle {
-        radius: Look.radiusField
-        fill: link.ground
+        radius: link.radius
+        fill: link.shown
         Behavior on fill { ColorAnimation { duration: Motion.enterSmallFrequent } }
 
         Rectangle {
             anchors.fill: parent
             anchors.margins: -2
-            radius: Look.radiusField + 2
+            radius: link.radius + 2
             fill: rgba(0, 0, 0, 0)
             border.width: 2
             border.color: Look.focusRing
@@ -79,7 +94,7 @@ C.AbstractButton {
     contentItem: Item {
         Row {
             id: line
-            x: link.compact ? (link.width - width) / 2 : link.step
+            x: link.compact ? (parent.width - width) / 2 : 0
             height: parent.height
             spacing: link.step
 
@@ -93,11 +108,13 @@ C.AbstractButton {
             Text {
                 id: label
                 visible: !link.compact
-                width: Math.max(0, Math.min(implicitWidth, link.width - 2 * link.step - link.iconPart - link.endPart))
+                width: Math.max(0, Math.min(implicitWidth, link.width - link.leftPadding - link.rightPadding - link.iconPart - link.endPart))
                 text: link.text
                 color: link.ink
-                font.size: L.fontSize(link.size)
-                font.weight: link.current ? Font.DemiBold : Font.Normal
+                font.family: link.font.family
+                font.pixelSize: link.font.pixelSize
+                font.weight: link.font.weight
+                font.italic: link.font.italic
                 elide: Text.ElideRight
                 Accessible.ignored: true
                 Layout.alignment: Align.VCenter
@@ -106,11 +123,12 @@ C.AbstractButton {
         Text {
             id: end
             visible: !link.compact && link.trailing.length > 0
-            x: parent.width - width - link.step
+            x: parent.width - width
             anchors.verticalCenter: parent.verticalCenter
             text: link.trailing
             color: link.current ? link.ink : Look.muted
-            font.size: L.fontSize(link.size) - 1
+            font.family: link.font.family
+            font.pixelSize: link.font.pixelSize - 1
             Accessible.ignored: true
         }
     }

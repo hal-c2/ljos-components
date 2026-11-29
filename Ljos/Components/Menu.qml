@@ -15,6 +15,10 @@
 //         MenuGroup { text: t`Labels`; MenuLink { text: t`Work` } }
 //     }
 //     Menu { horizontal: true; MenuLink { text: t`Docs` } MenuLink { text: t`Blog` } }
+//     Menu { ground: "#f3efe6"; radius: 4; padding: 12; spacing: 6; MenuLink { text: t`Home` } }
+//
+// Its box (`ground`, `radius`, `padding`) and the gap between its links
+// (`spacing`) a using file sets; each link takes its own knobs.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -34,14 +38,19 @@ Rectangle {
     property bool compact: false
     default property alias content: list.data
 
-    readonly property real inset: boxed ? 8 : 0
+    // Its box's fill (none where not `boxed`), the space inside it, and
+    // the gap between the links.
+    property color ground: boxed ? Look.base200 : rgba(0, 0, 0, 0)
+    property real padding: boxed ? 8 : 0
+    property real spacing: 2
+    readonly property real inset: padding
 
     implicitWidth: list.implicitWidth + 2 * inset
     // A column of links is as wide as the column it is in.
     Layout.fillWidth: !horizontal
     implicitHeight: list.implicitHeight + 2 * inset
     radius: Look.radiusBox
-    fill: boxed ? Look.base200 : rgba(0, 0, 0, 0)
+    fill: ground
 
     Accessible.role: Accessible.List
     Accessible.name: label
@@ -52,7 +61,7 @@ Rectangle {
         y: menu.inset
         width: menu.horizontal ? implicitWidth : menu.width - 2 * menu.inset
         direction: menu.horizontal ? Box.Row : Box.Column
-        spacing: 2
+        spacing: menu.spacing
     }
 
     // The menu decides how its links are drawn: a link written in it

@@ -147,3 +147,43 @@ Feature: Menu
     And the property "ink" of "inbox" is "#edf1fe"
     When the property "pick" of "root" is set to "cupcake"
     Then the property "ground" of "inbox" is not "#605dff"
+
+  Rule: A using file changes how a menu looks without an edit to it
+
+    Scenario: A menu, its links and its groups take their own colours and measures
+      Given the file "Own.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 400
+            Menu {
+                objectName: "m"; width: 300
+                ground: "#f3efe6"; radius: 4; padding: 12; spacing: 6
+                MenuLink {
+                    objectName: "drafts"; text: "Drafts"; iconName: "file"
+                    ground: "#fff4d6"; ink: "#7a4b00"; radius: 999; padding: 16; font.weight: Font.Bold
+                }
+                MenuGroup {
+                    objectName: "g"; text: "Labels"; expanded: true
+                    ink: "#003366"; line: "#ff0000"; radius: 0; font.italic: true
+                    MenuLink { text: "Work" }
+                }
+            }
+        }
+        """
+      When "Own.qml" is loaded
+      And 300 milliseconds pass
+      Then the property "fill" of "m" is "#f3efe6"
+      And the property "radius" of "m" is 4
+      And the property "children.0.x" of "m" is 12
+      And the property "children.0.spacing" of "m" is 6
+      And the property "background.fill" of "drafts" is "#fff4d6"
+      And the property "background.radius" of "drafts" is 999
+      And the property "leftPadding" of "drafts" is 16
+      And the property "contentItem.children.0.children.1.color" of "drafts" is "#7a4b00"
+      And the property "contentItem.children.0.children.1.font.weight" of "drafts" is 700
+      And the property "children.0.background.radius" of "g" is 0
+      And the property "children.0.contentItem.children.0.children.1.color" of "g" is "#003366"
+      And the property "children.0.contentItem.children.0.children.1.font.italic" of "g" is true
+      And the property "children.1.children.0.fill" of "g" is "#ff0000"

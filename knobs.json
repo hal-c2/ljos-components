@@ -724,5 +724,200 @@
         "what": "What goes at its end"
       }
     ]
+  },
+  "menu": {
+    "example": "Menu {\n    label: t`Mail`\n    ground: \"#f3efe6\"\n    radius: 4\n    spacing: 6\n    MenuTitle { text: t`Mail`; color: \"#8a6d3b\" }\n    MenuLink { text: t`Inbox`; iconName: \"inbox\"; current: true; ground: \"#fff4d6\"; ink: \"#7a4b00\"; radius: 999 }\n    MenuGroup { text: t`Labels`; line: \"#d9c9a3\"; MenuLink { text: t`Work` } }\n}",
+    "knobs": [
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "The size of every link in it"
+      },
+      {
+        "name": "horizontal",
+        "kind": "bool",
+        "how": "variant",
+        "what": "Along a row instead of down a column"
+      },
+      {
+        "name": "boxed",
+        "kind": "bool",
+        "how": "variant",
+        "what": "Drawn on a box, or bare on what it lies on"
+      },
+      {
+        "name": "compact",
+        "kind": "bool",
+        "how": "variant",
+        "what": "Only icons, their text in a tooltip"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The box's fill"
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "The box's corners"
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "min": 0,
+        "max": 32,
+        "how": "property",
+        "what": "The space inside the box"
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "The gap between the links"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls the list"
+      },
+      {
+        "name": "content",
+        "kind": "part",
+        "how": "part",
+        "what": "Its MenuTitle, MenuLink and MenuGroup items, or any item of the app's (its children)"
+      },
+      {
+        "name": "MenuLink.ground",
+        "kind": "color",
+        "how": "property",
+        "what": "A link's fill (lit while current); hover and press follow it"
+      },
+      {
+        "name": "MenuLink.ink",
+        "kind": "color",
+        "how": "property",
+        "what": "A link's text and icon"
+      },
+      {
+        "name": "MenuLink.radius",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "A link's corners"
+      },
+      {
+        "name": "MenuLink.padding",
+        "kind": "number",
+        "min": 0,
+        "max": 32,
+        "how": "property",
+        "what": "The space at a link's ends and between its icon and text"
+      },
+      {
+        "name": "MenuLink.font",
+        "kind": "font",
+        "how": "property",
+        "what": "A link's type (`font.weight: Font.Bold`)"
+      },
+      {
+        "name": "MenuLink.color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The look's colour a current link is lit in"
+      },
+      {
+        "name": "MenuLink.iconName",
+        "kind": "icon",
+        "how": "property",
+        "what": "A Lucide icon before a link's text"
+      },
+      {
+        "name": "MenuLink.trailing",
+        "kind": "text",
+        "how": "property",
+        "what": "A count or a key at a link's end"
+      },
+      {
+        "name": "MenuLink.background",
+        "kind": "part",
+        "how": "part",
+        "what": "A link's plate, replaced whole"
+      },
+      {
+        "name": "MenuLink.contentItem",
+        "kind": "part",
+        "how": "part",
+        "what": "A link's icon, text and count, replaced whole"
+      },
+      {
+        "name": "MenuLink.clicked",
+        "kind": "signal",
+        "how": "signal",
+        "what": "A link was followed (`onClicked`)"
+      },
+      {
+        "name": "MenuTitle.color",
+        "kind": "color",
+        "how": "property",
+        "what": "A title's colour (it is a Text: `font` and `leftPadding` too)"
+      },
+      {
+        "name": "MenuGroup.ground",
+        "kind": "color",
+        "how": "property",
+        "what": "A group title's fill; hover and press follow it"
+      },
+      {
+        "name": "MenuGroup.ink",
+        "kind": "color",
+        "how": "property",
+        "what": "A group title's text and icon"
+      },
+      {
+        "name": "MenuGroup.line",
+        "kind": "color",
+        "how": "property",
+        "what": "The rule its open links hang from"
+      },
+      {
+        "name": "MenuGroup.panelGround",
+        "kind": "color",
+        "how": "property",
+        "what": "The panel it opens along a row"
+      },
+      {
+        "name": "MenuGroup.radius",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "A group title's corners"
+      },
+      {
+        "name": "MenuGroup.padding",
+        "kind": "number",
+        "min": 0,
+        "max": 32,
+        "how": "property",
+        "what": "The space at a group title's ends, and its links' indent"
+      },
+      {
+        "name": "MenuGroup.font",
+        "kind": "font",
+        "how": "property",
+        "what": "A group title's type"
+      }
+    ]
   }
 }

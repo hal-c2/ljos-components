@@ -12,6 +12,10 @@
 //         MenuLink { text: t`Account` }
 //         MenuLink { text: t`Billing` }
 //     }
+//
+// What the look gives its title (`ground`, `ink`, `radius`, `padding`,
+// `font`), and the rule and the panel its links hang in (`line`,
+// `panelGround`), a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -37,7 +41,19 @@ Column {
     readonly property bool fading: Motion.reduced
     // How far open it is drawn: 0 shut, 1 open.
     property real reveal: 0
-    readonly property real step: L.padding(size) * 0.75
+    // Its title's fill at rest (hover and press tint it with the ink),
+    // text and icon, corners, the space at its ends, and its type.
+    property color ground: rgba(0, 0, 0, 0)
+    property color ink: Look.baseContent
+    property real radius: Look.radiusField
+    property real padding: L.padding(size) * 0.75
+    property font font
+    font.pixelSize: L.fontSize(size)
+    // The rule the open links hang from in a column, and the fill of the
+    // panel they open in along a row.
+    property color line: Look.mix(Look.base200, Look.baseContent, 0.2)
+    property color panelGround: Look.base100
+    readonly property real step: padding
     // How much of the open links shows: the reveal as it grows, or a fade
     // of a built-in opacity (reduced motion finishes declared ones at once).
     readonly property real shown: growing ? reveal : fader.opacity
@@ -70,14 +86,14 @@ Column {
         C.ToolTip.text: group.text
 
         background: Rectangle {
-            radius: Look.radiusField
-            fill: head.pressed ? rgba(Look.baseContent.r, Look.baseContent.g, Look.baseContent.b, 0.12)
-                : head.hovered ? rgba(Look.baseContent.r, Look.baseContent.g, Look.baseContent.b, 0.07)
-                : rgba(0, 0, 0, 0)
+            radius: group.radius
+            fill: head.pressed ? (group.ground.a === 0 ? rgba(group.ink.r, group.ink.g, group.ink.b, 0.12) : Look.shade(group.ground, group.ink, 0.12))
+                : head.hovered ? (group.ground.a === 0 ? rgba(group.ink.r, group.ink.g, group.ink.b, 0.07) : Look.shade(group.ground, group.ink, 0.07))
+                : group.ground
             Rectangle {
                 anchors.fill: parent
                 anchors.margins: -2
-                radius: Look.radiusField + 2
+                radius: group.radius + 2
                 fill: rgba(0, 0, 0, 0)
                 border.width: 2
                 border.color: Look.focusRing
@@ -93,15 +109,18 @@ Column {
                     visible: group.iconName.length > 0
                     name: group.iconName
                     size: L.iconSize(group.size)
-                    color: Look.baseContent
+                    color: group.ink
                     Layout.alignment: Align.VCenter
                 }
                 Text {
                     id: words
                     visible: !group.compact
                     text: group.text
-                    color: Look.baseContent
-                    font.size: L.fontSize(group.size)
+                    color: group.ink
+                    font.family: group.font.family
+                    font.pixelSize: group.font.pixelSize
+                    font.weight: group.font.weight
+                    font.italic: group.font.italic
                     elide: Text.ElideRight
                     Accessible.ignored: true
                     Layout.alignment: Align.VCenter
@@ -148,7 +167,7 @@ Column {
             width: Math.max(Look.border, 1)
             height: body.implicitHeight
             // A rule against the menu's own ground, which may be base-200.
-            fill: Look.mix(Look.base200, Look.baseContent, 0.2)
+            fill: group.line
             opacity: body.opacity
         }
     }
@@ -173,7 +192,7 @@ Column {
         }
         background: Rectangle {
             radius: Look.radiusBox
-            fill: Look.base100
+            fill: group.panelGround
             border.width: Look.border
             border.color: Look.base300
         }
