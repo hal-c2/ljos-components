@@ -10,6 +10,10 @@
 //         after: Image { anchors.fill: parent; source: url("edited.jpg") }
 //     }
 //
+//     Diff { grip: "#101820"; gripInk: "#ffffff"; edge: "#101820" }
+//
+// What the look gives (`grip`, `gripInk`, `edge`) a using file sets.
+//
 // The line follows the pointer as it is: nothing eases, so there is
 // nothing for reduced motion to take out.
 import Ljos.Ui
@@ -32,8 +36,10 @@ Slider {
     readonly property real split: line / 2 + visualPosition * (width - line)
     // The line and the round grip on it: the base, so it stands out on
     // either picture, with the base's content for the grip's mark.
-    readonly property color grip: Look.base100
-    readonly property color gripInk: Look.baseContent
+    property color grip: Look.base100
+    property color gripInk: Look.baseContent
+    // The ring round the grip.
+    property color edge: Look.base300
 
     from: 0
     to: 100
@@ -88,7 +94,7 @@ Slider {
             radius: width / 2
             fill: diff.grip
             border.width: Look.border
-            border.color: Look.base300
+            border.color: diff.edge
             Glyph {
                 anchors.centerIn: parent
                 name: "grip-vertical"

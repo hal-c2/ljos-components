@@ -92,3 +92,21 @@ Feature: Diff
       """
     When "Main.qml" is loaded
     Then the property "grip" of "d" is "#1d232a"
+
+  Rule: A using file changes how a diff looks without an edit to it
+
+    Scenario: A diff takes its own grip and line colours
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 600; height: 400
+            Diff { objectName: "d"; grip: "#ff0000"; gripInk: "#00ff00"; edge: "#0000ff" }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "handle.children.0.fill" of "d" is "#ff0000"
+      And the property "handle.children.1.fill" of "d" is "#ff0000"
+      And the property "handle.children.1.border.color" of "d" is "#0000ff"
+      And the property "handle.children.1.children.0.color" of "d" is "#00ff00"
