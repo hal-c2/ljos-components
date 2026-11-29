@@ -38,7 +38,9 @@ How a knob is reached:
 
 - **property**: set it on the component (`ground: "#0e7c66"`). Colours
   default to the look and follow the theme until set; a set colour keeps
-  the states derived from it (hover, press).
+  the states derived from it (hover, press). Where a component had a
+  shorthand for its type (`fontSize`, `fontWeight`), that stays the
+  default of its `font`, and `font.*` set wins.
 - **variant**: one of a few named ways to draw it (`variant: "outline"`,
   `size: "sm"`, `color: "primary"`).
 - **look**: for every component at once, through `Look` (`Look.theme`,
