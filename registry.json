@@ -106,22 +106,267 @@
     "hero": {"files": ["Hero.qml"], "needs": ["look"]},
     "carousel": {"files": ["Carousel.qml"], "needs": ["button", "glyph", "look"]},
     "scroll-area": {"files": ["ScrollArea.qml", "ScrollAreaBar.qml"], "needs": ["look"]},
-    "mockup": {"files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"], "needs": ["look"]},
-    "stat": {"files": ["Stat.qml", "Stats.qml"], "needs": ["look", "glyph"]},
-    "status": {"files": ["Status.qml"], "needs": ["look"]},
-    "indicator": {"files": ["Indicator.qml", "indicator.ts"], "needs": ["look"]},
-    "steps": {"files": ["Steps.qml"], "needs": ["look", "glyph"]},
-    "timeline": {"files": ["Timeline.qml", "timeline.ts"], "needs": ["look", "glyph"]},
-    "chat-bubble": {"files": ["ChatBubble.qml", "chat.ts"], "needs": ["look", "avatar"]},
-    "empty": {"files": ["Empty.qml"], "needs": ["look", "glyph", "button", "spinner"]},
-    "item": {"files": ["ListRow.qml", "ItemList.qml"], "needs": ["look", "glyph"]},
-    "roll": {"files": ["Roll.qml"], "needs": ["look"]},
-    "countdown": {"files": ["Countdown.qml"], "needs": ["look", "roll"]},
-    "text-rotate": {"files": ["TextRotate.qml"], "needs": ["look", "roll"]},
-    "diff": {"files": ["Diff.qml"], "needs": ["look", "glyph"]},
-    "stack": {"files": ["Stack.qml"], "needs": []},
-    "aspect-ratio": {"files": ["AspectRatio.qml"], "needs": []},
-    "typography": {"files": ["Heading.qml", "Paragraph.qml", "Blockquote.qml", "InlineCode.qml", "typography.ts"], "needs": ["look"]},
-    "link": {"files": ["Link.qml"], "needs": ["look", "typography"]}
+    "mockup": {
+      "files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"],
+      "needs": ["look"],
+      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 420; height: 200\n        ground: \"#fff8e6\"; line: \"#e0c9a6\"; field: \"#ffffff\"; radius: 4; font.weight: Font.Bold\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"neutral\"\n        ground: \"#002b36\"; ink: \"#93a1a1\"; padding: 16; font.pixelSize: 15\n    }\n    MockupPhone { ground: \"#101820\"; shell: \"#333333\"; bezel: 14; radius: 36 }\n}",
+      "knobs": [
+        {"name": "bordered", "kind": "bool", "how": "variant", "what": "Browser and window: framed with a line, or flat on a darker ground"},
+        {"name": "titled", "kind": "bool", "how": "variant", "what": "Window: shows its label in the title bar"},
+        {"name": "color", "kind": "choice", "how": "variant", "what": "Code and phone: the look colour its ground takes", "type": "L.Color"},
+        {"name": "highlightColor", "kind": "choice", "how": "variant", "what": "Code: the colour of the highlighted lines", "type": "L.Color"},
+        {"name": "numbered", "kind": "bool", "how": "variant", "what": "Code: numbers in front of each line"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The frame's fill; the phone's screen"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The address, title or code text; the phone's text"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The frame's edge and the rule under the bar"},
+        {"name": "field", "kind": "color", "how": "property", "what": "Browser: the address field's fill"},
+        {"name": "dots", "kind": "color", "how": "property", "what": "The three dots in the bar"},
+        {"name": "shell", "kind": "color", "how": "property", "what": "Phone: the case round the screen"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The frame's corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Space inside the frame's edge"},
+        {"name": "bezel", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Phone: the case's width round the screen"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The address, title or code's type (`font.pixelSize: 15`)"},
+        {"name": "delegate", "kind": "part", "how": "part", "what": "Code: how one line draws (index, modelData, highlighted)"}
+      ]
+    },
+    "stat": {
+      "files": ["Stat.qml", "Stats.qml"],
+      "needs": ["look", "glyph"],
+      "example": "Stats {\n    ground: \"#fff8e6\"; line: \"#e0c9a6\"; radius: 4\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"; ink: \"#0e7c66\"; padding: 16; font.pixelSize: 40\n    }\n}",
+      "knobs": [
+        {"name": "color", "kind": "choice", "how": "variant", "what": "Stat: the value's colour from the look", "type": "L.Color"},
+        {"name": "size", "kind": "choice", "how": "variant", "what": "Stat: the value's size and the spacing", "type": "L.Size"},
+        {"name": "trend", "kind": "bool", "how": "variant", "what": "Stat: the description reads as up or down"},
+        {"name": "vertical", "kind": "bool", "how": "variant", "what": "Stats: stacked rather than side by side"},
+        {"name": "iconName", "kind": "icon", "how": "property", "what": "Stat: the glyph at its end"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "Stats: the box's fill"},
+        {"name": "line", "kind": "color", "how": "property", "what": "Stats: the box's edge and the lines between stats"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Stat: the value"},
+        {"name": "muted", "kind": "color", "how": "property", "what": "Stat: the title and description"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Stats: the box's corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "Stat: space round what it shows"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Stat: the value's type (`font.weight: Font.Black`)"},
+        {"name": "actions", "kind": "part", "how": "part", "what": "Stat: buttons under the value"}
+      ]
+    },
+    "status": {
+      "files": ["Status.qml"],
+      "needs": ["look"],
+      "example": "Status { color: \"success\"; size: \"lg\"; pulse: true; ground: \"#0e7c66\"; radius: 2; label: t`Online` }",
+      "knobs": [
+        {"name": "color", "kind": "choice", "how": "variant", "what": "The dot's colour from the look", "type": "L.Color"},
+        {"name": "size", "kind": "choice", "how": "variant", "what": "How big the dot is", "type": "L.Size"},
+        {"name": "pulse", "kind": "bool", "how": "variant", "what": "A ring pings out of it (breathes with reduced motion)"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The dot and its ring"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 16, "how": "property", "what": "The dot's corners; half its width is round"},
+        {"name": "label", "kind": "text", "how": "property", "what": "What a screen reader says"}
+      ]
+    },
+    "indicator": {
+      "files": ["Indicator.qml", "indicator.ts"],
+      "needs": ["look"],
+      "example": "Indicator {\n    horizontal: \"end\"; vertical: \"top\"; inset: 4\n    mark: Badge { text: \"3\"; color: \"error\" }\n    Button { text: t`Inbox` }\n}",
+      "knobs": [
+        {"name": "horizontal", "kind": "choice", "how": "variant", "what": "Where the mark sits across", "type": "I.Horizontal", "values": ["start", "center", "end"]},
+        {"name": "vertical", "kind": "choice", "how": "variant", "what": "Where the mark sits down", "type": "I.Vertical", "values": ["top", "middle", "bottom"]},
+        {"name": "inset", "kind": "number", "min": -24, "max": 24, "how": "property", "what": "How far in from the corner the mark sits"},
+        {"name": "mark", "kind": "part", "how": "part", "what": "What sits on the corner (a badge, a status)"}
+      ]
+    },
+    "steps": {
+      "files": ["Steps.qml"],
+      "needs": ["look", "glyph"],
+      "example": "Steps {\n    steps: [t`Plan`, t`Build`, t`Ship`]; current: 1; color: \"primary\"\n    ground: \"#0e7c66\"; ink: \"#ffffff\"; track: \"#e0e0e0\"; dot: 28; font.pixelSize: 13\n    onActivated: index => console.log(index)\n}",
+      "knobs": [
+        {"name": "color", "kind": "choice", "how": "variant", "what": "The colour of the steps done", "type": "L.Color"},
+        {"name": "vertical", "kind": "bool", "how": "variant", "what": "Steps go down rather than across"},
+        {"name": "navigable", "kind": "bool", "how": "variant", "what": "Steps take the pointer and the keyboard"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "A done step's disc"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The number or tick on a done step"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The line between done steps"},
+        {"name": "track", "kind": "color", "how": "property", "what": "Discs and lines not reached yet"},
+        {"name": "dot", "kind": "number", "min": 12, "max": 64, "how": "property", "what": "The disc's size"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The labels' type; the current one is at least DemiBold"},
+        {"name": "delegate", "kind": "part", "how": "part", "what": "How one step draws (index, modelData, done, here)"},
+        {"name": "activated", "kind": "signal", "how": "signal", "what": "A step was chosen, with its index"}
+      ]
+    },
+    "timeline": {
+      "files": ["Timeline.qml", "timeline.ts"],
+      "needs": ["look", "glyph"],
+      "example": "Timeline {\n    events: [{ time: \"1984\", title: t`First Mac` }, { time: \"1998\", title: t`iMac` }]\n    color: \"primary\"; boxed: true\n    ground: \"#0e7c66\"; ink: \"#ffffff\"; track: \"#e0e0e0\"; dot: 20; radius: 4; font.pixelSize: 15\n}",
+      "knobs": [
+        {"name": "color", "kind": "choice", "how": "variant", "what": "The colour of events done", "type": "L.Color"},
+        {"name": "alternate", "kind": "bool", "how": "variant", "what": "Events take turns at either side of the line"},
+        {"name": "boxed", "kind": "bool", "how": "variant", "what": "Each event's words in a box"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "A done event's marker"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The tick on a done marker"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The line between done events"},
+        {"name": "track", "kind": "color", "how": "property", "what": "Markers and line not reached yet"},
+        {"name": "dot", "kind": "number", "min": 12, "max": 48, "how": "property", "what": "The marker's size"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The boxes' corners"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The titles' type"},
+        {"name": "delegate", "kind": "part", "how": "part", "what": "How one event draws (index, modelData)"}
+      ]
+    },
+    "chat-bubble": {
+      "files": ["ChatBubble.qml", "chat.ts"],
+      "needs": ["look", "avatar"],
+      "example": "ChatBubble {\n    side: \"end\"; author: \"Ada\"; time: \"12:45\"; text: t`On my way`\n    color: \"primary\"; ground: \"#0e7c66\"; ink: \"#ffffff\"; radius: 8; padding: 16; font.pixelSize: 15\n}",
+      "knobs": [
+        {"name": "side", "kind": "choice", "how": "variant", "what": "Which side it sits on", "type": "C.Side", "values": ["start", "end"]},
+        {"name": "color", "kind": "choice", "how": "variant", "what": "The bubble's colour from the look", "type": "L.Color"},
+        {"name": "tail", "kind": "bool", "how": "variant", "what": "One corner square, pointing at who said it"},
+        {"name": "entering", "kind": "bool", "how": "variant", "what": "Rises in when it first shows"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The bubble's fill"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The message"},
+        {"name": "muted", "kind": "color", "how": "property", "what": "The author, time and footer"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "The bubble's corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "Space round the message"},
+        {"name": "maximumBubbleWidth", "kind": "number", "min": 160, "max": 800, "how": "property", "what": "How wide the bubble can grow"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The message's type"},
+        {"name": "avatar", "kind": "part", "how": "part", "what": "The picture beside it"}
+      ]
+    },
+    "empty": {
+      "files": ["Empty.qml"],
+      "needs": ["look", "glyph", "button", "spinner"],
+      "example": "Empty {\n    iconName: \"inbox\"; title: t`No messages`; description: t`New mail lands here.`\n    actionText: t`Compose`; bordered: true\n    ground: \"#fff8e6\"; line: \"#e0c9a6\"; radius: 4; padding: 24; font.weight: Font.Bold\n}",
+      "knobs": [
+        {"name": "color", "kind": "choice", "how": "variant", "what": "The main action's colour", "type": "L.Color"},
+        {"name": "status", "kind": "choice", "how": "variant", "what": "Empty, loading or failed", "values": ["empty", "loading", "error"]},
+        {"name": "bordered", "kind": "bool", "how": "variant", "what": "Inside a dashed well"},
+        {"name": "iconName", "kind": "icon", "how": "property", "what": "The glyph in the tile"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The well's fill"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The well's dashed edge"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The title"},
+        {"name": "muted", "kind": "color", "how": "property", "what": "The description"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The well's corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 64, "how": "property", "what": "Space inside the well"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The title's type"},
+        {"name": "background", "kind": "part", "how": "part", "what": "The well"},
+        {"name": "contentItem", "kind": "part", "how": "part", "what": "What is in it"}
+      ]
+    },
+    "item": {
+      "files": ["ListRow.qml", "ItemList.qml"],
+      "needs": ["look", "glyph"],
+      "example": "ItemList {\n    ground: \"#fff8e6\"; line: \"#e0c9a6\"; radius: 4\n    ListRow {\n        text: t`Ada Lovelace`; description: t`Analyst`\n        ink: \"#3d2b1f\"; padding: 12; font.weight: Font.Bold\n        actions: Button { text: t`Invite`; size: \"sm\" }\n    }\n}",
+      "knobs": [
+        {"name": "variant", "kind": "choice", "how": "variant", "what": "Row: plain, on a muted ground, or outlined on its own", "values": ["default", "muted", "outline"]},
+        {"name": "size", "kind": "choice", "how": "variant", "what": "Row: height and type size", "type": "L.Size"},
+        {"name": "interactive", "kind": "bool", "how": "variant", "what": "Row: takes the pointer and shows it"},
+        {"name": "bordered", "kind": "bool", "how": "variant", "what": "List: a box round the rows"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The row's or the list's fill"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Row: the title"},
+        {"name": "muted", "kind": "color", "how": "property", "what": "Row: the description"},
+        {"name": "line", "kind": "color", "how": "property", "what": "The row's outline; the list's edge and the lines between rows"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "The corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "Row: space above and below; the sides are leftPadding and rightPadding"},
+        {"name": "font", "kind": "font", "how": "property", "what": "Row: the title's type"},
+        {"name": "leading", "kind": "part", "how": "part", "what": "Row: what is at its start (an avatar, a glyph)"},
+        {"name": "actions", "kind": "part", "how": "part", "what": "Row: buttons at its end"},
+        {"name": "background", "kind": "part", "how": "part", "what": "Row: its plate"},
+        {"name": "contentItem", "kind": "part", "how": "part", "what": "Row: what is in it"}
+      ]
+    },
+    "roll": {
+      "files": ["Roll.qml"],
+      "needs": ["look"],
+      "example": "Roll { text: `${seconds}`; color: \"#0e7c66\"; duration: 300; font.pixelSize: 32 }",
+      "knobs": [
+        {"name": "color", "kind": "color", "how": "property", "what": "The text"},
+        {"name": "duration", "kind": "number", "min": 0, "max": 1000, "how": "property", "what": "How long a change takes, in milliseconds"},
+        {"name": "align", "kind": "choice", "how": "property", "what": "Where the text sits in its width", "values": ["Text.AlignLeft", "Text.AlignHCenter", "Text.AlignRight"]},
+        {"name": "font", "kind": "font", "how": "property", "what": "The text's type"}
+      ]
+    },
+    "countdown": {
+      "files": ["Countdown.qml"],
+      "needs": ["look", "roll"],
+      "example": "Countdown { value: 42; digits: 2; label: t`Seconds`; ink: \"#0e7c66\"; font.pixelSize: 48; font.weight: Font.Light }",
+      "knobs": [
+        {"name": "color", "kind": "choice", "how": "variant", "what": "The digits' colour from the look", "type": "L.Color"},
+        {"name": "digits", "kind": "number", "min": 1, "max": 6, "how": "property", "what": "At least this many digits, zeros in front"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The digits"},
+        {"name": "fontSize", "kind": "number", "min": 12, "max": 96, "how": "property", "what": "The digits' size (the font's until font.pixelSize is set)"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The digits' type"}
+      ]
+    },
+    "text-rotate": {
+      "files": ["TextRotate.qml"],
+      "needs": ["look", "roll"],
+      "example": "TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; ink: \"#0e7c66\"; font.pixelSize: 24; font.weight: Font.Black }",
+      "knobs": [
+        {"name": "color", "kind": "choice", "how": "variant", "what": "The words' colour from the look", "type": "L.Color"},
+        {"name": "interval", "kind": "number", "min": 500, "max": 10000, "how": "property", "what": "How long each word stays, in milliseconds"},
+        {"name": "running", "kind": "bool", "how": "property", "what": "Moves on by itself"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The words"},
+        {"name": "fontSize", "kind": "number", "min": 10, "max": 96, "how": "property", "what": "The words' size (the font's until set)"},
+        {"name": "fontWeight", "kind": "number", "min": 100, "max": 900, "how": "property", "what": "The words' weight (the font's until set)"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The words' type"}
+      ]
+    },
+    "diff": {
+      "files": ["Diff.qml"],
+      "needs": ["look", "glyph"],
+      "example": "Diff {\n    width: 480; height: 270; label: t`Before and after`\n    grip: \"#101820\"; gripInk: \"#ffffff\"; edge: \"#101820\"\n    before: Rectangle { anchors.fill: parent; fill: \"#e0c9a6\" }\n    after: Rectangle { anchors.fill: parent; fill: \"#0e7c66\" }\n}",
+      "knobs": [
+        {"name": "grip", "kind": "color", "how": "property", "what": "The line and the round grip on it"},
+        {"name": "gripInk", "kind": "color", "how": "property", "what": "The mark on the grip"},
+        {"name": "edge", "kind": "color", "how": "property", "what": "The ring round the grip"},
+        {"name": "before", "kind": "part", "how": "part", "what": "What shows on the start side"},
+        {"name": "after", "kind": "part", "how": "part", "what": "What shows on the end side"}
+      ]
+    },
+    "stack": {
+      "files": ["Stack.qml"],
+      "needs": [],
+      "example": "Stack {\n    width: 320; height: 120; placement: \"top\"; step: 12\n    Card { title: t`Newest` }\n    Card { title: t`Older` }\n    Card { title: t`Oldest` }\n}",
+      "knobs": [
+        {"name": "placement", "kind": "choice", "how": "property", "what": "Which way the ones behind peek out", "values": ["bottom", "top", "start", "end"]},
+        {"name": "step", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "How far each one behind peeks out"},
+        {"name": "front", "kind": "number", "min": 0, "max": 9, "how": "property", "what": "Which one is on top"}
+      ]
+    },
+    "aspect-ratio": {
+      "files": ["AspectRatio.qml"],
+      "needs": [],
+      "example": "AspectRatio { width: 320; ratio: 16 / 9; radius: 12; Image { anchors.fill: parent; source: url(\"photo.jpg\") } }",
+      "knobs": [
+        {"name": "ratio", "kind": "number", "min": 0.25, "max": 4, "how": "property", "what": "Width over height"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The corners it cuts what it holds to"}
+      ]
+    },
+    "typography": {
+      "files": ["Heading.qml", "Paragraph.qml", "Blockquote.qml", "InlineCode.qml", "typography.ts"],
+      "needs": ["look"],
+      "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; color: \"#3d2b1f\"; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.`; color: \"#6b5a4b\" }\n    Blockquote { width: 400; text: t`Good design is honest.`; ink: \"#3d2b1f\"; line: \"#b5651d\"; padding: 16 }\n    InlineCode { text: \"mise run dev\"; ground: \"#002b36\"; ink: \"#93a1a1\"; radius: 0; padding: 6 }\n}",
+      "knobs": [
+        {"name": "level", "kind": "number", "min": 1, "max": 4, "how": "property", "what": "Heading: how big, 1 the biggest"},
+        {"name": "variant", "kind": "choice", "how": "variant", "what": "Paragraph: the kind of prose", "type": "T.Prose", "values": ["body", "lead", "large", "small", "muted"]},
+        {"name": "color", "kind": "color", "how": "property", "what": "Heading and paragraph: the text"},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Quote and code: the words"},
+        {"name": "line", "kind": "color", "how": "property", "what": "Quote: the line down its edge"},
+        {"name": "muted", "kind": "color", "how": "property", "what": "Quote: who said it"},
+        {"name": "ground", "kind": "color", "how": "property", "what": "Code: its fill"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "what": "Code: the corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Quote: space after the line; code: space at its sides"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The type of each (`font.weight: Font.Light`)"}
+      ]
+    },
+    "link": {
+      "files": ["Link.qml"],
+      "needs": ["look", "typography"],
+      "example": "Link { text: t`Read the docs`; href: \"https://ljos.dev/docs\"; underline: \"hover\"; ink: \"#0e7c66\"; font.weight: Font.Bold }",
+      "knobs": [
+        {"name": "color", "kind": "choice", "how": "variant", "what": "The text's colour from the look", "type": "L.Color"},
+        {"name": "underline", "kind": "choice", "how": "variant", "what": "When the line under it shows", "type": "T.Underline", "values": ["always", "hover"]},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The text"},
+        {"name": "fontSize", "kind": "number", "min": 10, "max": 48, "how": "property", "what": "The text's size (the font's until font.pixelSize is set)"},
+        {"name": "font", "kind": "font", "how": "property", "what": "The text's type"},
+        {"name": "clicked", "kind": "signal", "how": "signal", "what": "Pressed, when there is no href to open"}
+      ]
+    }
   }
 }
