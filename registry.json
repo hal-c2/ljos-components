@@ -2,7 +2,33 @@
   "about": "The catalogue of the module Ljos.Components at this version: each component's files under Ljos/Components/ and the components it is built from (every one needs `look`). tools/verify checks it; ljos.dev reads it.",
   "version": "0.1.0",
   "components": {
-    "look": {"files": ["Look.qml", "look.ts", "themes.ts"], "types": {"Look": "singleton Look 1.0 Look.qml"}, "needs": []},
+    "look": {
+      "files": ["Look.qml", "look.ts", "themes.ts"],
+      "types": {"Look": "singleton Look 1.0 Look.qml"},
+      "needs": [],
+      "example": "// In the app's Main.qml: everything after it draws in it.\nimport Ljos.Components\n\nWindow {\n    Component.onCompleted: {\n        Look.theme = \"nord\"\n        Look.radiusField = 999\n        Look.primary = \"#0e7c66\"\n    }\n}",
+      "knobs": [
+        {"name": "theme", "kind": "choice", "values": ["", "light", "dark", "abyss", "acid", "aqua", "autumn", "black", "bumblebee", "business", "caramellatte", "cmyk", "coffee", "corporate", "cupcake", "cyberpunk", "dim", "dracula", "emerald", "fantasy", "forest", "garden", "halloween", "lemonade", "lofi", "luxury", "night", "nord", "pastel", "retro", "silk", "sunset", "synthwave", "valentine", "winter", "wireframe"], "how": "look", "what": "One of the look's themes for every component; empty is Ljós's own, light or dark as the system is"},
+        {"name": "base100", "kind": "color", "how": "look", "what": "The page's ground"},
+        {"name": "base200", "kind": "color", "how": "look", "what": "A raised ground (cards, menus)"},
+        {"name": "base300", "kind": "color", "how": "look", "what": "Lines and the deepest ground"},
+        {"name": "baseContent", "kind": "color", "how": "look", "what": "Text on the grounds"},
+        {"name": "primary", "kind": "color", "how": "look", "what": "The primary colour; its `…Content` colour is the text on it"},
+        {"name": "secondary", "kind": "color", "how": "look", "what": "The secondary colour; its `…Content` colour is the text on it"},
+        {"name": "accent", "kind": "color", "how": "look", "what": "The accent colour; its `…Content` colour is the text on it"},
+        {"name": "neutral", "kind": "color", "how": "look", "what": "The neutral colour; its `…Content` colour is the text on it"},
+        {"name": "info", "kind": "color", "how": "look", "what": "Information; its `…Content` colour is the text on it"},
+        {"name": "success", "kind": "color", "how": "look", "what": "Success; its `…Content` colour is the text on it"},
+        {"name": "warning", "kind": "color", "how": "look", "what": "Warning; its `…Content` colour is the text on it"},
+        {"name": "error", "kind": "color", "how": "look", "what": "Error; its `…Content` colour is the text on it"},
+        {"name": "focusRing", "kind": "color", "how": "look", "what": "The keyboard's ring"},
+        {"name": "radiusSelector", "kind": "number", "min": 0, "max": 24, "how": "look", "what": "Corners of check boxes, badges and other small parts"},
+        {"name": "radiusField", "kind": "number", "min": 0, "max": 32, "how": "look", "what": "Corners of buttons, inputs and other fields"},
+        {"name": "radiusBox", "kind": "number", "min": 0, "max": 40, "how": "look", "what": "Corners of cards, dialogs and other boxes"},
+        {"name": "border", "kind": "number", "min": 0, "max": 4, "how": "look", "what": "The width of every line"},
+        {"name": "depth", "kind": "number", "min": 0, "max": 1, "how": "look", "what": "How much shadow and depth the parts take"}
+      ]
+    },
     "glyph": {"files": ["Glyph.qml", "glyphs.ts"], "needs": []},
     "spinner": {"files": ["Spinner.qml"], "needs": ["look", "glyph"]},
     "button": {

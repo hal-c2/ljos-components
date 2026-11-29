@@ -25,6 +25,45 @@ Every component also takes the look's theme (`Look.theme: "dracula"`)
 and what any item takes (size, anchors, `Layout.*`, `visible`,
 `opacity`).
 
+## look
+
+`Look`
+
+```qml
+// In the app's Main.qml: everything after it draws in it.
+import Ljos.Components
+
+Window {
+    Component.onCompleted: {
+        Look.theme = "nord"
+        Look.radiusField = 999
+        Look.primary = "#0e7c66"
+    }
+}
+```
+
+| Knob | Takes | How | What it changes |
+|---|---|---|---|
+| `theme` | choice: ``, `light`, `dark`, `abyss`, `acid`, `aqua`, `autumn`, `black`, `bumblebee`, `business`, `caramellatte`, `cmyk`, `coffee`, `corporate`, `cupcake`, `cyberpunk`, `dim`, `dracula`, `emerald`, `fantasy`, `forest`, `garden`, `halloween`, `lemonade`, `lofi`, `luxury`, `night`, `nord`, `pastel`, `retro`, `silk`, `sunset`, `synthwave`, `valentine`, `winter`, `wireframe` | look | One of the look's themes for every component; empty is Ljós's own, light or dark as the system is |
+| `base100` | color | look | The page's ground |
+| `base200` | color | look | A raised ground (cards, menus) |
+| `base300` | color | look | Lines and the deepest ground |
+| `baseContent` | color | look | Text on the grounds |
+| `primary` | color | look | The primary colour; its `…Content` colour is the text on it |
+| `secondary` | color | look | The secondary colour; its `…Content` colour is the text on it |
+| `accent` | color | look | The accent colour; its `…Content` colour is the text on it |
+| `neutral` | color | look | The neutral colour; its `…Content` colour is the text on it |
+| `info` | color | look | Information; its `…Content` colour is the text on it |
+| `success` | color | look | Success; its `…Content` colour is the text on it |
+| `warning` | color | look | Warning; its `…Content` colour is the text on it |
+| `error` | color | look | Error; its `…Content` colour is the text on it |
+| `focusRing` | color | look | The keyboard's ring |
+| `radiusSelector` | number | look | Corners of check boxes, badges and other small parts |
+| `radiusField` | number | look | Corners of buttons, inputs and other fields |
+| `radiusBox` | number | look | Corners of cards, dialogs and other boxes |
+| `border` | number | look | The width of every line |
+| `depth` | number | look | How much shadow and depth the parts take |
+
 ## button
 
 `Button`
