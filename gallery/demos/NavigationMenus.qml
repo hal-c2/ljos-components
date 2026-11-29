@@ -13,7 +13,7 @@ Flow {
         NavigationItem {
             title: t`Getting started`
             panelWidth: 420
-            NavigationLink { text: t`Introduction`; description: t`What the kit is, and how an app owns the parts it copies in.` }
+            NavigationLink { text: t`Introduction`; description: t`What the kit is, and how an app imports it.` }
             NavigationLink { text: t`Installation`; description: t`Add a component and what it needs with one command.` }
             NavigationLink { text: t`Theming`; description: t`Colours, radii and borders from a named theme.` }
         }

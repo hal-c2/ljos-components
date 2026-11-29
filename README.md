@@ -1,11 +1,10 @@
 # ljos-components
 
 Components for [Ljós](https://github.com/hal-c2/ljos-ui) apps: buttons,
-fields, cards, alerts, and the dialogs, menus and pickers that follow. They
-are source you copy into your app and own, in the spirit of
-[shadcn/ui](https://ui.shadcn.com), drawn in
-[daisyUI](https://daisyui.com)'s vocabulary of semantic colours, themes,
-sizes and variants.
+fields, cards, alerts, and the dialogs, menus and pickers that follow,
+drawn in [daisyUI](https://daisyui.com)'s vocabulary of semantic colours,
+themes, sizes and variants. It is one module, `Ljos.Components`, that an
+app imports as it imports `Ljos.Controls`, at a version it names.
 
 ```qml
 import Ljos.Ui
@@ -21,27 +20,34 @@ Card {
 }
 ```
 
-## Add a component to an app
+## Get it
 
-```sh
-tools/add button card --to path/to/app      # copies them and what they need into app/Ljos/Components
-tools/add --list                            # what there is
-```
+The module is the directory `Ljos/Components/` of a tagged release
+(`v0.1.0`, …; `registry.json` says which this checkout is). An app keeps
+that directory as it was released, and moves to another version by
+taking that version's directory in its place.
 
-The files land in the app's `Ljos/Components/` with a `qmldir` that says
-`module Ljos.Components`, and the app writes `import Ljos.Components`, the
-way it writes `import Ljos.Controls`. From then on they are the app's:
-change them as you like, and a later `tools/add` keeps a file you changed
-unless you pass `--force`.
+- **A native app** (`ljos run`, `ljos check`, `ljos render`, `ljos test`):
+  the release's `Ljos/Components/` anywhere under the app's directory.
+  Ljós finds a module by the `qmldir` that names it, wherever it is.
 
-`Ljos.Components` is only the default name. An app that owns the module
-may copy it in under its own name and rename it:
+  ```sh
+  curl -L https://github.com/hal-c2/ljos-components/archive/refs/tags/v0.1.0.tar.gz \
+    | tar -xz --strip-components=1 ljos-components-0.1.0/Ljos/Components
+  ```
 
-```sh
-tools/add button card --to path/to/app --module MyApp.Ui   # app/MyApp/Ui, import MyApp.Ui
-```
-
-No component names its own module, so nothing else changes.
+  An app that keeps the repository as a git submodule at a tag instead
+  keeps it outside its QML and names the module's directory:
+  `ljos run ui/Main.qml --alias Ljos.Components=vendor/ljos-components/Ljos/Components`.
+  A Rust app puts the release's `Ljos/Components/` under one of its
+  `App::qml_dirs`.
+- **On the web** ([ljos-web](https://github.com/hal-c2/ljos-web)): the
+  same directory in the site's bundle, and the module in its
+  `ljos-site.json`:
+  `{ "module": "Ljos.Components", "qmldir": "Ljos/Components/qmldir" }`
+  (`web/ljos-site.json` here does that for the gallery).
+- **In Ljós Studio**: open the app's folder with the directory in it;
+  Studio reads it as part of the project.
 
 ## Themes
 
@@ -120,7 +126,7 @@ ljos-ui checkout:
 ```sh
 LJOS_UI=path/to/ljos-ui tools/test                 # every feature
 LJOS_UI=path/to/ljos-ui tools/test features/button.feature
-tools/add --verify                                 # registry.json matches Ljos/Components/
+tools/verify                                       # registry.json matches Ljos/Components/
 ```
 
 ## Credits and licences
@@ -128,8 +134,8 @@ tools/add --verify                                 # registry.json matches Ljos/
 MIT (`LICENSE`). This set builds on the work of others, under their own
 licences:
 
-- **shadcn/ui** (MIT, `LICENSES/shadcn.txt`): the model of components as
-  owned source, their names, variants and composition.
+- **shadcn/ui** (MIT, `LICENSES/shadcn.txt`): the components' names,
+  variants and composition.
 - **daisyUI** (MIT, `LICENSES/daisyui.txt`): the semantic colour names,
   sizes and styles, and the 35 themes in `Ljos/Components/themes.ts`,
   converted from daisyUI's own files by `tools/import-daisyui-themes.py`.

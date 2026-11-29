@@ -1,34 +1,35 @@
 # Design
 
-ljos-components is a set of components for Ljós apps that an app copies in
-and owns, the way shadcn/ui hands out source rather than a package, drawn
-in daisyUI's vocabulary of semantic colours, themes, sizes and variants.
+ljos-components is a set of components for Ljós apps, one module that an
+app imports at a version it names, drawn in daisyUI's vocabulary of
+semantic colours, themes, sizes and variants, with shadcn/ui's names and
+composition.
 This file says what the set takes from each, how a component is built, and,
 for every component either project lists, where it comes from.
 
+## A package, changed in place
+
+- **One module, versioned.** The set is the module `Ljos.Components`
+  (`Ljos/Components/qmldir`), released as tags (`v0.1.0`). An app writes
+  `import Ljos.Components` beside `import Ljos.Controls` and keeps the
+  release's directory as it was shipped (README, Get it). There is no
+  tool that copies components into an app, and no app edits them.
+- **Changed from where it is used.** Ljós is malleable software: a person
+  or their agent reshapes a running app. In QML that is easy from the
+  using file, so every component is made to be changed there, without an
+  edit to it: properties, variants, the look, and parts that can be
+  replaced whole (`docs/ADJUSTING.md`). A change that needs an edit of a
+  component is a gap in the component, fixed here with a scenario first,
+  or in Ljós itself when the runtime is what stands in the way.
+
 ## What it takes from shadcn/ui
 
-- **Owned source.** A component is a `.qml` file (and a `.ts` file where it
-  has logic) that `tools/add` copies into an app. The app edits it as its
-  own; there is no package to upgrade around. Ljós is malleable software, so
-  this is also what lets a person or their agent reshape a component in a
-  running app: it is just a file of the app.
-- **A module the app names.** The set is the module `Ljos.Components`
-  (`Ljos/Components/qmldir`), and an app writes `import Ljos.Components`
-  beside `import Ljos.Controls`. That is the default, not a claim on the
-  name: because the copy is the app's, it may take the module in under its
-  own name (`tools/add --module MyApp.Ui` puts it in `MyApp/Ui/`). No
-  component names its own module, so a rename touches only the qmldir and
-  the app's imports.
 - **Variants as properties.** `variant: "outline"`, `size: "sm"`, and no
   subclass per look.
 - **Composition.** Bigger parts are built from smaller ones in plain
   QML: a Card holds Buttons, a Dialog holds a Card's parts, a Combobox is an
   Input over a list in a Popover. Slots are `default property alias` and
   named aliases (`actions`).
-- **A tool that adds a component.** `tools/add <name> <app dir>` copies the
-  component and every file it needs (`registry.json` lists them), so an
-  agent and a person add parts the same way.
 
 ## What it takes from daisyUI
 

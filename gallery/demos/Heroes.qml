@@ -12,7 +12,7 @@ Column {
         width: demo.width
         minimumHeight: 320
         title: t`Hello there`
-        description: t`Components you copy into your app and own: change them as it changes, and have them follow its theme.`
+        description: t`Components your app imports and changes from where it uses them, in the theme it wears.`
         actions: [Button { text: t`Get started`; color: "primary" }]
     }
 

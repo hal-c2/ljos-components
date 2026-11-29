@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Checks registry.json, the catalogue of the module, against Ljos/Components/.
+
+    tools/verify
+
+Every file of Ljos/Components/ belongs to one component, every listed file
+and need exists, and the qmldir names every type.
+"""
+
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent.parent
+SOURCE = HERE / "Ljos" / "Components"
+
+
+def type_lines(entry: dict) -> list[str]:
+    """The qmldir lines of a component's types: its own, else one per .qml."""
+    if "types" in entry:
+        return list(entry["types"].values())
+    return [f"{f[:-4]} 1.0 {f}" for f in entry["files"] if f.endswith(".qml")]
+
+
+def problems(catalogue: dict) -> list[str]:
+    reg = catalogue["components"]
+    out: list[str] = []
+    if not isinstance(catalogue.get("version"), str):
+        out.append("registry.json names no version")
+    owners: dict[str, str] = {}
+    for name, entry in reg.items():
+        for f in entry["files"]:
+            if f in owners:
+                out.append(f"{f} is in both {owners[f]} and {name}")
+            owners[f] = name
+            if not (SOURCE / f).exists():
+                out.append(f"{name}: Ljos/Components/{f} does not exist")
+        for need in entry["needs"]:
+            if need not in reg:
+                out.append(f"{name} needs {need}, which is no component")
+    for f in sorted(p.name for p in SOURCE.iterdir()):
+        if f != "qmldir" and f not in owners:
+            out.append(f"Ljos/Components/{f} is in no component of registry.json")
+    qmldir = (SOURCE / "qmldir").read_text().splitlines()
+    for entry in reg.values():
+        for line in type_lines(entry):
+            if line not in qmldir:
+                out.append(f"Ljos/Components/qmldir lacks `{line}`")
+    return out
+
+
+def main() -> None:
+    if len(sys.argv) > 1:
+        sys.exit(__doc__)
+    found = problems(json.loads((HERE / "registry.json").read_text()))
+    for p in found:
+        print(f"tools/verify: {p}")
+    sys.exit(1 if found else 0)
+
+
+if __name__ == "__main__":
+    main()

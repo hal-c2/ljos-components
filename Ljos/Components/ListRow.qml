@@ -11,7 +11,7 @@
 //
 // DECISION: named ListRow and ItemList, not Item and List: `Item` is the
 // base of every visual type and a component that shadowed it would break
-// every file that copies it in.
+// every file that imports the module.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
