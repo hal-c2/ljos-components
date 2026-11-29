@@ -3,6 +3,10 @@
 //
 //     Badge { text: t`New`; color: "primary" }
 //     Badge { text: "3"; color: "error"; size: "sm" }
+//     Badge { text: t`Beta`; ground: "#0e7c66"; ink: "#ffffff"; radius: 2 }
+//
+// What the look gives (`ground`, `ink`, `line`, `radius`, `padding`,
+// `font`) a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Controls
@@ -19,20 +23,29 @@ Rectangle {
     property L.Size size: "md"
     property string iconName: ""
 
-    readonly property color ink: variant === "solid" ? Look.content(color)
-        : variant === "ghost" ? Look.baseContent
-        : Look.ink(color, 4.5)
-
-    implicitHeight: L.badgeHeight(size)
-    implicitWidth: Math.max(implicitHeight, row.width + implicitHeight * 0.8)
-    radius: Look.radiusSelector * 2 >= implicitHeight ? implicitHeight / 2 : Look.radiusSelector * 2
-    fill: variant === "solid" ? Look.fill(color)
+    // Its fill, its text and icon, and the line of an outline or a dash:
+    // the look's for the colour and variant until set.
+    property color ground: variant === "solid" ? Look.fill(color)
         : variant === "soft" ? Look.soft(color)
         : variant === "ghost" ? Look.base200
         : rgba(0, 0, 0, 0)
+    property color ink: variant === "solid" ? Look.content(color)
+        : variant === "ghost" ? Look.baseContent
+        : Look.ink(color, 4.5)
     readonly property bool lined: variant === "outline" || variant === "dash"
+    property color line: lined ? ink : Look.base300
+    // The space either side of the text.
+    property real padding: implicitHeight * 0.4
+    property font font
+    font.pixelSize: L.fontSize(size) - 1
+    font.weight: Font.Medium
+
+    implicitHeight: L.badgeHeight(size)
+    implicitWidth: Math.max(implicitHeight, row.width + 2 * padding)
+    radius: Look.radiusSelector * 2 >= implicitHeight ? implicitHeight / 2 : Look.radiusSelector * 2
+    fill: ground
     border.width: lined ? Math.max(Look.border, 1) : variant === "solid" && color === "base" ? Look.border : 0
-    border.color: lined ? ink : Look.base300
+    border.color: line
     border.dash: variant === "dash" ? L.dashes : L.solidLine
 
     Accessible.role: Accessible.StaticText
@@ -52,8 +65,10 @@ Rectangle {
         Text {
             text: badge.text
             color: badge.ink
-            font.size: L.fontSize(badge.size) - 1
-            font.weight: Font.Medium
+            font.family: badge.font.family
+            font.pixelSize: badge.font.pixelSize
+            font.weight: badge.font.weight
+            font.italic: badge.font.italic
             Layout.alignment: Align.VCenter
         }
     }

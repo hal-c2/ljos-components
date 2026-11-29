@@ -108,3 +108,91 @@ Feature: Badges, cards, alerts and spinners
     And "Main.qml" is loaded
     Then the property "turning" of "spinner" is false
     And the property "breathing" of "spinner" is true
+
+  Rule: A using file changes how a badge, a card, an alert or a spinner looks without an edit to it
+
+    Scenario: A badge takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            Badge {
+                objectName: "tag"; text: "Beta"; iconName: "star"; variant: "outline"
+                ground: "#0e7c66"; ink: "#ffffff"; line: "#123456"; radius: 2
+                padding: 12; font.weight: Font.Bold; font.pixelSize: 15
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "tag" is "#0e7c66"
+      And the property "border.color" of "tag" is "#123456"
+      And the property "radius" of "tag" is 2
+      And the property "children.0.children.0.color" of "tag" is "#ffffff"
+      And the property "children.0.children.1.color" of "tag" is "#ffffff"
+      And the property "children.0.children.1.font.weight" of "tag" is 700
+      And the property "children.0.children.1.font.pixelSize" of "tag" is 15
+      And the property "children.0.x" of "tag" is 12
+
+    Scenario: A card takes its own colours, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 300
+            Card {
+                objectName: "card"; title: "Storage"; description: "Nearly full"
+                ground: "#0e7c66"; ink: "#ffffff"; faint: "#dddddd"; line: "#123456"
+                radius: 4; padding: 8; font.pixelSize: 22; font.family: "Serif"
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "card" is "#0e7c66"
+      And the property "border.color" of "card" is "#123456"
+      And the property "radius" of "card" is 4
+      And the property "children.1.x" of "card" is 8
+      And the property "children.1.children.0.color" of "card" is "#ffffff"
+      And the property "children.1.children.0.font.pixelSize" of "card" is 22
+      And the property "children.1.children.1.color" of "card" is "#dddddd"
+      And the property "children.1.children.1.font.family" of "card" is "Serif"
+
+    Scenario: An alert takes its own colours, icon, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 500; height: 200
+            Alert {
+                objectName: "alert"; width: 480; color: "warning"; title: "Low space"; text: "Free 2 GB."
+                ground: "#0e7c66"; ink: "#ffffff"; mark: "#ffcc00"; line: "#123456"
+                radius: 0; padding: 10; iconName: "bell"; font.pixelSize: 16
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "fill" of "alert" is "#0e7c66"
+      And the property "border.color" of "alert" is "#123456"
+      And the property "radius" of "alert" is 0
+      And the property "children.0.x" of "alert" is 10
+      And the property "children.0.children.0.color" of "alert" is "#ffcc00"
+      And the property "children.0.children.0.name" of "alert" is "bell"
+      And the property "children.0.children.1.children.0.color" of "alert" is "#ffffff"
+      And the property "children.0.children.1.children.1.font.pixelSize" of "alert" is 16
+
+    Scenario: A spinner takes its own colour and mark
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 300; height: 200
+            Spinner { objectName: "spinner"; ink: "#0e7c66"; iconName: "loader" }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "children.0.color" of "spinner" is "#0e7c66"
+      And the property "children.0.name" of "spinner" is "loader"

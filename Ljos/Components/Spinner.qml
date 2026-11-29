@@ -3,6 +3,7 @@
 // "busy" without moving.
 //
 //     Spinner { size: "sm"; tone: "primary" }
+//     Spinner { ink: "#0e7c66"; iconName: "loader" }
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -17,6 +18,8 @@ Item {
     property L.Color tone: "base"
     property color ink: Look.ink(tone, 3)
     property bool running: visible
+    // The mark that turns: a Lucide name.
+    property string iconName: "loader-circle"
     // Which of the two it is doing: turning, or breathing under reduced
     // motion.
     readonly property bool turning: running && !Motion.reduced
@@ -31,7 +34,7 @@ Item {
     Glyph {
         id: ring
         anchors.fill: parent
-        name: "loader-circle"
+        name: spinner.iconName
         size: spinner.width
         color: spinner.ink
 

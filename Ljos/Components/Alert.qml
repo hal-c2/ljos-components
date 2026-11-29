@@ -3,6 +3,10 @@
 // `success` ones are text a reader comes to.
 //
 //     Alert { color: "warning"; title: t`Low space`; text: t`Free 2 GB to keep syncing.` }
+//     Alert { text: t`Saved`; ground: "#0e7c66"; ink: "#ffffff"; iconName: "check" }
+//
+// What the look gives (`ground`, `ink`, `mark`, `line`, `radius`,
+// `padding`, `font`) a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Controls
@@ -27,17 +31,26 @@ Rectangle {
     default property alias actions: actionRow.data
 
     readonly property bool urgent: color === "error" || color === "warning"
-    readonly property color ink: variant === "solid" ? Look.content(color) : Look.baseContent
-    readonly property color mark: variant === "solid" ? Look.content(color) : Look.ink(color, 3)
-
-    implicitWidth: 480
-    implicitHeight: Math.max(row.height, 24) + 32
-    radius: Look.radiusBox
-    fill: variant === "solid" ? Look.fill(color)
+    // Its fill, its text, its icon and its border: the look's for the
+    // colour and variant until set.
+    property color ground: variant === "solid" ? Look.fill(color)
         : variant === "outline" || variant === "dash" ? rgba(0, 0, 0, 0)
         : Look.soft(color)
+    property color ink: variant === "solid" ? Look.content(color) : Look.baseContent
+    property color mark: variant === "solid" ? Look.content(color) : Look.ink(color, 3)
+    property color line: variant === "solid" ? Look.fill(color) : Look.mix(Look.base300, Look.fill(color), 0.5)
+    // The space inside its edge.
+    property real padding: 16
+    // The type of its text; the title is set in its family and size, bold.
+    property font font
+    font.pixelSize: 14
+
+    implicitWidth: 480
+    implicitHeight: Math.max(row.height, 24) + 2 * padding
+    radius: Look.radiusBox
+    fill: ground
     border.width: variant === "dash" ? Math.max(Look.border, 1) : Look.border
-    border.color: variant === "solid" ? Look.fill(color) : Look.mix(Look.base300, Look.fill(color), 0.5)
+    border.color: line
     border.dash: variant === "dash" ? L.dashes : L.solidLine
 
     Accessible.role: urgent ? Accessible.AlertMessage : Accessible.StaticText
@@ -45,9 +58,9 @@ Rectangle {
 
     Row {
         id: row
-        x: 16
-        y: 16
-        width: alert.width - 32
+        x: alert.padding
+        y: alert.padding
+        width: alert.width - 2 * alert.padding
         spacing: 12
 
         Glyph {
@@ -64,8 +77,10 @@ Rectangle {
                 width: parent.width
                 text: alert.title
                 color: alert.ink
-                font.size: 14
+                font.family: alert.font.family
+                font.pixelSize: alert.font.pixelSize
                 font.weight: Font.DemiBold
+                font.italic: alert.font.italic
                 wrap: Text.WordWrap
             }
             Text {
@@ -73,7 +88,10 @@ Rectangle {
                 width: parent.width
                 text: alert.text
                 color: alert.ink
-                font.size: 14
+                font.family: alert.font.family
+                font.pixelSize: alert.font.pixelSize
+                font.weight: alert.font.weight
+                font.italic: alert.font.italic
                 wrap: Text.WordWrap
             }
         }

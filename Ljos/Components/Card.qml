@@ -8,6 +8,9 @@
 //         Progress { value: 0.64 }
 //         actions: [Button { text: t`Upgrade`; color: "primary" }]
 //     }
+//
+// What the look gives (`ground`, `ink`, `faint`, `line`, `radius`,
+// `padding`, `font`) a using file sets.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -29,14 +32,24 @@ Rectangle {
     default property alias content: body.data
     property alias actions: actionRow.data
 
-    readonly property real pad: [12, 16, 24, 32, 40][L.sizes.indexOf(size)] ?? 24
+    // The space inside its edge, and half of it between its parts.
+    property real padding: [12, 16, 24, 32, 40][L.sizes.indexOf(size)] ?? 24
+    // Its fill, its title, its description and its border.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color faint: Look.muted
+    property color line: Look.base300
+    // The title's type; the description is set in its family.
+    property font font
+    font.pixelSize: 18
+    font.weight: Font.DemiBold
 
     implicitWidth: 320
-    implicitHeight: column.height + 2 * pad
+    implicitHeight: column.height + 2 * padding
     radius: Look.radiusBox
-    fill: Look.base100
+    fill: ground
     border.width: dashed ? Math.max(Look.border, 1) : bordered ? Look.border : 0
-    border.color: Look.base300
+    border.color: line
     border.dash: dashed ? L.dashes : L.solidLine
 
     Accessible.role: Accessible.Grouping
@@ -56,18 +69,20 @@ Rectangle {
 
     Column {
         id: column
-        x: card.pad
-        y: card.pad
-        width: card.width - 2 * card.pad
-        spacing: card.pad / 2
+        x: card.padding
+        y: card.padding
+        width: card.width - 2 * card.padding
+        spacing: card.padding / 2
 
         Text {
             visible: card.title.length > 0
             width: parent.width
             text: card.title
-            color: Look.baseContent
-            font.size: 18
-            font.weight: Font.DemiBold
+            color: card.ink
+            font.family: card.font.family
+            font.pixelSize: card.font.pixelSize
+            font.weight: card.font.weight
+            font.italic: card.font.italic
             wrap: Text.WordWrap
             Accessible.role: Accessible.Heading
         }
@@ -75,14 +90,15 @@ Rectangle {
             visible: card.description.length > 0
             width: parent.width
             text: card.description
-            color: Look.muted
+            color: card.faint
+            font.family: card.font.family
             font.size: 14
             wrap: Text.WordWrap
         }
         Column {
             id: body
             width: parent.width
-            spacing: card.pad / 2
+            spacing: card.padding / 2
             visible: children.length > 0
         }
         Row {
