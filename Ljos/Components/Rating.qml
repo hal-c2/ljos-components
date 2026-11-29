@@ -8,6 +8,10 @@
 //
 //     Rating { label: t`Your rating`; value: 3 }
 //     Rating { label: t`Mood`; icon: "heart"; color: "error"; count: 5; clearable: true }
+//     Rating { label: t`Taste`; lit: "#e8590c"; unlit: "#f1e3d3"; spacing: 6 }
+//
+// The lit and unlit colours (`lit`, `unlit`) and the gap (`spacing`) a
+// using file sets, and a star is replaced whole (`delegate`).
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -35,8 +39,54 @@ C.Slider {
     property int previewing: -1
     signal rated(stars: int)
 
-    readonly property color lit: color === "base" ? Look.baseContent : Look.ink(color, 3)
-    readonly property color unlit: Look.mix(Look.base100, Look.baseContent, 0.2)
+    // A lit star and an unlit one: the look's until set.
+    property color lit: color === "base" ? Look.baseContent : Look.ink(color, 3)
+    property color unlit: Look.mix(Look.base100, Look.baseContent, 0.2)
+    // The gap between the stars.
+    spacing: 2
+    // How many stars are lit now: the value, or what a pointer resting on
+    // a star would pick.
+    readonly property int litCount: previewing >= 0 ? previewing : Math.round(value)
+    // A star, replaced whole; it is given its place as `modelData` (from
+    // 0) and is lit while `modelData < litCount`. Picking stays the
+    // rating's.
+    property Component delegate: Component {
+        Item {
+            id: drawn
+            required property int modelData
+            readonly property bool on: modelData < rating.litCount
+            // How far the lit star has popped up and shown.
+            readonly property real pop: litStar.scale
+            readonly property real shown: litStar.opacity
+            objectName: rating.objectName.length > 0 ? `${rating.objectName}-${modelData}` : ""
+            anchors.fill: parent
+
+            Glyph {
+                anchors.centerIn: parent
+                name: rating.icon
+                size: rating.star - 4
+                color: rating.unlit
+                filled: true
+                strokeWidth: 1
+            }
+            Glyph {
+                id: litStar
+                anchors.centerIn: parent
+                name: rating.icon
+                size: rating.star - 4
+                color: rating.lit
+                filled: true
+                strokeWidth: 1
+                opacity: drawn.on ? 1 : 0
+                scale: drawn.on || Motion.reduced ? 1 : 0.6
+                Behavior on opacity { NumberAnimation { duration: Motion.enterSmallFrequent; easing.type: Easing.OutCubic } }
+                Behavior on scale {
+                    enabled: !Motion.reduced
+                    NumberAnimation { duration: Motion.enterSmall; easing.type: Easing.OutCubic }
+                }
+            }
+        }
+    }
     readonly property real star: L.iconSize(size) + 8
 
     from: 0
@@ -62,43 +112,19 @@ C.Slider {
         Row {
             id: row
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 2
+            spacing: rating.spacing
             Repeater {
                 model: rating.count
                 Item {
                     id: slot
                     required property int index
-                    readonly property bool on: index < (rating.previewing >= 0 ? rating.previewing : Math.round(rating.value))
-                    // How far the lit star has popped up and shown.
-                    readonly property real pop: litStar.scale
-                    readonly property real shown: litStar.opacity
-                    objectName: rating.objectName.length > 0 ? `${rating.objectName}-${index}` : ""
                     width: rating.star
                     height: rating.star
 
-                    Glyph {
-                        anchors.centerIn: parent
-                        name: rating.icon
-                        size: rating.star - 4
-                        color: rating.unlit
-                        filled: true
-                        strokeWidth: 1
-                    }
-                    Glyph {
-                        id: litStar
-                        anchors.centerIn: parent
-                        name: rating.icon
-                        size: rating.star - 4
-                        color: rating.lit
-                        filled: true
-                        strokeWidth: 1
-                        opacity: slot.on ? 1 : 0
-                        scale: slot.on || Motion.reduced ? 1 : 0.6
-                        Behavior on opacity { NumberAnimation { duration: Motion.enterSmallFrequent; easing.type: Easing.OutCubic } }
-                        Behavior on scale {
-                            enabled: !Motion.reduced
-                            NumberAnimation { duration: Motion.enterSmall; easing.type: Easing.OutCubic }
-                        }
+                    // The star drawn, given its place.
+                    Repeater {
+                        model: [slot.index]
+                        delegate: rating.delegate
                     }
                     Hover {
                         enabled: !rating.readOnly

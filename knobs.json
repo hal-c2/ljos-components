@@ -212,5 +212,195 @@
         "what": "The code is whole (`onCompleted`, with the code)"
       }
     ]
+  },
+  "file-input": {
+    "example": "FileInput {\n    label: t`Avatar`\n    color: \"primary\"\n    ground: \"#f6f6f0\"\n    radius: 0\n    font.italic: true\n    button.radius: 0\n    onChosen: console.log(file)\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The look's colour its button is drawn in"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "Height, type size and padding together"
+      },
+      {
+        "name": "ground",
+        "kind": "color",
+        "how": "property",
+        "what": "The frame's fill"
+      },
+      {
+        "name": "ink",
+        "kind": "color",
+        "how": "property",
+        "what": "The chosen file's name"
+      },
+      {
+        "name": "line",
+        "kind": "color",
+        "how": "property",
+        "what": "The frame's edge; an error still takes it"
+      },
+      {
+        "name": "muted",
+        "kind": "color",
+        "how": "property",
+        "what": "\"No file chosen\""
+      },
+      {
+        "name": "radius",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "The frame's corners"
+      },
+      {
+        "name": "padding",
+        "kind": "number",
+        "min": 0,
+        "max": 40,
+        "how": "property",
+        "what": "The space either side of the file's name"
+      },
+      {
+        "name": "font",
+        "kind": "font",
+        "how": "property",
+        "what": "The file name's type (`font.italic: true`)"
+      },
+      {
+        "name": "action",
+        "kind": "text",
+        "how": "property",
+        "what": "What its button says"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "The name above it, and what a screen reader calls it"
+      },
+      {
+        "name": "hint",
+        "kind": "text",
+        "how": "property",
+        "what": "A line of help below it"
+      },
+      {
+        "name": "error",
+        "kind": "text",
+        "how": "property",
+        "what": "Marks it invalid and says why, in place of the hint"
+      },
+      {
+        "name": "multiple",
+        "kind": "bool",
+        "how": "property",
+        "what": "More than one file"
+      },
+      {
+        "name": "button",
+        "kind": "part",
+        "how": "part",
+        "what": "Its \"Choose file\" Button, whose knobs a using file sets (`button.radius: 0`)"
+      },
+      {
+        "name": "chosen",
+        "kind": "signal",
+        "how": "signal",
+        "what": "A file was chosen (`onChosen`; read `file` or `files`)"
+      }
+    ]
+  },
+  "rating": {
+    "example": "Rating {\n    label: t`Taste`\n    icon: \"heart\"\n    lit: \"#e8590c\"\n    unlit: \"#f1e3d3\"\n    spacing: 6\n    onRated: (stars: int) => console.log(stars)\n}",
+    "knobs": [
+      {
+        "name": "color",
+        "kind": "choice",
+        "type": "L.Color",
+        "how": "variant",
+        "what": "The look's colour a lit star is drawn in"
+      },
+      {
+        "name": "size",
+        "kind": "choice",
+        "type": "L.Size",
+        "how": "variant",
+        "what": "The stars' size"
+      },
+      {
+        "name": "lit",
+        "kind": "color",
+        "how": "property",
+        "what": "A lit star"
+      },
+      {
+        "name": "unlit",
+        "kind": "color",
+        "how": "property",
+        "what": "An unlit star"
+      },
+      {
+        "name": "spacing",
+        "kind": "number",
+        "min": 0,
+        "max": 24,
+        "how": "property",
+        "what": "The gap between the stars"
+      },
+      {
+        "name": "icon",
+        "kind": "icon",
+        "how": "property",
+        "what": "The Lucide mark each star is drawn with"
+      },
+      {
+        "name": "count",
+        "kind": "number",
+        "min": 1,
+        "max": 10,
+        "how": "property",
+        "what": "How many stars"
+      },
+      {
+        "name": "clearable",
+        "kind": "bool",
+        "how": "property",
+        "what": "A click on the star already picked clears it"
+      },
+      {
+        "name": "readOnly",
+        "kind": "bool",
+        "how": "property",
+        "what": "Shows a rating that cannot be changed"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "how": "property",
+        "what": "What a screen reader calls it"
+      },
+      {
+        "name": "delegate",
+        "kind": "part",
+        "how": "part",
+        "what": "A star, replaced whole; given its place as `modelData`, lit while it is below `litCount`"
+      },
+      {
+        "name": "rated",
+        "kind": "signal",
+        "how": "signal",
+        "what": "The user picked a number of stars (`onRated`)"
+      }
+    ]
   }
 }

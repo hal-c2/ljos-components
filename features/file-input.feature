@@ -96,3 +96,29 @@ Feature: File input
       """
     When "Main.qml" is loaded
     Then the property "shown" of "f-button" is "#605dff"
+
+  Rule: A using file changes how a file input looks without an edit to it
+
+    Scenario: A file input takes its own colours, corners, padding and type
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 400; height: 200
+            FileInput {
+                objectName: "f"; label: "Avatar"
+                ground: "#f6f6f0"; line: "#336699"; muted: "#665544"
+                radius: 0; padding: 22; font.italic: true
+                button.radius: 0
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "children.1.fill" of "f" is "#f6f6f0"
+      And the property "children.1.border.color" of "f" is "#336699"
+      And the property "children.1.radius" of "f" is 0
+      And the property "children.1.children.1.anchors.leftMargin" of "f" is 22
+      And the property "children.1.children.1.color" of "f" is "#665544"
+      And the property "children.1.children.1.font.italic" of "f" is true
+      And the property "background.topLeftRadius" of "f-button" is 0

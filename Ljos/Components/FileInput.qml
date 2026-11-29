@@ -8,6 +8,11 @@
 //
 //     FileInput { label: t`Resume`; nameFilters: [t`Documents (*.pdf *.odt)`]; onChosen: upload(file) }
 //     FileInput { label: t`Photos`; multiple: true; color: "primary" }
+//     FileInput { label: t`Avatar`; ground: "#f6f6f0"; radius: 0; font.italic: true }
+//
+// What the look gives (`ground`, `ink`, `line`, `muted`, `radius`,
+// `padding`, `font`) a using file sets; the button is `button`, the
+// look's colour `color` paints it.
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -39,6 +44,21 @@ Column {
     // How far the file's name shows, 0 to 1.
     readonly property real shownName: name.opacity
     signal chosen()
+
+    // The frame's fill, the file's name, its edge, and "No file chosen":
+    // the look's until set; an error still takes the edge.
+    property color ground: Look.base100
+    property color ink: Look.baseContent
+    property color line: Look.mix(Look.base300, Look.baseContent, 0.25)
+    property color muted: Look.muted
+    property real radius: Look.radiusField
+    // The space either side of the file's name.
+    property real padding: L.padding(size) * 0.75
+    // The type of the file's name.
+    property font font
+    font.pixelSize: L.fontSize(size)
+    // The "Choose file" button, to set a knob of it (`button.radius`).
+    readonly property alias button: choose
 
     property list<string> picked: []
     readonly property bool invalid: error.length > 0
@@ -81,10 +101,10 @@ Column {
         id: frame
         width: input.width
         height: L.fieldHeight(input.size)
-        radius: Look.radiusField
-        fill: Look.base100
+        radius: input.radius
+        fill: input.ground
         border.width: Math.max(Look.border, 1)
-        border.color: input.invalid ? Look.ink("error", 3) : Look.mix(Look.base300, Look.baseContent, 0.25)
+        border.color: input.invalid ? Look.ink("error", 3) : input.line
 
         Button {
             id: choose
@@ -108,12 +128,15 @@ Column {
             id: name
             anchors.left: choose.right
             anchors.right: parent.right
-            anchors.leftMargin: L.padding(input.size) * 0.75
-            anchors.rightMargin: L.padding(input.size) * 0.75
+            anchors.leftMargin: input.padding
+            anchors.rightMargin: input.padding
             anchors.verticalCenter: parent.verticalCenter
             text: input.fileName.length > 0 ? input.fileName : t`No file chosen`
-            color: input.fileName.length > 0 ? Look.baseContent : Look.muted
-            font.size: L.fontSize(input.size)
+            color: input.fileName.length > 0 ? input.ink : input.muted
+            font.family: input.font.family
+            font.pixelSize: input.font.pixelSize
+            font.weight: input.font.weight
+            font.italic: input.font.italic
             elide: Text.ElideMiddle
             Accessible.ignored: true
             NumberAnimation on opacity {
