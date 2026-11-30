@@ -1,6 +1,6 @@
 {
   "about": "The catalogue of the module Ljos.Components at this version: each component's files under Ljos/Components/ and the components it is built from (every one needs `look`). tools/verify checks it; ljos.dev reads it.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "components": {
     "look": {
       "files": ["Look.qml", "look.ts", "themes.ts"],
@@ -1108,7 +1108,7 @@
     "mockup": {
       "files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        ground: Look.base200; line: Look.base300; field: Look.base100; radius: 4; font.weight: Font.Bold; font.pixelSize: 15\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"neutral\"\n        ground: Look.neutral; ink: Look.neutralContent; padding: 16; font.pixelSize: 15\n    }\n    MockupPhone { ground: Look.neutral; shell: Look.base300; bezel: 14; radius: 36 }\n}",
+      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        ground: Look.base200; line: Look.base300; field: Look.base100; radius: 4; font.weight: Font.Bold; font.pixelSize: 15\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"neutral\"\n        ground: Look.base300; ink: Look.baseContent; padding: 16; font.pixelSize: 15\n    }\n    MockupPhone { ground: Look.base100; shell: Look.base300; bezel: 14; radius: 36 }\n}",
       "knobs": [
         {"name": "bordered", "kind": "bool", "how": "variant", "what": "Browser and window: framed with a line, or flat on a darker ground"},
         {"name": "titled", "kind": "bool", "how": "variant", "what": "Window: shows its label in the title bar"},

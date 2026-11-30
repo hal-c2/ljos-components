@@ -1834,9 +1834,9 @@ Column {
     }
     MockupCode {
         code: "mise run dev"; prefix: "$"; color: "neutral"
-        ground: Look.neutral; ink: Look.neutralContent; padding: 16; font.pixelSize: 15
+        ground: Look.base300; ink: Look.baseContent; padding: 16; font.pixelSize: 15
     }
-    MockupPhone { ground: Look.neutral; shell: Look.base300; bezel: 14; radius: 36 }
+    MockupPhone { ground: Look.base100; shell: Look.base300; bezel: 14; radius: 36 }
 }
 ```
 
