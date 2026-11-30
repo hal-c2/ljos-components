@@ -183,6 +183,27 @@ Feature: Command palette
       And the property "contentItem.children.0.color" of "palette-0" is "#ff0000"
       And the property "background.fill" of "palette-1" is "#102030"
 
+    Scenario: A palette given its own ground and ink reads its hints on that ground and on its current line
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 600; height: 500
+            CommandPalette {
+                objectName: "palette"
+                commands: [{ id: "a", title: "Alpha" }]
+                ground: "#102030"
+                ink: "#ffffff"
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the method "open" of "palette" is called
+      And 300 milliseconds pass
+      Then the property "muted" of "palette" is "#9fa6ac"
+      And the property "contentItem.children.0.placeholderTextColor" of "palette" is "#9fa6ac"
+
     Scenario: A palette's lines are drawn by the app's own delegate
       Given the file "Main.qml":
         """

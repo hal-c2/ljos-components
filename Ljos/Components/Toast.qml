@@ -45,7 +45,9 @@ Rectangle {
     property color ground: color === "base" ? Look.base100 : Look.mix(Look.base100, Look.fill(color), Look.dark ? 0.16 : 0.1)
     property color line: color === "base" ? Look.base300 : Look.mix(Look.base300, Look.fill(color), 0.5)
     property color ink: Look.baseContent
-    property color faint: Look.muted
+    // The description: its ink faded toward its ground, as far as still
+    // reads (4.5:1) on it.
+    property color faint: Look.reach(Look.mix(ground, ink, 0.6), ink, [ground], 4.5)
     property real padding: 16
     property font font
     font.pixelSize: 14

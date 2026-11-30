@@ -33,6 +33,10 @@ Dialog {
     property color ground: Look.base100
     property color ink: Look.baseContent
     property color line: Look.base300
+    // Its hint, headings, shortcuts and the search mark: its ink faded
+    // toward its ground, as far as still reads (4.5:1) on it and on the
+    // current line.
+    property color muted: Look.reach(Look.mix(ground, ink, 0.6), ink, [ground, Look.mix(ground, ink, 0.07)], 4.5)
     property real radius: Look.radiusBox
     // Draws a line: given a C.Entry as `modelData` (a heading when its
     // `command` is -1) and its place as `index`. `run(index)` runs it and
@@ -104,7 +108,7 @@ Dialog {
             font: box.font
             color: box.ink
             placeholderText: box.placeholder
-            placeholderTextColor: Look.muted
+            placeholderTextColor: box.muted
             Accessible.name: box.placeholder
 
             Keys.onPressed: (event: KeyEvent) => {
@@ -128,7 +132,7 @@ Dialog {
                     anchors.verticalCenter: parent.verticalCenter
                     name: "search"
                     size: 16
-                    color: Look.muted
+                    color: box.muted
                 }
                 Rectangle { y: parent.height - 1; width: parent.width; height: 1; fill: box.line }
             }
@@ -144,7 +148,7 @@ Dialog {
                 text: box.empty
                 Accessible.role: Accessible.StaticText
                 Accessible.name: text
-                color: Look.muted
+                color: box.muted
                 font: box.font
             }
 
@@ -203,7 +207,7 @@ Dialog {
                     width: parent.width - 16 - keys.width
                     anchors.verticalCenter: parent.verticalCenter
                     text: line.heading ? line.modelData.heading : line.command.title
-                    color: line.heading ? Look.muted : box.ink
+                    color: line.heading ? box.muted : box.ink
                     font.family: box.font.family
                     font.pixelSize: line.heading ? box.font.pixelSize - 3 : box.font.pixelSize
                     font.weight: line.heading ? Font.DemiBold : box.font.weight
@@ -217,7 +221,7 @@ Dialog {
                     x: parent.width - width - 8
                     anchors.verticalCenter: parent.verticalCenter
                     text: line.command.shortcut ?? ""
-                    color: Look.muted
+                    color: box.muted
                     font.family: box.font.family
                     font.pixelSize: box.font.pixelSize - 3
                     font.letterSpacing: 1

@@ -42,6 +42,28 @@ Feature: Badges, cards, alerts and spinners
     And the accessibility tree has a "heading" named "Plan"
     And the "button" named "Upgrade" is inside the "group" named "Plan"
 
+  Scenario: A card given its own ground and ink reads its description on that ground
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 300
+          Card {
+              objectName: "card"
+              width: 300
+              title: "Plan"
+              description: "Everything in one place."
+              ground: "#0e7c66"
+              ink: "#ffffff"
+          }
+      }
+      """
+    When "Main.qml" is loaded
+    # The description says less than the title, and still reads (4.5:1)
+    # on the card's own green, not on the page's ground.
+    Then the property "faint" of "card" is "#e9f3f1"
+
   Scenario: An error alert interrupts, an info alert does not
     Given the file "Main.qml":
       """

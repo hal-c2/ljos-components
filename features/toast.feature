@@ -176,6 +176,23 @@ Feature: Toast
       And the property "children.0.children.1.children.0.font.pixelSize" of "own" is 18
       And the property "children.0.children.1.children.1.color" of "own" is "#dddddd"
 
+    Scenario: A toast given its own ground and ink reads its description on that ground
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Components
+        Item {
+            width: 500; height: 300
+            Toast {
+                objectName: "own"; title: "Saved"; description: "Your note is safe."; duration: 0
+                ground: "#0e7c66"; ink: "#ffffff"
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      Then the property "faint" of "own" is "#e9f3f1"
+      And the property "children.0.children.1.children.1.color" of "own" is "#e9f3f1"
+
     Scenario: A toaster makes its notices from the using file's own toast
       Given the file "Main.qml":
         """
