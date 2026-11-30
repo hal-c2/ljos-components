@@ -1,6 +1,6 @@
 {
   "about": "The catalogue of the module Ljos.Components at this version: each component's files under Ljos/Components/ and the components it is built from (every one needs `look`). tools/verify checks it; ljos.dev reads it.",
-  "version": "0.1.1",
+  "version": "0.1.4",
   "components": {
     "look": {
       "files": ["Look.qml", "look.ts", "themes.ts"],
@@ -880,7 +880,7 @@
     "navbar": {
       "files": ["Navbar.qml"],
       "needs": ["look"],
-      "example": "Navbar {\n    width: 360\n    title: t`Acme`\n    ground: Look.base200\n    ink: Look.baseContent\n    padding: 16\n    font.pixelSize: 20\n    end: [Button { text: t`Sign in`; color: \"primary\"; size: \"sm\" }]\n}",
+      "example": "Navbar {\n    width: 360\n    title: t`Acme`\n    ground: Look.base200\n    ink: Look.baseContent\n    padding: 16\n    font.pixelSize: 20\n    end: [Button { text: t`Sign in`; color: \"primary\"; size: \"md\" }]\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "`base` is the page's ground with a line under it; another colour fills the bar"},
         {"name": "ground", "kind": "color", "how": "property", "what": "The bar's fill"},
@@ -899,7 +899,7 @@
     "menu": {
       "files": ["Menu.qml", "MenuLink.qml", "MenuTitle.qml", "MenuGroup.qml"],
       "needs": ["look", "glyph"],
-      "example": "Menu {\n    label: t`Mail`\n    ground: Look.base200\n    radius: 4\n    spacing: 6\n    MenuTitle { text: t`Mail`; color: Look.muted }\n    MenuLink { text: t`Inbox`; iconName: \"inbox\"; current: true; ground: Look.primary; ink: Look.primaryContent; radius: 999 }\n    MenuGroup { text: t`Labels`; line: Look.base300; MenuLink { text: t`Work` } }\n}",
+      "example": "Menu {\n    label: t`Mail`\n    ground: Look.base200\n    radius: 4\n    spacing: 6\n    MenuTitle { text: t`Mail`; color: Look.muted; font.size: 14 }\n    MenuLink { text: t`Inbox`; iconName: \"inbox\"; current: true; ground: Look.primary; ink: Look.primaryContent; radius: 999 }\n    MenuGroup { text: t`Labels`; line: Look.base300; MenuLink { text: t`Work` } }\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "The size of every link in it"},
         {"name": "horizontal", "kind": "bool", "how": "variant", "what": "Along a row instead of down a column"},
@@ -1021,7 +1021,7 @@
     "footer": {
       "files": ["Footer.qml", "FooterColumn.qml", "FooterLink.qml"],
       "needs": ["look"],
-      "example": "Footer {\n    width: 360\n    label: t`Site`\n    brand: [Text { text: t`Acme Industries`; color: Look.baseContent; font.pixelSize: 16 }]\n    note: t`© 2026 Acme Industries`\n    ground: Look.base200\n    ink: Look.baseContent\n    padding: 20\n    FooterColumn {\n        title: t`Company`\n        font.pixelSize: 14\n        FooterLink { text: t`About us` }\n        FooterLink { text: t`Jobs` }\n    }\n}",
+      "example": "Footer {\n    width: 360\n    label: t`Site`\n    brand: [Text { text: t`Acme Industries`; color: Look.baseContent; font.pixelSize: 16 }]\n    note: t`© 2026 Acme Industries`\n    font.pixelSize: 15\n    ground: Look.base200\n    ink: Look.baseContent\n    padding: 20\n    FooterColumn {\n        title: t`Company`\n        font.pixelSize: 14\n        FooterLink { text: t`About us` }\n        FooterLink { text: t`Jobs` }\n    }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "`base` is the second ground; another colour fills it", "type": "L.Color"},
         {"name": "ground", "kind": "color", "how": "property", "what": "Its fill"},
@@ -1108,7 +1108,7 @@
     "mockup": {
       "files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        ground: Look.base200; line: Look.base300; field: Look.base100; radius: 4; font.weight: Font.Bold\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"neutral\"\n        ground: Look.neutral; ink: Look.neutralContent; padding: 16; font.pixelSize: 15\n    }\n    MockupPhone { ground: Look.neutral; shell: Look.base300; bezel: 14; radius: 36 }\n}",
+      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        ground: Look.base200; line: Look.base300; field: Look.base100; radius: 4; font.weight: Font.Bold; font.pixelSize: 15\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"neutral\"\n        ground: Look.base300; ink: Look.baseContent; padding: 16; font.pixelSize: 15\n    }\n    MockupPhone { ground: Look.base100; shell: Look.base300; bezel: 14; radius: 36 }\n}",
       "knobs": [
         {"name": "bordered", "kind": "bool", "how": "variant", "what": "Browser and window: framed with a line, or flat on a darker ground"},
         {"name": "titled", "kind": "bool", "how": "variant", "what": "Window: shows its label in the title bar"},
@@ -1151,7 +1151,7 @@
     "status": {
       "files": ["Status.qml"],
       "needs": ["look"],
-      "example": "Row {\n    spacing: 8\n    Status { id: online; color: \"success\"; size: \"lg\"; pulse: true; ground: Look.success; radius: 2; label: t`Online` }\n    Text { anchors.verticalCenter: online.verticalCenter; text: t`Online`; color: Look.baseContent; font.pixelSize: 16; Accessible.ignored: true }\n}",
+      "example": "Row {\n    spacing: 8\n    Status { id: online; color: \"success\"; size: \"lg\"; pulse: true; ground: Look.success; radius: 2; label: t`Online` }\n    Text { Layout.alignment: Align.VCenter; text: t`Online`; color: Look.baseContent; font.pixelSize: 16; Accessible.ignored: true }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The dot's colour from the look", "type": "L.Color"},
         {"name": "size", "kind": "choice", "how": "variant", "what": "How big the dot is", "type": "L.Size"},
@@ -1250,7 +1250,7 @@
     "item": {
       "files": ["ListRow.qml", "ItemList.qml"],
       "needs": ["look", "glyph"],
-      "example": "ItemList {\n    ground: Look.base200; line: Look.base300; radius: 4\n    ListRow {\n        text: t`Ada Lovelace`; description: t`Analyst`\n        ink: Look.baseContent; padding: 12; font.weight: Font.Bold\n        actions: Button { text: t`Invite`; size: \"sm\" }\n    }\n}",
+      "example": "ItemList {\n    ground: Look.base200; line: Look.base300; radius: 4\n    ListRow {\n        text: t`Ada Lovelace`; description: t`Analyst`\n        ink: Look.baseContent; padding: 12; font.weight: Font.Bold\n        actions: Button { text: t`Invite`; size: \"md\" }\n    }\n}",
       "knobs": [
         {"name": "variant", "kind": "choice", "how": "variant", "what": "Row: plain, on a muted ground, or outlined on its own", "values": ["default", "muted", "outline"]},
         {"name": "size", "kind": "choice", "how": "variant", "what": "Row: height and type size", "type": "L.Size"},
@@ -1340,7 +1340,7 @@
     "typography": {
       "files": ["Heading.qml", "Paragraph.qml", "Blockquote.qml", "InlineCode.qml", "typography.ts"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; color: Look.baseContent; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.`; color: Look.muted }\n    Blockquote { width: 260; text: t`Good design is honest.`; ink: Look.baseContent; line: Look.ink(\"warning\", 3); padding: 16 }\n    InlineCode { text: \"mise run dev\"; ground: Look.base300; ink: Look.baseContent; radius: 0; padding: 6 }\n}",
+      "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; color: Look.baseContent; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.`; color: Look.muted }\n    Blockquote { width: 260; text: t`Good design is honest.`; ink: Look.baseContent; line: Look.ink(\"warning\", 3); padding: 16 }\n    InlineCode { text: \"mise run dev\"; ground: Look.base300; ink: Look.baseContent; radius: 0; padding: 6; font.pixelSize: 15 }\n}",
       "knobs": [
         {"name": "level", "kind": "number", "min": 1, "max": 4, "how": "property", "what": "Heading: how big, 1 the biggest"},
         {"name": "variant", "kind": "choice", "how": "variant", "what": "Paragraph: the kind of prose", "type": "T.Prose", "values": ["body", "lead", "large", "small", "muted"]},
