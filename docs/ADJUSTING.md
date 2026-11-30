@@ -1896,7 +1896,7 @@ Stats {
 Row {
     spacing: 8
     Status { id: online; color: "success"; size: "lg"; pulse: true; ground: Look.success; radius: 2; label: t`Online` }
-    Text { anchors.verticalCenter: online.verticalCenter; text: t`Online`; color: Look.baseContent; font.pixelSize: 16; Accessible.ignored: true }
+    Text { Layout.alignment: Align.VCenter; text: t`Online`; color: Look.baseContent; font.pixelSize: 16; Accessible.ignored: true }
 }
 ```
 

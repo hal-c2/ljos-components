@@ -1,6 +1,6 @@
 {
   "about": "The catalogue of the module Ljos.Components at this version: each component's files under Ljos/Components/ and the components it is built from (every one needs `look`). tools/verify checks it; ljos.dev reads it.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "components": {
     "look": {
       "files": ["Look.qml", "look.ts", "themes.ts"],
@@ -1151,7 +1151,7 @@
     "status": {
       "files": ["Status.qml"],
       "needs": ["look"],
-      "example": "Row {\n    spacing: 8\n    Status { id: online; color: \"success\"; size: \"lg\"; pulse: true; ground: Look.success; radius: 2; label: t`Online` }\n    Text { anchors.verticalCenter: online.verticalCenter; text: t`Online`; color: Look.baseContent; font.pixelSize: 16; Accessible.ignored: true }\n}",
+      "example": "Row {\n    spacing: 8\n    Status { id: online; color: \"success\"; size: \"lg\"; pulse: true; ground: Look.success; radius: 2; label: t`Online` }\n    Text { Layout.alignment: Align.VCenter; text: t`Online`; color: Look.baseContent; font.pixelSize: 16; Accessible.ignored: true }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The dot's colour from the look", "type": "L.Color"},
         {"name": "size", "kind": "choice", "how": "variant", "what": "How big the dot is", "type": "L.Size"},
