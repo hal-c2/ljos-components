@@ -1,12 +1,12 @@
 {
   "about": "The catalogue of the module Ljos.Components at this version: each component's files under Ljos/Components/ and the components it is built from (every one needs `look`). tools/verify checks it; ljos.dev reads it.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "components": {
     "look": {
       "files": ["Look.qml", "look.ts", "themes.ts"],
       "types": {"Look": "singleton Look 1.0 Look.qml"},
       "needs": [],
-      "example": "// In the app's Main.qml: everything after it draws in it.\nimport Ljos.Components\n\nWindow {\n    Component.onCompleted: {\n        Look.theme = \"nord\"\n        Look.radiusField = 999\n        Look.primary = \"#0e7c66\"\n    }\n}",
+      "example": "// In the app's Main.qml: everything after it draws in it.\nimport Ljos.Components\n\nWindow {\n    Component.onCompleted: {\n        Look.theme = \"nord\"\n        Look.radiusField = 999\n        Look.primary = Look.accent\n    }\n}",
       "knobs": [
         {"name": "theme", "kind": "choice", "values": ["", "light", "dark", "abyss", "acid", "aqua", "autumn", "black", "bumblebee", "business", "caramellatte", "cmyk", "coffee", "corporate", "cupcake", "cyberpunk", "dim", "dracula", "emerald", "fantasy", "forest", "garden", "halloween", "lemonade", "lofi", "luxury", "night", "nord", "pastel", "retro", "silk", "sunset", "synthwave", "valentine", "winter", "wireframe"], "how": "look", "what": "One of the look's themes for every component; empty is Ljós's own, light or dark as the system is"},
         {"name": "base100", "kind": "color", "how": "look", "what": "The page's ground"},
@@ -32,7 +32,7 @@
     "glyph": {
       "files": ["Glyph.qml", "glyphs.ts"],
       "needs": [],
-      "example": "Glyph {\n    name: \"heart\"\n    size: 24\n    color: \"#e11d48\"\n    strokeWidth: 2\n    filled: true\n}",
+      "example": "Glyph {\n    name: \"star\"\n    size: 32\n    color: Look.ink(\"error\", 3)\n    strokeWidth: 2\n    filled: true\n}",
       "knobs": [
         {"name": "name", "kind": "icon", "how": "property", "what": "Which Lucide icon it draws"},
         {"name": "size", "kind": "number", "min": 8, "max": 96, "how": "property", "what": "Its width and height"},
@@ -44,7 +44,7 @@
     "spinner": {
       "files": ["Spinner.qml"],
       "needs": ["look", "glyph"],
-      "example": "Spinner {\n    size: \"lg\"\n    ink: \"#0e7c66\"\n    iconName: \"loader\"\n}",
+      "example": "Spinner {\n    size: \"lg\"\n    ink: Look.ink(\"primary\", 3)\n    iconName: \"loader-circle\"\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its size, as the other components' icons"},
         {"name": "tone", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its ink comes from"},
@@ -56,7 +56,7 @@
     "button": {
       "files": ["Button.qml"],
       "needs": ["look", "glyph", "spinner"],
-      "example": "Button {\n    text: t`Book`\n    color: \"primary\"\n    ground: \"#0e7c66\"\n    radius: 999\n    padding: 20\n    font.weight: Font.Bold\n    onClicked: console.log(\"booked\")\n}",
+      "example": "Button {\n    text: t`Book`\n    color: \"primary\"\n    ground: Look.primary\n    radius: 999\n    padding: 20\n    font.weight: Font.Bold\n    onClicked: console.log(\"booked\")\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
         {"name": "variant", "kind": "choice", "type": "L.Variant", "how": "variant", "what": "Solid, soft, outline, dash, ghost or link"},
@@ -81,7 +81,7 @@
     "badge": {
       "files": ["Badge.qml"],
       "needs": ["look", "glyph"],
-      "example": "Badge {\n    text: t`New`\n    color: \"accent\"\n    ground: \"#0e7c66\"\n    radius: 4\n    padding: 10\n    font.weight: Font.Bold\n}",
+      "example": "Badge {\n    text: t`New`\n    color: \"accent\"\n    ground: Look.primary\n    radius: 4\n    padding: 10\n    font.weight: Font.Bold\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
         {"name": "variant", "kind": "choice", "type": "L.Variant", "how": "variant", "what": "Solid, soft, outline, dash, ghost or link"},
@@ -99,7 +99,7 @@
     "card": {
       "files": ["Card.qml"],
       "needs": ["look"],
-      "example": "Card {\n    title: t`Plan`\n    description: t`Everything in one place.`\n    ground: \"#0e7c66\"\n    ink: \"#ffffff\"\n    radius: 4\n    padding: 32\n    font.pixelSize: 22\n}",
+      "example": "Card {\n    title: t`Plan`\n    description: t`Everything in one place.`\n    ground: Look.primary\n    ink: Look.primaryContent\n    radius: 4\n    padding: 24\n    font.pixelSize: 22\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its padding together"},
         {"name": "ground", "kind": "color", "how": "property", "what": "What it is drawn on"},
@@ -120,7 +120,7 @@
     "alert": {
       "files": ["Alert.qml"],
       "needs": ["look", "glyph"],
-      "example": "Alert {\n    color: \"warning\"\n    title: t`Low space`\n    text: t`Free 2 GB to keep syncing.`\n    ground: \"#fff7e0\"\n    mark: \"#b45309\"\n    radius: 0\n    padding: 12\n}",
+      "example": "Alert {\n    width: 320\n    color: \"warning\"\n    title: t`Low space`\n    text: t`Free 2 GB to keep syncing.`\n    ground: Look.soft(\"warning\")\n    mark: Look.ink(\"warning\", 3)\n    radius: 0\n    padding: 12\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
         {"name": "variant", "kind": "choice", "type": "L.Variant", "how": "variant", "what": "Solid, soft, outline, dash, ghost or link"},
@@ -140,7 +140,7 @@
     "input": {
       "files": ["Input.qml"],
       "needs": ["look"],
-      "example": "Input {\n    label: t`Email`\n    placeholder: t`you@example.com`\n    ground: \"#f4f4f5\"\n    line: \"#0e7c66\"\n    radius: 999\n    padding: 14\n    font.pixelSize: 16\n    onAccepted: console.log(text)\n}",
+      "example": "Input {\n    label: t`Email`\n    placeholder: t`you@example.com`\n    ground: Look.base200\n    line: Look.ink(\"primary\", 3)\n    radius: 999\n    padding: 14\n    font.pixelSize: 16\n    onAccepted: console.log(text)\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together"},
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is"},
@@ -164,7 +164,7 @@
     "textarea": {
       "files": ["Textarea.qml"],
       "needs": ["look"],
-      "example": "Textarea {\n    label: t`Notes`\n    rows: 5\n    ground: \"#f4f4f5\"\n    radius: 4\n    padding: 12\n    font.family: \"Serif\"\n}",
+      "example": "Textarea {\n    label: t`Notes`\n    rows: 3\n    ground: Look.base200\n    radius: 4\n    padding: 12\n    font.family: \"Serif\"\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Type size and padding together"},
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is"},
@@ -187,7 +187,7 @@
     "select": {
       "files": ["Select.qml"],
       "needs": ["look", "glyph"],
-      "example": "Select {\n    label: t`Size`\n    model: [t`Small`, t`Medium`, t`Large`]\n    ground: \"#f4f4f5\"\n    radius: 999\n    padding: 14\n    font.pixelSize: 16\n    onActivated: index => console.log(index)\n}",
+      "example": "Select {\n    label: t`Size`\n    model: [t`Small`, t`Medium`, t`Large`]\n    ground: Look.base200\n    radius: 999\n    padding: 14\n    font.pixelSize: 16\n    onActivated: index => console.log(index)\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together"},
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is"},
@@ -213,7 +213,7 @@
     "checkbox": {
       "files": ["Checkbox.qml"],
       "needs": ["look", "glyph"],
-      "example": "Checkbox {\n    text: t`Remember me`\n    mark: \"#0e7c66\"\n    markInk: \"#ffffff\"\n    radius: 999\n    font.pixelSize: 16\n}",
+      "example": "Checkbox {\n    text: t`Remember me`\n    checked: true\n    mark: Look.primary\n    markInk: Look.primaryContent\n    radius: 999\n    font.pixelSize: 16\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Box size and type size together"},
@@ -233,7 +233,7 @@
     "switch": {
       "files": ["Switch.qml"],
       "needs": ["look"],
-      "example": "Switch {\n    text: t`Wi-Fi`\n    mark: \"#0e7c66\"\n    thumb: \"#999999\"\n    radius: 4\n    font.weight: Font.DemiBold\n}",
+      "example": "Switch {\n    text: t`Wi-Fi`\n    checked: true\n    mark: Look.primary\n    thumb: Look.base100\n    radius: 4\n    font.weight: Font.DemiBold\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Track size and type size together"},
@@ -254,7 +254,7 @@
     "radio-group": {
       "files": ["Radio.qml", "RadioGroup.qml"],
       "needs": ["look"],
-      "example": "RadioGroup {\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        text: modelData\n        mark: \"#0e7c66\"\n    }\n    onActivated: index => console.log(index)\n}",
+      "example": "RadioGroup {\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        text: modelData\n        mark: Look.primary\n    }\n    onActivated: index => console.log(index)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Each radio's size and type size"},
@@ -274,7 +274,7 @@
     "tabs": {
       "files": ["Tab.qml", "Tabs.qml"],
       "needs": ["look", "glyph"],
-      "example": "Tabs {\n    model: [t`Day`, t`Week`, t`Month`]\n    variant: \"box\"\n    ground: \"#f4f4f5\"\n    mark: \"#0e7c66\"\n    radius: 999\n    padding: 20\n    onActivated: index => console.log(index)\n}",
+      "example": "Tabs {\n    model: [t`Day`, t`Week`, t`Month`]\n    variant: \"box\"\n    ground: Look.base200\n    mark: Look.primary\n    radius: 999\n    padding: 20\n    onActivated: index => console.log(index)\n}",
       "knobs": [
         {"name": "variant", "kind": "choice", "values": ["border", "lift", "box"], "how": "variant", "what": "Underlined, lifted or boxed"},
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
@@ -296,7 +296,7 @@
     "dialog": {
       "files": ["Dialog.qml"],
       "needs": ["look"],
-      "example": "Dialog {\n    id: confirm\n    title: t`Delete the project?`\n    description: t`Its files go with it.`\n    alert: true\n    ground: \"#ffffff\"\n    radius: 4\n    padding: 32\n    font.pixelSize: 22\n    actions: [\n        Button { text: t`Cancel`; variant: \"ghost\"; onClicked: confirm.reject() },\n        Button { text: t`Delete`; color: \"error\"; onClicked: confirm.accept() }\n    ]\n}",
+      "example": "Dialog {\n    id: confirm\n    title: t`Delete the project?`\n    description: t`Its files go with it.`\n    alert: true\n    ground: Look.base100\n    radius: 4\n    padding: 32\n    font.pixelSize: 22\n    actions: [\n        Button { text: t`Cancel`; variant: \"ghost\"; onClicked: confirm.reject() },\n        Button { text: t`Delete`; color: \"error\"; onClicked: confirm.accept() }\n    ]\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its width"},
         {"name": "alert", "kind": "bool", "how": "property", "what": "Only Escape or an action closes it; read as an alert dialog"},
@@ -318,7 +318,7 @@
     "sheet": {
       "files": ["Sheet.qml"],
       "needs": ["look", "button"],
-      "example": "Sheet {\n    id: filters\n    side: \"left\"\n    title: t`Filters`\n    ground: \"#fafafa\"\n    padding: 32\n    font.pixelSize: 22\n    actions: [Button { text: t`Apply`; color: \"primary\"; onClicked: filters.accept() }]\n}",
+      "example": "Sheet {\n    id: filters\n    side: \"left\"\n    title: t`Filters`\n    ground: Look.base200\n    padding: 32\n    font.pixelSize: 22\n    actions: [Button { text: t`Apply`; color: \"primary\"; onClicked: filters.accept() }]\n}",
       "knobs": [
         {"name": "side", "kind": "choice", "values": ["left", "right", "top", "bottom"], "how": "variant", "what": "The edge it comes from"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "How far it reaches in"},
@@ -339,7 +339,7 @@
     "dropdown-menu": {
       "files": ["DropdownMenu.qml", "DropdownItem.qml", "DropdownSeparator.qml"],
       "needs": ["look", "glyph"],
-      "example": "DropdownMenu {\n    id: options\n    title: t`Options`\n    ground: \"#18181b\"\n    radius: 4\n    DropdownItem { text: t`Copy`; iconName: \"copy\"; shortcut: \"Ctrl+C\"; ink: \"#ffffff\"; litGround: \"#3f3f46\" }\n    DropdownSeparator { line: \"#3f3f46\" }\n    DropdownItem { text: t`Delete`; iconName: \"trash\"; destructive: true }\n}",
+      "example": "DropdownMenu {\n    id: options\n    title: t`Options`\n    ground: Look.neutral\n    radius: 4\n    DropdownItem { text: t`Copy`; iconName: \"copy\"; shortcut: \"Ctrl+C\"; ink: Look.neutralContent; litGround: Look.shade(Look.neutral, Look.neutralContent, 0.2) }\n    DropdownSeparator { line: Look.shade(Look.neutral, Look.neutralContent, 0.2) }\n    DropdownItem { text: t`Delete`; iconName: \"trash\"; destructive: true }\n}",
       "knobs": [
         {"name": "ground", "kind": "color", "how": "property", "what": "What the menu is drawn on"},
         {"name": "line", "kind": "color", "how": "property", "what": "The menu's border"},
@@ -366,7 +366,7 @@
     "tooltip": {
       "files": ["Tooltip.qml"],
       "needs": ["look"],
-      "example": "Button {\n    iconName: \"copy\"; square: true; text: t`Copy`\n    Tooltip {\n        text: t`Copy the link`\n        side: \"bottom\"\n        ground: \"#0e7c66\"\n        radius: 2\n        padding: 8\n        font.pixelSize: 14\n    }\n}",
+      "example": "Button {\n    iconName: \"copy\"; square: true; text: t`Copy`\n    Tooltip {\n        text: t`Copy the link`\n        side: \"bottom\"\n        ground: Look.primary\n        radius: 2\n        padding: 8\n        font.pixelSize: 14\n    }\n}",
       "knobs": [
         {"name": "side", "kind": "choice", "values": ["top", "bottom", "left", "right"], "how": "variant", "what": "Which side of the control it shows on"},
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
@@ -383,7 +383,7 @@
     "popover": {
       "files": ["Popover.qml"],
       "needs": ["look"],
-      "example": "Button {\n    id: dims\n    text: t`Dimensions`\n    onClicked: sizes.opened ? sizes.close() : sizes.open()\n    Popover {\n        id: sizes\n        title: t`Dimensions`\n        description: t`Set the size of the layer.`\n        ground: \"#fafafa\"\n        radius: 4\n        padding: 24\n        Input { width: parent.width; label: t`Width`; text: \"100%\" }\n    }\n}",
+      "example": "Button {\n    id: dims\n    text: t`Dimensions`\n    onClicked: sizes.opened ? sizes.close() : sizes.open()\n    Popover {\n        id: sizes\n        title: t`Dimensions`\n        description: t`Set the size of the layer.`\n        ground: Look.base200\n        radius: 4\n        padding: 24\n        Input { width: parent.width; label: t`Width`; text: \"100%\" }\n    }\n}",
       "knobs": [
         {"name": "edge", "kind": "choice", "values": ["Edge.Bottom", "Edge.Top", "Edge.Left", "Edge.Right"], "how": "variant", "what": "The side it opens on"},
         {"name": "ground", "kind": "color", "how": "property", "what": "What it is drawn on"},
@@ -401,7 +401,7 @@
     "toast": {
       "files": ["Toast.qml", "Toaster.qml"],
       "needs": ["look", "glyph", "button"],
-      "example": "Toaster {\n    id: toaster\n    position: \"top-center\"\n    delegate: Toast {\n        required property int noticeKey\n        required property string noticeTitle\n        key: noticeKey\n        title: noticeTitle\n        ground: \"#18181b\"\n        ink: \"#ffffff\"\n        radius: 999\n        onGone: toaster.drop(key)\n    }\n}",
+      "example": "Toaster {\n    id: toaster\n    position: \"top-center\"\n    delegate: Toast {\n        required property int noticeKey\n        required property string noticeTitle\n        key: noticeKey\n        title: noticeTitle\n        ground: Look.neutral\n        ink: Look.neutralContent\n        radius: 999\n        onGone: toaster.drop(key)\n    }\n}",
       "knobs": [
         {"name": "position", "kind": "choice", "values": ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"], "how": "variant", "what": "Where the stack shows"},
         {"name": "duration", "kind": "number", "min": 0, "max": 20000, "how": "property", "what": "How long a notice stays, in ms, unless given its own"},
@@ -424,7 +424,7 @@
     "avatar": {
       "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"],
       "needs": ["look"],
-      "example": "Avatar {\n    name: \"Ada Lovelace\"\n    size: \"lg\"\n    shape: \"rounded\"\n    ground: \"#0e7c66\"\n    ink: \"#ffffff\"\n    radius: 8\n    font.weight: Font.Bold\n}",
+      "example": "Avatar {\n    name: \"Ada Lovelace\"\n    size: \"lg\"\n    shape: \"rounded\"\n    ground: Look.primary\n    ink: Look.primaryContent\n    radius: 8\n    font.weight: Font.Bold\n}",
       "knobs": [
         {"name": "name", "kind": "text", "how": "property", "what": "Whose it is: its initials, and what a screen reader reads"},
         {"name": "source", "kind": "text", "how": "property", "what": "The picture; the initials show until it loads"},
@@ -445,7 +445,7 @@
     "skeleton": {
       "files": ["Skeleton.qml"],
       "needs": ["look"],
-      "example": "Skeleton {\n    width: 200\n    height: 12\n    ground: \"#e7e2d8\"\n    radius: 2\n}",
+      "example": "Column {\n    spacing: 10\n    Skeleton { width: 200; height: 16; ground: Look.base300; radius: 2 }\n    Skeleton { width: 160; height: 12; ground: Look.base300; radius: 2 }\n    Skeleton { width: 180; height: 12; ground: Look.base300; radius: 2 }\n}",
       "knobs": [
         {"name": "circle", "kind": "bool", "how": "property", "what": "Round, as a stand-in for an avatar"},
         {"name": "ground", "kind": "color", "how": "property", "what": "Its tint; the light that sweeps is mixed from it"},
@@ -456,7 +456,7 @@
     "progress": {
       "files": ["Progress.qml", "RadialProgress.qml"],
       "needs": ["look"],
-      "example": "Progress {\n    value: 0.6\n    label: t`Uploading`\n    ink: \"#0e7c66\"\n    track: \"#d7efe9\"\n    thickness: 12\n    radius: 2\n}",
+      "example": "Progress {\n    width: 220\n    value: 0.6\n    label: t`Uploading`\n    ink: Look.primary\n    track: Look.base300\n    thickness: 12\n    radius: 2\n}",
       "knobs": [
         {"name": "value", "kind": "number", "min": 0, "max": 1, "how": "property", "what": "How far it is, from `from` to `to`"},
         {"name": "indeterminate", "kind": "bool", "how": "property", "what": "Not knowing how far: a short fill sweeps (pulses with reduced motion)"},
@@ -477,7 +477,7 @@
     "table": {
       "files": ["Table.qml", "table.ts"],
       "needs": ["look", "glyph"],
-      "example": "Table {\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: files\n    zebra: true\n    headerGround: \"#e6f2ef\"\n    stripe: \"#f4faf8\"\n    line: \"#cfe3de\"\n    radius: 4\n    padding: 16\n    font.pixelSize: 15\n}",
+      "example": "Table {\n    width: 280\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: [{ name: \"notes.md\", size: \"4 kB\" }, { name: \"photo.jpg\", size: \"2 MB\" }]\n    zebra: true\n    headerGround: Look.base200\n    stripe: Look.base200\n    line: Look.base300\n    radius: 4\n    padding: 12\n    font.pixelSize: 15\n}",
       "knobs": [
         {"name": "columns", "kind": "list", "how": "property", "what": "Its columns: key, title, sortable, align, width"},
         {"name": "rows", "kind": "list", "how": "property", "what": "Its rows: a cell under each column's key"},
@@ -500,7 +500,7 @@
     "breadcrumb": {
       "files": ["Breadcrumb.qml", "breadcrumb.ts"],
       "needs": ["look", "glyph"],
-      "example": "Breadcrumb {\n    items: [t`Home`, t`Docs`, t`Components`]\n    iconName: \"slash\"\n    linkInk: \"#0e7c66\"\n    spacing: 8\n    font.pixelSize: 15\n    onActivated: (index: int) => stack.go(index)\n}",
+      "example": "Breadcrumb {\n    items: [t`Home`, t`Docs`, t`Components`]\n    iconName: \"chevron-right\"\n    linkInk: Look.ink(\"primary\", 4.5)\n    spacing: 8\n    font.pixelSize: 15\n    onActivated: (index: int) => console.log(index)\n}",
       "knobs": [
         {"name": "items", "kind": "list", "how": "property", "what": "The steps; the last is the page itself"},
         {"name": "maxItems", "kind": "number", "min": 0, "max": 8, "how": "property", "what": "More steps than this fold into an ellipsis (0: never)"},
@@ -516,7 +516,7 @@
     "pagination": {
       "files": ["Pagination.qml", "pagination.ts"],
       "needs": ["look", "glyph", "button"],
-      "example": "Pagination {\n    pages: 12\n    page: 4\n    ink: \"#0e7c66\"\n    line: \"#0e7c66\"\n    radius: 999\n    font.pixelSize: 15\n    onPageChanged: list.load(page)\n}",
+      "example": "Pagination {\n    pages: 12\n    page: 4\n    ink: Look.ink(\"primary\", 4.5)\n    line: Look.ink(\"primary\", 3)\n    radius: 999\n    font.pixelSize: 15\n    onPageChanged: console.log(page)\n}",
       "knobs": [
         {"name": "page", "kind": "number", "min": 1, "max": 12, "how": "property", "what": "The current page, from 1"},
         {"name": "pages", "kind": "number", "min": 1, "max": 50, "how": "property", "what": "How many pages there are"},
@@ -533,7 +533,7 @@
     "accordion": {
       "files": ["Accordion.qml", "accordion.ts"],
       "needs": ["look", "glyph"],
-      "example": "Accordion {\n    sections: [{ title: t`Shipping`, text: t`Two to five days.` }, { title: t`Returns`, text: t`Thirty days.` }]\n    iconName: \"plus\"\n    ground: \"#f4faf8\"\n    line: \"#cfe3de\"\n    font.weight: Font.DemiBold\n}",
+      "example": "Accordion {\n    width: 320\n    sections: [{ title: t`Shipping`, text: t`Two to five days.` }, { title: t`Returns`, text: t`Thirty days.` }]\n    iconName: \"plus\"\n    ground: Look.base200\n    line: Look.base300\n    font.weight: Font.DemiBold\n}",
       "knobs": [
         {"name": "sections", "kind": "list", "how": "property", "what": "Its sections: a title and the words it opens on"},
         {"name": "multiple", "kind": "bool", "how": "property", "what": "Whether more than one section can be open"},
@@ -549,7 +549,7 @@
     "command-palette": {
       "files": ["CommandPalette.qml", "command.ts"],
       "needs": ["look", "glyph"],
-      "example": "CommandPalette {\n    id: finder\n    commands: [{ id: \"new\", title: t`New file`, group: t`File`, shortcut: \"Ctrl+N\" }]\n    ground: \"#0f172a\"\n    ink: \"#e2e8f0\"\n    line: \"#334155\"\n    radius: 16\n    font.pixelSize: 16\n    onTriggered: (id: string) => app.run(id)\n}",
+      "example": "CommandPalette {\n    id: finder\n    commands: [{ id: \"new\", title: t`New file`, group: t`File`, shortcut: \"Ctrl+N\" }]\n    ground: Look.neutral\n    ink: Look.neutralContent\n    line: Look.shade(Look.neutral, Look.neutralContent, 0.2)\n    radius: 16\n    font.pixelSize: 16\n    onTriggered: (id: string) => console.log(id)\n}",
       "knobs": [
         {"name": "commands", "kind": "list", "how": "property", "what": "Its commands: id, title, group, shortcut, keywords"},
         {"name": "label", "kind": "text", "how": "property", "what": "What a screen reader calls it"},
@@ -558,6 +558,7 @@
         {"name": "ground", "kind": "color", "how": "property", "what": "Its ground; the current line's follows it"},
         {"name": "ink", "kind": "color", "how": "property", "what": "What is typed and the commands' titles"},
         {"name": "line", "kind": "color", "how": "property", "what": "Its edge and the rule under the field"},
+        {"name": "muted", "kind": "color", "how": "property", "what": "Its hint, headings and shortcuts"},
         {"name": "radius", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "Its corners"},
         {"name": "font", "kind": "font", "how": "property", "what": "The field's and the commands' type; headings and shortcuts are smaller"},
         {"name": "delegate", "kind": "part", "how": "part", "what": "A line, given a C.Entry as modelData (a heading when its command is -1)"}
@@ -566,7 +567,7 @@
     "date-picker": {
       "files": ["DatePicker.qml", "Calendar.qml", "calendar.ts"],
       "needs": ["look", "glyph"],
-      "example": "DatePicker {\n    label: t`Due`\n    today: app.today\n    iconName: \"calendar-days\"\n    chosenGround: \"#0e7c66\"\n    chosenInk: \"#ffffff\"\n    radius: 999\n    boxRadius: 16\n    onPicked: (date: C.PlainDate) => task.due = date\n}",
+      "example": "DatePicker {\n    label: t`Due`\n    iconName: \"calendar\"\n    chosenGround: Look.primary\n    chosenInk: Look.primaryContent\n    radius: 999\n    boxRadius: 16\n    onPicked: (date: C.PlainDate) => console.log(date)\n}",
       "knobs": [
         {"name": "label", "kind": "text", "how": "property", "what": "What a screen reader calls it"},
         {"name": "placeholder", "kind": "text", "how": "property", "what": "What the field says without a date"},
@@ -587,7 +588,7 @@
     "combobox": {
       "files": ["Combobox.qml", "combobox.ts"],
       "needs": ["look", "glyph"],
-      "example": "Combobox {\n    label: t`Framework`\n    options: [{ value: \"solid\", label: \"SolidJS\" }, { value: \"svelte\", label: \"Svelte\" }]\n    ground: \"#f8fafc\"\n    line: \"#94a3b8\"\n    radius: 999\n    boxRadius: 12\n    leftPadding: 18\n    onPicked: (value: string) => settings.framework = value\n}",
+      "example": "Combobox {\n    label: t`Framework`\n    options: [{ value: \"solid\", label: \"SolidJS\" }, { value: \"svelte\", label: \"Svelte\" }]\n    ground: Look.base200\n    line: Look.base300\n    radius: 999\n    boxRadius: 12\n    leftPadding: 18\n    onPicked: (value: string) => console.log(value)\n}",
       "knobs": [
         {"name": "options", "kind": "list", "how": "property", "what": "Its options: a value and a label"},
         {"name": "value", "kind": "text", "how": "property", "what": "The picked option's value"},
@@ -609,7 +610,7 @@
     "separator": {
       "files": ["Separator.qml"],
       "needs": ["look"],
-      "example": "Separator {\n    width: 300\n    text: t`or`\n    line: \"#c8102e\"\n    thickness: 2\n    ink: \"#c8102e\"\n    font.weight: Font.DemiBold\n}",
+      "example": "Separator {\n    width: 220\n    text: t`or`\n    line: Look.ink(\"error\", 3)\n    thickness: 2\n    ink: Look.ink(\"error\", 4.5)\n    font.weight: Font.DemiBold\n}",
       "knobs": [
         {"name": "vertical", "kind": "bool", "how": "property", "what": "Down rather than across"},
         {"name": "text", "kind": "text", "how": "property", "what": "A word in the line's middle"},
@@ -625,7 +626,7 @@
     "kbd": {
       "files": ["Kbd.qml"],
       "needs": ["look"],
-      "example": "Kbd {\n    keys: [\"Ctrl\", \"K\"]\n    ground: \"#1d232a\"\n    ink: \"#ffffff\"\n    line: \"#000000\"\n    radius: 2\n}",
+      "example": "Kbd {\n    keys: [\"Ctrl\", \"K\"]\n    ground: Look.neutral\n    ink: Look.neutralContent\n    line: Look.baseContent\n    radius: 2\n}",
       "knobs": [
         {"name": "text", "kind": "text", "how": "property", "what": "One key's name"},
         {"name": "keys", "kind": "text", "how": "property", "what": "Several keys pressed together, with + between"},
@@ -641,7 +642,7 @@
     "slider": {
       "files": ["Slider.qml"],
       "needs": ["look"],
-      "example": "Slider {\n    label: t`Warmth`\n    value: 0.4\n    ink: \"#c2410c\"\n    thumb: \"#fff7ed\"\n    thickness: 10\n    knob: 24\n    onMoved: lamp.warmth = value\n}",
+      "example": "Slider {\n    width: 220\n    label: t`Warmth`\n    value: 0.4\n    ink: Look.warning\n    thumb: Look.base100\n    thickness: 10\n    knob: 24\n    onMoved: console.log(value)\n}",
       "knobs": [
         {"name": "value", "kind": "number", "min": 0, "max": 1, "how": "property", "what": "Where the thumb is, from `from` to `to`"},
         {"name": "stepSize", "kind": "number", "min": 0, "max": 1, "how": "property", "what": "How far a step of the keys moves it"},
@@ -662,7 +663,7 @@
     "toggle": {
       "files": ["Toggle.qml"],
       "needs": ["look", "glyph"],
-      "example": "Toggle {\n    text: t`Bold`\n    iconName: \"bold\"\n    variant: \"outline\"\n    ground: \"#0e7c66\"\n    ink: \"#ffffff\"\n    radius: 999\n    onToggled: editor.bold = checked\n}",
+      "example": "Toggle {\n    text: t`Starred`\n    iconName: \"star\"\n    checked: true\n    variant: \"outline\"\n    ground: Look.primary\n    ink: Look.primaryContent\n    radius: 999\n    onToggled: console.log(checked)\n}",
       "knobs": [
         {"name": "text", "kind": "text", "how": "property", "what": "What it says, and what a screen reader reads"},
         {"name": "checked", "kind": "bool", "how": "property", "what": "Whether it is on"},
@@ -685,7 +686,7 @@
     "toggle-group": {
       "files": ["ToggleGroup.qml"],
       "needs": ["toggle"],
-      "example": "ToggleGroup {\n    label: t`View`\n    model: [t`Day`, t`Week`, t`Month`]\n    currentIndex: 0\n    variant: \"outline\"\n    radius: 999\n    onActivated: (index: int) => view.mode = index\n}",
+      "example": "ToggleGroup {\n    label: t`View`\n    model: [t`Day`, t`Week`, t`Month`]\n    currentIndex: 0\n    variant: \"outline\"\n    radius: 999\n    onActivated: (index: int) => console.log(index)\n}",
       "knobs": [
         {"name": "model", "kind": "text", "how": "property", "what": "The text of each toggle"},
         {"name": "icons", "kind": "text", "how": "property", "what": "A Lucide icon for each toggle"},
@@ -702,7 +703,7 @@
     "swap": {
       "files": ["Swap.qml"],
       "needs": ["look", "glyph"],
-      "example": "Swap {\n    text: t`Dark mode`\n    iconOff: \"sun\"\n    iconOn: \"moon\"\n    effect: \"flip\"\n    ink: \"#c2410c\"\n    radius: 999\n    onToggled: Look.theme = checked ? \"dark\" : \"light\"\n}",
+      "example": "Swap {\n    text: t`Dark mode`\n    iconOff: \"sun\"\n    iconOn: \"moon\"\n    textOff: t`Light`\n    textOn: t`Dark`\n    size: \"lg\"\n    effect: \"flip\"\n    ink: Look.ink(\"warning\", 4.5)\n    radius: 999\n    onToggled: console.log(checked)\n}",
       "knobs": [
         {"name": "text", "kind": "text", "how": "property", "what": "What a screen reader calls it"},
         {"name": "iconOff", "kind": "icon", "how": "property", "what": "The Lucide icon shown off"},
@@ -735,7 +736,7 @@
     "input-group": {
       "files": ["InputGroup.qml"],
       "needs": ["look", "glyph"],
-      "example": "InputGroup {\n    label: t`Price`\n    prefix: \"$\"\n    suffix: \"USD\"\n    ground: \"#fff8e6\"\n    radius: 999\n    padding: 18\n    font.weight: Font.Bold\n    onAccepted: console.log(text)\n}",
+      "example": "InputGroup {\n    label: t`Price`\n    prefix: \"$\"\n    suffix: \"USD\"\n    ground: Look.base200\n    radius: 999\n    padding: 18\n    font.weight: Font.Bold\n    onAccepted: console.log(text)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "The colour of its edge while it has the keyboard"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together"},
@@ -761,7 +762,7 @@
     "otp-input": {
       "files": ["OtpInput.qml"],
       "needs": ["look"],
-      "example": "OtpInput {\n    label: t`Code`\n    length: 6\n    groups: [3, 3]\n    ground: \"#f4f0ff\"\n    radius: 999\n    font.weight: Font.Black\n    onCompleted: (code: string) => console.log(code)\n}",
+      "example": "OtpInput {\n    label: t`Code`\n    length: 6\n    groups: [3, 3]\n    ground: Look.base200\n    radius: 999\n    font.weight: Font.Black\n    onCompleted: (code: string) => console.log(code)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "The colour of the box the next character goes into"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "The boxes' side and type size"},
@@ -781,7 +782,7 @@
     "file-input": {
       "files": ["FileInput.qml"],
       "needs": ["look", "button"],
-      "example": "FileInput {\n    label: t`Avatar`\n    color: \"primary\"\n    ground: \"#f6f6f0\"\n    radius: 0\n    font.italic: true\n    button.radius: 0\n    onChosen: console.log(file)\n}",
+      "example": "FileInput {\n    label: t`Avatar`\n    color: \"primary\"\n    ground: Look.base200\n    radius: 0\n    font.italic: true\n    button.radius: 0\n    onChosen: console.log(file)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "The look's colour its button is drawn in"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together"},
@@ -804,7 +805,7 @@
     "rating": {
       "files": ["Rating.qml"],
       "needs": ["look", "glyph"],
-      "example": "Rating {\n    label: t`Taste`\n    icon: \"heart\"\n    lit: \"#e8590c\"\n    unlit: \"#f1e3d3\"\n    spacing: 6\n    onRated: (stars: int) => console.log(stars)\n}",
+      "example": "Rating {\n    label: t`Taste`\n    icon: \"star\"\n    value: 3\n    lit: Look.ink(\"warning\", 3)\n    unlit: Look.base300\n    spacing: 6\n    onRated: (stars: int) => console.log(stars)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "The look's colour a lit star is drawn in"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "The stars' size"},
@@ -839,7 +840,7 @@
     "fab": {
       "files": ["Fab.qml"],
       "needs": ["look", "button"],
-      "example": "Fab {\n    text: t`Add`\n    model: [t`Song`, t`Album`]\n    icons: [\"music\", \"disc\"]\n    ground: \"#0e7c66\"\n    labelRadius: 999\n    font.weight: Font.Bold\n    onActivated: (i: int) => console.log(i)\n}",
+      "example": "Fab {\n    text: t`Add`\n    model: [t`Song`, t`Album`]\n    icons: [\"music\", \"disc\"]\n    ground: Look.primary\n    labelRadius: 999\n    font.weight: Font.Bold\n    onActivated: (i: int) => console.log(i)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "The look's colour of the button"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "The button's size; the actions are a step smaller"},
@@ -879,7 +880,7 @@
     "navbar": {
       "files": ["Navbar.qml"],
       "needs": ["look"],
-      "example": "Navbar {\n    title: t`Acme`\n    ground: \"#101820\"\n    ink: \"#f2aa4c\"\n    padding: 24\n    font.pixelSize: 22\n    end: [Button { text: t`Sign in`; color: \"primary\" }]\n}",
+      "example": "Navbar {\n    width: 360\n    title: t`Acme`\n    ground: Look.neutral\n    ink: Look.neutralContent\n    padding: 16\n    font.pixelSize: 20\n    end: [Button { text: t`Sign in`; color: \"primary\"; size: \"sm\" }]\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "`base` is the page's ground with a line under it; another colour fills the bar"},
         {"name": "ground", "kind": "color", "how": "property", "what": "The bar's fill"},
@@ -898,7 +899,7 @@
     "menu": {
       "files": ["Menu.qml", "MenuLink.qml", "MenuTitle.qml", "MenuGroup.qml"],
       "needs": ["look", "glyph"],
-      "example": "Menu {\n    label: t`Mail`\n    ground: \"#f3efe6\"\n    radius: 4\n    spacing: 6\n    MenuTitle { text: t`Mail`; color: \"#8a6d3b\" }\n    MenuLink { text: t`Inbox`; iconName: \"inbox\"; current: true; ground: \"#fff4d6\"; ink: \"#7a4b00\"; radius: 999 }\n    MenuGroup { text: t`Labels`; line: \"#d9c9a3\"; MenuLink { text: t`Work` } }\n}",
+      "example": "Menu {\n    label: t`Mail`\n    ground: Look.base200\n    radius: 4\n    spacing: 6\n    MenuTitle { text: t`Mail`; color: Look.muted }\n    MenuLink { text: t`Inbox`; iconName: \"inbox\"; current: true; ground: Look.primary; ink: Look.primaryContent; radius: 999 }\n    MenuGroup { text: t`Labels`; line: Look.base300; MenuLink { text: t`Work` } }\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "The size of every link in it"},
         {"name": "horizontal", "kind": "bool", "how": "variant", "what": "Along a row instead of down a column"},
@@ -934,7 +935,7 @@
     "sidebar": {
       "files": ["Sidebar.qml"],
       "needs": ["look", "sheet", "menu"],
-      "example": "Sidebar {\n    id: side\n    label: t`Workspace`\n    ground: \"#1f2430\"\n    line: \"#3a4150\"\n    full: 288\n    padding: 12\n    spacing: 16\n    Menu {\n        label: t`Platform`\n        MenuLink { text: t`Home`; iconName: \"house\"; current: true }\n        MenuLink { text: t`Inbox`; iconName: \"inbox\" }\n    }\n}",
+      "example": "Sidebar {\n    id: side\n    label: t`Workspace`\n    height: 200\n    ground: Look.base200\n    line: Look.base300\n    full: 220\n    padding: 12\n    spacing: 16\n    Menu {\n        label: t`Platform`\n        MenuLink { text: t`Home`; iconName: \"house\"; current: true }\n        MenuLink { text: t`Inbox`; iconName: \"inbox\" }\n    }\n}",
       "knobs": [
         {"name": "ground", "kind": "color", "how": "property", "what": "Its fill beside the page (none on a phone, where it is a sheet)"},
         {"name": "line", "kind": "color", "how": "property", "what": "The line it meets the page by"},
@@ -952,7 +953,7 @@
     "menubar": {
       "files": ["Menubar.qml", "MenubarMenu.qml"],
       "needs": ["look", "dropdown-menu"],
-      "example": "Menubar {\n    label: t`Application`\n    ground: \"#f3efe6\"\n    line: \"#d8cfbd\"\n    radius: 0\n    padding: 8\n    MenubarMenu {\n        title: t`File`\n        ink: \"#7a4b00\"\n        font.weight: Font.DemiBold\n        DropdownItem { text: t`New file` }\n    }\n    MenubarMenu { title: t`Edit`; DropdownItem { text: t`Undo` } }\n}",
+      "example": "Menubar {\n    label: t`Application`\n    ground: Look.base200\n    line: Look.base300\n    radius: 0\n    padding: 8\n    MenubarMenu {\n        title: t`File`\n        ink: Look.ink(\"primary\", 4.5)\n        font.weight: Font.DemiBold\n        DropdownItem { text: t`New file` }\n    }\n    MenubarMenu { title: t`Edit`; DropdownItem { text: t`Undo` } }\n}",
       "knobs": [
         {"name": "ground", "kind": "color", "how": "property", "what": "The bar's fill"},
         {"name": "line", "kind": "color", "how": "property", "what": "The bar's edge"},
@@ -972,7 +973,7 @@
     "navigation-menu": {
       "files": ["NavigationMenu.qml", "NavigationItem.qml", "NavigationLink.qml"],
       "needs": ["look", "glyph", "popover", "menu"],
-      "example": "NavigationMenu {\n    label: t`Main`\n    spacing: 8\n    NavigationItem {\n        title: t`Docs`\n        ink: \"#7a4b00\"\n        radius: 999\n        columns: 2\n        panelWidth: 520\n        NavigationLink { text: t`Introduction`; description: t`What it is and how it fits.`; muted: \"#8a7a5c\" }\n        NavigationLink { text: t`Installation`; description: t`How to add it to an app.` }\n    }\n    MenuLink { text: t`Pricing` }\n}",
+      "example": "NavigationMenu {\n    label: t`Main`\n    spacing: 8\n    NavigationItem {\n        title: t`Docs`\n        ink: Look.ink(\"primary\", 4.5)\n        radius: 999\n        columns: 2\n        panelWidth: 520\n        NavigationLink { text: t`Introduction`; description: t`What it is and how it fits.`; muted: Look.muted }\n        NavigationLink { text: t`Installation`; description: t`How to add it to an app.` }\n    }\n    MenuLink { text: t`Pricing` }\n}",
       "knobs": [
         {"name": "spacing", "kind": "number", "how": "property", "what": "The gap between its titles", "min": 0, "max": 32},
         {"name": "size", "kind": "choice", "how": "variant", "what": "How large its titles are", "type": "L.Size", "values": ["xs", "sm", "md", "lg", "xl"]},
@@ -1000,7 +1001,7 @@
     "dock": {
       "files": ["Dock.qml", "DockItem.qml"],
       "needs": ["look", "glyph"],
-      "example": "Dock {\n    label: t`Main`\n    model: [t`Home`, t`Inbox`, t`Settings`]\n    icons: [\"house\", \"inbox\", \"settings\"]\n    ground: \"#1f2430\"\n    line: \"#3a4150\"\n    ink: \"#f2aa4c\"\n    mark: \"#f2aa4c\"\n    muted: \"#8090a0\"\n    onActivated: index => app.page = index\n}",
+      "example": "Dock {\n    width: 240\n    label: t`Main`\n    model: [t`Home`, t`Inbox`, t`Settings`]\n    icons: [\"house\", \"inbox\", \"settings\"]\n    ground: Look.neutral\n    line: Look.shade(Look.neutral, Look.neutralContent, 0.2)\n    ink: Look.neutralContent\n    mark: Look.neutralContent\n    muted: Look.reach(Look.mix(Look.neutral, Look.neutralContent, 0.6), Look.neutralContent, [Look.neutral], 4.5)\n    onActivated: index => console.log(index)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The current place's text and line; `base` is the text's own", "type": "L.Color"},
         {"name": "size", "kind": "choice", "how": "variant", "what": "How tall the bar is and how large its places", "type": "L.Size", "values": ["xs", "sm", "md", "lg", "xl"]},
@@ -1020,7 +1021,7 @@
     "footer": {
       "files": ["Footer.qml", "FooterColumn.qml", "FooterLink.qml"],
       "needs": ["look"],
-      "example": "Footer {\n    label: t`Site`\n    brand: [Text { text: t`Acme Industries` }]\n    note: t`© 2026 Acme Industries`\n    ground: \"#101820\"\n    ink: \"#f2aa4c\"\n    padding: 32\n    FooterColumn {\n        title: t`Company`\n        font.pixelSize: 14\n        FooterLink { text: t`About us` }\n        FooterLink { text: t`Jobs` }\n    }\n}",
+      "example": "Footer {\n    width: 360\n    label: t`Site`\n    brand: [Text { text: t`Acme Industries`; color: Look.neutralContent; font.pixelSize: 16 }]\n    note: t`© 2026 Acme Industries`\n    ground: Look.neutral\n    ink: Look.neutralContent\n    padding: 20\n    FooterColumn {\n        title: t`Company`\n        font.pixelSize: 14\n        FooterLink { text: t`About us` }\n        FooterLink { text: t`Jobs` }\n    }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "`base` is the second ground; another colour fills it", "type": "L.Color"},
         {"name": "ground", "kind": "color", "how": "property", "what": "Its fill"},
@@ -1043,7 +1044,7 @@
     "hero": {
       "files": ["Hero.qml"],
       "needs": ["look"],
-      "example": "Hero {\n    title: t`Hello there`\n    description: t`Provident cupiditate voluptatem et in.`\n    ground: \"#101820\"\n    ink: \"#f2aa4c\"\n    padding: 64\n    font.pixelSize: 56\n    actions: [Button { text: t`Get started`; color: \"primary\" }]\n}",
+      "example": "Hero {\n    width: 360\n    title: t`Hello there`\n    description: t`Make something people love.`\n    ground: Look.neutral\n    ink: Look.neutralContent\n    padding: 24\n    font.pixelSize: 32\n    actions: [Button { text: t`Get started`; color: \"primary\" }]\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "`base` is the second ground; another colour fills it", "type": "L.Color"},
         {"name": "ground", "kind": "color", "how": "property", "what": "Its fill"},
@@ -1068,7 +1069,7 @@
     "carousel": {
       "files": ["Carousel.qml"],
       "needs": ["button", "glyph", "look"],
-      "example": "Carousel {\n    id: slides\n    label: t`Featured`\n    width: 480; height: 270\n    radius: 0\n    dotsGround: \"#101820\"\n    dotsInk: \"#f2aa4c\"\n    previousButton.color: \"primary\"\n    nextButton.color: \"primary\"\n    Image { source: url(\"one.jpg\"); fillMode: Image.PreserveAspectCrop }\n    Image { source: url(\"two.jpg\"); fillMode: Image.PreserveAspectCrop }\n}",
+      "example": "Carousel {\n    id: slides\n    label: t`Featured`\n    width: 320; height: 180\n    radius: 0\n    dotsGround: Look.neutral\n    dotsInk: Look.neutralContent\n    previousButton.color: \"primary\"\n    nextButton.color: \"primary\"\n    Rectangle { fill: Look.primary; Text { anchors.centerIn: parent; text: t`One`; color: Look.primaryContent; font.pixelSize: 28 } }\n    Rectangle { fill: Look.secondary; Text { anchors.centerIn: parent; text: t`Two`; color: Look.secondaryContent; font.pixelSize: 28 } }\n}",
       "knobs": [
         {"name": "ground", "kind": "color", "how": "property", "what": "Its fill behind the slides"},
         {"name": "radius", "kind": "number", "how": "property", "what": "Its corners", "min": 0, "max": 40},
@@ -1088,7 +1089,7 @@
     "scroll-area": {
       "files": ["ScrollArea.qml", "ScrollAreaBar.qml"],
       "needs": ["look"],
-      "example": "ScrollArea {\n    label: t`Tags`\n    width: 200; height: 280\n    bordered: true\n    radius: 4\n    ink: \"#3366ff\"\n    thickness: 8\n    Column { Repeater { model: 50; Text { text: t`v1.2.0-beta.${index}` } } }\n}",
+      "example": "ScrollArea {\n    label: t`Tags`\n    width: 200; height: 120\n    bordered: true\n    radius: 4\n    ink: Look.ink(\"primary\", 3)\n    thickness: 8\n    Column { padding: 8; spacing: 4; Repeater { model: 50; Text { text: `v1.2.0-beta.${index}`; color: Look.baseContent; font.pixelSize: 14 } } }\n}",
       "knobs": [
         {"name": "bordered", "kind": "bool", "how": "property", "what": "A line around it, on the base's ground"},
         {"name": "ground", "kind": "color", "how": "property", "what": "Its fill (the base's while bordered, none otherwise)"},
@@ -1107,7 +1108,7 @@
     "mockup": {
       "files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 420; height: 200\n        ground: \"#fff8e6\"; line: \"#e0c9a6\"; field: \"#ffffff\"; radius: 4; font.weight: Font.Bold\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"neutral\"\n        ground: \"#002b36\"; ink: \"#93a1a1\"; padding: 16; font.pixelSize: 15\n    }\n    MockupPhone { ground: \"#101820\"; shell: \"#333333\"; bezel: 14; radius: 36 }\n}",
+      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        ground: Look.base200; line: Look.base300; field: Look.base100; radius: 4; font.weight: Font.Bold\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"neutral\"\n        ground: Look.neutral; ink: Look.neutralContent; padding: 16; font.pixelSize: 15\n    }\n    MockupPhone { ground: Look.neutral; shell: Look.base300; bezel: 14; radius: 36 }\n}",
       "knobs": [
         {"name": "bordered", "kind": "bool", "how": "variant", "what": "Browser and window: framed with a line, or flat on a darker ground"},
         {"name": "titled", "kind": "bool", "how": "variant", "what": "Window: shows its label in the title bar"},
@@ -1130,7 +1131,7 @@
     "stat": {
       "files": ["Stat.qml", "Stats.qml"],
       "needs": ["look", "glyph"],
-      "example": "Stats {\n    ground: \"#fff8e6\"; line: \"#e0c9a6\"; radius: 4\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"; ink: \"#0e7c66\"; padding: 16; font.pixelSize: 40\n    }\n}",
+      "example": "Stats {\n    ground: Look.base200; line: Look.base300; radius: 4\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"; ink: Look.ink(\"primary\", 4.5); padding: 16; font.pixelSize: 40\n    }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "Stat: the value's colour from the look", "type": "L.Color"},
         {"name": "size", "kind": "choice", "how": "variant", "what": "Stat: the value's size and the spacing", "type": "L.Size"},
@@ -1150,7 +1151,7 @@
     "status": {
       "files": ["Status.qml"],
       "needs": ["look"],
-      "example": "Status { color: \"success\"; size: \"lg\"; pulse: true; ground: \"#0e7c66\"; radius: 2; label: t`Online` }",
+      "example": "Row {\n    spacing: 8\n    Status { id: online; color: \"success\"; size: \"lg\"; pulse: true; ground: Look.success; radius: 2; label: t`Online` }\n    Text { anchors.verticalCenter: online.verticalCenter; text: t`Online`; color: Look.baseContent; font.pixelSize: 16; Accessible.ignored: true }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The dot's colour from the look", "type": "L.Color"},
         {"name": "size", "kind": "choice", "how": "variant", "what": "How big the dot is", "type": "L.Size"},
@@ -1174,7 +1175,7 @@
     "steps": {
       "files": ["Steps.qml"],
       "needs": ["look", "glyph"],
-      "example": "Steps {\n    steps: [t`Plan`, t`Build`, t`Ship`]; current: 1; color: \"primary\"\n    ground: \"#0e7c66\"; ink: \"#ffffff\"; track: \"#e0e0e0\"; dot: 28; font.pixelSize: 13\n    onActivated: index => console.log(index)\n}",
+      "example": "Steps {\n    steps: [t`Plan`, t`Build`, t`Ship`]; current: 1; color: \"primary\"\n    ground: Look.primary; ink: Look.primaryContent; track: Look.base300; dot: 28; font.pixelSize: 13\n    onActivated: index => console.log(index)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The colour of the steps done", "type": "L.Color"},
         {"name": "vertical", "kind": "bool", "how": "variant", "what": "Steps go down rather than across"},
@@ -1192,7 +1193,7 @@
     "timeline": {
       "files": ["Timeline.qml", "timeline.ts"],
       "needs": ["look", "glyph"],
-      "example": "Timeline {\n    events: [{ time: \"1984\", title: t`First Mac` }, { time: \"1998\", title: t`iMac` }]\n    color: \"primary\"; boxed: true\n    ground: \"#0e7c66\"; ink: \"#ffffff\"; track: \"#e0e0e0\"; dot: 20; radius: 4; font.pixelSize: 15\n}",
+      "example": "Timeline {\n    events: [{ time: \"1984\", title: t`First Mac` }, { time: \"1998\", title: t`iMac` }]\n    color: \"primary\"; boxed: true\n    ground: Look.primary; ink: Look.primaryContent; track: Look.base300; dot: 20; radius: 4; font.pixelSize: 15\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The colour of events done", "type": "L.Color"},
         {"name": "alternate", "kind": "bool", "how": "variant", "what": "Events take turns at either side of the line"},
@@ -1210,7 +1211,7 @@
     "chat-bubble": {
       "files": ["ChatBubble.qml", "chat.ts"],
       "needs": ["look", "avatar"],
-      "example": "ChatBubble {\n    side: \"end\"; author: \"Ada\"; time: \"12:45\"; text: t`On my way`\n    color: \"primary\"; ground: \"#0e7c66\"; ink: \"#ffffff\"; radius: 8; padding: 16; font.pixelSize: 15\n}",
+      "example": "ChatBubble {\n    side: \"end\"; author: \"Ada\"; time: \"12:45\"; text: t`On my way`\n    color: \"primary\"; ground: Look.primary; ink: Look.primaryContent; radius: 8; padding: 16; font.pixelSize: 15\n}",
       "knobs": [
         {"name": "side", "kind": "choice", "how": "variant", "what": "Which side it sits on", "type": "C.Side", "values": ["start", "end"]},
         {"name": "color", "kind": "choice", "how": "variant", "what": "The bubble's colour from the look", "type": "L.Color"},
@@ -1229,7 +1230,7 @@
     "empty": {
       "files": ["Empty.qml"],
       "needs": ["look", "glyph", "button", "spinner"],
-      "example": "Empty {\n    iconName: \"inbox\"; title: t`No messages`; description: t`New mail lands here.`\n    actionText: t`Compose`; bordered: true\n    ground: \"#fff8e6\"; line: \"#e0c9a6\"; radius: 4; padding: 24; font.weight: Font.Bold\n}",
+      "example": "Empty {\n    iconName: \"inbox\"; title: t`No messages`; description: t`New mail lands here.`\n    actionText: t`Compose`; bordered: true\n    ground: Look.base200; line: Look.base300; radius: 4; padding: 24; font.weight: Font.Bold\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The main action's colour", "type": "L.Color"},
         {"name": "status", "kind": "choice", "how": "variant", "what": "Empty, loading or failed", "values": ["empty", "loading", "error"]},
@@ -1249,7 +1250,7 @@
     "item": {
       "files": ["ListRow.qml", "ItemList.qml"],
       "needs": ["look", "glyph"],
-      "example": "ItemList {\n    ground: \"#fff8e6\"; line: \"#e0c9a6\"; radius: 4\n    ListRow {\n        text: t`Ada Lovelace`; description: t`Analyst`\n        ink: \"#3d2b1f\"; padding: 12; font.weight: Font.Bold\n        actions: Button { text: t`Invite`; size: \"sm\" }\n    }\n}",
+      "example": "ItemList {\n    ground: Look.base200; line: Look.base300; radius: 4\n    ListRow {\n        text: t`Ada Lovelace`; description: t`Analyst`\n        ink: Look.baseContent; padding: 12; font.weight: Font.Bold\n        actions: Button { text: t`Invite`; size: \"sm\" }\n    }\n}",
       "knobs": [
         {"name": "variant", "kind": "choice", "how": "variant", "what": "Row: plain, on a muted ground, or outlined on its own", "values": ["default", "muted", "outline"]},
         {"name": "size", "kind": "choice", "how": "variant", "what": "Row: height and type size", "type": "L.Size"},
@@ -1271,7 +1272,7 @@
     "roll": {
       "files": ["Roll.qml"],
       "needs": ["look"],
-      "example": "Roll { text: `${seconds}`; color: \"#0e7c66\"; duration: 300; font.pixelSize: 32 }",
+      "example": "Roll { text: \"128\"; color: Look.ink(\"primary\", 4.5); duration: 300; font.pixelSize: 32 }",
       "knobs": [
         {"name": "color", "kind": "color", "how": "property", "what": "The text"},
         {"name": "duration", "kind": "number", "min": 0, "max": 1000, "how": "property", "what": "How long a change takes, in milliseconds"},
@@ -1282,7 +1283,7 @@
     "countdown": {
       "files": ["Countdown.qml"],
       "needs": ["look", "roll"],
-      "example": "Countdown { value: 42; digits: 2; label: t`Seconds`; ink: \"#0e7c66\"; font.pixelSize: 48; font.weight: Font.Light }",
+      "example": "Countdown { value: 42; digits: 2; label: t`Seconds`; ink: Look.ink(\"primary\", 4.5); font.pixelSize: 48; font.weight: Font.Light }",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The digits' colour from the look", "type": "L.Color"},
         {"name": "digits", "kind": "number", "min": 1, "max": 6, "how": "property", "what": "At least this many digits, zeros in front"},
@@ -1294,7 +1295,7 @@
     "text-rotate": {
       "files": ["TextRotate.qml"],
       "needs": ["look", "roll"],
-      "example": "TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; ink: \"#0e7c66\"; font.pixelSize: 24; font.weight: Font.Black }",
+      "example": "TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; ink: Look.ink(\"primary\", 4.5); font.pixelSize: 24; font.weight: Font.Black }",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The words' colour from the look", "type": "L.Color"},
         {"name": "interval", "kind": "number", "min": 500, "max": 10000, "how": "property", "what": "How long each word stays, in milliseconds"},
@@ -1308,7 +1309,7 @@
     "diff": {
       "files": ["Diff.qml"],
       "needs": ["look", "glyph"],
-      "example": "Diff {\n    width: 480; height: 270; label: t`Before and after`\n    grip: \"#101820\"; gripInk: \"#ffffff\"; edge: \"#101820\"\n    before: Rectangle { anchors.fill: parent; fill: \"#e0c9a6\" }\n    after: Rectangle { anchors.fill: parent; fill: \"#0e7c66\" }\n}",
+      "example": "Diff {\n    width: 240; height: 135; label: t`Before and after`\n    grip: Look.neutral; gripInk: Look.neutralContent; edge: Look.neutral\n    before: Rectangle { anchors.fill: parent; fill: Look.base300; Text { x: 12; y: 12; text: t`Before`; color: Look.baseContent; font.pixelSize: 16 } }\n    after: Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.right: parent.right; anchors.rightMargin: 12; y: 12; text: t`After`; color: Look.primaryContent; font.pixelSize: 16 } }\n}",
       "knobs": [
         {"name": "grip", "kind": "color", "how": "property", "what": "The line and the round grip on it"},
         {"name": "gripInk", "kind": "color", "how": "property", "what": "The mark on the grip"},
@@ -1330,7 +1331,7 @@
     "aspect-ratio": {
       "files": ["AspectRatio.qml"],
       "needs": [],
-      "example": "AspectRatio { width: 320; ratio: 16 / 9; radius: 12; Image { anchors.fill: parent; source: url(\"photo.jpg\") } }",
+      "example": "AspectRatio {\n    width: 240; ratio: 16 / 9; radius: 12\n    Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.centerIn: parent; text: \"16 : 9\"; color: Look.primaryContent; font.pixelSize: 22 } }\n}",
       "knobs": [
         {"name": "ratio", "kind": "number", "min": 0.25, "max": 4, "how": "property", "what": "Width over height"},
         {"name": "radius", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The corners it cuts what it holds to"}
@@ -1339,7 +1340,7 @@
     "typography": {
       "files": ["Heading.qml", "Paragraph.qml", "Blockquote.qml", "InlineCode.qml", "typography.ts"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; color: \"#3d2b1f\"; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.`; color: \"#6b5a4b\" }\n    Blockquote { width: 400; text: t`Good design is honest.`; ink: \"#3d2b1f\"; line: \"#b5651d\"; padding: 16 }\n    InlineCode { text: \"mise run dev\"; ground: \"#002b36\"; ink: \"#93a1a1\"; radius: 0; padding: 6 }\n}",
+      "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; color: Look.baseContent; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.`; color: Look.muted }\n    Blockquote { width: 260; text: t`Good design is honest.`; ink: Look.baseContent; line: Look.ink(\"warning\", 3); padding: 16 }\n    InlineCode { text: \"mise run dev\"; ground: Look.neutral; ink: Look.neutralContent; radius: 0; padding: 6 }\n}",
       "knobs": [
         {"name": "level", "kind": "number", "min": 1, "max": 4, "how": "property", "what": "Heading: how big, 1 the biggest"},
         {"name": "variant", "kind": "choice", "how": "variant", "what": "Paragraph: the kind of prose", "type": "T.Prose", "values": ["body", "lead", "large", "small", "muted"]},
@@ -1356,7 +1357,7 @@
     "link": {
       "files": ["Link.qml"],
       "needs": ["look", "typography"],
-      "example": "Link { text: t`Read the docs`; href: \"https://ljos.dev/docs\"; underline: \"hover\"; ink: \"#0e7c66\"; font.weight: Font.Bold }",
+      "example": "Link { text: t`Read the docs`; href: \"https://ljos.dev/docs\"; underline: \"hover\"; ink: Look.ink(\"primary\", 4.5); font.weight: Font.Bold }",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The text's colour from the look", "type": "L.Color"},
         {"name": "underline", "kind": "choice", "how": "variant", "what": "When the line under it shows", "type": "T.Underline", "values": ["always", "hover"]},
