@@ -37,7 +37,9 @@ Rectangle {
     // Its fill, its title, its description and its border.
     property color ground: Look.base100
     property color ink: Look.baseContent
-    property color faint: Look.muted
+    // The description: its ink faded toward its ground, as far as still
+    // reads (4.5:1), so a card given its own ground and ink keeps it legible.
+    property color faint: Look.reach(Look.mix(ground, ink, 0.6), ink, [ground], 4.5)
     property color line: Look.base300
     // The title's type; the description is set in its family.
     property font font

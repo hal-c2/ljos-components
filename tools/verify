@@ -54,6 +54,12 @@ def problems(catalogue: dict) -> list[str]:
             word = knob["name"].split(".")[0]
             if word not in INHERITED and not re.search(rf"\b{re.escape(word)}\b", text):
                 out.append(f"{name}: the knob `{word}` is nowhere in its files, nor what its controls give")
+    # An example draws in the look's colours (`Look.primary`, `Look.base200`),
+    # so it follows light and dark and the theme wherever it is shown; a
+    # colour's code would keep one ground in every theme.
+    for name, entry in reg.items():
+        for code in re.findall(r"#[0-9a-fA-F]{3,8}\b", entry.get("example", "")):
+            out.append(f"{name}: its example names the colour {code}; take one of the look's")
     return out
 
 

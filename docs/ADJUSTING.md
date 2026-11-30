@@ -44,7 +44,7 @@ Window {
     Component.onCompleted: {
         Look.theme = "nord"
         Look.radiusField = 999
-        Look.primary = "#0e7c66"
+        Look.primary = Look.accent
     }
 }
 ```
@@ -77,9 +77,9 @@ Window {
 
 ```qml
 Glyph {
-    name: "heart"
-    size: 24
-    color: "#e11d48"
+    name: "star"
+    size: 32
+    color: Look.ink("error", 3)
     strokeWidth: 2
     filled: true
 }
@@ -100,8 +100,8 @@ Glyph {
 ```qml
 Spinner {
     size: "lg"
-    ink: "#0e7c66"
-    iconName: "loader"
+    ink: Look.ink("primary", 3)
+    iconName: "loader-circle"
 }
 ```
 
@@ -121,7 +121,7 @@ Spinner {
 Button {
     text: t`Book`
     color: "primary"
-    ground: "#0e7c66"
+    ground: Look.primary
     radius: 999
     padding: 20
     font.weight: Font.Bold
@@ -158,7 +158,7 @@ Button {
 Badge {
     text: t`New`
     color: "accent"
-    ground: "#0e7c66"
+    ground: Look.primary
     radius: 4
     padding: 10
     font.weight: Font.Bold
@@ -187,10 +187,10 @@ Badge {
 Card {
     title: t`Plan`
     description: t`Everything in one place.`
-    ground: "#0e7c66"
-    ink: "#ffffff"
+    ground: Look.primary
+    ink: Look.primaryContent
     radius: 4
-    padding: 32
+    padding: 24
     font.pixelSize: 22
 }
 ```
@@ -218,11 +218,12 @@ Card {
 
 ```qml
 Alert {
+    width: 320
     color: "warning"
     title: t`Low space`
     text: t`Free 2 GB to keep syncing.`
-    ground: "#fff7e0"
-    mark: "#b45309"
+    ground: Look.soft("warning")
+    mark: Look.ink("warning", 3)
     radius: 0
     padding: 12
 }
@@ -252,8 +253,8 @@ Alert {
 Input {
     label: t`Email`
     placeholder: t`you@example.com`
-    ground: "#f4f4f5"
-    line: "#0e7c66"
+    ground: Look.base200
+    line: Look.ink("primary", 3)
     radius: 999
     padding: 14
     font.pixelSize: 16
@@ -288,8 +289,8 @@ Input {
 ```qml
 Textarea {
     label: t`Notes`
-    rows: 5
-    ground: "#f4f4f5"
+    rows: 3
+    ground: Look.base200
     radius: 4
     padding: 12
     font.family: "Serif"
@@ -323,7 +324,7 @@ Textarea {
 Select {
     label: t`Size`
     model: [t`Small`, t`Medium`, t`Large`]
-    ground: "#f4f4f5"
+    ground: Look.base200
     radius: 999
     padding: 14
     font.pixelSize: 16
@@ -360,8 +361,9 @@ Select {
 ```qml
 Checkbox {
     text: t`Remember me`
-    mark: "#0e7c66"
-    markInk: "#ffffff"
+    checked: true
+    mark: Look.primary
+    markInk: Look.primaryContent
     radius: 999
     font.pixelSize: 16
 }
@@ -390,8 +392,9 @@ Checkbox {
 ```qml
 Switch {
     text: t`Wi-Fi`
-    mark: "#0e7c66"
-    thumb: "#999999"
+    checked: true
+    mark: Look.primary
+    thumb: Look.base100
     radius: 4
     font.weight: Font.DemiBold
 }
@@ -427,7 +430,7 @@ RadioGroup {
     delegate: Radio {
         required property string modelData
         text: modelData
-        mark: "#0e7c66"
+        mark: Look.primary
     }
     onActivated: index => console.log(index)
 }
@@ -457,8 +460,8 @@ RadioGroup {
 Tabs {
     model: [t`Day`, t`Week`, t`Month`]
     variant: "box"
-    ground: "#f4f4f5"
-    mark: "#0e7c66"
+    ground: Look.base200
+    mark: Look.primary
     radius: 999
     padding: 20
     onActivated: index => console.log(index)
@@ -493,7 +496,7 @@ Dialog {
     title: t`Delete the project?`
     description: t`Its files go with it.`
     alert: true
-    ground: "#ffffff"
+    ground: Look.base100
     radius: 4
     padding: 32
     font.pixelSize: 22
@@ -531,7 +534,7 @@ Sheet {
     id: filters
     side: "left"
     title: t`Filters`
-    ground: "#fafafa"
+    ground: Look.base200
     padding: 32
     font.pixelSize: 22
     actions: [Button { text: t`Apply`; color: "primary"; onClicked: filters.accept() }]
@@ -563,10 +566,10 @@ Sheet {
 DropdownMenu {
     id: options
     title: t`Options`
-    ground: "#18181b"
+    ground: Look.base200
     radius: 4
-    DropdownItem { text: t`Copy`; iconName: "copy"; shortcut: "Ctrl+C"; ink: "#ffffff"; litGround: "#3f3f46" }
-    DropdownSeparator { line: "#3f3f46" }
+    DropdownItem { text: t`Copy`; iconName: "copy"; shortcut: "Ctrl+C"; ink: Look.baseContent; litGround: Look.shade(Look.base200, Look.baseContent, 0.2) }
+    DropdownSeparator { line: Look.shade(Look.base200, Look.baseContent, 0.2) }
     DropdownItem { text: t`Delete`; iconName: "trash"; destructive: true }
 }
 ```
@@ -604,7 +607,7 @@ Button {
     Tooltip {
         text: t`Copy the link`
         side: "bottom"
-        ground: "#0e7c66"
+        ground: Look.primary
         radius: 2
         padding: 8
         font.pixelSize: 14
@@ -638,7 +641,7 @@ Button {
         id: sizes
         title: t`Dimensions`
         description: t`Set the size of the layer.`
-        ground: "#fafafa"
+        ground: Look.base200
         radius: 4
         padding: 24
         Input { width: parent.width; label: t`Width`; text: "100%" }
@@ -673,8 +676,8 @@ Toaster {
         required property string noticeTitle
         key: noticeKey
         title: noticeTitle
-        ground: "#18181b"
-        ink: "#ffffff"
+        ground: Look.neutral
+        ink: Look.neutralContent
         radius: 999
         onGone: toaster.drop(key)
     }
@@ -709,8 +712,8 @@ Avatar {
     name: "Ada Lovelace"
     size: "lg"
     shape: "rounded"
-    ground: "#0e7c66"
-    ink: "#ffffff"
+    ground: Look.primary
+    ink: Look.primaryContent
     radius: 8
     font.weight: Font.Bold
 }
@@ -738,11 +741,11 @@ Avatar {
 `Skeleton`
 
 ```qml
-Skeleton {
-    width: 200
-    height: 12
-    ground: "#e7e2d8"
-    radius: 2
+Column {
+    spacing: 10
+    Skeleton { width: 200; height: 16; ground: Look.base300; radius: 2 }
+    Skeleton { width: 160; height: 12; ground: Look.base300; radius: 2 }
+    Skeleton { width: 180; height: 12; ground: Look.base300; radius: 2 }
 }
 ```
 
@@ -759,10 +762,11 @@ Skeleton {
 
 ```qml
 Progress {
+    width: 220
     value: 0.6
     label: t`Uploading`
-    ink: "#0e7c66"
-    track: "#d7efe9"
+    ink: Look.primary
+    track: Look.base300
     thickness: 12
     radius: 2
 }
@@ -791,14 +795,15 @@ Progress {
 
 ```qml
 Table {
+    width: 280
     columns: [{ key: "name", title: t`Name`, sortable: true }, { key: "size", title: t`Size`, align: "end" }]
-    rows: files
+    rows: [{ name: "notes.md", size: "4 kB" }, { name: "photo.jpg", size: "2 MB" }]
     zebra: true
-    headerGround: "#e6f2ef"
-    stripe: "#f4faf8"
-    line: "#cfe3de"
+    headerGround: Look.base200
+    stripe: Look.base200
+    line: Look.base300
     radius: 4
-    padding: 16
+    padding: 12
     font.pixelSize: 15
 }
 ```
@@ -829,11 +834,11 @@ Table {
 ```qml
 Breadcrumb {
     items: [t`Home`, t`Docs`, t`Components`]
-    iconName: "slash"
-    linkInk: "#0e7c66"
+    iconName: "chevron-right"
+    linkInk: Look.ink("primary", 4.5)
     spacing: 8
     font.pixelSize: 15
-    onActivated: (index: int) => stack.go(index)
+    onActivated: (index: int) => console.log(index)
 }
 ```
 
@@ -857,11 +862,11 @@ Breadcrumb {
 Pagination {
     pages: 12
     page: 4
-    ink: "#0e7c66"
-    line: "#0e7c66"
+    ink: Look.ink("primary", 4.5)
+    line: Look.ink("primary", 3)
     radius: 999
     font.pixelSize: 15
-    onPageChanged: list.load(page)
+    onPageChanged: console.log(page)
 }
 ```
 
@@ -884,10 +889,11 @@ Pagination {
 
 ```qml
 Accordion {
+    width: 320
     sections: [{ title: t`Shipping`, text: t`Two to five days.` }, { title: t`Returns`, text: t`Thirty days.` }]
     iconName: "plus"
-    ground: "#f4faf8"
-    line: "#cfe3de"
+    ground: Look.base200
+    line: Look.base300
     font.weight: Font.DemiBold
 }
 ```
@@ -912,12 +918,12 @@ Accordion {
 CommandPalette {
     id: finder
     commands: [{ id: "new", title: t`New file`, group: t`File`, shortcut: "Ctrl+N" }]
-    ground: "#0f172a"
-    ink: "#e2e8f0"
-    line: "#334155"
+    ground: Look.base200
+    ink: Look.baseContent
+    line: Look.shade(Look.base200, Look.baseContent, 0.2)
     radius: 16
     font.pixelSize: 16
-    onTriggered: (id: string) => app.run(id)
+    onTriggered: (id: string) => console.log(id)
 }
 ```
 
@@ -930,6 +936,7 @@ CommandPalette {
 | `ground` | color | property | Its ground; the current line's follows it |
 | `ink` | color | property | What is typed and the commands' titles |
 | `line` | color | property | Its edge and the rule under the field |
+| `muted` | color | property | Its hint, headings and shortcuts |
 | `radius` | number | property | Its corners |
 | `font` | font | property | The field's and the commands' type; headings and shortcuts are smaller |
 | `delegate` | part | part | A line, given a C.Entry as modelData (a heading when its command is -1) |
@@ -941,13 +948,12 @@ CommandPalette {
 ```qml
 DatePicker {
     label: t`Due`
-    today: app.today
-    iconName: "calendar-days"
-    chosenGround: "#0e7c66"
-    chosenInk: "#ffffff"
+    iconName: "calendar"
+    chosenGround: Look.primary
+    chosenInk: Look.primaryContent
     radius: 999
     boxRadius: 16
-    onPicked: (date: C.PlainDate) => task.due = date
+    onPicked: (date: C.PlainDate) => console.log(date)
 }
 ```
 
@@ -976,12 +982,12 @@ DatePicker {
 Combobox {
     label: t`Framework`
     options: [{ value: "solid", label: "SolidJS" }, { value: "svelte", label: "Svelte" }]
-    ground: "#f8fafc"
-    line: "#94a3b8"
+    ground: Look.base200
+    line: Look.base300
     radius: 999
     boxRadius: 12
     leftPadding: 18
-    onPicked: (value: string) => settings.framework = value
+    onPicked: (value: string) => console.log(value)
 }
 ```
 
@@ -1009,11 +1015,11 @@ Combobox {
 
 ```qml
 Separator {
-    width: 300
+    width: 220
     text: t`or`
-    line: "#c8102e"
+    line: Look.ink("error", 3)
     thickness: 2
-    ink: "#c8102e"
+    ink: Look.ink("error", 4.5)
     font.weight: Font.DemiBold
 }
 ```
@@ -1037,9 +1043,9 @@ Separator {
 ```qml
 Kbd {
     keys: ["Ctrl", "K"]
-    ground: "#1d232a"
-    ink: "#ffffff"
-    line: "#000000"
+    ground: Look.base300
+    ink: Look.baseContent
+    line: Look.baseContent
     radius: 2
 }
 ```
@@ -1062,13 +1068,14 @@ Kbd {
 
 ```qml
 Slider {
+    width: 220
     label: t`Warmth`
     value: 0.4
-    ink: "#c2410c"
-    thumb: "#fff7ed"
+    ink: Look.warning
+    thumb: Look.base100
     thickness: 10
     knob: 24
-    onMoved: lamp.warmth = value
+    onMoved: console.log(value)
 }
 ```
 
@@ -1095,13 +1102,14 @@ Slider {
 
 ```qml
 Toggle {
-    text: t`Bold`
-    iconName: "bold"
+    text: t`Starred`
+    iconName: "star"
+    checked: true
     variant: "outline"
-    ground: "#0e7c66"
-    ink: "#ffffff"
+    ground: Look.primary
+    ink: Look.primaryContent
     radius: 999
-    onToggled: editor.bold = checked
+    onToggled: console.log(checked)
 }
 ```
 
@@ -1135,7 +1143,7 @@ ToggleGroup {
     currentIndex: 0
     variant: "outline"
     radius: 999
-    onActivated: (index: int) => view.mode = index
+    onActivated: (index: int) => console.log(index)
 }
 ```
 
@@ -1159,12 +1167,14 @@ ToggleGroup {
 ```qml
 Swap {
     text: t`Dark mode`
-    iconOff: "sun"
-    iconOn: "moon"
+    textOff: t`Light`
+    textOn: t`Dark`
+    size: "lg"
     effect: "flip"
-    ink: "#c2410c"
+    ink: Look.ink("warning", 4.5)
+    ground: Look.base200
     radius: 999
-    onToggled: Look.theme = checked ? "dark" : "light"
+    onToggled: console.log(checked)
 }
 ```
 
@@ -1215,7 +1225,7 @@ InputGroup {
     label: t`Price`
     prefix: "$"
     suffix: "USD"
-    ground: "#fff8e6"
+    ground: Look.base200
     radius: 999
     padding: 18
     font.weight: Font.Bold
@@ -1254,7 +1264,7 @@ OtpInput {
     label: t`Code`
     length: 6
     groups: [3, 3]
-    ground: "#f4f0ff"
+    ground: Look.base200
     radius: 999
     font.weight: Font.Black
     onCompleted: (code: string) => console.log(code)
@@ -1285,7 +1295,7 @@ OtpInput {
 FileInput {
     label: t`Avatar`
     color: "primary"
-    ground: "#f6f6f0"
+    ground: Look.base200
     radius: 0
     font.italic: true
     button.radius: 0
@@ -1319,9 +1329,10 @@ FileInput {
 ```qml
 Rating {
     label: t`Taste`
-    icon: "heart"
-    lit: "#e8590c"
-    unlit: "#f1e3d3"
+    icon: "star"
+    value: 3
+    lit: Look.ink("warning", 3)
+    unlit: Look.base300
     spacing: 6
     onRated: (stars: int) => console.log(stars)
 }
@@ -1379,7 +1390,7 @@ Fab {
     text: t`Add`
     model: [t`Song`, t`Album`]
     icons: ["music", "disc"]
-    ground: "#0e7c66"
+    ground: Look.primary
     labelRadius: 999
     font.weight: Font.Bold
     onActivated: (i: int) => console.log(i)
@@ -1438,12 +1449,13 @@ ThemeController {
 
 ```qml
 Navbar {
+    width: 360
     title: t`Acme`
-    ground: "#101820"
-    ink: "#f2aa4c"
-    padding: 24
-    font.pixelSize: 22
-    end: [Button { text: t`Sign in`; color: "primary" }]
+    ground: Look.base200
+    ink: Look.baseContent
+    padding: 16
+    font.pixelSize: 20
+    end: [Button { text: t`Sign in`; color: "primary"; size: "sm" }]
 }
 ```
 
@@ -1469,12 +1481,12 @@ Navbar {
 ```qml
 Menu {
     label: t`Mail`
-    ground: "#f3efe6"
+    ground: Look.base200
     radius: 4
     spacing: 6
-    MenuTitle { text: t`Mail`; color: "#8a6d3b" }
-    MenuLink { text: t`Inbox`; iconName: "inbox"; current: true; ground: "#fff4d6"; ink: "#7a4b00"; radius: 999 }
-    MenuGroup { text: t`Labels`; line: "#d9c9a3"; MenuLink { text: t`Work` } }
+    MenuTitle { text: t`Mail`; color: Look.muted }
+    MenuLink { text: t`Inbox`; iconName: "inbox"; current: true; ground: Look.primary; ink: Look.primaryContent; radius: 999 }
+    MenuGroup { text: t`Labels`; line: Look.base300; MenuLink { text: t`Work` } }
 }
 ```
 
@@ -1518,9 +1530,10 @@ Menu {
 Sidebar {
     id: side
     label: t`Workspace`
-    ground: "#1f2430"
-    line: "#3a4150"
-    full: 288
+    height: 200
+    ground: Look.base200
+    line: Look.base300
+    full: 220
     padding: 12
     spacing: 16
     Menu {
@@ -1552,13 +1565,13 @@ Sidebar {
 ```qml
 Menubar {
     label: t`Application`
-    ground: "#f3efe6"
-    line: "#d8cfbd"
+    ground: Look.base200
+    line: Look.base300
     radius: 0
     padding: 8
     MenubarMenu {
         title: t`File`
-        ink: "#7a4b00"
+        ink: Look.ink("primary", 4.5)
         font.weight: Font.DemiBold
         DropdownItem { text: t`New file` }
     }
@@ -1592,11 +1605,11 @@ NavigationMenu {
     spacing: 8
     NavigationItem {
         title: t`Docs`
-        ink: "#7a4b00"
+        ink: Look.ink("primary", 4.5)
         radius: 999
         columns: 2
         panelWidth: 520
-        NavigationLink { text: t`Introduction`; description: t`What it is and how it fits.`; muted: "#8a7a5c" }
+        NavigationLink { text: t`Introduction`; description: t`What it is and how it fits.`; muted: Look.muted }
         NavigationLink { text: t`Installation`; description: t`How to add it to an app.` }
     }
     MenuLink { text: t`Pricing` }
@@ -1633,15 +1646,16 @@ NavigationMenu {
 
 ```qml
 Dock {
+    width: 240
     label: t`Main`
     model: [t`Home`, t`Inbox`, t`Settings`]
     icons: ["house", "inbox", "settings"]
-    ground: "#1f2430"
-    line: "#3a4150"
-    ink: "#f2aa4c"
-    mark: "#f2aa4c"
-    muted: "#8090a0"
-    onActivated: index => app.page = index
+    ground: Look.base200
+    line: Look.shade(Look.base200, Look.baseContent, 0.2)
+    ink: Look.baseContent
+    mark: Look.baseContent
+    muted: Look.reach(Look.mix(Look.base200, Look.baseContent, 0.6), Look.baseContent, [Look.base200], 4.5)
+    onActivated: index => console.log(index)
 }
 ```
 
@@ -1667,12 +1681,13 @@ Dock {
 
 ```qml
 Footer {
+    width: 360
     label: t`Site`
-    brand: [Text { text: t`Acme Industries` }]
+    brand: [Text { text: t`Acme Industries`; color: Look.baseContent; font.pixelSize: 16 }]
     note: t`© 2026 Acme Industries`
-    ground: "#101820"
-    ink: "#f2aa4c"
-    padding: 32
+    ground: Look.base200
+    ink: Look.baseContent
+    padding: 20
     FooterColumn {
         title: t`Company`
         font.pixelSize: 14
@@ -1707,12 +1722,13 @@ Footer {
 
 ```qml
 Hero {
+    width: 360
     title: t`Hello there`
-    description: t`Provident cupiditate voluptatem et in.`
-    ground: "#101820"
-    ink: "#f2aa4c"
-    padding: 64
-    font.pixelSize: 56
+    description: t`Make something people love.`
+    ground: Look.base200
+    ink: Look.baseContent
+    padding: 24
+    font.pixelSize: 32
     actions: [Button { text: t`Get started`; color: "primary" }]
 }
 ```
@@ -1746,14 +1762,14 @@ Hero {
 Carousel {
     id: slides
     label: t`Featured`
-    width: 480; height: 270
+    width: 320; height: 180
     radius: 0
-    dotsGround: "#101820"
-    dotsInk: "#f2aa4c"
+    dotsGround: Look.neutral
+    dotsInk: Look.neutralContent
     previousButton.color: "primary"
     nextButton.color: "primary"
-    Image { source: url("one.jpg"); fillMode: Image.PreserveAspectCrop }
-    Image { source: url("two.jpg"); fillMode: Image.PreserveAspectCrop }
+    Rectangle { fill: Look.primary; Text { anchors.centerIn: parent; text: t`One`; color: Look.primaryContent; font.pixelSize: 28 } }
+    Rectangle { fill: Look.secondary; Text { anchors.centerIn: parent; text: t`Two`; color: Look.secondaryContent; font.pixelSize: 28 } }
 }
 ```
 
@@ -1780,12 +1796,12 @@ Carousel {
 ```qml
 ScrollArea {
     label: t`Tags`
-    width: 200; height: 280
+    width: 200; height: 120
     bordered: true
     radius: 4
-    ink: "#3366ff"
+    ink: Look.ink("primary", 3)
     thickness: 8
-    Column { Repeater { model: 50; Text { text: t`v1.2.0-beta.${index}` } } }
+    Column { padding: 8; spacing: 4; Repeater { model: 50; Text { text: `v1.2.0-beta.${index}`; color: Look.baseContent; font.pixelSize: 14 } } }
 }
 ```
 
@@ -1812,14 +1828,14 @@ ScrollArea {
 Column {
     spacing: 16
     MockupBrowser {
-        address: "ljos.dev"; width: 420; height: 200
-        ground: "#fff8e6"; line: "#e0c9a6"; field: "#ffffff"; radius: 4; font.weight: Font.Bold
+        address: "ljos.dev"; width: 260; height: 120
+        ground: Look.base200; line: Look.base300; field: Look.base100; radius: 4; font.weight: Font.Bold
     }
     MockupCode {
         code: "mise run dev"; prefix: "$"; color: "neutral"
-        ground: "#002b36"; ink: "#93a1a1"; padding: 16; font.pixelSize: 15
+        ground: Look.neutral; ink: Look.neutralContent; padding: 16; font.pixelSize: 15
     }
-    MockupPhone { ground: "#101820"; shell: "#333333"; bezel: 14; radius: 36 }
+    MockupPhone { ground: Look.neutral; shell: Look.base300; bezel: 14; radius: 36 }
 }
 ```
 
@@ -1848,10 +1864,10 @@ Column {
 
 ```qml
 Stats {
-    ground: "#fff8e6"; line: "#e0c9a6"; radius: 4
+    ground: Look.base200; line: Look.base300; radius: 4
     Stat {
         title: t`Downloads`; value: "31K"; description: t`Jan 1st – Feb 1st`
-        color: "primary"; ink: "#0e7c66"; padding: 16; font.pixelSize: 40
+        color: "primary"; ink: Look.ink("primary", 4.5); padding: 16; font.pixelSize: 40
     }
 }
 ```
@@ -1877,7 +1893,11 @@ Stats {
 `Status`
 
 ```qml
-Status { color: "success"; size: "lg"; pulse: true; ground: "#0e7c66"; radius: 2; label: t`Online` }
+Row {
+    spacing: 8
+    Status { id: online; color: "success"; size: "lg"; pulse: true; ground: Look.success; radius: 2; label: t`Online` }
+    Text { anchors.verticalCenter: online.verticalCenter; text: t`Online`; color: Look.baseContent; font.pixelSize: 16; Accessible.ignored: true }
+}
 ```
 
 | Knob | Takes | How | What it changes |
@@ -1915,7 +1935,7 @@ Indicator {
 ```qml
 Steps {
     steps: [t`Plan`, t`Build`, t`Ship`]; current: 1; color: "primary"
-    ground: "#0e7c66"; ink: "#ffffff"; track: "#e0e0e0"; dot: 28; font.pixelSize: 13
+    ground: Look.primary; ink: Look.primaryContent; track: Look.base300; dot: 28; font.pixelSize: 13
     onActivated: index => console.log(index)
 }
 ```
@@ -1942,7 +1962,7 @@ Steps {
 Timeline {
     events: [{ time: "1984", title: t`First Mac` }, { time: "1998", title: t`iMac` }]
     color: "primary"; boxed: true
-    ground: "#0e7c66"; ink: "#ffffff"; track: "#e0e0e0"; dot: 20; radius: 4; font.pixelSize: 15
+    ground: Look.primary; ink: Look.primaryContent; track: Look.base300; dot: 20; radius: 4; font.pixelSize: 15
 }
 ```
 
@@ -1967,7 +1987,7 @@ Timeline {
 ```qml
 ChatBubble {
     side: "end"; author: "Ada"; time: "12:45"; text: t`On my way`
-    color: "primary"; ground: "#0e7c66"; ink: "#ffffff"; radius: 8; padding: 16; font.pixelSize: 15
+    color: "primary"; ground: Look.primary; ink: Look.primaryContent; radius: 8; padding: 16; font.pixelSize: 15
 }
 ```
 
@@ -1994,7 +2014,7 @@ ChatBubble {
 Empty {
     iconName: "inbox"; title: t`No messages`; description: t`New mail lands here.`
     actionText: t`Compose`; bordered: true
-    ground: "#fff8e6"; line: "#e0c9a6"; radius: 4; padding: 24; font.weight: Font.Bold
+    ground: Look.base200; line: Look.base300; radius: 4; padding: 24; font.weight: Font.Bold
 }
 ```
 
@@ -2020,10 +2040,10 @@ Empty {
 
 ```qml
 ItemList {
-    ground: "#fff8e6"; line: "#e0c9a6"; radius: 4
+    ground: Look.base200; line: Look.base300; radius: 4
     ListRow {
         text: t`Ada Lovelace`; description: t`Analyst`
-        ink: "#3d2b1f"; padding: 12; font.weight: Font.Bold
+        ink: Look.baseContent; padding: 12; font.weight: Font.Bold
         actions: Button { text: t`Invite`; size: "sm" }
     }
 }
@@ -2052,7 +2072,7 @@ ItemList {
 `Roll`
 
 ```qml
-Roll { text: `${seconds}`; color: "#0e7c66"; duration: 300; font.pixelSize: 32 }
+Roll { text: "128"; color: Look.ink("primary", 4.5); duration: 300; font.pixelSize: 32 }
 ```
 
 | Knob | Takes | How | What it changes |
@@ -2067,7 +2087,7 @@ Roll { text: `${seconds}`; color: "#0e7c66"; duration: 300; font.pixelSize: 32 }
 `Countdown`
 
 ```qml
-Countdown { value: 42; digits: 2; label: t`Seconds`; ink: "#0e7c66"; font.pixelSize: 48; font.weight: Font.Light }
+Countdown { value: 42; digits: 2; label: t`Seconds`; ink: Look.ink("primary", 4.5); font.pixelSize: 48; font.weight: Font.Light }
 ```
 
 | Knob | Takes | How | What it changes |
@@ -2083,7 +2103,7 @@ Countdown { value: 42; digits: 2; label: t`Seconds`; ink: "#0e7c66"; font.pixelS
 `TextRotate`
 
 ```qml
-TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; ink: "#0e7c66"; font.pixelSize: 24; font.weight: Font.Black }
+TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; ink: Look.ink("primary", 4.5); font.pixelSize: 24; font.weight: Font.Black }
 ```
 
 | Knob | Takes | How | What it changes |
@@ -2102,10 +2122,10 @@ TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; ink: "#0e7c66
 
 ```qml
 Diff {
-    width: 480; height: 270; label: t`Before and after`
-    grip: "#101820"; gripInk: "#ffffff"; edge: "#101820"
-    before: Rectangle { anchors.fill: parent; fill: "#e0c9a6" }
-    after: Rectangle { anchors.fill: parent; fill: "#0e7c66" }
+    width: 240; height: 135; label: t`Before and after`
+    grip: Look.neutral; gripInk: Look.neutralContent; edge: Look.neutral
+    before: Rectangle { anchors.fill: parent; fill: Look.base300; Text { x: 12; y: 12; text: t`Before`; color: Look.baseContent; font.pixelSize: 16 } }
+    after: Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.right: parent.right; anchors.rightMargin: 12; y: 12; text: t`After`; color: Look.primaryContent; font.pixelSize: 16 } }
 }
 ```
 
@@ -2141,7 +2161,10 @@ Stack {
 `AspectRatio`
 
 ```qml
-AspectRatio { width: 320; ratio: 16 / 9; radius: 12; Image { anchors.fill: parent; source: url("photo.jpg") } }
+AspectRatio {
+    width: 240; ratio: 16 / 9; radius: 0
+    Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.centerIn: parent; text: "16 : 9"; color: Look.primaryContent; font.pixelSize: 22 } }
+}
 ```
 
 | Knob | Takes | How | What it changes |
@@ -2156,10 +2179,10 @@ AspectRatio { width: 320; ratio: 16 / 9; radius: 12; Image { anchors.fill: paren
 ```qml
 Column {
     spacing: 12
-    Heading { level: 2; text: t`Less, but better`; color: "#3d2b1f"; font.weight: Font.Black }
-    Paragraph { variant: "lead"; text: t`Ten principles.`; color: "#6b5a4b" }
-    Blockquote { width: 400; text: t`Good design is honest.`; ink: "#3d2b1f"; line: "#b5651d"; padding: 16 }
-    InlineCode { text: "mise run dev"; ground: "#002b36"; ink: "#93a1a1"; radius: 0; padding: 6 }
+    Heading { level: 2; text: t`Less, but better`; color: Look.baseContent; font.weight: Font.Black }
+    Paragraph { variant: "lead"; text: t`Ten principles.`; color: Look.muted }
+    Blockquote { width: 260; text: t`Good design is honest.`; ink: Look.baseContent; line: Look.ink("warning", 3); padding: 16 }
+    InlineCode { text: "mise run dev"; ground: Look.base300; ink: Look.baseContent; radius: 0; padding: 6 }
 }
 ```
 
@@ -2181,7 +2204,7 @@ Column {
 `Link`
 
 ```qml
-Link { text: t`Read the docs`; href: "https://ljos.dev/docs"; underline: "hover"; ink: "#0e7c66"; font.weight: Font.Bold }
+Link { text: t`Read the docs`; href: "https://ljos.dev/docs"; underline: "hover"; ink: Look.ink("primary", 4.5); font.weight: Font.Bold }
 ```
 
 | Knob | Takes | How | What it changes |
