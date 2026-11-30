@@ -1331,7 +1331,7 @@
     "aspect-ratio": {
       "files": ["AspectRatio.qml"],
       "needs": [],
-      "example": "AspectRatio {\n    width: 240; ratio: 16 / 9; radius: 0\n    Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.centerIn: parent; text: \"16 : 9\"; color: Look.primaryContent; font.pixelSize: 22 } }\n}",
+      "example": "AspectRatio {\n    width: 240; ratio: 16 / 9; radius: 12\n    Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.centerIn: parent; text: \"16 : 9\"; color: Look.primaryContent; font.pixelSize: 22 } }\n}",
       "knobs": [
         {"name": "ratio", "kind": "number", "min": 0.25, "max": 4, "how": "property", "what": "Width over height"},
         {"name": "radius", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The corners it cuts what it holds to"}

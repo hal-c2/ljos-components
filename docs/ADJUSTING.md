@@ -2163,7 +2163,7 @@ Stack {
 
 ```qml
 AspectRatio {
-    width: 240; ratio: 16 / 9; radius: 0
+    width: 240; ratio: 16 / 9; radius: 12
     Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.centerIn: parent; text: "16 : 9"; color: Look.primaryContent; font.pixelSize: 22 } }
 }
 ```
