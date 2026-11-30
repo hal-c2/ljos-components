@@ -1455,7 +1455,7 @@ Navbar {
     ink: Look.baseContent
     padding: 16
     font.pixelSize: 20
-    end: [Button { text: t`Sign in`; color: "primary"; size: "sm" }]
+    end: [Button { text: t`Sign in`; color: "primary"; size: "md" }]
 }
 ```
 
@@ -1484,7 +1484,7 @@ Menu {
     ground: Look.base200
     radius: 4
     spacing: 6
-    MenuTitle { text: t`Mail`; color: Look.muted }
+    MenuTitle { text: t`Mail`; color: Look.muted; font.size: 14 }
     MenuLink { text: t`Inbox`; iconName: "inbox"; current: true; ground: Look.primary; ink: Look.primaryContent; radius: 999 }
     MenuGroup { text: t`Labels`; line: Look.base300; MenuLink { text: t`Work` } }
 }
@@ -1685,6 +1685,7 @@ Footer {
     label: t`Site`
     brand: [Text { text: t`Acme Industries`; color: Look.baseContent; font.pixelSize: 16 }]
     note: t`© 2026 Acme Industries`
+    font.pixelSize: 15
     ground: Look.base200
     ink: Look.baseContent
     padding: 20
@@ -1829,7 +1830,7 @@ Column {
     spacing: 16
     MockupBrowser {
         address: "ljos.dev"; width: 260; height: 120
-        ground: Look.base200; line: Look.base300; field: Look.base100; radius: 4; font.weight: Font.Bold
+        ground: Look.base200; line: Look.base300; field: Look.base100; radius: 4; font.weight: Font.Bold; font.pixelSize: 15
     }
     MockupCode {
         code: "mise run dev"; prefix: "$"; color: "neutral"
@@ -2044,7 +2045,7 @@ ItemList {
     ListRow {
         text: t`Ada Lovelace`; description: t`Analyst`
         ink: Look.baseContent; padding: 12; font.weight: Font.Bold
-        actions: Button { text: t`Invite`; size: "sm" }
+        actions: Button { text: t`Invite`; size: "md" }
     }
 }
 ```
@@ -2182,7 +2183,7 @@ Column {
     Heading { level: 2; text: t`Less, but better`; color: Look.baseContent; font.weight: Font.Black }
     Paragraph { variant: "lead"; text: t`Ten principles.`; color: Look.muted }
     Blockquote { width: 260; text: t`Good design is honest.`; ink: Look.baseContent; line: Look.ink("warning", 3); padding: 16 }
-    InlineCode { text: "mise run dev"; ground: Look.base300; ink: Look.baseContent; radius: 0; padding: 6 }
+    InlineCode { text: "mise run dev"; ground: Look.base300; ink: Look.baseContent; radius: 0; padding: 6; font.pixelSize: 15 }
 }
 ```
 
