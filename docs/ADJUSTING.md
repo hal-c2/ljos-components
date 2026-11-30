@@ -566,10 +566,10 @@ Sheet {
 DropdownMenu {
     id: options
     title: t`Options`
-    ground: Look.neutral
+    ground: Look.base200
     radius: 4
-    DropdownItem { text: t`Copy`; iconName: "copy"; shortcut: "Ctrl+C"; ink: Look.neutralContent; litGround: Look.shade(Look.neutral, Look.neutralContent, 0.2) }
-    DropdownSeparator { line: Look.shade(Look.neutral, Look.neutralContent, 0.2) }
+    DropdownItem { text: t`Copy`; iconName: "copy"; shortcut: "Ctrl+C"; ink: Look.baseContent; litGround: Look.shade(Look.base200, Look.baseContent, 0.2) }
+    DropdownSeparator { line: Look.shade(Look.base200, Look.baseContent, 0.2) }
     DropdownItem { text: t`Delete`; iconName: "trash"; destructive: true }
 }
 ```
@@ -918,9 +918,9 @@ Accordion {
 CommandPalette {
     id: finder
     commands: [{ id: "new", title: t`New file`, group: t`File`, shortcut: "Ctrl+N" }]
-    ground: Look.neutral
-    ink: Look.neutralContent
-    line: Look.shade(Look.neutral, Look.neutralContent, 0.2)
+    ground: Look.base200
+    ink: Look.baseContent
+    line: Look.shade(Look.base200, Look.baseContent, 0.2)
     radius: 16
     font.pixelSize: 16
     onTriggered: (id: string) => console.log(id)
@@ -1043,8 +1043,8 @@ Separator {
 ```qml
 Kbd {
     keys: ["Ctrl", "K"]
-    ground: Look.neutral
-    ink: Look.neutralContent
+    ground: Look.base300
+    ink: Look.baseContent
     line: Look.baseContent
     radius: 2
 }
@@ -1167,13 +1167,12 @@ ToggleGroup {
 ```qml
 Swap {
     text: t`Dark mode`
-    iconOff: "sun"
-    iconOn: "moon"
     textOff: t`Light`
     textOn: t`Dark`
     size: "lg"
     effect: "flip"
     ink: Look.ink("warning", 4.5)
+    ground: Look.base200
     radius: 999
     onToggled: console.log(checked)
 }
@@ -1452,8 +1451,8 @@ ThemeController {
 Navbar {
     width: 360
     title: t`Acme`
-    ground: Look.neutral
-    ink: Look.neutralContent
+    ground: Look.base200
+    ink: Look.baseContent
     padding: 16
     font.pixelSize: 20
     end: [Button { text: t`Sign in`; color: "primary"; size: "sm" }]
@@ -1651,11 +1650,11 @@ Dock {
     label: t`Main`
     model: [t`Home`, t`Inbox`, t`Settings`]
     icons: ["house", "inbox", "settings"]
-    ground: Look.neutral
-    line: Look.shade(Look.neutral, Look.neutralContent, 0.2)
-    ink: Look.neutralContent
-    mark: Look.neutralContent
-    muted: Look.reach(Look.mix(Look.neutral, Look.neutralContent, 0.6), Look.neutralContent, [Look.neutral], 4.5)
+    ground: Look.base200
+    line: Look.shade(Look.base200, Look.baseContent, 0.2)
+    ink: Look.baseContent
+    mark: Look.baseContent
+    muted: Look.reach(Look.mix(Look.base200, Look.baseContent, 0.6), Look.baseContent, [Look.base200], 4.5)
     onActivated: index => console.log(index)
 }
 ```
@@ -1684,10 +1683,10 @@ Dock {
 Footer {
     width: 360
     label: t`Site`
-    brand: [Text { text: t`Acme Industries`; color: Look.neutralContent; font.pixelSize: 16 }]
+    brand: [Text { text: t`Acme Industries`; color: Look.baseContent; font.pixelSize: 16 }]
     note: t`© 2026 Acme Industries`
-    ground: Look.neutral
-    ink: Look.neutralContent
+    ground: Look.base200
+    ink: Look.baseContent
     padding: 20
     FooterColumn {
         title: t`Company`
@@ -1726,8 +1725,8 @@ Hero {
     width: 360
     title: t`Hello there`
     description: t`Make something people love.`
-    ground: Look.neutral
-    ink: Look.neutralContent
+    ground: Look.base200
+    ink: Look.baseContent
     padding: 24
     font.pixelSize: 32
     actions: [Button { text: t`Get started`; color: "primary" }]
@@ -2163,7 +2162,7 @@ Stack {
 
 ```qml
 AspectRatio {
-    width: 240; ratio: 16 / 9; radius: 12
+    width: 240; ratio: 16 / 9; radius: 0
     Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.centerIn: parent; text: "16 : 9"; color: Look.primaryContent; font.pixelSize: 22 } }
 }
 ```
@@ -2183,7 +2182,7 @@ Column {
     Heading { level: 2; text: t`Less, but better`; color: Look.baseContent; font.weight: Font.Black }
     Paragraph { variant: "lead"; text: t`Ten principles.`; color: Look.muted }
     Blockquote { width: 260; text: t`Good design is honest.`; ink: Look.baseContent; line: Look.ink("warning", 3); padding: 16 }
-    InlineCode { text: "mise run dev"; ground: Look.neutral; ink: Look.neutralContent; radius: 0; padding: 6 }
+    InlineCode { text: "mise run dev"; ground: Look.base300; ink: Look.baseContent; radius: 0; padding: 6 }
 }
 ```
 
