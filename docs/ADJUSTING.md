@@ -1679,7 +1679,7 @@ Column {
         font.weight: Font.Bold; font.pixelSize: 15
     }
     MockupCode {
-        code: "mise run dev"; prefix: "$"; color: "base"
+        code: "mise run dev"; prefix: "$"
         font.pixelSize: 15
     }
     MockupPhone {  }

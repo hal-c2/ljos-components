@@ -38,8 +38,14 @@ Rectangle {
     readonly property list<string> lines: code.length > 0 ? code.split("\n") : []
     // Its ground, the code's colour and the three dots: the look's for
     // `color` until set; a prompt or a number is between the two.
-    property color ground: Look.fill(color)
-    property color ink: Look.content(color)
+    // A terminal is dark in either mode, as daisyUI's neutral is in its
+    // light and dark themes. Ljós's own neutral is the text's colour,
+    // light in the dark, and its canvas is near black already: there the
+    // ground is the canvas lifted a little toward the text, so the block
+    // stands off the page, and the code is in the text's colour.
+    readonly property bool inverted: color === "neutral" && !Look.named && Look.dark
+    property color ground: inverted ? Look.mix(Look.base100, Look.baseContent, 0.08) : Look.fill(color)
+    property color ink: inverted ? Look.baseContent : Look.content(color)
     property color dots: Look.mix(ground, ink, 0.3)
     // How far the dots and the lines are set in from its start edge.
     property real padding: 20

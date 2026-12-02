@@ -5,8 +5,9 @@ Feature: Mockups
   A mockup draws a browser, a terminal, a phone or a window around what is
   put in it, to show an app on a page. What it holds is live: it takes
   clicks and the focus. A screen reader reads each as a group by its name,
-  and reads code as one text without its prompts. Nothing in them moves,
-  so reduced motion leaves them as they are.
+  and reads code as one text without its prompts. A terminal is dark in
+  the dark as in the light. Nothing in them moves, so reduced motion
+  leaves them as they are.
 
   Background:
     Given the files of the directory "../Ljos"
@@ -88,6 +89,29 @@ Feature: Mockups
     And 50 milliseconds pass
     Then the property "fill" of "window" is "#1d232a"
     And the property "ink" of "code" is "#e4e4e7"
+
+  Scenario: A terminal is dark in the dark as in the light
+    Given the file "Night.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import Ljos.Design
+      import Ljos.Components
+      Item {
+          id: root
+          objectName: "root"
+          width: 300; height: 200
+          property bool night: true
+          property Binding mode: Binding { target: Colors; property: "dark"; value: root.night }
+          MockupCode { objectName: "term"; width: 190; code: "ls" }
+      }
+      """
+    When "Night.qml" is loaded
+    Then the property "fill" of "term" is "#1e1e1e"
+    And the property "ink" of "term" is "#eaedf0"
+    When the property "night" of "root" is set to false
+    Then the property "fill" of "term" is "#242729"
+    And the property "ink" of "term" is "#f8f9fa"
 
   Rule: A using file changes how a mockup looks without an edit to it
 
