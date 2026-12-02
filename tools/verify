@@ -85,6 +85,9 @@ MEASURES = {
     "rail", "fontSize", "fontWeight",
 }
 
+# The colours every component takes (docs/CONVENTIONS.md, Adjusting).
+PART_COLOURS = {"ground", "ink", "line"}
+
 
 def statements(code: str) -> list[tuple[str, str]]:
     """(the type of the block, the statement) for each statement of a block."""
@@ -138,14 +141,23 @@ def set_looks(entry: dict) -> list[tuple[str, str]]:
     knobs = [k for k in entry.get("knobs", []) if k["how"] == "property"]
     colours = {k["name"].split(".")[-1] for k in knobs if k["kind"] == "color"}
     measures = {k["name"].split(".")[-1] for k in knobs if k["kind"] == "number"} & MEASURES
+    # A part (`button`, `reset`) is a component of its own, so its look's
+    # knobs are the ones every component takes, whatever the part's type.
+    parts = {k["name"] for k in entry.get("knobs", []) if k["how"] == "part"}
     found = []
     for typ, line in statements(entry.get("example", "")):
-        m = re.match(r"([A-Za-z_][\w.]*)\s*:\s*(.*)$", line, re.S)
+        m = re.match(r"([A-Za-z_][\w.]*)\s*:", line)
         if not m or typ.split(".")[-1] not in types:
             continue
-        knob, value = m.groups()
-        if (knob in colours and value.startswith("Look.")) or knob in measures:
+        knob = m.group(1)
+        # Any value counts: `ground: "red"` decides the colour as surely
+        # as `ground: Look.primary` does.
+        if knob in colours or knob in measures:
             found.append((knob, typ))
+        elif "." in knob:
+            part, _, word = knob.rpartition(".")
+            if part in parts and (word in PART_COLOURS or word in MEASURES):
+                found.append((knob, typ))
     return found
 
 

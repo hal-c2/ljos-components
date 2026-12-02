@@ -1187,7 +1187,6 @@ FileInput {
     label: t`Avatar`
     color: "primary"
     font.italic: true
-    button.radius: 0
     onChosen: console.log(file)
 }
 ```
@@ -1249,7 +1248,6 @@ Filter {
     model: [t`S`, t`M`, t`L`]
     color: "secondary"
     variant: "soft"
-    reset.radius: 999
     onActivated: (i: int) => console.log(i)
 }
 ```

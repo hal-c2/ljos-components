@@ -782,7 +782,7 @@
     "file-input": {
       "files": ["FileInput.qml"],
       "needs": ["look", "button"],
-      "example": "FileInput {\n    label: t`Avatar`\n    color: \"primary\"\n    font.italic: true\n    button.radius: 0\n    onChosen: console.log(file)\n}",
+      "example": "FileInput {\n    label: t`Avatar`\n    color: \"primary\"\n    font.italic: true\n    onChosen: console.log(file)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "The look's colour its button is drawn in"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together"},
@@ -824,7 +824,7 @@
     "filter": {
       "files": ["Filter.qml"],
       "needs": ["look", "toggle", "button"],
-      "example": "Filter {\n    label: t`Size`\n    model: [t`S`, t`M`, t`L`]\n    color: \"secondary\"\n    variant: \"soft\"\n    reset.radius: 999\n    onActivated: (i: int) => console.log(i)\n}",
+      "example": "Filter {\n    label: t`Size`\n    model: [t`S`, t`M`, t`L`]\n    color: \"secondary\"\n    variant: \"soft\"\n    onActivated: (i: int) => console.log(i)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "The look's colour of the choice picked"},
         {"name": "variant", "kind": "choice", "values": ["ghost", "outline", "soft"], "how": "variant", "what": "How a choice is drawn"},
