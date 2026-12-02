@@ -960,7 +960,7 @@ Kbd {
 | Knob | Takes | How | What it changes |
 |---|---|---|---|
 | `text` | text | property | One key's name |
-| `keys` | text | property | Several keys pressed together, with + between |
+| `keys` | list | property | Several keys pressed together, with + between |
 | `size` | choice (`L.Size`) | variant | The cap's height and the type's size |
 | `ground` | color | property | Each cap's fill |
 | `ink` | color | property | The key's name |
@@ -1048,8 +1048,8 @@ ToggleGroup {
 
 | Knob | Takes | How | What it changes |
 |---|---|---|---|
-| `model` | text | property | The text of each toggle |
-| `icons` | text | property | A Lucide icon for each toggle |
+| `model` | list | property | The text of each toggle |
+| `icons` | icon | property | A Lucide icon for each toggle |
 | `multiple` | bool | property | Any number on at once, rather than one |
 | `currentIndex` | number | property | Which is on in a group of one choice (-1 for none) |
 | `color` | choice (`L.Color`) | variant | The colour a toggle takes when on |
@@ -1316,8 +1316,8 @@ ThemeController {
 
 | Knob | Takes | How | What it changes |
 |---|---|---|---|
-| `themes` | text | property | The named themes it offers, in order (all of them unless given) |
-| `names` | text | property | What each theme is called, in the order of `themes` |
+| `themes` | list | property | The named themes it offers, in order (all of them unless given) |
+| `names` | list | property | What each theme is called, in the order of `themes` |
 | `systemText` | text | property | What the first entry, the system's own look, is called |
 | `label` | text | property | The name above it, and what a screen reader calls it |
 | `color` | choice (`L.Color`) | variant | The colour of its edge while it has the keyboard (a Select's) |
@@ -1529,7 +1529,7 @@ Dock {
 | `mark` | color | property | The line under the current place's icon |
 | `muted` | color | property | The other places' text and icons |
 | `font` | font | property | The labels' type; the current one is DemiBold |
-| `model` | text | property | The places' labels |
+| `model` | list | property | The places' labels |
 | `icons` | icon | property | A Lucide icon for each place |
 | `label` | text | property | What a screen reader calls the bar |
 | `delegate` | part | part | Draws a place, a DockItem for each label until set; it is given `modelData` and `index` and calls `activated(index)` |

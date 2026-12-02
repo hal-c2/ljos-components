@@ -63,6 +63,14 @@ def problems(catalogue: dict) -> list[str]:
     # An example shows the component as it is by default: ljos.dev starts
     # its controls from the example, so a colour or measure knob set there
     # would read as the default where the look decides it.
+    # A list is set as a list: a scalar control (a field, a slider) would
+    # write one value where the component takes many.
+    for name, entry in reg.items():
+        text = "\n".join((SOURCE / f).read_text() for f in entry["files"] if (SOURCE / f).exists())
+        lists = set(re.findall(r"^\s*(?:required\s+)?property\s+list<[^>]+>\s+(\w+)", text, re.M))
+        for knob in entry.get("knobs", []):
+            if knob["name"] in lists and knob["kind"] in SCALAR_KINDS:
+                out.append(f"{name}: the knob `{knob['name']}` is a list, not one {knob['kind']}")
     for name, entry in reg.items():
         for knob, typ in set_looks(entry):
             out.append(f"{name}: its example sets `{knob}` on {typ}; it shows the default, the page adjusts it")
@@ -151,6 +159,9 @@ INHERITED = {
     "accepted", "rejected", "activated", "moved", "value", "from", "to", "stepSize",
     "currentIndex", "model", "placeholderText", "textEdited", "editingFinished",
 }
+
+
+SCALAR_KINDS = {"text", "number", "bool", "color"}
 
 
 def main() -> None:
