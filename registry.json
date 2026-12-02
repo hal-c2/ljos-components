@@ -164,7 +164,7 @@
     "textarea": {
       "files": ["Textarea.qml"],
       "needs": ["look"],
-      "example": "Textarea {\n    label: t`Notes`\n    rows: 3\n    font.family: \"Serif\"\n}",
+      "example": "Textarea {\n    label: t`Notes`\n    rows: 3\n    font.pixelSize: 16\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Type size and padding together"},
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is"},

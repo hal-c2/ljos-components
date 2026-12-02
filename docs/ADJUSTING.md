@@ -269,7 +269,7 @@ Input {
 Textarea {
     label: t`Notes`
     rows: 3
-    font.family: "Serif"
+    font.pixelSize: 16
 }
 ```
 
