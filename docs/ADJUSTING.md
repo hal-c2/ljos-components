@@ -269,7 +269,7 @@ Input {
 Textarea {
     label: t`Notes`
     rows: 3
-    font.family: "Serif"
+    font.pixelSize: 16
 }
 ```
 
@@ -1679,7 +1679,7 @@ Column {
         font.weight: Font.Bold; font.pixelSize: 15
     }
     MockupCode {
-        code: "mise run dev"; prefix: "$"; color: "base"
+        code: "mise run dev"; prefix: "$"
         font.pixelSize: 15
     }
     MockupPhone {  }
@@ -1713,7 +1713,7 @@ Column {
 Stats {
     Stat {
         title: t`Downloads`; value: "31K"; description: t`Jan 1st – Feb 1st`
-        color: "primary"; size: "sm"
+        color: "primary"
     }
 }
 ```

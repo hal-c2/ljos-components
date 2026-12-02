@@ -164,7 +164,7 @@
     "textarea": {
       "files": ["Textarea.qml"],
       "needs": ["look"],
-      "example": "Textarea {\n    label: t`Notes`\n    rows: 3\n    font.family: \"Serif\"\n}",
+      "example": "Textarea {\n    label: t`Notes`\n    rows: 3\n    font.pixelSize: 16\n}",
       "knobs": [
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Type size and padding together"},
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is"},
@@ -1108,7 +1108,7 @@
     "mockup": {
       "files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        font.weight: Font.Bold; font.pixelSize: 15\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"base\"\n        font.pixelSize: 15\n    }\n    MockupPhone {  }\n}",
+      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        font.weight: Font.Bold; font.pixelSize: 15\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"\n        font.pixelSize: 15\n    }\n    MockupPhone {  }\n}",
       "knobs": [
         {"name": "bordered", "kind": "bool", "how": "variant", "what": "Browser and window: framed with a line, or flat on a darker ground"},
         {"name": "titled", "kind": "bool", "how": "variant", "what": "Window: shows its label in the title bar"},
@@ -1131,20 +1131,20 @@
     "stat": {
       "files": ["Stat.qml", "Stats.qml"],
       "needs": ["look", "glyph"],
-      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"; size: \"sm\"\n    }\n}",
+      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"\n    }\n}",
       "knobs": [
-        {"name": "color", "kind": "choice", "how": "variant", "what": "Stat: the value's colour from the look", "type": "L.Color"},
-        {"name": "size", "kind": "choice", "how": "variant", "what": "Stat: the value's size and the spacing", "type": "L.Size"},
-        {"name": "trend", "kind": "bool", "how": "variant", "what": "Stat: the description reads as up or down"},
+        {"name": "color", "kind": "choice", "how": "variant", "on": ["Stat"], "what": "Stat: the value's colour from the look", "type": "L.Color"},
+        {"name": "size", "kind": "choice", "how": "variant", "on": ["Stat"], "what": "Stat: the value's size and the spacing", "type": "L.Size"},
+        {"name": "trend", "kind": "bool", "how": "variant", "on": ["Stat"], "what": "Stat: the description reads as up or down"},
         {"name": "vertical", "kind": "bool", "how": "variant", "what": "Stats: stacked rather than side by side"},
-        {"name": "iconName", "kind": "icon", "how": "property", "what": "Stat: the glyph at its end"},
+        {"name": "iconName", "kind": "icon", "how": "property", "on": ["Stat"], "what": "Stat: the glyph at its end"},
         {"name": "ground", "kind": "color", "how": "property", "what": "Stats: the box's fill"},
         {"name": "line", "kind": "color", "how": "property", "what": "Stats: the box's edge and the lines between stats"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "Stat: the value"},
-        {"name": "muted", "kind": "color", "how": "property", "what": "Stat: the title and description"},
+        {"name": "ink", "kind": "color", "how": "property", "on": ["Stat"], "what": "Stat: the value"},
+        {"name": "muted", "kind": "color", "how": "property", "on": ["Stat"], "what": "Stat: the title and description"},
         {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Stats: the box's corners"},
-        {"name": "padding", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "Stat: space round what it shows"},
-        {"name": "font", "kind": "font", "how": "property", "what": "Stat: the value's type (`font.weight: Font.Black`)"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 48, "how": "property", "on": ["Stat"], "what": "Stat: space round what it shows"},
+        {"name": "font", "kind": "font", "how": "property", "on": ["Stat"], "what": "Stat: the value's type (`font.weight: Font.Black`)"},
         {"name": "actions", "kind": "part", "how": "part", "what": "Stat: buttons under the value"}
       ]
     },

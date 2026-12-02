@@ -54,6 +54,13 @@ def problems(catalogue: dict) -> list[str]:
             word = knob["name"].split(".")[0]
             if word not in INHERITED and not re.search(rf"\b{re.escape(word)}\b", text):
                 out.append(f"{name}: the knob `{word}` is nowhere in its files, nor what its controls give")
+            # A knob's `on` is the types ljos.dev sets it on, where the
+            # example's root is another of the component's (a Stat in its
+            # Stats): one that is none of them would set it nowhere.
+            types = {f[:-4] for f in entry["files"] if f.endswith(".qml")}
+            for typ in knob.get("on", []):
+                if typ not in types:
+                    out.append(f"{name}: the knob `{knob['name']}` is on {typ}, which is none of its types")
     # An example draws in the look's colours (`Look.primary`, `Look.base200`),
     # so it follows light and dark and the theme wherever it is shown; a
     # colour's code would keep one ground in every theme.
