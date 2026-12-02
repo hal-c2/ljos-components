@@ -1108,7 +1108,7 @@
     "mockup": {
       "files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        font.weight: Font.Bold; font.pixelSize: 15\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"neutral\"\n        font.pixelSize: 15\n    }\n    MockupPhone {  }\n}",
+      "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        font.weight: Font.Bold; font.pixelSize: 15\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"; color: \"base\"\n        font.pixelSize: 15\n    }\n    MockupPhone {  }\n}",
       "knobs": [
         {"name": "bordered", "kind": "bool", "how": "variant", "what": "Browser and window: framed with a line, or flat on a darker ground"},
         {"name": "titled", "kind": "bool", "how": "variant", "what": "Window: shows its label in the title bar"},
@@ -1131,7 +1131,7 @@
     "stat": {
       "files": ["Stat.qml", "Stats.qml"],
       "needs": ["look", "glyph"],
-      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"; font.pixelSize: 40\n    }\n}",
+      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"; size: \"sm\"\n    }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "Stat: the value's colour from the look", "type": "L.Color"},
         {"name": "size", "kind": "choice", "how": "variant", "what": "Stat: the value's size and the spacing", "type": "L.Size"},

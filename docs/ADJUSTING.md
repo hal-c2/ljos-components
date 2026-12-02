@@ -1681,7 +1681,7 @@ Column {
         font.weight: Font.Bold; font.pixelSize: 15
     }
     MockupCode {
-        code: "mise run dev"; prefix: "$"; color: "neutral"
+        code: "mise run dev"; prefix: "$"; color: "base"
         font.pixelSize: 15
     }
     MockupPhone {  }
@@ -1715,7 +1715,7 @@ Column {
 Stats {
     Stat {
         title: t`Downloads`; value: "31K"; description: t`Jan 1st – Feb 1st`
-        color: "primary"; font.pixelSize: 40
+        color: "primary"; size: "sm"
     }
 }
 ```
