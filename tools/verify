@@ -60,7 +60,85 @@ def problems(catalogue: dict) -> list[str]:
     for name, entry in reg.items():
         for code in re.findall(r"#[0-9a-fA-F]{3,8}\b", entry.get("example", "")):
             out.append(f"{name}: its example names the colour {code}; take one of the look's")
+    # An example shows the component as it is by default: ljos.dev starts
+    # its controls from the example, so a colour or measure knob set there
+    # would read as the default where the look decides it.
+    for name, entry in reg.items():
+        for knob, typ in set_looks(entry):
+            out.append(f"{name}: its example sets `{knob}` on {typ}; it shows the default, the page adjusts it")
     return out
+
+
+# The measures a knob of kind number may be that the look decides; the
+# rest (a value, a count, a page) are what an example holds.
+MEASURES = {
+    "radius", "padding", "leftPadding", "rightPadding", "boxRadius", "labelRadius", "figureRadius",
+    "thickness", "knob", "spacing", "linkSpacing", "strokeWidth", "dot", "bezel", "gap", "margin",
+    "rail", "fontSize", "fontWeight",
+}
+
+
+def statements(code: str) -> list[tuple[str, str]]:
+    """(the type of the block, the statement) for each statement of a block."""
+    out: list[tuple[str, str]] = []
+    blocks: list[list] = []  # [type, start of the statement or -1]
+    i, n, nest = 0, len(code), 0
+
+    def end(at: int) -> None:
+        typ, start = blocks[-1]
+        if start >= 0:
+            out.append((typ, code[start:at].strip()))
+        blocks[-1][1] = -1
+
+    while i < n:
+        c = code[i]
+        if c in "\"'`":
+            if blocks and blocks[-1][1] < 0 and nest == 0:
+                blocks[-1][1] = i
+            j = i + 1
+            while j < n and code[j] != c:
+                j += 2 if code[j] == "\\" else 1
+            i = j + 1
+            continue
+        if c == "/" and code[i + 1 : i + 2] == "/":
+            while i < n and code[i] != "\n":
+                i += 1
+            continue
+        if nest:
+            nest += 1 if c in "([" else -1 if c in ")]" else 0
+        elif c == "{":
+            m = re.search(r"([A-Za-z_][\w.]*)\s*$", code[:i])
+            blocks.append([m.group(1) if m else "", -1])
+        elif c == "}":
+            if blocks:
+                end(i)
+                blocks.pop()
+        elif blocks and c in ";\n":
+            end(i)
+        elif blocks and not c.isspace():
+            if blocks[-1][1] < 0:
+                blocks[-1][1] = i
+            if c in "([":
+                nest = 1
+        i += 1
+    return out
+
+
+def set_looks(entry: dict) -> list[tuple[str, str]]:
+    """The colour and measure knobs an example sets on the component's types."""
+    types = {f[:-4] for f in entry["files"] if f.endswith(".qml")} | set(entry.get("types", {}))
+    knobs = [k for k in entry.get("knobs", []) if k["how"] == "property"]
+    colours = {k["name"].split(".")[-1] for k in knobs if k["kind"] == "color"}
+    measures = {k["name"].split(".")[-1] for k in knobs if k["kind"] == "number"} & MEASURES
+    found = []
+    for typ, line in statements(entry.get("example", "")):
+        m = re.match(r"([A-Za-z_][\w.]*)\s*:\s*(.*)$", line, re.S)
+        if not m or typ.split(".")[-1] not in types:
+            continue
+        knob, value = m.groups()
+        if (knob in colours and value.startswith("Look.")) or knob in measures:
+            found.append((knob, typ))
+    return found
 
 
 # What the Ljos.Controls and Ljos.Ui types the components are built on
