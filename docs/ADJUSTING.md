@@ -1713,7 +1713,7 @@ Column {
 Stats {
     Stat {
         title: t`Downloads`; value: "31K"; description: t`Jan 1st – Feb 1st`
-        color: "primary"; size: "sm"
+        color: "primary"
     }
 }
 ```

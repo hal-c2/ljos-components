@@ -39,6 +39,9 @@ Item {
     property color ink: Look.ink(color, 4.5)
     property color muted: Look.muted
     readonly property real valueSize: [20, 24, 32, 40, 48][L.sizes.indexOf(size)] ?? 32
+    // The title's and the line's: the size's text size, so they stay
+    // legible where a page draws the stat a little smaller.
+    readonly property real textSize: L.fontSize(size)
     // The value's type: its size is the size's until set.
     property font font
     font.pixelSize: valueSize
@@ -71,7 +74,7 @@ Item {
             width: parent.width
             text: stat.title
             color: stat.muted
-            font.size: 14
+            font.pixelSize: stat.textSize
             wrap: Text.WordWrap
             Accessible.ignored: true
         }
@@ -96,7 +99,7 @@ Item {
             width: parent.width
             text: stat.description
             color: stat.trend ? stat.ink : stat.muted
-            font.size: 12
+            font.pixelSize: stat.textSize
             wrap: Text.WordWrap
             Accessible.role: Accessible.StaticText
             Accessible.name: text

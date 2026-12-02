@@ -24,6 +24,23 @@ Feature: Stat
     And the "label" named "31K" is inside the "group" named "Downloads"
     And the "label" named "Jan 1st to Feb 1st" is inside the "group" named "Downloads"
 
+  Scenario: A stat's title and line are at its size's text size
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 400
+          Stat { objectName: "m"; title: "Downloads"; value: "31K"; description: "Jan 1st to Feb 1st" }
+          Stat { objectName: "s"; y: 200; size: "sm"; title: "Users"; value: "4,200"; description: "Up" }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the property "font.pixelSize" of "m-title" is 14
+    And the property "font.pixelSize" of "m-description" is 14
+    And the property "font.pixelSize" of "s-title" is 12
+    And the property "font.pixelSize" of "s-description" is 12
+
   Scenario: A stat's action presses
     Given the file "Main.qml":
       """

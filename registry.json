@@ -1131,7 +1131,7 @@
     "stat": {
       "files": ["Stat.qml", "Stats.qml"],
       "needs": ["look", "glyph"],
-      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"; size: \"sm\"\n    }\n}",
+      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"\n    }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "Stat: the value's colour from the look", "type": "L.Color"},
         {"name": "size", "kind": "choice", "how": "variant", "what": "Stat: the value's size and the spacing", "type": "L.Size"},
