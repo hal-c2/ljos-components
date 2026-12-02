@@ -67,6 +67,12 @@ lists how, per component). So every component:
   docs/ADJUSTING.md from them, ljos.dev makes live controls of them,
   and a scenario under its feature's "Rule: A using file changes …"
   sets the knobs and reads them back.
+- Shows its `example` (registry.json) as it is by default: what it holds
+  and says, never a colour or measure knob of its own (`ground`,
+  `radius`, `padding` …). ljos.dev starts its live controls from the
+  example, so a set knob there would read as the default; the look and
+  Ljos.Controls' Theme decide those, light and dark, and a reader adjusts
+  from them. `tools/verify` holds this.
 
 ## Behaviour
 

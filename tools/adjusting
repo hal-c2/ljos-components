@@ -11,7 +11,7 @@ edit to the component. A knob is:
       "what": "Its fill at rest; hover and press follow it" }
 
 `kind` is what it takes (color, choice, number, bool, text, font, icon,
-list (the data it shows: columns, rows, items),
+list (the data it shows: columns, rows, items, the words of each entry),
 part, signal); a `choice` names its `values` (or `type`, a type of
 look.ts such as "L.Color"), a `number` may say `min`, `max` and `step`.
 `how` is one of property, variant, look, part, signal. ljos.dev turns the
