@@ -32,8 +32,14 @@ Rectangle {
     // camera, and the case's edge: the look's until set.
     property color ground: color === "base" ? Look.base100 : Look.fill(color)
     property color ink: Look.content(color)
-    property color shell: Look.fill("neutral")
-    property color line: Look.mix(Look.fill("neutral"), Look.content("neutral"), 0.15)
+    // A phone's case is dark in either mode, as daisyUI's neutral is in
+    // its light and dark themes. Ljós's own neutral is the text's colour,
+    // light in the dark: there the case is the canvas lifted a little
+    // toward the text, as MockupCode's terminal is, so it stands off the
+    // page and the display, and its edge is lifted further.
+    readonly property bool inverted: !Look.named && Look.dark
+    property color shell: inverted ? Look.mix(Look.base100, Look.baseContent, 0.08) : Look.fill("neutral")
+    property color line: Look.mix(shell, inverted ? Look.baseContent : Look.content("neutral"), 0.15)
     // How thick the case is round the display.
     property real bezel: 10
 
@@ -77,6 +83,7 @@ Rectangle {
 
     // The camera, over the display.
     Rectangle {
+        objectName: phone.objectName.length > 0 ? phone.objectName + "-camera" : ""
         x: (phone.width - width) / 2
         y: display.y + 10
         width: Math.min(96, display.width / 3)

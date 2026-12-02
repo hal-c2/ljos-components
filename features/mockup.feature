@@ -5,9 +5,9 @@ Feature: Mockups
   A mockup draws a browser, a terminal, a phone or a window around what is
   put in it, to show an app on a page. What it holds is live: it takes
   clicks and the focus. A screen reader reads each as a group by its name,
-  and reads code as one text without its prompts. A terminal is dark in
-  the dark as in the light. Nothing in them moves, so reduced motion
-  leaves them as they are.
+  and reads code as one text without its prompts. A terminal and a phone's
+  case are dark in the dark as in the light. Nothing in them moves, so
+  reduced motion leaves them as they are.
 
   Background:
     Given the files of the directory "../Ljos"
@@ -112,6 +112,31 @@ Feature: Mockups
     When the property "night" of "root" is set to false
     Then the property "fill" of "term" is "#242729"
     And the property "ink" of "term" is "#f8f9fa"
+
+  Scenario: A phone's case is dark in the dark as in the light
+    Given the file "Night.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Core
+      import Ljos.Design
+      import Ljos.Components
+      Item {
+          id: root
+          objectName: "root"
+          width: 300; height: 600
+          property bool night: true
+          property Binding mode: Binding { target: Colors; property: "dark"; value: root.night }
+          MockupPhone { objectName: "phone"; width: 200; height: 400 }
+      }
+      """
+    When "Night.qml" is loaded
+    Then the property "fill" of "phone" is "#1e1e1e"
+    And the property "border.color" of "phone" is "#3d3d3e"
+    And the property "fill" of "phone-camera" is "#1e1e1e"
+    And the property "fill" of "phone-display" is "#0c0c0c"
+    When the property "night" of "root" is set to false
+    Then the property "fill" of "phone" is "#242729"
+    And the property "fill" of "phone-camera" is "#242729"
 
   Rule: A using file changes how a mockup looks without an edit to it
 
