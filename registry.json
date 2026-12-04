@@ -438,7 +438,7 @@
         {"name": "line", "kind": "color", "how": "property", "on": ["Avatar"], "what": "The ring's colour"},
         {"name": "radius", "kind": "number", "min": 0, "max": 48, "how": "property", "on": ["Avatar"], "what": "Its corners, the picture cut to them"},
         {"name": "font", "kind": "font", "how": "property", "on": ["Avatar"], "what": "The initials' family, size, weight and style"},
-        {"name": "max", "kind": "number", "min": 0, "max": 10, "how": "property", "on": ["AvatarGroup"], "what": "In an AvatarGroup, how many show before the rest are counted"},
+        {"name": "max", "kind": "number", "min": 0, "max": 6, "how": "property", "on": ["AvatarGroup"], "what": "In an AvatarGroup, how many show before the rest are counted"},
         {"name": "spacing", "kind": "number", "min": -24, "max": 8, "how": "property", "on": ["AvatarGroup"], "what": "In an AvatarGroup, how far they overlap (negative) or stand apart"}
       ]
     },
@@ -503,7 +503,7 @@
       "example": "Breadcrumb {\n    items: [t`Home`, t`Docs`, t`Guides`, t`Components`, t`Breadcrumb`]\n    iconName: \"chevron-right\"\n    font.pixelSize: 15\n    onActivated: (index: int) => console.log(index)\n}",
       "knobs": [
         {"name": "items", "kind": "list", "how": "property", "what": "The steps; the last is the page itself"},
-        {"name": "maxItems", "kind": "number", "min": 0, "max": 8, "how": "property", "what": "More steps than this fold into an ellipsis (0: never)"},
+        {"name": "maxItems", "kind": "number", "min": 0, "max": 6, "how": "property", "what": "More steps than this fold into an ellipsis (0: never)"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its type and icons"},
         {"name": "label", "kind": "text", "how": "property", "what": "What a screen reader calls it"},
         {"name": "ink", "kind": "color", "how": "property", "what": "The page itself and a hovered link"},
