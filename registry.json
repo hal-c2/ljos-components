@@ -254,7 +254,7 @@
     "radio-group": {
       "files": ["Radio.qml", "RadioGroup.qml"],
       "needs": ["look"],
-      "example": "RadioGroup {\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        text: modelData\n    }\n    onActivated: index => console.log(index)\n}",
+      "example": "RadioGroup {\n    id: plan\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        text: modelData\n        color: plan.color\n    }\n    onActivated: index => console.log(index)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Each radio's size and type size"},
@@ -477,7 +477,7 @@
     "table": {
       "files": ["Table.qml", "table.ts"],
       "needs": ["look", "glyph"],
-      "example": "Table {\n    width: 280\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: [{ name: \"notes.md\", size: \"4 kB\" }, { name: \"photo.jpg\", size: \"2 MB\" }]\n    zebra: true\n    font.pixelSize: 15\n}",
+      "example": "Table {\n    width: 280\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: [{ name: \"notes.md\", size: \"4 kB\" }, { name: \"photo.jpg\", size: \"2 MB\" }]\n    selected: [0]\n    zebra: true\n    font.pixelSize: 15\n}",
       "knobs": [
         {"name": "columns", "kind": "list", "how": "property", "what": "Its columns: key, title, sortable, align, width"},
         {"name": "rows", "kind": "list", "how": "property", "what": "Its rows: a cell under each column's key"},
@@ -500,7 +500,7 @@
     "breadcrumb": {
       "files": ["Breadcrumb.qml", "breadcrumb.ts"],
       "needs": ["look", "glyph"],
-      "example": "Breadcrumb {\n    items: [t`Home`, t`Docs`, t`Components`]\n    iconName: \"chevron-right\"\n    font.pixelSize: 15\n    onActivated: (index: int) => console.log(index)\n}",
+      "example": "Breadcrumb {\n    items: [t`Home`, t`Docs`, t`Guides`, t`Components`, t`Breadcrumb`]\n    iconName: \"chevron-right\"\n    font.pixelSize: 15\n    onActivated: (index: int) => console.log(index)\n}",
       "knobs": [
         {"name": "items", "kind": "list", "how": "property", "what": "The steps; the last is the page itself"},
         {"name": "maxItems", "kind": "number", "min": 0, "max": 8, "how": "property", "what": "More steps than this fold into an ellipsis (0: never)"},
@@ -824,7 +824,7 @@
     "filter": {
       "files": ["Filter.qml"],
       "needs": ["look", "toggle", "button"],
-      "example": "Filter {\n    label: t`Size`\n    model: [t`S`, t`M`, t`L`]\n    color: \"secondary\"\n    variant: \"soft\"\n    onActivated: (i: int) => console.log(i)\n}",
+      "example": "Filter {\n    label: t`Size`\n    model: [t`S`, t`M`, t`L`]\n    currentIndex: 1\n    color: \"secondary\"\n    variant: \"soft\"\n    onActivated: (i: int) => console.log(i)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "The look's colour of the choice picked"},
         {"name": "variant", "kind": "choice", "values": ["ghost", "outline", "soft"], "how": "variant", "what": "How a choice is drawn"},
@@ -1131,7 +1131,7 @@
     "stat": {
       "files": ["Stat.qml", "Stats.qml"],
       "needs": ["look", "glyph"],
-      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"\n    }\n}",
+      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"\n    }\n    Stat { title: t`Stars`; value: \"4.2K\"; description: t`This month` }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "on": ["Stat"], "what": "Stat: the value's colour from the look", "type": "L.Color"},
         {"name": "size", "kind": "choice", "how": "variant", "on": ["Stat"], "what": "Stat: the value's size and the spacing", "type": "L.Size"},
@@ -1272,7 +1272,7 @@
     "roll": {
       "files": ["Roll.qml"],
       "needs": ["look"],
-      "example": "Roll { text: \"128\"; duration: 300; font.pixelSize: 32 }",
+      "example": "Roll { text: \"128\"; width: 160; duration: 300; font.pixelSize: 32 }",
       "knobs": [
         {"name": "color", "kind": "color", "how": "property", "what": "The text"},
         {"name": "duration", "kind": "number", "min": 0, "max": 1000, "how": "property", "what": "How long a change takes, in milliseconds"},
@@ -1340,17 +1340,17 @@
     "typography": {
       "files": ["Heading.qml", "Paragraph.qml", "Blockquote.qml", "InlineCode.qml", "typography.ts"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.` }\n    Blockquote { width: 260; text: t`Good design is honest.` }\n    InlineCode { text: \"mise run dev\"; font.pixelSize: 15 }\n}",
+      "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.` }\n    Blockquote { width: 260; text: t`Good design is honest.`; source: \"Dieter Rams\" }\n    InlineCode { text: \"mise run dev\"; font.pixelSize: 15 }\n}",
       "knobs": [
-        {"name": "level", "kind": "number", "min": 1, "max": 4, "how": "property", "what": "Heading: how big, 1 the biggest"},
-        {"name": "variant", "kind": "choice", "how": "variant", "what": "Paragraph: the kind of prose", "type": "T.Prose", "values": ["body", "lead", "large", "small", "muted"]},
-        {"name": "color", "kind": "color", "how": "property", "what": "Heading and paragraph: the text"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "Quote and code: the words"},
-        {"name": "line", "kind": "color", "how": "property", "what": "Quote: the line down its edge"},
-        {"name": "muted", "kind": "color", "how": "property", "what": "Quote: who said it"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "Code: its fill"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "what": "Code: the corners"},
-        {"name": "padding", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Quote: space after the line; code: space at its sides"},
+        {"name": "level", "kind": "number", "min": 1, "max": 4, "how": "property", "on": ["Heading"], "what": "Heading: how big, 1 the biggest"},
+        {"name": "variant", "kind": "choice", "how": "variant", "on": ["Paragraph"], "what": "Paragraph: the kind of prose", "type": "T.Prose", "values": ["body", "lead", "large", "small", "muted"]},
+        {"name": "color", "kind": "color", "how": "property", "on": ["Heading", "Paragraph"], "what": "Heading and paragraph: the text"},
+        {"name": "ink", "kind": "color", "how": "property", "on": ["Blockquote", "InlineCode"], "what": "Quote and code: the words"},
+        {"name": "line", "kind": "color", "how": "property", "on": ["Blockquote"], "what": "Quote: the line down its edge"},
+        {"name": "muted", "kind": "color", "how": "property", "on": ["Blockquote"], "what": "Quote: who said it"},
+        {"name": "ground", "kind": "color", "how": "property", "on": ["InlineCode"], "what": "Code: its fill"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "on": ["InlineCode"], "what": "Code: the corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 40, "how": "property", "on": ["Blockquote", "InlineCode"], "what": "Quote: space after the line; code: space at its sides"},
         {"name": "font", "kind": "font", "how": "property", "what": "The type of each (`font.weight: Font.Light`)"}
       ]
     },

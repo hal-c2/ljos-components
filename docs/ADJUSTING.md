@@ -390,6 +390,7 @@ Switch {
 
 ```qml
 RadioGroup {
+    id: plan
     label: t`Plan`
     model: [t`Free`, t`Pro`, t`Team`]
     currentIndex: 0
@@ -397,6 +398,7 @@ RadioGroup {
     delegate: Radio {
         required property string modelData
         text: modelData
+        color: plan.color
     }
     onActivated: index => console.log(index)
 }
@@ -742,6 +744,7 @@ Table {
     width: 280
     columns: [{ key: "name", title: t`Name`, sortable: true }, { key: "size", title: t`Size`, align: "end" }]
     rows: [{ name: "notes.md", size: "4 kB" }, { name: "photo.jpg", size: "2 MB" }]
+    selected: [0]
     zebra: true
     font.pixelSize: 15
 }
@@ -772,7 +775,7 @@ Table {
 
 ```qml
 Breadcrumb {
-    items: [t`Home`, t`Docs`, t`Components`]
+    items: [t`Home`, t`Docs`, t`Guides`, t`Components`, t`Breadcrumb`]
     iconName: "chevron-right"
     font.pixelSize: 15
     onActivated: (index: int) => console.log(index)
@@ -1251,6 +1254,7 @@ Rating {
 Filter {
     label: t`Size`
     model: [t`S`, t`M`, t`L`]
+    currentIndex: 1
     color: "secondary"
     variant: "soft"
     onActivated: (i: int) => console.log(i)
@@ -1720,6 +1724,7 @@ Stats {
         title: t`Downloads`; value: "31K"; description: t`Jan 1st – Feb 1st`
         color: "primary"
     }
+    Stat { title: t`Stars`; value: "4.2K"; description: t`This month` }
 }
 ```
 
@@ -1922,7 +1927,7 @@ ItemList {
 `Roll`
 
 ```qml
-Roll { text: "128"; duration: 300; font.pixelSize: 32 }
+Roll { text: "128"; width: 160; duration: 300; font.pixelSize: 32 }
 ```
 
 | Knob | Takes | How | What it changes |
@@ -2030,7 +2035,7 @@ Column {
     spacing: 12
     Heading { level: 2; text: t`Less, but better`; font.weight: Font.Black }
     Paragraph { variant: "lead"; text: t`Ten principles.` }
-    Blockquote { width: 260; text: t`Good design is honest.` }
+    Blockquote { width: 260; text: t`Good design is honest.`; source: "Dieter Rams" }
     InlineCode { text: "mise run dev"; font.pixelSize: 15 }
 }
 ```
