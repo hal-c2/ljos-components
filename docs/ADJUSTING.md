@@ -402,6 +402,11 @@ RadioGroup {
         text: modelData
         checked: chosen
         color: plan.color
+        size: plan.size
+        font.family: plan.font.family
+        font.pixelSize: plan.font.pixelSize
+        font.weight: plan.font.weight
+        font.italic: plan.font.italic
         onToggled: if (checked) {
             plan.currentIndex = index
             plan.activated(index)

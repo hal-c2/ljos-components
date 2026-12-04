@@ -254,7 +254,7 @@
     "radio-group": {
       "files": ["Radio.qml", "RadioGroup.qml"],
       "needs": ["look"],
-      "example": "RadioGroup {\n    id: plan\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        required property int index\n        property bool chosen: false\n        text: modelData\n        checked: chosen\n        color: plan.color\n        onToggled: if (checked) {\n            plan.currentIndex = index\n            plan.activated(index)\n        }\n    }\n    onActivated: index => console.log(index)\n}",
+      "example": "RadioGroup {\n    id: plan\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        required property int index\n        property bool chosen: false\n        text: modelData\n        checked: chosen\n        color: plan.color\n        size: plan.size\n        font.family: plan.font.family\n        font.pixelSize: plan.font.pixelSize\n        font.weight: plan.font.weight\n        font.italic: plan.font.italic\n        onToggled: if (checked) {\n            plan.currentIndex = index\n            plan.activated(index)\n        }\n    }\n    onActivated: index => console.log(index)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Each radio's size and type size"},
