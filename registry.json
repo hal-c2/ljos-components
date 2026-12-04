@@ -1351,7 +1351,7 @@
         {"name": "ground", "kind": "color", "how": "property", "on": ["InlineCode"], "what": "Code: its fill"},
         {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "on": ["InlineCode"], "what": "Code: the corners"},
         {"name": "padding", "kind": "number", "min": 0, "max": 40, "how": "property", "on": ["Blockquote", "InlineCode"], "what": "Quote: space after the line; code: space at its sides"},
-        {"name": "font", "kind": "font", "how": "property", "what": "The type of each (`font.weight: Font.Light`)"}
+        {"name": "font", "kind": "font", "how": "property", "on": ["Heading", "Paragraph", "Blockquote", "InlineCode"], "what": "The type of each (`font.weight: Font.Light`)"}
       ]
     },
     "link": {
