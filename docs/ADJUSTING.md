@@ -1932,7 +1932,7 @@ Roll { text: "128"; duration: 300; font.pixelSize: 32 }
 `Countdown`
 
 ```qml
-Countdown { value: 42; digits: 2; label: t`Seconds`; font.pixelSize: 48; font.weight: Font.Light }
+Countdown { value: 42; digits: 2; label: t`Seconds`; font.weight: Font.Light }
 ```
 
 | Knob | Takes | How | What it changes |
@@ -1948,7 +1948,7 @@ Countdown { value: 42; digits: 2; label: t`Seconds`; font.pixelSize: 48; font.we
 `TextRotate`
 
 ```qml
-TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; font.pixelSize: 24; font.weight: Font.Black }
+TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500 }
 ```
 
 | Knob | Takes | How | What it changes |

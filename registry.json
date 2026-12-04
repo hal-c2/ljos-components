@@ -1283,7 +1283,7 @@
     "countdown": {
       "files": ["Countdown.qml"],
       "needs": ["look", "roll"],
-      "example": "Countdown { value: 42; digits: 2; label: t`Seconds`; font.pixelSize: 48; font.weight: Font.Light }",
+      "example": "Countdown { value: 42; digits: 2; label: t`Seconds`; font.weight: Font.Light }",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The digits' colour from the look", "type": "L.Color"},
         {"name": "digits", "kind": "number", "min": 1, "max": 6, "how": "property", "what": "At least this many digits, zeros in front"},
@@ -1295,7 +1295,7 @@
     "text-rotate": {
       "files": ["TextRotate.qml"],
       "needs": ["look", "roll"],
-      "example": "TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; font.pixelSize: 24; font.weight: Font.Black }",
+      "example": "TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500 }",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The words' colour from the look", "type": "L.Color"},
         {"name": "interval", "kind": "number", "min": 500, "max": 10000, "how": "property", "what": "How long each word stays, in milliseconds"},
