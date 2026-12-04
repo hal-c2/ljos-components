@@ -1193,7 +1193,7 @@
     "timeline": {
       "files": ["Timeline.qml", "timeline.ts"],
       "needs": ["look", "glyph"],
-      "example": "Timeline {\n    events: [{ time: \"1984\", title: t`First Mac` }, { time: \"1998\", title: t`iMac` }]\n    color: \"primary\"; boxed: true\n    font.pixelSize: 15\n}",
+      "example": "Timeline {\n    events: [{ when: \"1984\", title: t`First Mac`, done: true }, { when: \"1998\", title: t`iMac`, done: true }, { when: \"2007\", title: t`iPhone` }]\n    color: \"primary\"; boxed: true\n    font.pixelSize: 15\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The colour of events done", "type": "L.Color"},
         {"name": "alternate", "kind": "bool", "how": "variant", "what": "Events take turns at either side of the line"},

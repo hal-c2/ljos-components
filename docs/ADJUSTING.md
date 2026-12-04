@@ -1811,7 +1811,7 @@ Steps {
 
 ```qml
 Timeline {
-    events: [{ time: "1984", title: t`First Mac` }, { time: "1998", title: t`iMac` }]
+    events: [{ when: "1984", title: t`First Mac`, done: true }, { when: "1998", title: t`iMac`, done: true }, { when: "2007", title: t`iPhone` }]
     color: "primary"; boxed: true
     font.pixelSize: 15
 }
