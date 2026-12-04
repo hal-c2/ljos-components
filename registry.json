@@ -424,22 +424,22 @@
     "avatar": {
       "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"],
       "needs": ["look"],
-      "example": "Avatar {\n    name: \"Ada Lovelace\"\n    size: \"lg\"\n    shape: \"rounded\"\n    font.weight: Font.Bold\n}",
+      "example": "Row {\n    spacing: 24\n    Avatar {\n        name: \"Ada Lovelace\"\n        size: \"lg\"\n        shape: \"rounded\"\n        ring: \"primary\"\n        font.weight: Font.Bold\n    }\n    AvatarGroup { label: t`Team`; names: [\"Grace Hopper\", \"Alan Turing\", \"Edsger Dijkstra\", \"Barbara Liskov\", \"Donald Knuth\"] }\n}",
       "knobs": [
-        {"name": "name", "kind": "text", "how": "property", "what": "Whose it is: its initials, and what a screen reader reads"},
-        {"name": "source", "kind": "text", "how": "property", "what": "The picture; the initials show until it loads"},
-        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its side, from xs to xl"},
-        {"name": "shape", "kind": "choice", "values": ["circle", "rounded", "square"], "how": "variant", "what": "Round, rounded or square"},
-        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours the initials sit on"},
-        {"name": "ring", "kind": "choice", "type": "L.Color", "how": "variant", "what": "A ring around it in one of the look's colours (\"\" for none)"},
-        {"name": "status", "kind": "choice", "values": ["", "online", "offline"], "how": "variant", "what": "A dot that says online or offline"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "The ground of the initials"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "The initials' colour"},
-        {"name": "line", "kind": "color", "how": "property", "what": "The ring's colour"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "Its corners, the picture cut to them"},
-        {"name": "font", "kind": "font", "how": "property", "what": "The initials' family, size, weight and style"},
-        {"name": "max", "kind": "number", "min": 0, "max": 10, "how": "property", "what": "In an AvatarGroup, how many show before the rest are counted"},
-        {"name": "spacing", "kind": "number", "min": -24, "max": 8, "how": "property", "what": "In an AvatarGroup, how far they overlap (negative) or stand apart"}
+        {"name": "name", "kind": "text", "how": "property", "on": ["Avatar"], "what": "Whose it is: its initials, and what a screen reader reads"},
+        {"name": "source", "kind": "text", "how": "property", "on": ["Avatar"], "what": "The picture; the initials show until it loads"},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "on": ["Avatar"], "what": "Its side, from xs to xl"},
+        {"name": "shape", "kind": "choice", "values": ["circle", "rounded", "square"], "how": "variant", "on": ["Avatar"], "what": "Round, rounded or square"},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "on": ["Avatar"], "what": "Which of the look's colours the initials sit on"},
+        {"name": "ring", "kind": "choice", "type": "L.Color", "how": "variant", "on": ["Avatar"], "what": "A ring around it in one of the look's colours (\"\" for none)"},
+        {"name": "status", "kind": "choice", "values": ["", "online", "offline"], "how": "variant", "on": ["Avatar"], "what": "A dot that says online or offline"},
+        {"name": "ground", "kind": "color", "how": "property", "on": ["Avatar"], "what": "The ground of the initials"},
+        {"name": "ink", "kind": "color", "how": "property", "on": ["Avatar"], "what": "The initials' colour"},
+        {"name": "line", "kind": "color", "how": "property", "on": ["Avatar"], "what": "The ring's colour"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 48, "how": "property", "on": ["Avatar"], "what": "Its corners, the picture cut to them"},
+        {"name": "font", "kind": "font", "how": "property", "on": ["Avatar"], "what": "The initials' family, size, weight and style"},
+        {"name": "max", "kind": "number", "min": 0, "max": 10, "how": "property", "on": ["AvatarGroup"], "what": "In an AvatarGroup, how many show before the rest are counted"},
+        {"name": "spacing", "kind": "number", "min": -24, "max": 8, "how": "property", "on": ["AvatarGroup"], "what": "In an AvatarGroup, how far they overlap (negative) or stand apart"}
       ]
     },
     "skeleton": {

@@ -654,11 +654,16 @@ Toaster {
 `Avatar`, `AvatarGroup`
 
 ```qml
-Avatar {
-    name: "Ada Lovelace"
-    size: "lg"
-    shape: "rounded"
-    font.weight: Font.Bold
+Row {
+    spacing: 24
+    Avatar {
+        name: "Ada Lovelace"
+        size: "lg"
+        shape: "rounded"
+        ring: "primary"
+        font.weight: Font.Bold
+    }
+    AvatarGroup { label: t`Team`; names: ["Grace Hopper", "Alan Turing", "Edsger Dijkstra", "Barbara Liskov", "Donald Knuth"] }
 }
 ```
 
