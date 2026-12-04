@@ -1193,7 +1193,7 @@
     "timeline": {
       "files": ["Timeline.qml", "timeline.ts"],
       "needs": ["look", "glyph"],
-      "example": "Timeline {\n    events: [{ when: \"1984\", title: t`First Mac`, done: true }, { when: \"1998\", title: t`iMac`, done: true }, { when: \"2007\", title: t`iPhone` }]\n    color: \"primary\"; boxed: true\n    font.pixelSize: 15\n}",
+      "example": "Timeline {\n    events: [{ title: t`First Mac`, done: true }, { title: t`iMac`, done: true }, { title: t`iPhone` }]\n    color: \"primary\"; boxed: true\n    font.pixelSize: 15\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The colour of events done", "type": "L.Color"},
         {"name": "alternate", "kind": "bool", "how": "variant", "what": "Events take turns at either side of the line"},
@@ -1340,7 +1340,7 @@
     "typography": {
       "files": ["Heading.qml", "Paragraph.qml", "Blockquote.qml", "InlineCode.qml", "typography.ts"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.` }\n    Blockquote { width: 260; text: t`Good design is honest.`; source: \"Dieter Rams\" }\n    InlineCode { text: \"mise run dev\"; font.pixelSize: 15 }\n}",
+      "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.` }\n    Blockquote { width: 260; text: t`Good design is honest.` }\n    InlineCode { text: \"mise run dev\"; font.pixelSize: 15 }\n}",
       "knobs": [
         {"name": "level", "kind": "number", "min": 1, "max": 4, "how": "property", "on": ["Heading"], "what": "Heading: how big, 1 the biggest"},
         {"name": "variant", "kind": "choice", "how": "variant", "on": ["Paragraph"], "what": "Paragraph: the kind of prose", "type": "T.Prose", "values": ["body", "lead", "large", "small", "muted"]},

@@ -1828,7 +1828,7 @@ Steps {
 
 ```qml
 Timeline {
-    events: [{ when: "1984", title: t`First Mac`, done: true }, { when: "1998", title: t`iMac`, done: true }, { when: "2007", title: t`iPhone` }]
+    events: [{ title: t`First Mac`, done: true }, { title: t`iMac`, done: true }, { title: t`iPhone` }]
     color: "primary"; boxed: true
     font.pixelSize: 15
 }
@@ -2047,7 +2047,7 @@ Column {
     spacing: 12
     Heading { level: 2; text: t`Less, but better`; font.weight: Font.Black }
     Paragraph { variant: "lead"; text: t`Ten principles.` }
-    Blockquote { width: 260; text: t`Good design is honest.`; source: "Dieter Rams" }
+    Blockquote { width: 260; text: t`Good design is honest.` }
     InlineCode { text: "mise run dev"; font.pixelSize: 15 }
 }
 ```
