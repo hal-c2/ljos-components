@@ -397,8 +397,15 @@ RadioGroup {
     font.pixelSize: 16
     delegate: Radio {
         required property string modelData
+        required property int index
+        property bool chosen: false
         text: modelData
+        checked: chosen
         color: plan.color
+        onToggled: if (checked) {
+            plan.currentIndex = index
+            plan.activated(index)
+        }
     }
     onActivated: index => console.log(index)
 }
