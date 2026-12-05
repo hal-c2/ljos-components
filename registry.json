@@ -254,7 +254,7 @@
     "radio-group": {
       "files": ["Radio.qml", "RadioGroup.qml"],
       "needs": ["look"],
-      "example": "RadioGroup {\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        text: modelData\n    }\n    onActivated: index => console.log(index)\n}",
+      "example": "RadioGroup {\n    id: plan\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        required property int index\n        property bool chosen: false\n        text: modelData\n        checked: chosen\n        color: plan.color\n        size: plan.size\n        font.family: plan.font.family\n        font.pixelSize: plan.font.pixelSize\n        font.weight: plan.font.weight\n        font.italic: plan.font.italic\n        onToggled: if (checked) {\n            plan.currentIndex = index\n            plan.activated(index)\n        }\n    }\n    onActivated: index => console.log(index)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Each radio's size and type size"},
@@ -424,22 +424,22 @@
     "avatar": {
       "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"],
       "needs": ["look"],
-      "example": "Avatar {\n    name: \"Ada Lovelace\"\n    size: \"lg\"\n    shape: \"rounded\"\n    font.weight: Font.Bold\n}",
+      "example": "Row {\n    spacing: 24\n    Avatar {\n        name: \"Ada Lovelace\"\n        size: \"lg\"\n        shape: \"rounded\"\n        ring: \"primary\"\n        font.weight: Font.Bold\n    }\n    AvatarGroup { label: t`Team`; names: [\"Grace Hopper\", \"Alan Turing\", \"Edsger Dijkstra\", \"Barbara Liskov\", \"Donald Knuth\"] }\n}",
       "knobs": [
-        {"name": "name", "kind": "text", "how": "property", "what": "Whose it is: its initials, and what a screen reader reads"},
-        {"name": "source", "kind": "text", "how": "property", "what": "The picture; the initials show until it loads"},
-        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its side, from xs to xl"},
-        {"name": "shape", "kind": "choice", "values": ["circle", "rounded", "square"], "how": "variant", "what": "Round, rounded or square"},
-        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours the initials sit on"},
-        {"name": "ring", "kind": "choice", "type": "L.Color", "how": "variant", "what": "A ring around it in one of the look's colours (\"\" for none)"},
-        {"name": "status", "kind": "choice", "values": ["", "online", "offline"], "how": "variant", "what": "A dot that says online or offline"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "The ground of the initials"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "The initials' colour"},
-        {"name": "line", "kind": "color", "how": "property", "what": "The ring's colour"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "Its corners, the picture cut to them"},
-        {"name": "font", "kind": "font", "how": "property", "what": "The initials' family, size, weight and style"},
-        {"name": "max", "kind": "number", "min": 0, "max": 10, "how": "property", "what": "In an AvatarGroup, how many show before the rest are counted"},
-        {"name": "spacing", "kind": "number", "min": -24, "max": 8, "how": "property", "what": "In an AvatarGroup, how far they overlap (negative) or stand apart"}
+        {"name": "name", "kind": "text", "how": "property", "on": ["Avatar"], "what": "Whose it is: its initials, and what a screen reader reads"},
+        {"name": "source", "kind": "text", "how": "property", "on": ["Avatar"], "what": "The picture; the initials show until it loads"},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "on": ["Avatar"], "what": "Its side, from xs to xl"},
+        {"name": "shape", "kind": "choice", "values": ["circle", "rounded", "square"], "how": "variant", "on": ["Avatar"], "what": "Round, rounded or square"},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "on": ["Avatar"], "what": "Which of the look's colours the initials sit on"},
+        {"name": "ring", "kind": "choice", "type": "L.Color", "how": "variant", "on": ["Avatar"], "what": "A ring around it in one of the look's colours (\"\" for none)"},
+        {"name": "status", "kind": "choice", "values": ["", "online", "offline"], "how": "variant", "on": ["Avatar"], "what": "A dot that says online or offline"},
+        {"name": "ground", "kind": "color", "how": "property", "on": ["Avatar"], "what": "The ground of the initials"},
+        {"name": "ink", "kind": "color", "how": "property", "on": ["Avatar"], "what": "The initials' colour"},
+        {"name": "line", "kind": "color", "how": "property", "on": ["Avatar"], "what": "The ring's colour"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 48, "how": "property", "on": ["Avatar"], "what": "Its corners, the picture cut to them"},
+        {"name": "font", "kind": "font", "how": "property", "on": ["Avatar"], "what": "The initials' family, size, weight and style"},
+        {"name": "max", "kind": "number", "min": 0, "max": 6, "how": "property", "on": ["AvatarGroup"], "what": "In an AvatarGroup, how many show before the rest are counted"},
+        {"name": "spacing", "kind": "number", "min": -24, "max": 8, "how": "property", "on": ["AvatarGroup"], "what": "In an AvatarGroup, how far they overlap (negative) or stand apart"}
       ]
     },
     "skeleton": {
@@ -477,7 +477,7 @@
     "table": {
       "files": ["Table.qml", "table.ts"],
       "needs": ["look", "glyph"],
-      "example": "Table {\n    width: 280\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: [{ name: \"notes.md\", size: \"4 kB\" }, { name: \"photo.jpg\", size: \"2 MB\" }]\n    zebra: true\n    font.pixelSize: 15\n}",
+      "example": "Table {\n    width: 280\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: [{ name: \"notes.md\", size: \"4 kB\" }, { name: \"photo.jpg\", size: \"2 MB\" }]\n    selected: [0]\n    zebra: true\n    font.pixelSize: 15\n}",
       "knobs": [
         {"name": "columns", "kind": "list", "how": "property", "what": "Its columns: key, title, sortable, align, width"},
         {"name": "rows", "kind": "list", "how": "property", "what": "Its rows: a cell under each column's key"},
@@ -500,10 +500,10 @@
     "breadcrumb": {
       "files": ["Breadcrumb.qml", "breadcrumb.ts"],
       "needs": ["look", "glyph"],
-      "example": "Breadcrumb {\n    items: [t`Home`, t`Docs`, t`Components`]\n    iconName: \"chevron-right\"\n    font.pixelSize: 15\n    onActivated: (index: int) => console.log(index)\n}",
+      "example": "Breadcrumb {\n    items: [t`Home`, t`Docs`, t`Guides`, t`Components`, t`Breadcrumb`]\n    iconName: \"chevron-right\"\n    font.pixelSize: 15\n    onActivated: (index: int) => console.log(index)\n}",
       "knobs": [
         {"name": "items", "kind": "list", "how": "property", "what": "The steps; the last is the page itself"},
-        {"name": "maxItems", "kind": "number", "min": 0, "max": 8, "how": "property", "what": "More steps than this fold into an ellipsis (0: never)"},
+        {"name": "maxItems", "kind": "number", "min": 0, "max": 6, "how": "property", "what": "More steps than this fold into an ellipsis (0: never)"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its type and icons"},
         {"name": "label", "kind": "text", "how": "property", "what": "What a screen reader calls it"},
         {"name": "ink", "kind": "color", "how": "property", "what": "The page itself and a hovered link"},
@@ -824,7 +824,7 @@
     "filter": {
       "files": ["Filter.qml"],
       "needs": ["look", "toggle", "button"],
-      "example": "Filter {\n    label: t`Size`\n    model: [t`S`, t`M`, t`L`]\n    color: \"secondary\"\n    variant: \"soft\"\n    onActivated: (i: int) => console.log(i)\n}",
+      "example": "Filter {\n    label: t`Size`\n    model: [t`S`, t`M`, t`L`]\n    currentIndex: 1\n    color: \"secondary\"\n    variant: \"soft\"\n    onActivated: (i: int) => console.log(i)\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "The look's colour of the choice picked"},
         {"name": "variant", "kind": "choice", "values": ["ghost", "outline", "soft"], "how": "variant", "what": "How a choice is drawn"},
@@ -1131,7 +1131,7 @@
     "stat": {
       "files": ["Stat.qml", "Stats.qml"],
       "needs": ["look", "glyph"],
-      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"\n    }\n}",
+      "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"\n    }\n    Stat { title: t`Stars`; value: \"4.2K\"; description: t`This month` }\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "on": ["Stat"], "what": "Stat: the value's colour from the look", "type": "L.Color"},
         {"name": "size", "kind": "choice", "how": "variant", "on": ["Stat"], "what": "Stat: the value's size and the spacing", "type": "L.Size"},
@@ -1193,7 +1193,7 @@
     "timeline": {
       "files": ["Timeline.qml", "timeline.ts"],
       "needs": ["look", "glyph"],
-      "example": "Timeline {\n    events: [{ time: \"1984\", title: t`First Mac` }, { time: \"1998\", title: t`iMac` }]\n    color: \"primary\"; boxed: true\n    font.pixelSize: 15\n}",
+      "example": "Timeline {\n    events: [{ title: t`First Mac`, done: true }, { title: t`iMac`, done: true }, { title: t`iPhone` }]\n    color: \"primary\"; boxed: true\n    font.pixelSize: 15\n}",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The colour of events done", "type": "L.Color"},
         {"name": "alternate", "kind": "bool", "how": "variant", "what": "Events take turns at either side of the line"},
@@ -1252,17 +1252,17 @@
       "needs": ["look", "glyph"],
       "example": "ItemList {\n    ListRow {\n        text: t`Ada Lovelace`; description: t`Analyst`\n        font.weight: Font.Bold\n        actions: Button { text: t`Invite`; size: \"md\" }\n    }\n}",
       "knobs": [
-        {"name": "variant", "kind": "choice", "how": "variant", "what": "Row: plain, on a muted ground, or outlined on its own", "values": ["default", "muted", "outline"]},
-        {"name": "size", "kind": "choice", "how": "variant", "what": "Row: height and type size", "type": "L.Size"},
-        {"name": "interactive", "kind": "bool", "how": "variant", "what": "Row: takes the pointer and shows it"},
+        {"name": "variant", "kind": "choice", "how": "variant", "on": ["ListRow"], "what": "Row: plain, on a muted ground, or outlined on its own", "values": ["default", "muted", "outline"]},
+        {"name": "size", "kind": "choice", "how": "variant", "on": ["ListRow"], "what": "Row: height and type size", "type": "L.Size"},
+        {"name": "interactive", "kind": "bool", "how": "variant", "on": ["ListRow"], "what": "Row: takes the pointer and shows it"},
         {"name": "bordered", "kind": "bool", "how": "variant", "what": "List: a box round the rows"},
         {"name": "ground", "kind": "color", "how": "property", "what": "The row's or the list's fill"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "Row: the title"},
-        {"name": "muted", "kind": "color", "how": "property", "what": "Row: the description"},
+        {"name": "ink", "kind": "color", "how": "property", "on": ["ListRow"], "what": "Row: the title"},
+        {"name": "muted", "kind": "color", "how": "property", "on": ["ListRow"], "what": "Row: the description"},
         {"name": "line", "kind": "color", "how": "property", "what": "The row's outline; the list's edge and the lines between rows"},
         {"name": "radius", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "The corners"},
-        {"name": "padding", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "Row: space above and below; the sides are leftPadding and rightPadding"},
-        {"name": "font", "kind": "font", "how": "property", "what": "Row: the title's type"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 32, "how": "property", "on": ["ListRow"], "what": "Row: space above and below; the sides are leftPadding and rightPadding"},
+        {"name": "font", "kind": "font", "how": "property", "on": ["ListRow"], "what": "Row: the title's type"},
         {"name": "leading", "kind": "part", "how": "part", "what": "Row: what is at its start (an avatar, a glyph)"},
         {"name": "actions", "kind": "part", "how": "part", "what": "Row: buttons at its end"},
         {"name": "background", "kind": "part", "how": "part", "what": "Row: its plate"},
@@ -1272,7 +1272,7 @@
     "roll": {
       "files": ["Roll.qml"],
       "needs": ["look"],
-      "example": "Roll { text: \"128\"; duration: 300; font.pixelSize: 32 }",
+      "example": "Roll { text: \"128\"; width: 160; duration: 300; font.pixelSize: 32 }",
       "knobs": [
         {"name": "color", "kind": "color", "how": "property", "what": "The text"},
         {"name": "duration", "kind": "number", "min": 0, "max": 1000, "how": "property", "what": "How long a change takes, in milliseconds"},
@@ -1283,7 +1283,7 @@
     "countdown": {
       "files": ["Countdown.qml"],
       "needs": ["look", "roll"],
-      "example": "Countdown { value: 42; digits: 2; label: t`Seconds`; font.pixelSize: 48; font.weight: Font.Light }",
+      "example": "Countdown { value: 42; digits: 2; label: t`Seconds`; font.weight: Font.Light }",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The digits' colour from the look", "type": "L.Color"},
         {"name": "digits", "kind": "number", "min": 1, "max": 6, "how": "property", "what": "At least this many digits, zeros in front"},
@@ -1295,7 +1295,7 @@
     "text-rotate": {
       "files": ["TextRotate.qml"],
       "needs": ["look", "roll"],
-      "example": "TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; font.pixelSize: 24; font.weight: Font.Black }",
+      "example": "TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500 }",
       "knobs": [
         {"name": "color", "kind": "choice", "how": "variant", "what": "The words' colour from the look", "type": "L.Color"},
         {"name": "interval", "kind": "number", "min": 500, "max": 10000, "how": "property", "what": "How long each word stays, in milliseconds"},
@@ -1342,16 +1342,16 @@
       "needs": ["look"],
       "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.` }\n    Blockquote { width: 260; text: t`Good design is honest.` }\n    InlineCode { text: \"mise run dev\"; font.pixelSize: 15 }\n}",
       "knobs": [
-        {"name": "level", "kind": "number", "min": 1, "max": 4, "how": "property", "what": "Heading: how big, 1 the biggest"},
-        {"name": "variant", "kind": "choice", "how": "variant", "what": "Paragraph: the kind of prose", "type": "T.Prose", "values": ["body", "lead", "large", "small", "muted"]},
-        {"name": "color", "kind": "color", "how": "property", "what": "Heading and paragraph: the text"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "Quote and code: the words"},
-        {"name": "line", "kind": "color", "how": "property", "what": "Quote: the line down its edge"},
-        {"name": "muted", "kind": "color", "how": "property", "what": "Quote: who said it"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "Code: its fill"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "what": "Code: the corners"},
-        {"name": "padding", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Quote: space after the line; code: space at its sides"},
-        {"name": "font", "kind": "font", "how": "property", "what": "The type of each (`font.weight: Font.Light`)"}
+        {"name": "level", "kind": "number", "min": 1, "max": 4, "how": "property", "on": ["Heading"], "what": "Heading: how big, 1 the biggest"},
+        {"name": "variant", "kind": "choice", "how": "variant", "on": ["Paragraph"], "what": "Paragraph: the kind of prose", "type": "T.Prose", "values": ["body", "lead", "large", "small", "muted"]},
+        {"name": "color", "kind": "color", "how": "property", "on": ["Heading", "Paragraph"], "what": "Heading and paragraph: the text"},
+        {"name": "ink", "kind": "color", "how": "property", "on": ["Blockquote", "InlineCode"], "what": "Quote and code: the words"},
+        {"name": "line", "kind": "color", "how": "property", "on": ["Blockquote"], "what": "Quote: the line down its edge"},
+        {"name": "muted", "kind": "color", "how": "property", "on": ["Blockquote"], "what": "Quote: who said it"},
+        {"name": "ground", "kind": "color", "how": "property", "on": ["InlineCode"], "what": "Code: its fill"},
+        {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "on": ["InlineCode"], "what": "Code: the corners"},
+        {"name": "padding", "kind": "number", "min": 0, "max": 40, "how": "property", "on": ["Blockquote", "InlineCode"], "what": "Quote: space after the line; code: space at its sides"},
+        {"name": "font", "kind": "font", "how": "property", "on": ["Heading", "Paragraph", "Blockquote", "InlineCode"], "what": "The type of each (`font.weight: Font.Light`)"}
       ]
     },
     "link": {

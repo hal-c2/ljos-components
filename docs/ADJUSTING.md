@@ -390,13 +390,27 @@ Switch {
 
 ```qml
 RadioGroup {
+    id: plan
     label: t`Plan`
     model: [t`Free`, t`Pro`, t`Team`]
     currentIndex: 0
     font.pixelSize: 16
     delegate: Radio {
         required property string modelData
+        required property int index
+        property bool chosen: false
         text: modelData
+        checked: chosen
+        color: plan.color
+        size: plan.size
+        font.family: plan.font.family
+        font.pixelSize: plan.font.pixelSize
+        font.weight: plan.font.weight
+        font.italic: plan.font.italic
+        onToggled: if (checked) {
+            plan.currentIndex = index
+            plan.activated(index)
+        }
     }
     onActivated: index => console.log(index)
 }
@@ -654,11 +668,16 @@ Toaster {
 `Avatar`, `AvatarGroup`
 
 ```qml
-Avatar {
-    name: "Ada Lovelace"
-    size: "lg"
-    shape: "rounded"
-    font.weight: Font.Bold
+Row {
+    spacing: 24
+    Avatar {
+        name: "Ada Lovelace"
+        size: "lg"
+        shape: "rounded"
+        ring: "primary"
+        font.weight: Font.Bold
+    }
+    AvatarGroup { label: t`Team`; names: ["Grace Hopper", "Alan Turing", "Edsger Dijkstra", "Barbara Liskov", "Donald Knuth"] }
 }
 ```
 
@@ -737,6 +756,7 @@ Table {
     width: 280
     columns: [{ key: "name", title: t`Name`, sortable: true }, { key: "size", title: t`Size`, align: "end" }]
     rows: [{ name: "notes.md", size: "4 kB" }, { name: "photo.jpg", size: "2 MB" }]
+    selected: [0]
     zebra: true
     font.pixelSize: 15
 }
@@ -767,7 +787,7 @@ Table {
 
 ```qml
 Breadcrumb {
-    items: [t`Home`, t`Docs`, t`Components`]
+    items: [t`Home`, t`Docs`, t`Guides`, t`Components`, t`Breadcrumb`]
     iconName: "chevron-right"
     font.pixelSize: 15
     onActivated: (index: int) => console.log(index)
@@ -1246,6 +1266,7 @@ Rating {
 Filter {
     label: t`Size`
     model: [t`S`, t`M`, t`L`]
+    currentIndex: 1
     color: "secondary"
     variant: "soft"
     onActivated: (i: int) => console.log(i)
@@ -1715,6 +1736,7 @@ Stats {
         title: t`Downloads`; value: "31K"; description: t`Jan 1st – Feb 1st`
         color: "primary"
     }
+    Stat { title: t`Stars`; value: "4.2K"; description: t`This month` }
 }
 ```
 
@@ -1806,7 +1828,7 @@ Steps {
 
 ```qml
 Timeline {
-    events: [{ time: "1984", title: t`First Mac` }, { time: "1998", title: t`iMac` }]
+    events: [{ title: t`First Mac`, done: true }, { title: t`iMac`, done: true }, { title: t`iPhone` }]
     color: "primary"; boxed: true
     font.pixelSize: 15
 }
@@ -1917,7 +1939,7 @@ ItemList {
 `Roll`
 
 ```qml
-Roll { text: "128"; duration: 300; font.pixelSize: 32 }
+Roll { text: "128"; width: 160; duration: 300; font.pixelSize: 32 }
 ```
 
 | Knob | Takes | How | What it changes |
@@ -1932,7 +1954,7 @@ Roll { text: "128"; duration: 300; font.pixelSize: 32 }
 `Countdown`
 
 ```qml
-Countdown { value: 42; digits: 2; label: t`Seconds`; font.pixelSize: 48; font.weight: Font.Light }
+Countdown { value: 42; digits: 2; label: t`Seconds`; font.weight: Font.Light }
 ```
 
 | Knob | Takes | How | What it changes |
@@ -1948,7 +1970,7 @@ Countdown { value: 42; digits: 2; label: t`Seconds`; font.pixelSize: 48; font.we
 `TextRotate`
 
 ```qml
-TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500; font.pixelSize: 24; font.weight: Font.Black }
+TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500 }
 ```
 
 | Knob | Takes | How | What it changes |
