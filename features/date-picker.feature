@@ -17,7 +17,7 @@ Feature: Date picker
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -38,7 +38,7 @@ Feature: Date picker
       """
 
   Scenario: The field reads as a button that opens a calendar
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "button" named "Due" is expandable
     And the "button" named "Due" is not expanded
     And the "button" named "Due" is described as "Sunday, March 15, 2026"
@@ -50,7 +50,7 @@ Feature: Date picker
     And the "button" named "Tuesday, March 10, 2026" is described as "Today"
 
   Scenario: The week starts on the locale's first day, with the days around the month filling it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     Then the accessibility tree has a "columnheader" named "Sunday"
@@ -59,7 +59,7 @@ Feature: Date picker
     And the accessibility tree has no "button" named "Saturday, February 28, 2026"
 
   Scenario: A click on a day picks it and closes the calendar
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     And the user clicks the "button" "Friday, March 20, 2026"
@@ -69,7 +69,7 @@ Feature: Date picker
     And the "button" named "Due" is described as "Friday, March 20, 2026"
 
   Scenario: The arrows move over the days and Return picks
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     And the user presses "Right"
@@ -82,7 +82,7 @@ Feature: Date picker
     Then the property "got" of "root" is "2026-3-14"
 
   Scenario: Page Down turns to the next month and Home goes to the start of the week
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     And the user presses "PageDown"
@@ -92,7 +92,7 @@ Feature: Date picker
     Then the property "got" of "root" is "2026-4-12"
 
   Scenario: Shift with Page Up turns back a year, and a long month's last day becomes a short one's
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -110,7 +110,7 @@ Feature: Date picker
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     And the user presses "PageUp"
@@ -123,7 +123,7 @@ Feature: Date picker
     Then the property "got" of "root" is "2023-2-28"
 
   Scenario: Next month turns the month without picking
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     And the user clicks the "button" "Next month"
@@ -133,7 +133,7 @@ Feature: Date picker
     Then the accessibility tree has a "table" named "March 2026"
 
   Scenario: Escape closes the calendar and keeps the date
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     And the user presses "Right"
@@ -144,7 +144,7 @@ Feature: Date picker
     And the property "got" of "root" is ""
 
   Scenario: Return on the field opens the calendar with the keyboard on the picked day
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Return"
     And 300 milliseconds pass
@@ -153,7 +153,7 @@ Feature: Date picker
     Then the property "got" of "root" is "2026-3-15"
 
   Scenario: Without a date the field shows its placeholder and the calendar opens on today's month
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -166,7 +166,7 @@ Feature: Date picker
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "button" named "Start" is described as "Pick a date"
     When the user clicks the "button" "Start"
     And 300 milliseconds pass
@@ -174,7 +174,7 @@ Feature: Date picker
     And the "button" named "Saturday, November 28, 2026" is described as "Today"
 
   Scenario: The calendar grows in a little as it fades in
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 30 milliseconds pass
     Then the property "scale" of "popover" is at most 0.995
@@ -185,14 +185,14 @@ Feature: Date picker
 
   Scenario: With reduced motion the calendar only fades in
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 30 milliseconds pass
     Then the property "scale" of "popover" is 1
     And the property "opacity" of "popover" is at most 0.99
 
   Scenario: A named theme restyles the field and the picked day
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -206,11 +206,11 @@ Feature: Date picker
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "background.fill" of "picker" is "#1d232a"
 
   Scenario: Right to left, Left goes on a day and Right back, as the grid is drawn
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -230,7 +230,7 @@ Feature: Date picker
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     And the user presses "Left"
@@ -241,7 +241,7 @@ Feature: Date picker
     Then the property "got" of "root" is "2026-3-16"
 
   Scenario: Right to left, Previous is at the right pointing right, and Next at the left
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -257,7 +257,7 @@ Feature: Date picker
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     Then the property "x" of "previous month" is 216
@@ -268,7 +268,7 @@ Feature: Date picker
     Then the accessibility tree has a "table" named "February 2026"
 
   Scenario: Left to right, Previous is at the left pointing left
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
     And 300 milliseconds pass
     Then the property "x" of "previous month" is 0
@@ -277,7 +277,7 @@ Feature: Date picker
     And the property "name" of "next month mark" is "chevron-right"
 
   Scenario: A calendar mirrored itself runs its week from the right
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -296,7 +296,7 @@ Feature: Date picker
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "mirrored" of "calendar" is true
     And the property "x" of "previous month" is 216
     When the user presses the pointer at 234, 98
@@ -306,7 +306,7 @@ Feature: Date picker
   Rule: A using file changes how a date picker looks without an edit to it
 
     Scenario: A date picker takes its own colours, corners, icon and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -328,7 +328,7 @@ Feature: Date picker
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "background.fill" of "picker" is "#102030"
       And the property "background.border.color" of "picker" is "#abcdef"
       And the property "background.radius" of "picker" is 3
@@ -346,7 +346,7 @@ Feature: Date picker
       And the property "background.radius" of "picker-calendar-2026-3-16" is 3
 
     Scenario: A calendar takes its own colours, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -365,7 +365,7 @@ Feature: Date picker
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "background.fill" of "previous month" is "#102030"
       And the property "background.border.color" of "previous month" is "#abcdef"

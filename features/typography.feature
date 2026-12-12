@@ -12,7 +12,7 @@ Feature: Typography
     Given the files of the directory "../Ljos"
 
   Scenario: Headings take their size from their level and read as headings
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -25,7 +25,7 @@ Feature: Typography
           Heading { objectName: "h9"; y: 200; width: 400; level: 9; text: "Too deep" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "heading" named "The Joke Tax"
     And the accessibility tree has a "heading" named "People stopped"
     And the property "font.pixelSize" of "h1" is 35
@@ -35,7 +35,7 @@ Feature: Typography
     And the property "font.pixelSize" of "h9" is 17
 
   Scenario: A paragraph wraps at its width, in the kind it is given
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -49,7 +49,7 @@ Feature: Typography
           property color quiet: Look.muted
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "paragraph" named "Email address"
     And the property "lineCount" of "body" is at least 3
     And the property "font.pixelSize" of "body" is 14
@@ -60,7 +60,7 @@ Feature: Typography
     And the property "quiet" of "body" is false
 
   Scenario: A block quote has its line on the start side, the end side when mirrored
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -75,7 +75,7 @@ Feature: Typography
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "blockquote" named "Everyone enjoys a good joke. the jester"
     And the pixel at 1, 10 of the window is "#eeeeee"
     And the pixel at 298, 10 of the window is not "#eeeeee"
@@ -83,7 +83,7 @@ Feature: Typography
     And the pixel at 1, 210 of the window is not "#eeeeee"
 
   Scenario: Code among words reads as its text on a faint ground
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -94,12 +94,12 @@ Feature: Typography
           InlineCode { text: "mise run setup" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "label" named "mise run setup"
     And the pixel at 2, 2 of the window is "#efefef"
 
   Scenario: A link reads as a link and presses with the pointer, Enter and Space
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -111,7 +111,7 @@ Feature: Typography
           Link { x: 20; y: 20; text: "Read the docs"; onClicked: root.opened += 1 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "link" named "Read the docs"
     When the user presses "Tab"
     And the user presses "Return"
@@ -122,7 +122,7 @@ Feature: Typography
     Then the property "opened" of "root" is 3
 
   Scenario: A hover link's line shows only while the pointer or the keyboard is on it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -132,7 +132,7 @@ Feature: Typography
           Link { objectName: "always"; x: 20; y: 100; text: "Always" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "underlined" of "always" is true
     And the property "underlined" of "hover" is false
     When the user moves the pointer to 40, 28
@@ -144,7 +144,7 @@ Feature: Typography
     And the property "underlined" of "hover" is true
 
   Scenario: A link that is not enabled does not press
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -156,13 +156,13 @@ Feature: Typography
           Link { x: 20; y: 20; text: "Later"; enabled: false; onClicked: root.opened += 1 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses the pointer at 30, 28
     And the user releases the pointer at 30, 28
     Then the property "opened" of "root" is 0
 
   Scenario: A named theme colours them
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -175,7 +175,7 @@ Feature: Typography
           Link { objectName: "b"; y: 100; text: "Back" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "color" of "h" is "#ecf9ff"
     And the property "ink" of "l" is "#00d390"
     And the property "ink" of "b" is "#ecf9ff"
@@ -183,7 +183,7 @@ Feature: Typography
   Rule: A using file changes how text looks without an edit to it
 
     Scenario: Headings, paragraphs, quotes, code and links take their own colours, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Layout
@@ -203,7 +203,7 @@ Feature: Typography
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "color" of "h" is "#123456"
       And the property "font.weight" of "h" is 300
       And the property "color" of "p" is "#234567"

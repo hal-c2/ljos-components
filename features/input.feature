@@ -10,7 +10,7 @@ Feature: Input and Textarea
     Given the files of the directory "../Ljos"
 
   Scenario: The label names the field and the hint describes it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -19,12 +19,12 @@ Feature: Input and Textarea
           Input { label: "Email"; hint: "We never share it." }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "textinput" named "Email"
     And the "textinput" named "Email" is described as "We never share it."
 
   Scenario: An error replaces the hint
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -38,7 +38,7 @@ Feature: Input and Textarea
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "textinput" "Email"
     And the user types "ann"
     Then the property "invalid" of "email" is true
@@ -48,7 +48,7 @@ Feature: Input and Textarea
     And the "textinput" named "Email" is described as "We never share it."
 
   Scenario: Return in an input is its accepted signal
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -59,14 +59,14 @@ Feature: Input and Textarea
           Input { id: name; label: "Name"; onAccepted: parent.sent = name.text }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "textinput" "Name"
     And the user types "Ann"
     And the user presses "Return"
     Then the property "sent" of "root" is "Ann"
 
   Scenario: A text area is named by its label and keeps new lines
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -75,7 +75,7 @@ Feature: Input and Textarea
           Textarea { objectName: "notes"; label: "Notes" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "multilinetextinput" "Notes"
     And the user types "one"
     And the user presses "Return"
@@ -85,7 +85,7 @@ Feature: Input and Textarea
   Rule: A using file changes how an input or a text area looks without an edit to it
 
     Scenario: An input takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -98,7 +98,7 @@ Feature: Input and Textarea
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "field.background.fill" of "email" is "#fff8e7"
       And the property "field.background.border.color" of "email" is "#123456"
       And the property "field.background.radius" of "email" is 0
@@ -110,7 +110,7 @@ Feature: Input and Textarea
       And the property "children.0.font.family" of "email" is "Serif"
 
     Scenario: An input's field edge is replaced by the app's own
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -119,11 +119,11 @@ Feature: Input and Textarea
             Input { objectName: "own"; label: "Own"; background: Rectangle { fill: "#123456" } }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "field.background.fill" of "own" is "#123456"
 
     Scenario: A text area takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -136,7 +136,7 @@ Feature: Input and Textarea
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "field.background.fill" of "note" is "#fff8e7"
       And the property "field.background.border.color" of "note" is "#123456"
       And the property "field.background.radius" of "note" is 0

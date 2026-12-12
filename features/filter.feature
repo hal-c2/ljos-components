@@ -11,7 +11,7 @@ Feature: Filter
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a group of radio buttons, none checked
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -20,14 +20,14 @@ Feature: Filter
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS", "Windows"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Platform"
     And the "radiobutton" named "Linux" is not checked
     And the "radiobutton" named "Windows" is not checked
     And the accessibility tree has no "button" named "Show all"
 
   Scenario: Picking one hides the others, and the reset button shows them again
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -36,7 +36,7 @@ Feature: Filter
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS", "Windows"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "radiobutton" "macOS"
     Then the property "currentIndex" of "f" is 1
     And the "radiobutton" named "macOS" is checked
@@ -52,7 +52,7 @@ Feature: Filter
     And the accessibility tree has no "button" named "Show all"
 
   Scenario: A click on the one picked shows them all again
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -61,7 +61,7 @@ Feature: Filter
           Filter { objectName: "f"; label: "Size"; model: ["Small", "Large"]; currentIndex: 0 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "radiobutton" "Small"
     Then the property "currentIndex" of "f" is -1
     And the "radiobutton" named "Small" is not checked
@@ -69,7 +69,7 @@ Feature: Filter
     Then the accessibility tree has a "radiobutton" named "Large"
 
   Scenario: A screen reader picks one
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -78,12 +78,12 @@ Feature: Filter
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And an assistive technology asks the "radiobutton" named "Linux" to press
     Then the property "currentIndex" of "f" is 0
 
   Scenario: The others shrink and fade as they go
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -92,7 +92,7 @@ Feature: Filter
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "radiobutton" "Linux"
     And 40 milliseconds pass
     Then the property "going" of "f-1" is at least 0.05
@@ -103,7 +103,7 @@ Feature: Filter
 
   Scenario: With reduced motion the others fade without shrinking
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -112,7 +112,7 @@ Feature: Filter
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "radiobutton" "Linux"
     And 40 milliseconds pass
     Then the property "going" of "f-1" is at least 0.05
@@ -122,7 +122,7 @@ Feature: Filter
     Then the property "going" of "f-1" is 1
 
   Scenario: A named theme colours the one picked
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -133,13 +133,13 @@ Feature: Filter
           Filter { objectName: "f"; label: "Platform"; model: ["Linux", "macOS"]; currentIndex: 0 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "onGround" of "f-0" is "#605dff"
 
   Rule: A using file changes how a filter looks without an edit to it
 
     Scenario: A filter takes its choices' variant, its gap and its reset button's corners
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -151,13 +151,13 @@ Feature: Filter
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "variant" of "f-0" is "soft"
       And the property "spacing" of "f" is 2
       And the property "background.topLeftRadius" of "f-reset" is 0
 
     Scenario: A filter's choices are replaced by the app's own, and still pick
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -180,7 +180,7 @@ Feature: Filter
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the user clicks the "button" "M"
       Then the property "currentIndex" of "f" is 1
       And the property "variant" of "mine-1" is "solid"

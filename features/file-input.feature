@@ -12,7 +12,7 @@ Feature: File input
     Given the files of the directory "../Ljos"
 
   Scenario: The button opens the system's dialog and the file chosen shows
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -21,7 +21,7 @@ Feature: File input
           FileInput { objectName: "f"; label: "Notes"; title: "Open notes" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "button" named "Notes" is described as "No file chosen"
     When the user clicks the "button" "Notes"
     Then the system shows an "open file" dialog titled "Open notes"
@@ -31,7 +31,7 @@ Feature: File input
     And the "button" named "Notes" is described as "my notes.txt"
 
   Scenario: Several files are counted
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -40,14 +40,14 @@ Feature: File input
           FileInput { objectName: "f"; label: "Photos"; multiple: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Photos"
     And the user chooses the files "/a.png, /b.png" in the system dialog
     Then the property "fileName" of "f" is "2 files"
     And the property "files" of "f" is ["file:///a.png", "file:///b.png"]
 
   Scenario: Dismissing the dialog keeps what was there
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -56,7 +56,7 @@ Feature: File input
           FileInput { objectName: "f"; label: "Notes" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Notes"
     And the user dismisses the system dialog
     Then the property "fileName" of "f" is ""
@@ -64,7 +64,7 @@ Feature: File input
 
   Scenario: With reduced motion the name still fades in
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -73,7 +73,7 @@ Feature: File input
           FileInput { objectName: "f"; label: "Notes" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Notes"
     And the user chooses "/home/user/notes.txt" in the system dialog
     And 40 milliseconds pass
@@ -83,7 +83,7 @@ Feature: File input
     Then the property "shownName" of "f" is 1
 
   Scenario: A named theme colours the button
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -94,13 +94,13 @@ Feature: File input
           FileInput { objectName: "f"; label: "Notes"; color: "primary" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "shown" of "f-button" is "#605dff"
 
   Rule: A using file changes how a file input looks without an edit to it
 
     Scenario: A file input takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -114,7 +114,7 @@ Feature: File input
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "children.1.fill" of "f" is "#f6f6f0"
       And the property "children.1.border.color" of "f" is "#336699"
       And the property "children.1.radius" of "f" is 0

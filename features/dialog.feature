@@ -10,7 +10,7 @@ Feature: Dialog
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -39,7 +39,7 @@ Feature: Dialog
       """
 
   Scenario: Opened, it is a dialog named by its title, with the keyboard inside it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     And 400 milliseconds pass
     Then the property "visible" of "d" is true
@@ -48,7 +48,7 @@ Feature: Dialog
     And the property "activeFocus" of "open" is false
 
   Scenario: Escape closes it and the keyboard goes back to what opened it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     And 400 milliseconds pass
     And the user presses "Escape"
@@ -58,7 +58,7 @@ Feature: Dialog
     And the accessibility tree's focus is the "button" named "Delete"
 
   Scenario: An action closes it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "d" is called
     And 400 milliseconds pass
     And the user clicks the "button" "Delete it"
@@ -67,7 +67,7 @@ Feature: Dialog
     And the property "log" of "root" is "accepted;"
 
   Scenario: A press outside closes a dialog
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "d" is called
     And 400 milliseconds pass
     And the user presses the pointer at 4, 4
@@ -76,7 +76,7 @@ Feature: Dialog
     Then the property "visible" of "d" is false
 
   Scenario: A press outside leaves an alert dialog open, and Escape still closes it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "alert" of "d" is set to true
     And the method "open" of "d" is called
     And 400 milliseconds pass
@@ -89,7 +89,7 @@ Feature: Dialog
     Then the property "visible" of "d" is false
 
   Scenario: It grows a little as it fades in
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "d" is called
     And 60 milliseconds pass
     Then the property "zooming" of "d" is true
@@ -101,7 +101,7 @@ Feature: Dialog
 
   Scenario: With reduced motion it does not grow, and still fades in
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the method "open" of "d" is called
     And 60 milliseconds pass
     Then the property "zooming" of "d" is false
@@ -111,20 +111,20 @@ Feature: Dialog
     Then the property "opacity" of "d" is 1
 
   Scenario: It fits a narrow window
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "d" is called
     And 400 milliseconds pass
     Then the property "width" of "d" is 368
 
   Scenario: A named theme restyles it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "surface" of "d" is "#1d232a"
 
   Rule: A using file changes how a dialog looks without an edit to it
 
     Scenario: A dialog takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -141,7 +141,7 @@ Feature: Dialog
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "background.fill" of "own" is "#0e7c66"
       And the property "surface" of "own" is "#0e7c66"

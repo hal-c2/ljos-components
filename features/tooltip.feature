@@ -9,7 +9,7 @@ Feature: Tooltip
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -31,7 +31,7 @@ Feature: Tooltip
       """
 
   Scenario: Resting the pointer on the control shows it after its delay, read as a tooltip
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user moves the pointer to 170, 160
     And 200 milliseconds pass
     Then the property "shown" of "tip" is false
@@ -40,7 +40,7 @@ Feature: Tooltip
     And the accessibility tree has a "tooltip" named "Save the file"
 
   Scenario: It goes when the pointer leaves
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user moves the pointer to 170, 160
     And 700 milliseconds pass
     And the user moves the pointer to 380, 380
@@ -48,7 +48,7 @@ Feature: Tooltip
     Then the property "shown" of "tip" is false
 
   Scenario: The keyboard coming to the control shows it too
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And 700 milliseconds pass
     Then the property "shown" of "tip" is true
@@ -57,7 +57,7 @@ Feature: Tooltip
     Then the property "shown" of "tip" is false
 
   Scenario: Escape dismisses it until the keyboard comes to the control again
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And 700 milliseconds pass
     Then the property "shown" of "tip" is true
@@ -70,7 +70,7 @@ Feature: Tooltip
     Then the property "shown" of "tip" is true
 
   Scenario: It shows above the control, or on the side it is given
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user moves the pointer to 170, 160
     And 700 milliseconds pass
     Then the property "y" of "note" is within 4 of -32
@@ -79,7 +79,7 @@ Feature: Tooltip
     Then the property "y" of "note" is at least 30
 
   Scenario: It slides a little out from the control as it shows
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "delay" of "tip" is set to 100
     And the user moves the pointer to 170, 160
     And 140 milliseconds pass
@@ -91,7 +91,7 @@ Feature: Tooltip
 
   Scenario: With reduced motion it only fades
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the property "delay" of "tip" is set to 100
     And the user moves the pointer to 170, 160
     And 140 milliseconds pass
@@ -102,14 +102,14 @@ Feature: Tooltip
     Then the property "opacity" of "note" is 1
 
   Scenario: A named theme restyles it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "ground" of "tip" is "#09090b"
 
   Rule: A using file changes how a tooltip looks without an edit to it
 
     Scenario: A tooltip takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -124,7 +124,7 @@ Feature: Tooltip
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "background.fill" of "note" is "#0e7c66"
       And the property "background.radius" of "note" is 0
       And the property "topPadding" of "note" is 12

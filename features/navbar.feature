@@ -9,7 +9,7 @@ Feature: Navbar
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -35,19 +35,19 @@ Feature: Navbar
       """
 
   Scenario: A screen reader meets a tool bar named by its title, with its buttons in it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "toolbar" named "Acme"
     And the "button" named "Docs" is inside the "toolbar" named "Acme"
     And the "button" named "Sign in" is inside the "toolbar" named "Acme"
     And the accessibility tree has a "heading" named "Acme"
 
   Scenario: A click on a link of the centre runs it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Docs"
     Then the property "log" of "root" is "docs;"
 
   Scenario: Tab goes along the bar from the start to the end
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     Then the accessibility tree's focus is the "button" named "Docs"
     When the user presses "Tab"
@@ -56,7 +56,7 @@ Feature: Navbar
     Then the property "log" of "root" is "sign in;"
 
   Scenario: Where the centre has no room it gives way, and the start and the end stay
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "span" of "root" is set to 220
     Then the property "centerShown" of "bar" is false
     And the accessibility tree has no "button" named "Docs"
@@ -65,13 +65,13 @@ Feature: Navbar
     Then the property "centerShown" of "bar" is true
 
   Scenario: A coloured bar is drawn in its colour, and its title in the colour read on it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "ground" of "coloured" is "#605dff"
     And the property "ink" of "coloured" is "#edf1fe"
 
   Scenario: A named theme restyles it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "ground" of "bar" is "#1d232a"
     When the property "pick" of "root" is set to "cupcake"
@@ -80,7 +80,7 @@ Feature: Navbar
   Rule: A using file changes how a navbar looks without an edit to it
 
     Scenario: A navbar takes its own colours, padding, corners and type
-      Given the file "Own.qml":
+      Given the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -93,7 +93,7 @@ Feature: Navbar
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       Then the property "fill" of "own" is "#101820"
       And the property "radius" of "own" is 12
       And the property "children.0.fill" of "own" is "#f2aa4c"

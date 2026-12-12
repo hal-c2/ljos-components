@@ -12,7 +12,7 @@ Feature: Join
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a named group of buttons
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -21,12 +21,12 @@ Feature: Join
           Join { label: "Pages"; Button { text: "1" } Button { text: "2" } Button { text: "3" } }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Pages"
     And the accessibility tree has a "button" named "2"
 
   Scenario: Only the outer corners are round
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -39,13 +39,13 @@ Feature: Join
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "joint" of "a" is "first"
     And the property "joint" of "b" is "middle"
     And the property "joint" of "c" is "last"
 
   Scenario: A join that stands up says so to each button
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -54,13 +54,13 @@ Feature: Join
           Join { vertical: true; Button { objectName: "a"; text: "Up" } Button { objectName: "b"; text: "Down" } }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "jointVertical" of "a" is true
     And the property "joint" of "b" is "last"
     And the property "y" of "b" is at least 30
 
   Scenario: A hidden button leaves the row and the next one takes its corners
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -69,11 +69,11 @@ Feature: Join
           Join { Button { objectName: "a"; text: "1" } Button { objectName: "b"; text: "2" } Button { text: "3"; visible: false } }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "joint" of "b" is "last"
 
   Scenario: Each button still clicks on its own
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -88,13 +88,13 @@ Feature: Join
           id: root
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "2"
     Then the property "picked" of "root" is 2
 
   Scenario: With reduced motion a join keeps its shape
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -103,12 +103,12 @@ Feature: Join
           Join { Button { objectName: "a"; text: "1" } Toggle { objectName: "b"; text: "2" } }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "joint" of "a" is "first"
     And the property "joint" of "b" is "last"
 
   Scenario: A named theme colours a joined button
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -119,5 +119,5 @@ Feature: Join
           Join { Button { objectName: "a"; text: "1"; color: "primary" } Button { text: "2" } }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "shown" of "a" is "#605dff"

@@ -10,7 +10,7 @@ Feature: Hero
 
   Scenario: Its title is a heading in a group, and its action runs
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -29,7 +29,7 @@ Feature: Hero
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Hello there"
     And the "heading" named "Hello there" is inside the "group" named "Hello there"
     And the property "centered" of "hero" is true
@@ -42,7 +42,7 @@ Feature: Hero
   Scenario: A picture stands beside the text where it fits, and over it where it does not
     Given the files of the directory "../Ljos"
     And a 40 by 40 image file "red.png" filled with "#ff0000"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -62,7 +62,7 @@ Feature: Hero
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 400 milliseconds pass
     Then the property "showsFigure" of "hero" is true
     And the accessibility tree has a "image" named "A red square"
@@ -76,7 +76,7 @@ Feature: Hero
     Given the system setting "reduced motion" is true
     And the files of the directory "../Ljos"
     And a 40 by 40 image file "red.png" filled with "#ff0000"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -86,7 +86,7 @@ Feature: Hero
           Hero { objectName: "hero"; width: 400; title: "Team"; figure: url("red.png") }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 60 milliseconds pass
     Then the property "showsFigure" of "hero" is true
     And the property "figureOpacity" of "hero" is at most 0.95
@@ -96,7 +96,7 @@ Feature: Hero
   Scenario: A backdrop is shaded, its text in the shade's ink, and a named theme restyles it
     Given the files of the directory "../Ljos"
     And a 40 by 40 image file "red.png" filled with "#ff0000"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -111,7 +111,7 @@ Feature: Hero
           Hero { objectName: "shaded"; y: 120; width: 400; height: 100; title: "Shaded"; backdrop: url("red.png") }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 400 milliseconds pass
     Then the property "showsBackdrop" of "shaded" is true
     And the property "ink" of "shaded" is not "#000000"
@@ -123,7 +123,7 @@ Feature: Hero
 
     Scenario: A hero takes its own colours, measures and type
       Given the files of the directory "../Ljos"
-      And the file "Own.qml":
+      And the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -137,7 +137,7 @@ Feature: Hero
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       Then the property "fill" of "h" is "#101820"
       And the property "children.1.fill" of "h" is "#ff0000"
       And the property "children.2.width" of "h" is 560

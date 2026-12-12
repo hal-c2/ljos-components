@@ -2,7 +2,7 @@
   "format": "ljos-site",
   "version": 1,
   "target": "web",
-  "entry": "web/Main.qml",
+  "entry": "web/Main.ljos",
   "modules": [
     { "module": "Ljos.Components", "qmldir": "Ljos/Components/qmldir" },
     { "module": "demos", "qmldir": "gallery/demos/qmldir" }

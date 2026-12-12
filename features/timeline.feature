@@ -12,7 +12,7 @@ Feature: Timeline
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the events in order, and when each was
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -25,7 +25,7 @@ Feature: Timeline
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "list" named "Releases"
     And the "listitem" named "First Macintosh" is inside the "list" named "Releases"
     And the "listitem" named "First Macintosh" is described as "1984, done"
@@ -34,7 +34,7 @@ Feature: Timeline
     And the "listitem" named "iMac" is item 2 of 2
 
   Scenario: Events alternate sides of a line in the middle, and mirror
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -51,14 +51,14 @@ Feature: Timeline
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "spine" of "t" is 300
     And the property "atStart" of "t-0" is false
     And the property "atStart" of "t-1" is true
     And the property "mirrored" of "m" is true
 
   Scenario: A named theme colours the done events
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -69,13 +69,13 @@ Feature: Timeline
           Timeline { objectName: "t"; width: 500; color: "success"; events: [{ when: "now", title: "Done", done: true }] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "mark" of "t" is "#00d390"
 
   Rule: A using file changes how a timeline looks without an edit to it
 
     Scenario: A timeline takes its own colours, marker, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -89,7 +89,7 @@ Feature: Timeline
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "t-0-marker" is "#0e7c66"
       And the property "border.color" of "t-0-marker" is "#aa5500"
       And the property "width" of "t-0-marker" is 32
@@ -99,7 +99,7 @@ Feature: Timeline
       And the property "font.pixelSize" of "t-0-title" is 20
 
     Scenario: An event is replaced by the app's own
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -121,5 +121,5 @@ Feature: Timeline
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "says" of "mine-1" is "Next"

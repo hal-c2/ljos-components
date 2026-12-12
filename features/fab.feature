@@ -12,7 +12,7 @@ Feature: FAB
     Given the files of the directory "../Ljos"
 
   Scenario: A click opens the actions and a click on one runs it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -32,7 +32,7 @@ Feature: FAB
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "button" named "Create"
     And the accessibility tree has no "button" named "Photo"
     When the user clicks the "button" "Create"
@@ -44,7 +44,7 @@ Feature: FAB
     And the property "opened" of "f" is false
 
   Scenario: Escape closes them, and so does the button
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -64,7 +64,7 @@ Feature: FAB
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Create"
     And the user presses "Escape"
     Then the property "opened" of "f" is false
@@ -75,7 +75,7 @@ Feature: FAB
     And the property "log" of "root" is ""
 
   Scenario: The keyboard opens them and a screen reader runs one
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -95,7 +95,7 @@ Feature: FAB
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Space"
     Then the property "opened" of "f" is true
@@ -103,7 +103,7 @@ Feature: FAB
     Then the property "log" of "root" is "2;"
 
   Scenario: The actions rise and fade in
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -123,7 +123,7 @@ Feature: FAB
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Create"
     And 40 milliseconds pass
     Then the property "rising" of "f" is true
@@ -136,7 +136,7 @@ Feature: FAB
 
   Scenario: With reduced motion they only fade in
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -156,7 +156,7 @@ Feature: FAB
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Create"
     And 40 milliseconds pass
     Then the property "rising" of "f" is false
@@ -167,7 +167,7 @@ Feature: FAB
     Then the property "shown" of "f-0" is 1
 
   Scenario: A named theme colours it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -188,13 +188,13 @@ Feature: FAB
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "ground" of "f-button" is "#605dff"
 
   Rule: A using file changes how a floating action button looks without an edit to it
 
     Scenario: A floating action button takes its own colours, its names' plates and their type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -208,7 +208,7 @@ Feature: FAB
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the user clicks the "button" "Add"
       And 300 milliseconds pass
       Then the property "ground" of "f-button" is "#0e7c66"
@@ -220,7 +220,7 @@ Feature: FAB
       And the property "children.0.children.0.children.0.font.weight" of "f-0" is 700
 
     Scenario: A floating action button's actions are replaced by the app's own, and still run
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -245,7 +245,7 @@ Feature: FAB
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the user clicks the "button" "Add"
       And the user clicks the "button" "Play Album"
       Then the property "log" of "root" is "1;"

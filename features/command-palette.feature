@@ -12,7 +12,7 @@ Feature: Command palette
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -34,7 +34,7 @@ Feature: Command palette
       """
 
   Scenario: The palette reads as a dialog with a field and a list of commands
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 500 pixels
     And the method "open" of "palette" is called
     And 300 milliseconds pass
@@ -47,7 +47,7 @@ Feature: Command palette
     And the "listboxoption" named "Open file" is not selected
 
   Scenario: Typing filters the list, best match first
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 500 pixels
     And the method "open" of "palette" is called
     And 300 milliseconds pass
@@ -58,7 +58,7 @@ Feature: Command palette
     And the "listboxoption" named "Zoom in" is selected
 
   Scenario: A keyword finds a command its title does not name
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 500 pixels
     And the method "open" of "palette" is called
     And 300 milliseconds pass
@@ -67,7 +67,7 @@ Feature: Command palette
     And the accessibility tree has no "listboxoption" named "Zoom in"
 
   Scenario: Down moves to the next command, across a heading, and Return runs it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 500 pixels
     And the method "open" of "palette" is called
     And 300 milliseconds pass
@@ -80,7 +80,7 @@ Feature: Command palette
     And the property "visible" of "palette" is false
 
   Scenario: Up from the first command wraps to the last
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 500 pixels
     And the method "open" of "palette" is called
     And 300 milliseconds pass
@@ -88,7 +88,7 @@ Feature: Command palette
     Then the "listboxoption" named "Zoom in" is selected
 
   Scenario: A click on a command runs it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 500 pixels
     And the method "open" of "palette" is called
     And 300 milliseconds pass
@@ -96,7 +96,7 @@ Feature: Command palette
     Then the property "ran" of "root" is "open"
 
   Scenario: Escape closes the palette without running anything
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 500 pixels
     And the method "open" of "palette" is called
     And 300 milliseconds pass
@@ -106,7 +106,7 @@ Feature: Command palette
     And the property "ran" of "root" is ""
 
   Scenario: Nothing matching says so
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 500 pixels
     And the method "open" of "palette" is called
     And 300 milliseconds pass
@@ -114,7 +114,7 @@ Feature: Command palette
     Then the accessibility tree has a "label" named "No results."
 
   Scenario: The palette grows in a little as it fades in
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "palette" is called
     And 30 milliseconds pass
     Then the property "scale" of "palette" is at most 0.995
@@ -125,14 +125,14 @@ Feature: Command palette
 
   Scenario: With reduced motion the palette only fades in
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the method "open" of "palette" is called
     And 30 milliseconds pass
     Then the property "scale" of "palette" is 1
     And the property "opacity" of "palette" is at most 0.99
 
   Scenario: A named theme restyles the palette
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -146,14 +146,14 @@ Feature: Command palette
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "palette" is called
     Then the property "background.fill" of "palette" is "#1d232a"
 
   Rule: A using file changes how a command palette looks without an edit to it
 
     Scenario: A palette takes its own colours, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -170,7 +170,7 @@ Feature: Command palette
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the method "open" of "palette" is called
       And 300 milliseconds pass
       Then the property "background.fill" of "palette" is "#102030"
@@ -184,7 +184,7 @@ Feature: Command palette
       And the property "background.fill" of "palette-1" is "#102030"
 
     Scenario: A palette given its own ground and ink reads its hints on that ground and on its current line
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -198,14 +198,14 @@ Feature: Command palette
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the method "open" of "palette" is called
       And 300 milliseconds pass
       Then the property "muted" of "palette" is "#9fa6ac"
       And the property "contentItem.children.0.placeholderTextColor" of "palette" is "#9fa6ac"
 
     Scenario: A palette's lines are drawn by the app's own delegate
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -227,7 +227,7 @@ Feature: Command palette
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the method "open" of "palette" is called
       And 300 milliseconds pass
       Then the property "text" of "own-0" is "#0"

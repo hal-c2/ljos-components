@@ -9,7 +9,7 @@ Feature: Popover
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -41,7 +41,7 @@ Feature: Popover
       """
 
   Scenario: Opened, it sits below its control with the keyboard inside it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     And 300 milliseconds pass
     Then the property "visible" of "p" is true
@@ -51,7 +51,7 @@ Feature: Popover
     And the "textinput" named "Width" is inside the "dialog" named "Dimensions"
 
   Scenario: Escape closes it and the keyboard goes back to its control
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     And 300 milliseconds pass
     And the user presses "Escape"
@@ -60,7 +60,7 @@ Feature: Popover
     And the accessibility tree's focus is the "button" named "Dimensions"
 
   Scenario: A press outside closes it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "p" is called
     And 300 milliseconds pass
     And the user presses the pointer at 380, 380
@@ -69,7 +69,7 @@ Feature: Popover
     Then the property "visible" of "p" is false
 
   Scenario: Its control closes it again
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "p" is called
     And 300 milliseconds pass
     And the user presses the pointer at 40, 40
@@ -78,14 +78,14 @@ Feature: Popover
     Then the property "visible" of "p" is false
 
   Scenario: Where there is no room above, it opens below instead
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "up" of "root" is set to true
     And the method "open" of "p" is called
     And 300 milliseconds pass
     Then the property "y" of "p" is at least 40
 
   Scenario: It grows a little as it opens
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "p" is called
     And 50 milliseconds pass
     Then the property "zooming" of "p" is true
@@ -95,7 +95,7 @@ Feature: Popover
 
   Scenario: With reduced motion it fades in at its own size
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the method "open" of "p" is called
     And 50 milliseconds pass
     Then the property "zooming" of "p" is false
@@ -105,14 +105,14 @@ Feature: Popover
     Then the property "opacity" of "p" is 1
 
   Scenario: A named theme restyles it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "surface" of "p" is "#1d232a"
 
   Rule: A using file changes how a popover looks without an edit to it
 
     Scenario: A popover takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -132,7 +132,7 @@ Feature: Popover
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "background.fill" of "own" is "#0e7c66"
       And the property "surface" of "own" is "#0e7c66"

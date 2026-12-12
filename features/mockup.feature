@@ -11,7 +11,7 @@ Feature: Mockups
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -54,7 +54,7 @@ Feature: Mockups
       """
 
   Scenario: What a window holds takes clicks and the focus
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Settings"
     And the "button" named "Save" is inside the "group" named "Settings"
     When the user presses "Tab"
@@ -64,12 +64,12 @@ Feature: Mockups
     Then the property "log" of "root" is "save;save;"
 
   Scenario: A browser is named by its address, which it shows
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "https://example.com"
     And the "label" named "https://example.com" is inside the "group" named "https://example.com"
 
   Scenario: Code is read as one text, its lit lines in the colour asked for
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "lit" of "code-line-1" is true
     And the property "lit" of "code-line-0" is false
     And the property "fill" of "code-line-1" is not "#000000"
@@ -77,21 +77,21 @@ Feature: Mockups
     Then the "group" named "Install" is described as "npm i daisyui"
 
   Scenario: A phone's display is in its colour, and what it holds takes clicks
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Phone"
     When the user clicks the "button" "Call"
     Then the property "log" of "root" is "call;"
     And the property "screen" of "phone" is not "#000000"
 
   Scenario: A named theme restyles them
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "fill" of "window" is "#1d232a"
     And the property "ink" of "code" is "#e4e4e7"
 
   Scenario: A terminal is dark in the dark as in the light
-    Given the file "Night.qml":
+    Given the file "Night.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -106,7 +106,7 @@ Feature: Mockups
           MockupCode { objectName: "term"; width: 190; code: "ls" }
       }
       """
-    When "Night.qml" is loaded
+    When "Night.ljos" is loaded
     Then the property "fill" of "term" is "#1e1e1e"
     And the property "ink" of "term" is "#eaedf0"
     When the property "night" of "root" is set to false
@@ -114,7 +114,7 @@ Feature: Mockups
     And the property "ink" of "term" is "#f8f9fa"
 
   Scenario: A phone's case is dark in the dark as in the light
-    Given the file "Night.qml":
+    Given the file "Night.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -129,7 +129,7 @@ Feature: Mockups
           MockupPhone { objectName: "phone"; width: 200; height: 400 }
       }
       """
-    When "Night.qml" is loaded
+    When "Night.ljos" is loaded
     Then the property "fill" of "phone" is "#1e1e1e"
     And the property "border.color" of "phone" is "#3d3d3e"
     And the property "fill" of "phone-camera" is "#1e1e1e"
@@ -141,7 +141,7 @@ Feature: Mockups
   Rule: A using file changes how a mockup looks without an edit to it
 
     Scenario: A browser and a window take their own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Layout
@@ -162,7 +162,7 @@ Feature: Mockups
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "b" is "#fff8e6"
       And the property "border.color" of "b" is "#aa5500"
       And the property "fill" of "b-rule" is "#aa5500"
@@ -180,7 +180,7 @@ Feature: Mockups
       And the property "fill" of "w-dots-2" is "#ff0000"
 
     Scenario: A phone takes its own display, case, bezel and corners
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -192,7 +192,7 @@ Feature: Mockups
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "p" is "#333333"
       And the property "border.color" of "p" is "#ff0000"
       And the property "radius" of "p" is 30
@@ -201,7 +201,7 @@ Feature: Mockups
       And the property "radius" of "p-display" is 14
 
     Scenario: Code takes its own colours, padding and type, and its lines are the app's own
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -230,7 +230,7 @@ Feature: Mockups
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "code" is "#002b36"
       And the property "fill" of "code-line-0" is "#002b36"
       And the property "children.1.color" of "code-line-1" is "#93a1a1"

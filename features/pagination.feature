@@ -10,7 +10,7 @@ Feature: Pagination
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -25,7 +25,7 @@ Feature: Pagination
       """
 
   Scenario: A pager reads as a group of page buttons, the current one said
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Pagination"
     And the "button" named "Page 1" is inside the "group" named "Pagination"
     And the "button" named "Page 1" is described as "Current page"
@@ -36,7 +36,7 @@ Feature: Pagination
     And the accessibility tree has a "button" named "Page 10"
 
   Scenario: A click on a number goes to that page and moves the window
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 200 pixels
     And the user clicks the "button" "Page 5"
     Then the property "page" of "pager" is 5
@@ -45,7 +45,7 @@ Feature: Pagination
     And the accessibility tree has no "button" named "Page 2"
 
   Scenario: Next and Previous step a page, and stop at the ends
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 600 by 200 pixels
     And the user clicks the "button" "Next page"
     And the user clicks the "button" "Next page"
@@ -57,14 +57,14 @@ Feature: Pagination
     And the accessibility tree has a "button" named "Page 6"
 
   Scenario: Space on a focused page button goes to it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Tab"
     And the user presses "Space"
     Then the property "page" of "pager" is 2
 
   Scenario: A named theme restyles the pager
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -75,13 +75,13 @@ Feature: Pagination
           Pagination { pages: 3 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "ink" of "previous" is "#ecf9ff"
 
   Rule: A using file changes how a pager looks without an edit to it
 
     Scenario: A pager takes its own colours, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -93,7 +93,7 @@ Feature: Pagination
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "ink" of "previous" is "#ff0000"
       And the property "background.topLeftRadius" of "previous" is 2
       And the property "contentItem.color" of "pg-1" is "#ff0000"

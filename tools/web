@@ -71,7 +71,7 @@ files = sorted(
     for name in names
 )
 manifest["files"] = [{"path": path, "bytes": os.path.getsize(os.path.join(bundle, path))} for path in files]
-sources = [path for path in files if path.endswith((".qml", ".js", ".ts")) and not path.endswith(".d.ts")]
+sources = [path for path in files if path.endswith((".ljos", ".qml", ".js", ".ts")) and not path.endswith(".d.ts")]
 read = json.loads(subprocess.run([qmlc, "--imports", *sources], cwd=bundle, check=True, capture_output=True, text=True).stdout)
 own = {module["module"] for module in manifest["modules"]}
 manifest["imports"] = sorted({module for file in read for module in file["modules"]} - own)

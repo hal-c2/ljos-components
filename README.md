@@ -38,7 +38,7 @@ taking that version's directory in its place.
 
   An app that keeps the repository as a git submodule at a tag instead
   keeps it outside its QML and names the module's directory:
-  `ljos run ui/Main.qml --alias Ljos.Components=vendor/ljos-components/Ljos/Components`.
+  `ljos run ui/Main.ljos --alias Ljos.Components=vendor/ljos-components/Ljos/Components`.
   A Rust app puts the release's `Ljos/Components/` under one of its
   `App::qml_dirs`.
 - **On the web** ([ljos-web](https://github.com/hal-c2/ljos-web)): the
@@ -103,7 +103,7 @@ lists. `docs/CONVENTIONS.md` has the rules for writing one.
 `gallery/` is one app showing every component in every theme:
 
 ```sh
-ljos run gallery/Main.qml
+ljos run gallery/Main.ljos
 ```
 
 `screenshots/` holds it light and dark at 1440 and 390 pixels wide,
@@ -112,7 +112,7 @@ natively and on the web.
 ### On the web
 
 [ljos-web](https://github.com/hal-c2/ljos-web) builds the same gallery
-into a static site. `web/` is its entry (`web/Main.qml`, the gallery
+into a static site. `web/` is its entry (`web/Main.ljos`, the gallery
 filling the browser's window) and the fixed part of its `ljos-site.json`;
 `tools/web` puts `web/`, `gallery/` and `Ljos/Components/` in a bundle beside
 the site, lists every file in the manifest and has ljos-web build it:

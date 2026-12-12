@@ -37,7 +37,7 @@ and what any item takes (size, anchors, `Layout.*`, `visible`,
 `Look`
 
 ```qml
-// In the app's Main.qml: everything after it draws in it.
+// In the app's Main.ljos: everything after it draws in it.
 import Ljos.Components
 
 Window {

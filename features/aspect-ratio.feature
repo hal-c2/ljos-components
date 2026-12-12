@@ -10,7 +10,7 @@ Feature: Aspect ratio
     Given the files of the directory "../Ljos"
 
   Scenario: The height follows the width at the ratio
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -24,7 +24,7 @@ Feature: Aspect ratio
           AspectRatio { objectName: "square"; width: 120 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "height" of "video" is 180
     And the property "height" of "photo" is 240
     And the property "height" of "square" is 120
@@ -33,7 +33,7 @@ Feature: Aspect ratio
     And the property "height" of "photo" is 120
 
   Scenario: What is in it fills it, at its shape
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -46,14 +46,14 @@ Feature: Aspect ratio
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "width" of "picture" is 200
     And the property "height" of "picture" is 100
     And the pixel at 100, 50 of the window is "#ff0000"
     And the pixel at 100, 150 of the window is not "#ff0000"
 
   Scenario: In a column it keeps its shape as the column narrows
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Layout
@@ -66,7 +66,7 @@ Feature: Aspect ratio
           AspectRatio { objectName: "b"; width: column.width; ratio: 1.5 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "height" of "a" is 100
     And the property "height" of "b" is 200
     And the property "height" of "column" is 300
@@ -74,7 +74,7 @@ Feature: Aspect ratio
     Then the property "height" of "column" is 150
 
   Scenario: Round corners cut what is in it, which still takes the pointer
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -92,7 +92,7 @@ Feature: Aspect ratio
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the pixel at 20, 50 of the window is "#ff0000"
     And the pixel at 2, 2 of the window is not "#ff0000"
     And the pixel at 197, 97 of the window is not "#ff0000"
@@ -101,7 +101,7 @@ Feature: Aspect ratio
     Then the property "pressed" of "root" is 1
 
   Scenario: A ratio of nothing is a square, never an endless height
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -111,6 +111,6 @@ Feature: Aspect ratio
           AspectRatio { objectName: "less"; width: 100; ratio: -2 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "height" of "none" is 100
     And the property "height" of "less" is 100

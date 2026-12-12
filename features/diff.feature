@@ -11,7 +11,7 @@ Feature: Diff
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a slider at how much of the first shows
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -25,11 +25,11 @@ Feature: Diff
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "slider" named "Photo" is at 50 in the range 0 to 100
 
   Scenario: Dragging the line, or the arrow keys, moves it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -44,7 +44,7 @@ Feature: Diff
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user drags from 200, 120 to 300, 120
     Then the property "value" of "d" is 75
     And the property "split" of "d" is at least 299
@@ -56,7 +56,7 @@ Feature: Diff
     And the "slider" named "Photo" is at 74 in the range 0 to 100
 
   Scenario: With the layout mirrored the first is on the right
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -72,14 +72,14 @@ Feature: Diff
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user drags from 200, 120 to 300, 120
     Then the property "value" of "d" is 25
     And the pixel at 350, 120 of the window is "#336699"
     And the pixel at 250, 120 of the window is "#cc9933"
 
   Scenario: A named theme colours the line and its grip
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -90,13 +90,13 @@ Feature: Diff
           Diff { objectName: "d"; width: 400; height: 240 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "grip" of "d" is "#1d232a"
 
   Rule: A using file changes how a diff looks without an edit to it
 
     Scenario: A diff takes its own grip and line colours
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -105,7 +105,7 @@ Feature: Diff
             Diff { objectName: "d"; grip: "#ff0000"; gripInk: "#00ff00"; edge: "#0000ff" }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "handle.children.0.fill" of "d" is "#ff0000"
       And the property "handle.children.1.fill" of "d" is "#ff0000"
       And the property "handle.children.1.border.color" of "d" is "#0000ff"

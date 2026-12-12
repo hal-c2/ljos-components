@@ -13,7 +13,7 @@ Feature: Theme controller
     Given the files of the directory "../Ljos"
 
   Scenario: The keys pick a theme from the select, and everything restyles
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -27,7 +27,7 @@ Feature: Theme controller
           ThemeController { objectName: "c"; width: 300; themes: ["light", "dark", "cupcake"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "combobox" named "Theme"
     And the property "currentText" of "c" is "System"
     When the user presses "Tab"
@@ -40,7 +40,7 @@ Feature: Theme controller
     And the property "currentText" of "c" is "Dark"
 
   Scenario: A theme set elsewhere shows in the select
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -51,13 +51,13 @@ Feature: Theme controller
           ThemeController { objectName: "c"; width: 300; themes: ["light", "dark", "cupcake"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "currentText" of "c" is "Cupcake"
     When 300 milliseconds pass
     Then the property "box.background.fill" of "c" is "#faf7f5"
 
   Scenario: A click on the swap names the dark theme, and a screen reader reads it checked
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -71,7 +71,7 @@ Feature: Theme controller
           ThemeSwap { objectName: "w" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "button" named "Dark theme" is not checked
     When the user clicks the "button" "Dark theme"
     Then the property "theme" of "root" is "dark"
@@ -80,7 +80,7 @@ Feature: Theme controller
     Then the property "theme" of "root" is "light"
 
   Scenario: The swap turns as it changes the theme
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -91,7 +91,7 @@ Feature: Theme controller
           ThemeSwap { objectName: "w" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Dark theme"
     And 40 milliseconds pass
     Then the property "turning" of "w" is true
@@ -102,7 +102,7 @@ Feature: Theme controller
 
   Scenario: With reduced motion the swap only cross-fades
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -113,7 +113,7 @@ Feature: Theme controller
           ThemeSwap { objectName: "w" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Dark theme"
     And 40 milliseconds pass
     Then the property "turning" of "w" is false
@@ -123,7 +123,7 @@ Feature: Theme controller
     Then the property "shownOn" of "w" is 1
 
   Scenario: A named theme restyles the swap
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -134,7 +134,7 @@ Feature: Theme controller
           ThemeSwap { objectName: "w"; color: "primary" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "button" named "Dark theme" is checked
     # dark's primary, #605dff, lifted to read on its dark ground
     And the property "ink" of "w" is "#7c7cff"
@@ -142,7 +142,7 @@ Feature: Theme controller
   Rule: A using file changes how a theme controller looks without an edit to it
 
     Scenario: A theme controller calls its themes by the names given, at the size given
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -151,6 +151,6 @@ Feature: Theme controller
             ThemeController { objectName: "c"; width: 300; themes: ["light", "dark", "cupcake"]; names: ["Day", "Night"]; size: "sm" }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "model" of "c" is ["System", "Day", "Night", "Cupcake"]
       And the property "box.implicitHeight" of "c" is 32

@@ -10,7 +10,7 @@ Feature: Dropdown menu
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -36,7 +36,7 @@ Feature: Dropdown menu
       """
 
   Scenario: Opened, it is a menu of menu items under its button
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     And 300 milliseconds pass
     Then the property "visible" of "m" is true
@@ -46,7 +46,7 @@ Feature: Dropdown menu
     And the "menuitem" named "Delete" is inside the "menu" named "Options"
 
   Scenario: The arrow keys move along the rows and Return runs one
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     And 300 milliseconds pass
     And the user presses "Down"
@@ -56,7 +56,7 @@ Feature: Dropdown menu
     And the property "visible" of "m" is false
 
   Scenario: A click on a checkable row checks it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "m" is called
     And 300 milliseconds pass
     And the user clicks the "menuitem" "Show hidden"
@@ -69,7 +69,7 @@ Feature: Dropdown menu
     And the "menuitem" named "New file" is not checkable
 
   Scenario: Escape closes it and the keyboard goes back to the button
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     And 300 milliseconds pass
     And the user presses "Escape"
@@ -78,7 +78,7 @@ Feature: Dropdown menu
     And the accessibility tree's focus is the "button" named "Options"
 
   Scenario: It grows a little as it opens
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "m" is called
     And 40 milliseconds pass
     Then the property "zooming" of "m" is true
@@ -89,7 +89,7 @@ Feature: Dropdown menu
 
   Scenario: With reduced motion it fades in at its own size
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the method "open" of "m" is called
     And 40 milliseconds pass
     Then the property "zooming" of "m" is false
@@ -99,7 +99,7 @@ Feature: Dropdown menu
     Then the property "opacity" of "m" is 1
 
   Scenario: A named theme restyles it, and a destructive row is in its error colour
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "surface" of "m" is "#1d232a"
     And the property "ink" of "del" is "#ff627d"
@@ -107,7 +107,7 @@ Feature: Dropdown menu
   Rule: A using file changes how a dropdown menu looks without an edit to it
 
     Scenario: A menu, its rows and its separators take their own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -129,7 +129,7 @@ Feature: Dropdown menu
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "background.fill" of "own" is "#0e7c66"
       And the property "surface" of "own" is "#0e7c66"

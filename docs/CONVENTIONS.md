@@ -7,15 +7,15 @@ What a component in this set is made of, and how to check it. Read
 
 A component `Name`:
 
-- `Ljos/Components/Name.qml`, with a header comment: what it is, then one
+- `Ljos/Components/Name.ljos`, with a header comment: what it is, then one
   or two lines of use.
 - `Ljos/Components/name.ts` only if it has logic beyond a binding
   (filtering, dates, sorting). Typed, pure functions.
 - A line in `Ljos/Components/qmldir` and an entry in `registry.json` (its files
   and the components it `needs`; `look` always). `tools/verify` checks
   both.
-- `gallery/demos/Names.qml`, its demo, in `gallery/demos/qmldir`, and a
-  `Section` for it in `gallery/Gallery.qml`, in the order of the survey.
+- `gallery/demos/Names.ljos`, its demo, in `gallery/demos/qmldir`, and a
+  `Section` for it in `gallery/Gallery.ljos`, in the order of the survey.
 - `features/name.feature` (or a shared feature for a family).
 
 ## Dialect
@@ -108,7 +108,7 @@ and its Background stages the components:
     Given the files of the directory "../Ljos"
 ```
 
-so a scenario's `Main.qml` says `import Ljos.Components`, as an app does.
+so a scenario's `Main.ljos` says `import Ljos.Components`, as an app does.
 A component never names its own module (no `import Ljos.Components`
 inside `Ljos/Components/`): it finds the others beside it, wherever the
 app keeps the release (under an `--alias` too). Check what a
@@ -119,5 +119,5 @@ person and a screen reader get: a click, a key (`Space`, `Return`, `Tab`,
 Look at the component as well: render the gallery and open the picture.
 
 ```sh
-ljos render . --entry gallery/Main.qml --size 1440x900 --out shot.png
+ljos render . --entry gallery/Main.ljos --size 1440x900 --out shot.png
 ```

@@ -10,7 +10,7 @@ Feature: Badges, cards, alerts and spinners
     Given the files of the directory "../Ljos"
 
   Scenario: A badge reads as its text
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -19,11 +19,11 @@ Feature: Badges, cards, alerts and spinners
           Badge { text: "New"; color: "accent" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "label" named "New"
 
   Scenario: A card is a group named by its title, with the title a heading
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -37,13 +37,13 @@ Feature: Badges, cards, alerts and spinners
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Plan"
     And the accessibility tree has a "heading" named "Plan"
     And the "button" named "Upgrade" is inside the "group" named "Plan"
 
   Scenario: A card given its own ground and ink reads its description on that ground
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -59,13 +59,13 @@ Feature: Badges, cards, alerts and spinners
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     # The description says less than the title, and still reads (4.5:1)
     # on the card's own green, not on the page's ground.
     Then the property "faint" of "card" is "#e9f3f1"
 
   Scenario: An error alert interrupts, an info alert does not
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Layout
@@ -76,12 +76,12 @@ Feature: Badges, cards, alerts and spinners
           Alert { width: 380; color: "info"; text: "A new version is out." }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "alert" named "Not saved. The disk is full."
     And the accessibility tree has a "label" named "A new version is out."
 
   Scenario: A dash badge, alert and card draw their borders in dashes
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Layout
@@ -95,7 +95,7 @@ Feature: Badges, cards, alerts and spinners
           Card { objectName: "card"; width: 300; dashed: true; title: "New project" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "border.dash" of "badge" is [3, 3]
     And the property "border.width" of "badge" is 1
     And the property "border.dash" of "solid" is []
@@ -104,7 +104,7 @@ Feature: Badges, cards, alerts and spinners
     And the accessibility tree has a "label" named "Draft"
 
   Scenario: A spinner says it is loading
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -113,11 +113,11 @@ Feature: Badges, cards, alerts and spinners
           Spinner {}
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "progressindicator" named "Loading"
 
   Scenario: With reduced motion a spinner stops turning and breathes instead
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -127,14 +127,14 @@ Feature: Badges, cards, alerts and spinners
       }
       """
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     Then the property "turning" of "spinner" is false
     And the property "breathing" of "spinner" is true
 
   Rule: A using file changes how a badge, a card, an alert or a spinner looks without an edit to it
 
     Scenario: A badge takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -147,7 +147,7 @@ Feature: Badges, cards, alerts and spinners
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "tag" is "#0e7c66"
       And the property "border.color" of "tag" is "#123456"
       And the property "radius" of "tag" is 2
@@ -158,7 +158,7 @@ Feature: Badges, cards, alerts and spinners
       And the property "children.0.x" of "tag" is 12
 
     Scenario: A card takes its own colours, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -171,7 +171,7 @@ Feature: Badges, cards, alerts and spinners
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "card" is "#0e7c66"
       And the property "border.color" of "card" is "#123456"
       And the property "radius" of "card" is 4
@@ -182,7 +182,7 @@ Feature: Badges, cards, alerts and spinners
       And the property "children.1.children.1.font.family" of "card" is "Serif"
 
     Scenario: An alert takes its own colours, icon, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -195,7 +195,7 @@ Feature: Badges, cards, alerts and spinners
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "alert" is "#0e7c66"
       And the property "border.color" of "alert" is "#123456"
       And the property "radius" of "alert" is 0
@@ -206,7 +206,7 @@ Feature: Badges, cards, alerts and spinners
       And the property "children.0.children.1.children.1.font.pixelSize" of "alert" is 16
 
     Scenario: A spinner takes its own colour and mark
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -215,6 +215,6 @@ Feature: Badges, cards, alerts and spinners
             Spinner { objectName: "spinner"; ink: "#0e7c66"; iconName: "loader" }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "children.0.color" of "spinner" is "#0e7c66"
       And the property "children.0.name" of "spinner" is "loader"

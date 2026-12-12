@@ -11,7 +11,7 @@ Feature: Radio group
     Given the files of the directory "../Ljos"
 
   Scenario: A group is named by its label and holds its radios
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -20,14 +20,14 @@ Feature: Radio group
           RadioGroup { width: 200; label: "Billing"; model: ["Monthly", "Yearly"]; currentIndex: 0 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Billing"
     And the "radiobutton" named "Monthly" is inside the "group" named "Billing"
     And the "radiobutton" named "Monthly" is checked
     And the "radiobutton" named "Yearly" is not checked
 
   Scenario: A click chooses a radio and lets go of the one before
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -45,7 +45,7 @@ Feature: Radio group
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "radiobutton" "Yearly"
     Then the property "currentIndex" of "billing" is 1
     And the property "currentText" of "billing" is "Yearly"
@@ -54,7 +54,7 @@ Feature: Radio group
     And the "radiobutton" named "Monthly" is not checked
 
   Scenario: Setting the index moves the choice, after a click too
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -63,14 +63,14 @@ Feature: Radio group
           RadioGroup { objectName: "billing"; width: 200; label: "Billing"; model: ["Monthly", "Yearly"]; currentIndex: 0 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "radiobutton" "Yearly"
     And the property "currentIndex" of "billing" is set to 0
     Then the "radiobutton" named "Monthly" is checked
     And the "radiobutton" named "Yearly" is not checked
 
   Scenario: Space chooses the focused radio
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -79,12 +79,12 @@ Feature: Radio group
           Radio { objectName: "yearly"; text: "Yearly"; focus: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     Then the property "checked" of "yearly" is true
 
   Scenario: The dot grows in
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -93,7 +93,7 @@ Feature: Radio group
           Radio { objectName: "yearly"; text: "Yearly" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "radiobutton" "Yearly"
     And 50 milliseconds pass
     Then the property "dotScale" of "yearly" is at most 0.95
@@ -101,7 +101,7 @@ Feature: Radio group
     Then the property "dotScale" of "yearly" is 1
 
   Scenario: With reduced motion the dot fades in at its full size
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -111,7 +111,7 @@ Feature: Radio group
       }
       """
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the user clicks the "radiobutton" "Yearly"
     And 40 milliseconds pass
     Then the property "dotScale" of "yearly" is 1
@@ -121,7 +121,7 @@ Feature: Radio group
     Then the property "dotOpacity" of "yearly" is 1
 
   Scenario: A named theme restyles the radio
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -132,13 +132,13 @@ Feature: Radio group
           Radio { objectName: "yearly"; text: "Yearly"; color: "error"; checked: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "mark" of "yearly" is "#ff627d"
 
   Rule: A using file changes how a radio looks without an edit to it
 
     Scenario: A radio takes its own colours and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Layout
@@ -152,7 +152,7 @@ Feature: Radio group
             Radio { objectName: "on"; text: "On"; checked: true; mark: "#0e7c66" }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "indicator.fill" of "off" is "#fff8e7"
       And the property "indicator.border.color" of "off" is "#123456"
@@ -162,7 +162,7 @@ Feature: Radio group
       And the property "indicator.children.0.fill" of "on" is "#0e7c66"
 
     Scenario: A group's choices are drawn by the app's own delegate
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -181,7 +181,7 @@ Feature: Radio group
             RadioGroup { objectName: "sized"; width: 300; model: ["A"]; font.pixelSize: 18 }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "children.1.children.1.text" of "plan" is "* Yearly"
       And the property "children.1.children.0.text" of "plan" is "Monthly"
       And the property "children.1.children.0.font.pixelSize" of "sized" is 18

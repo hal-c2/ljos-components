@@ -18,10 +18,10 @@ SOURCE = HERE / "Ljos" / "Components"
 
 
 def type_lines(entry: dict) -> list[str]:
-    """The qmldir lines of a component's types: its own, else one per .qml."""
+    """The qmldir lines of a component's types: its own, else one per .ljos."""
     if "types" in entry:
         return list(entry["types"].values())
-    return [f"{f[:-4]} 1.0 {f}" for f in entry["files"] if f.endswith(".qml")]
+    return [f"{f[:-5]} 1.0 {f}" for f in entry["files"] if f.endswith(".ljos")]
 
 
 def problems(catalogue: dict) -> list[str]:
@@ -57,7 +57,7 @@ def problems(catalogue: dict) -> list[str]:
             # A knob's `on` is the types ljos.dev sets it on, where the
             # example's root is another of the component's (a Stat in its
             # Stats): one that is none of them would set it nowhere.
-            types = {f[:-4] for f in entry["files"] if f.endswith(".qml")}
+            types = {f[:-5] for f in entry["files"] if f.endswith(".ljos")}
             for typ in knob.get("on", []):
                 if typ not in types:
                     out.append(f"{name}: the knob `{knob['name']}` is on {typ}, which is none of its types")
@@ -144,7 +144,7 @@ def statements(code: str) -> list[tuple[str, str]]:
 
 def set_looks(entry: dict) -> list[tuple[str, str]]:
     """The colour and measure knobs an example sets on the component's types."""
-    types = {f[:-4] for f in entry["files"] if f.endswith(".qml")} | set(entry.get("types", {}))
+    types = {f[:-5] for f in entry["files"] if f.endswith(".ljos")} | set(entry.get("types", {}))
     knobs = [k for k in entry.get("knobs", []) if k["how"] == "property"]
     colours = {k["name"].split(".")[-1] for k in knobs if k["kind"] == "color"}
     measures = {k["name"].split(".")[-1] for k in knobs if k["kind"] == "number"} & MEASURES

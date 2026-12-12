@@ -17,7 +17,7 @@ Flow {
     }
 
     MockupCode {
-        label: t`Main.qml`
+        label: t`Main.ljos`
         width: demo.wide
         numbered: true
         code: "import Ljos.Ui\n\nText {\n    text: t`Hello`\n}"

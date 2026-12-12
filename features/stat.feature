@@ -10,7 +10,7 @@ Feature: Stat
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a group named by the title, the value inside
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -19,13 +19,13 @@ Feature: Stat
           Stat { title: "Downloads"; value: "31K"; description: "Jan 1st to Feb 1st" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Downloads"
     And the "label" named "31K" is inside the "group" named "Downloads"
     And the "label" named "Jan 1st to Feb 1st" is inside the "group" named "Downloads"
 
   Scenario: A stat's title and line are at its size's text size
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -35,14 +35,14 @@ Feature: Stat
           Stat { objectName: "s"; y: 200; size: "sm"; title: "Users"; value: "4,200"; description: "Up" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "font.pixelSize" of "m-title" is 14
     And the property "font.pixelSize" of "m-description" is 14
     And the property "font.pixelSize" of "s-title" is 12
     And the property "font.pixelSize" of "s-description" is 12
 
   Scenario: A stat's action presses
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -57,13 +57,13 @@ Feature: Stat
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Add funds"
     Then the property "added" of "root" is 1
     And the "button" named "Add funds" is inside the "group" named "Balance"
 
   Scenario: Stats side by side share the box, and stacked fill it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -86,7 +86,7 @@ Feature: Stat
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "width" of "a" is 300
     And the property "x" of "b" is 300
     And the property "y" of "b" is 0
@@ -97,7 +97,7 @@ Feature: Stat
     And the "group" named "Users" is inside the "group" named "This month"
 
   Scenario: A named theme colours the figure
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -108,13 +108,13 @@ Feature: Stat
           Stat { objectName: "s"; title: "Users"; value: "4,200"; color: "success" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "valueInk" of "s" is "#00d390"
 
   Rule: A using file changes how a stat looks without an edit to it
 
     Scenario: Stats and a stat take their own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -131,7 +131,7 @@ Feature: Stat
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "ss" is "#fff8e6"
       And the property "border.color" of "ss" is "#aa5500"
       And the property "radius" of "ss" is 4

@@ -11,7 +11,7 @@ Feature: Menu
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -61,7 +61,7 @@ Feature: Menu
       """
 
   Scenario: A screen reader meets a list of links, the page shown selected, and a group shut
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "list" named "Mail"
     And the "link" named "Inbox" is inside the "list" named "Mail"
     And the "link" named "Inbox" is selected
@@ -72,14 +72,14 @@ Feature: Menu
     And the accessibility tree has no "link" named "Work"
 
   Scenario: A click on a link runs it, and Tab goes on to the next
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "link" "Sent"
     Then the property "log" of "root" is "sent;"
     When the user presses "Tab"
     Then the accessibility tree's focus is the "button" named "Labels"
 
   Scenario: Space opens a group in place, and it grows open
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Tab"
     And the user presses "Space"
@@ -100,7 +100,7 @@ Feature: Menu
 
   Scenario: With reduced motion a group is open at once and its links fade in, and fade before it shuts
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the user clicks the "button" "Labels"
     And 40 milliseconds pass
     Then the property "growing" of "labels" is false
@@ -118,7 +118,7 @@ Feature: Menu
     And the property "shown" of "labels" is 0
 
   Scenario: Along a row a group opens in a panel below it with the keyboard in it, and Escape shuts it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "More"
     And 300 milliseconds pass
     Then the property "expanded" of "more" is true
@@ -132,7 +132,7 @@ Feature: Menu
     And the accessibility tree has no "link" named "Blog"
 
   Scenario: The menu sets how its links are drawn
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "vertical" of "docs" is false
     And the property "size" of "docs" is "sm"
     And the property "vertical" of "sent" is true
@@ -141,7 +141,7 @@ Feature: Menu
     And the accessibility tree has a "link" named "Home"
 
   Scenario: A named theme restyles it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "ground" of "inbox" is "#605dff"
     And the property "ink" of "inbox" is "#edf1fe"
@@ -151,7 +151,7 @@ Feature: Menu
   Rule: A using file changes how a menu looks without an edit to it
 
     Scenario: A menu, its links and its groups take their own colours and measures
-      Given the file "Own.qml":
+      Given the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -172,7 +172,7 @@ Feature: Menu
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       And 300 milliseconds pass
       Then the property "fill" of "m" is "#f3efe6"
       And the property "radius" of "m" is 4

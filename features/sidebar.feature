@@ -9,7 +9,7 @@ Feature: Sidebar
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -50,7 +50,7 @@ Feature: Sidebar
       """
 
   Scenario: A screen reader meets the sidebar by its name, with its links in it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Workspace"
     And the "list" named "Platform" is inside the "group" named "Workspace"
     And the "button" named "Toggle sidebar" is expanded
@@ -58,7 +58,7 @@ Feature: Sidebar
     Then the property "log" of "root" is "home;"
 
   Scenario: The toggle narrows it to a rail of icons whose links are still read by name
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Toggle sidebar"
     And 60 milliseconds pass
     Then the property "growing" of "side" is true
@@ -75,7 +75,7 @@ Feature: Sidebar
 
   Scenario: With reduced motion it takes its new width at once and what it holds fades in
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the user clicks the "button" "Toggle sidebar"
     And 40 milliseconds pass
     Then the property "growing" of "side" is false
@@ -86,7 +86,7 @@ Feature: Sidebar
     Then the property "opacity" of "sidebar-panel" is 1
 
   Scenario: On a phone it is a sheet from the left that the toggle opens and Escape shuts
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "phone" of "root" is set to true
     Then the accessibility tree has no "group" named "Workspace"
     And the accessibility tree has no "link" named "Home"
@@ -101,12 +101,12 @@ Feature: Sidebar
     And the accessibility tree has no "dialog" named "Workspace"
 
   Scenario: Where the window is as narrow as a phone it is a sheet by itself
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "mobile" of "auto" is true
     And the accessibility tree has no "group" named "Auto"
 
   Scenario: A named theme restyles it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "fill" of "side" is "#191e24"
     When the property "pick" of "root" is set to "cupcake"
@@ -115,7 +115,7 @@ Feature: Sidebar
   Rule: A using file changes how a sidebar looks without an edit to it
 
     Scenario: A sidebar takes its own fill, edge, widths and spacing
-      Given the file "Own.qml":
+      Given the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -129,7 +129,7 @@ Feature: Sidebar
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       And 600 milliseconds pass
       Then the property "fill" of "s" is "#f3efe6"
       And the property "width" of "s" is 300

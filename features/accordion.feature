@@ -12,7 +12,7 @@ Feature: Accordion
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -29,7 +29,7 @@ Feature: Accordion
       """
 
   Scenario: Each header reads as a button that says whether it is expanded
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "button" named "Shipping" is expandable
     And the "button" named "Shipping" is not expanded
     When the user clicks the "button" "Shipping"
@@ -38,7 +38,7 @@ Feature: Accordion
     Then the accessibility tree has a "label" named "Two to five days."
 
   Scenario: Opening a section closes the one that was open
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Shipping"
     And the user clicks the "button" "Returns"
     Then the property "open" of "faq" is [1]
@@ -47,7 +47,7 @@ Feature: Accordion
     Then the property "open" of "faq" is []
 
   Scenario: An accordion that allows many keeps them open
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -62,13 +62,13 @@ Feature: Accordion
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Shipping"
     And the user clicks the "button" "Returns"
     Then the property "open" of "faq" is [0, 1]
 
   Scenario: The arrow keys move between headers and Return opens one
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Down"
     And the user presses "Return"
@@ -78,7 +78,7 @@ Feature: Accordion
     Then the property "open" of "faq" is [0]
 
   Scenario: A section's height grows over time rather than jumping
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Shipping"
     And 40 milliseconds pass
     Then the property "height" of "body 0" is at least 1
@@ -88,7 +88,7 @@ Feature: Accordion
 
   Scenario: With reduced motion a section's words fade in rather than slide
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     Then the property "opening" of "faq" is 100
     When the user clicks the "button" "Shipping"
     And 10 milliseconds pass
@@ -98,12 +98,12 @@ Feature: Accordion
     Then the property "opacity" of "body text 0" is 1
 
   Scenario: Without reduced motion a section takes its full time
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "opening" of "faq" is 250
     And the property "closing" of "faq" is 200
 
   Scenario: A named theme restyles the accordion
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -114,13 +114,13 @@ Feature: Accordion
           Accordion { width: 300; open: [0]; sections: [{ title: "A", text: "Words" }] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "color" of "body text 0" is "#ecf9ff"
 
   Rule: A using file changes how an accordion looks without an edit to it
 
     Scenario: An accordion takes its own colours, icon and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -135,7 +135,7 @@ Feature: Accordion
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "children.0.background.fill" of "section 0" is "#fafafa"
       And the property "children.0.contentItem.children.0.color" of "section 0" is "#111111"
       And the property "children.0.contentItem.children.0.font.weight" of "section 0" is 700

@@ -10,7 +10,7 @@ Feature: Footer
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -46,7 +46,7 @@ Feature: Footer
       """
 
   Scenario: Its columns are lists of links under a heading
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Site"
     And the accessibility tree has a "list" named "Company"
     And the "heading" named "Company" is inside the "list" named "Company"
@@ -54,12 +54,12 @@ Feature: Footer
     And the accessibility tree has a "link" named "Terms"
 
   Scenario: A click follows a link
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "link" "Jobs"
     Then the property "log" of "root" is "jobs;"
 
   Scenario: The keyboard reaches a link, underlines it and follows it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     Then the accessibility tree's focus is the "link" named "About"
     And the property "underlined" of "about" is true
@@ -67,7 +67,7 @@ Feature: Footer
     Then the property "log" of "root" is "about;"
 
   Scenario: In a narrow window the columns stand one under another
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "horizontal" of "foot" is false
     And the property "y" of "legal" is at least 60
     When the property "across" of "root" is set to 600
@@ -75,7 +75,7 @@ Feature: Footer
     And the property "y" of "legal" is 0
 
   Scenario: A named theme restyles it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "fill" of "foot" is "#191e24"
@@ -83,7 +83,7 @@ Feature: Footer
   Rule: A using file changes how a footer looks without an edit to it
 
     Scenario: A footer, its columns and links take their own colours and measures
-      Given the file "Own.qml":
+      Given the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -104,7 +104,7 @@ Feature: Footer
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       Then the property "fill" of "f" is "#101820"
       And the property "children.0.x" of "f" is 16
       And the property "children.0.children.0.spacing" of "f" is 64

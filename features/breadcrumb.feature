@@ -9,7 +9,7 @@ Feature: Breadcrumb
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -28,7 +28,7 @@ Feature: Breadcrumb
       """
 
   Scenario: A breadcrumb reads as a group of links, the page itself last
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Breadcrumb"
     And the "link" named "Home" is inside the "group" named "Breadcrumb"
     And the accessibility tree has a "link" named "Fiction"
@@ -37,12 +37,12 @@ Feature: Breadcrumb
     And the "label" named "Novels" is described as "Current page"
 
   Scenario: A click on a link says which page it leads to
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "link" "Fiction"
     Then the property "went" of "root" is 3
 
   Scenario: A long trail folds its middle, and the ellipsis opens it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has no "link" named "Library"
     And the "button" named "Show 2 more" is expandable
     When the user clicks the "button" "Show 2 more"
@@ -53,13 +53,13 @@ Feature: Breadcrumb
     Then the property "went" of "root" is 2
 
   Scenario: Return on a focused link follows it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Return"
     Then the property "went" of "root" is 0
 
   Scenario: A named theme restyles the breadcrumb
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -70,13 +70,13 @@ Feature: Breadcrumb
           Breadcrumb { items: ["Home", "Here"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "color" of "current page" is "#ecf9ff"
 
   Rule: A using file changes how a breadcrumb looks without an edit to it
 
     Scenario: A breadcrumb takes its own colours, separator, spacing and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -90,7 +90,7 @@ Feature: Breadcrumb
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "color" of "current page" is "#111111"
       And the property "font.pixelSize" of "current page" is 20
       And the property "children.0.children.0.children.0.contentItem.children.0.color" of "b" is "#0e7c66"
