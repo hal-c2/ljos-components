@@ -82,11 +82,17 @@ Item {
     property int next: 1
     // The notice the hotkey asked to take the keyboard; 0 none.
     property int reached: 0
+    // What had the keyboard before the hotkey took it, to give it back
+    // once the notice holding it has gone, as sonner does.
+    property Item before
 
     Shortcut {
         sequence: toaster.hotkey
         enabled: notices.count > 0
         onActivated: {
+            const now = stack.Window.activeFocusItem
+            if (!toaster.holdsKeys() && toaster.isItem(now))
+                toaster.before = now
             const row = notices.get(toaster.atTop ? 0 : notices.count - 1)
             if (typeof row === "object" && row !== null && "noticeKey" in row && typeof row.noticeKey === "number")
                 toaster.reached = row.noticeKey
@@ -115,8 +121,6 @@ Item {
             notices.append(row)
         while (notices.count > limit)
             notices.remove(atTop ? notices.count - 1 : 0)
-        if (!shelf.opened)
-            shelf.open()
         return key
     }
 
@@ -137,12 +141,32 @@ Item {
         return -1
     }
 
+    // The window gives its focused item as an object; it is an item.
+    function isItem(o: Object | undefined): o is Item {
+        return typeof o === "object" && o !== null && "forceActiveFocus" in o
+    }
+
+    // Whether the keyboard is on one of the notices.
+    function holdsKeys(): bool {
+        let item = stack.Window.activeFocusItem
+        while (isItem(item)) {
+            if (item === shelf)
+                return true
+            item = item.parent
+        }
+        return false
+    }
+
     function drop(key: int) {
+        const had = holdsKeys()
         const i = find(key)
         if (i >= 0)
             notices.remove(i)
-        if (notices.count === 0)
-            shelf.close()
+        if (had && before !== undefined) {
+            const back = before
+            before = undefined
+            back.forceActiveFocus()
+        }
     }
 
     ListModel {
@@ -151,23 +175,24 @@ Item {
         Component.onCompleted: clear()
     }
 
-    C.Popup {
+    // On the overlay, so it is drawn over everything, but not a popup: a
+    // shown popup keeps the window's shortcuts from firing, and a stack of
+    // notices must leave the page, and its shortcuts, as they were.
+    Item {
         id: shelf
         objectName: "shelf"
         parent: C.Overlay.overlay
-        modal: false
-        focus: false
-        closePolicy: C.Popup.NoAutoClose
-        padding: 0
+        visible: notices.count > 0
         width: Math.min(356, toaster.roomWidth - 2 * toaster.margin)
+        height: stack.implicitHeight
         x: toaster.position.endsWith("left") ? toaster.margin
             : toaster.position.endsWith("right") ? toaster.roomWidth - width - toaster.margin
             : (toaster.roomWidth - width) / 2
         y: toaster.atTop ? toaster.margin : toaster.roomHeight - height - toaster.margin
 
-        background: Item {}
-        contentItem: Column {
+        Column {
             id: stack
+            width: parent.width
             spacing: 8
 
             Hover { id: hover }
