@@ -23,12 +23,16 @@ Feature: Toast
           property string pick: ""
           property bool high: false
           property string done: ""
+          property int bolded: 0
           property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
           function saved() { toaster.show("Saved", "Your note is safe.", "success") }
           function quick() { toaster.show("Sent", "", "base", "", 1000) }
           function undoable() { toaster.show("Moved to the bin", "", "base", "Undo", 0) }
           function failed() { toaster.show("Not sent", "The server did not answer.", "error") }
+          function elsewhere() { second.forceActiveFocus() }
           Button { objectName: "first"; text: "First"; focus: true }
+          Button { id: second; objectName: "second"; y: 40; text: "Second" }
+          Shortcut { sequence: "Ctrl+B"; onActivated: root.bolded = root.bolded + 1 }
           Toaster {
               id: toaster
               objectName: "toaster"
@@ -92,6 +96,44 @@ Feature: Toast
     And 300 milliseconds pass
     Then the property "count" of "toaster" is 0
     And the accessibility tree's focus is the "button" named "First"
+
+  Scenario: The page's own shortcuts still work while a notice shows
+    When "Main.ljos" is loaded
+    And the method "undoable" of "root" is called
+    And 300 milliseconds pass
+    And the user presses "Ctrl+B"
+    Then the property "bolded" of "root" is 1
+    And the property "count" of "toaster" is 1
+    And the accessibility tree's focus is the "button" named "First"
+
+  Scenario: A notice that goes while the keyboard is on another leaves it there
+    When "Main.ljos" is loaded
+    And the method "quick" of "root" is called
+    And the method "undoable" of "root" is called
+    And 300 milliseconds pass
+    And the user presses "Alt+T"
+    Then the property "focused" of "toast2" is true
+    When 1500 milliseconds pass
+    Then the property "count" of "toaster" is 1
+    And the property "focused" of "toast2" is true
+
+  Scenario: The keyboard goes back to where it last was, not to where the hotkey found it
+    When "Main.ljos" is loaded
+    And the method "quick" of "root" is called
+    And 300 milliseconds pass
+    And the user presses "Alt+T"
+    Then the property "focused" of "toast1" is true
+    When the method "elsewhere" of "root" is called
+    And 1500 milliseconds pass
+    Then the property "count" of "toaster" is 0
+    And the accessibility tree's focus is the "button" named "Second"
+    When the method "undoable" of "root" is called
+    And 300 milliseconds pass
+    And the user presses "Alt+T"
+    And the user presses "Space"
+    And 300 milliseconds pass
+    Then the property "count" of "toaster" is 0
+    And the accessibility tree's focus is the "button" named "Second"
 
   Scenario: Its close button and its action let it go
     When "Main.ljos" is loaded
