@@ -637,8 +637,10 @@ Toaster {
     delegate: Toast {
         required property int noticeKey
         required property string noticeTitle
+        required property string noticeText
         key: noticeKey
         title: noticeTitle
+        description: noticeText
         onGone: toaster.drop(key)
     }
 }
@@ -891,6 +893,7 @@ CommandPalette {
 ```qml
 DatePicker {
     label: t`Due`
+    date: ({ year: 2026, month: 3, day: 15 })
     iconName: "calendar"
     onPicked: (date: C.PlainDate) => console.log(date)
 }

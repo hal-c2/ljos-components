@@ -30,8 +30,15 @@ Item {
     // Space between it and the control.
     property real gap: 6
 
+    // Whether the pointer or the keyboard is on the control.
+    readonly property bool hovered: hover.hovered
+    readonly property bool focused: parent.activeFocus
+    // Escape (or a press elsewhere) closes it, and it stays closed until
+    // the pointer or the keyboard comes to the control again, as WAI-ARIA's
+    // tooltip pattern has it.
+    property bool dismissed: false
     // Whether it should show, and whether it does.
-    readonly property bool wanted: text.length > 0 && (hover.hovered || parent.activeFocus)
+    readonly property bool wanted: text.length > 0 && (hovered || focused) && !dismissed
     readonly property bool shown: note.visible
     // What it is drawn on and its text. A using file sets either, or
     // its corners, padding (the sides take 4 more) and type.
@@ -52,8 +59,18 @@ Item {
         if (!wanted)
             note.close()
     }
+    onHoveredChanged: if (hovered) dismissed = false
+    onFocusedChanged: if (focused) dismissed = false
 
     Hover { id: hover }
+
+    // The note never takes the keyboard, so Escape would go to the
+    // control and leave it up; while it shows, Escape is its first.
+    Shortcut {
+        sequence: "Escape"
+        enabled: note.visible
+        onActivated: note.close()
+    }
 
     Timer {
         interval: tip.delay
@@ -68,6 +85,8 @@ Item {
         property real shift: 0
 
         text: tip.text
+        // Closed while still wanted: by Escape or a press elsewhere.
+        onClosed: if (tip.wanted) tip.dismissed = true
         width: Math.min(280, implicitWidth)
         x: tip.side === "left" ? -width - tip.gap + shift
             : tip.side === "right" ? tip.width + tip.gap - shift

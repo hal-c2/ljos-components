@@ -56,6 +56,19 @@ Feature: Tooltip
     And 100 milliseconds pass
     Then the property "shown" of "tip" is false
 
+  Scenario: Escape dismisses it until the keyboard comes to the control again
+    When "Main.qml" is loaded
+    And the user presses "Tab"
+    And 700 milliseconds pass
+    Then the property "shown" of "tip" is true
+    When the user presses "Escape"
+    And 1000 milliseconds pass
+    Then the property "shown" of "tip" is false
+    When the user presses "Shift+Tab"
+    And the user presses "Tab"
+    And 700 milliseconds pass
+    Then the property "shown" of "tip" is true
+
   Scenario: It shows above the control, or on the side it is given
     When "Main.qml" is loaded
     And the user moves the pointer to 170, 160
