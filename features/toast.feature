@@ -225,3 +225,34 @@ Feature: Toast
       Then the property "count" of "toaster" is 1
       And the property "fill" of "mine1" is "#0e7c66"
       And the property "title" of "mine1" is "Saved"
+
+    Scenario: A using file's toast that takes the notice's text writes the line under the title
+      Given the file "Main.qml":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            id: root
+            objectName: "root"
+            width: 500; height: 400
+            function saved() { toaster.show("Saved", "Your changes are kept.") }
+            Toaster {
+                id: toaster
+                delegate: Toast {
+                    required property int noticeKey
+                    required property string noticeTitle
+                    required property string noticeText
+                    objectName: "mine" + noticeKey
+                    key: noticeKey
+                    title: noticeTitle
+                    description: noticeText
+                    onGone: toaster.drop(key)
+                }
+            }
+        }
+        """
+      When "Main.qml" is loaded
+      And the method "saved" of "root" is called
+      And 300 milliseconds pass
+      Then the property "description" of "mine1" is "Your changes are kept."
