@@ -12,7 +12,7 @@ Feature: Carousel
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -36,7 +36,7 @@ Feature: Carousel
       """
 
   Scenario: A screen reader reads which slide is shown, and the dots say which
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Featured"
     And the "group" named "Featured" is described as "Slide 1 of 3"
     And the "button" named "Next slide" is inside the "group" named "Featured"
@@ -44,7 +44,7 @@ Feature: Carousel
     And the "button" named "Slide 2" is not checked
 
   Scenario: The arrows and the dots go along the slides, and stop at the ends
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Next slide"
     Then the property "currentIndex" of "c" is 1
     And the "group" named "Featured" is described as "Slide 2 of 3"
@@ -56,7 +56,7 @@ Feature: Carousel
     Then the property "currentIndex" of "c" is 1
 
   Scenario: The arrow keys go along the slides once it has the focus
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     Then the property "activeFocus" of "c" is true
     When the user presses "Right"
@@ -67,7 +67,7 @@ Feature: Carousel
     Then the property "currentIndex" of "c" is 1
 
   Scenario: A carousel that loops comes back to the first slide
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "loop" of "c" is set to true
     And the property "currentIndex" of "c" is set to 2
     And 600 milliseconds pass
@@ -76,7 +76,7 @@ Feature: Carousel
     Then the property "currentIndex" of "c" is 0
 
   Scenario: It slides to the next slide
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Next slide"
     And 40 milliseconds pass
     Then the pixel at 120, 90 of the window is within 8 of "#ff0000"
@@ -85,7 +85,7 @@ Feature: Carousel
     Then the pixel at 120, 90 of the window is within 8 of "#00ff00"
 
   Scenario: With reduced motion it is on the next slide at once, and the slide fades in
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the application sets the system setting "reduced motion" to true
     And the user clicks the "button" "Next slide"
     And 40 milliseconds pass
@@ -96,7 +96,7 @@ Feature: Carousel
     And the pixel at 120, 90 of the window is within 8 of "#00ff00"
 
   Scenario: Given an interval it goes on by itself, but not under the pointer
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user moves the pointer to 5, 5
     And the property "interval" of "c" is set to 300
     And 450 milliseconds pass
@@ -107,7 +107,7 @@ Feature: Carousel
     And the property "currentIndex" of "c" is 1
 
   Scenario: With reduced motion it does not go on by itself
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the application sets the system setting "reduced motion" to true
     And the property "interval" of "c" is set to 300
     And 700 milliseconds pass
@@ -115,7 +115,7 @@ Feature: Carousel
     And the property "currentIndex" of "c" is 0
 
   Scenario: A named theme restyles its arrows
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "ground" of "c-next" is "#191e24"
@@ -123,7 +123,7 @@ Feature: Carousel
   Rule: A using file changes how a carousel looks without an edit to it
 
     Scenario: A carousel takes its own colours and corners, and draws its dots as told
-      Given the file "Own.qml":
+      Given the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -156,7 +156,7 @@ Feature: Carousel
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       Then the property "background.fill" of "c" is "#101820"
       And the property "background.radius" of "c" is 0
       And the property "color" of "c-previous" is "primary"

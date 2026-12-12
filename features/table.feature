@@ -9,7 +9,7 @@ Feature: Table
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -37,7 +37,7 @@ Feature: Table
       """
 
   Scenario: A table reads as headers, rows and cells
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "table" named "People"
     And the accessibility tree has a "columnheader" named "Age"
     And the accessibility tree has a "row" named "Cleo"
@@ -46,7 +46,7 @@ Feature: Table
     And the "columnheader" named "Name" is described as "Sortable"
 
   Scenario: A click on a header sorts by it, then the other way, then not at all
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "columnheader" "Name"
     Then the property "first" of "root" is "ann"
     And the "columnheader" named "Name" is described as "Sorted ascending"
@@ -58,20 +58,20 @@ Feature: Table
     And the "columnheader" named "Name" is described as "Sortable"
 
   Scenario: Numbers sort by value
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "columnheader" "Age"
     Then the property "first" of "root" is "ann"
     When the user clicks the "columnheader" "Age"
     Then the property "first" of "root" is "Cleo"
 
   Scenario: A column without a sort ignores a click
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "columnheader" "City"
     Then the property "first" of "root" is "Cleo"
     And the "columnheader" named "City" is described as ""
 
   Scenario: A click selects a row, and another click lets it go
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "row" "Bo"
     Then the "row" named "Bo" is selected
     And the "row" named "Cleo" is not selected
@@ -84,7 +84,7 @@ Feature: Table
     And the "row" named "Bo" is not selected
 
   Scenario: The arrow keys move along the rows, Space selects and Return opens
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "row" "Cleo"
     And the user presses "Down"
     And the user presses "Space"
@@ -95,13 +95,13 @@ Feature: Table
     And the "row" named "Bo" is selected
 
   Scenario: The selection follows the rows through a sort
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "row" "Bo"
     And the user clicks the "columnheader" "Name"
     Then the property "selected" of "people" is [2]
 
   Scenario: A named theme restyles the table
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -117,13 +117,13 @@ Feature: Table
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "fill" of "t" is "#1d232a"
 
   Rule: A using file changes how a table looks without an edit to it
 
     Scenario: A table takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -139,7 +139,7 @@ Feature: Table
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "fill" of "t" is "#fafafa"
       And the property "children.2.border.color" of "t" is "#ff8800"
@@ -150,7 +150,7 @@ Feature: Table
       And the property "children.0.font.pixelSize" of "t-0-0" is 18
 
     Scenario: A table's cells are drawn by the app's own delegate
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -175,7 +175,7 @@ Feature: Table
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "text" of "own-0-0" is "X"
       And the property "text" of "own-0-1" is "2"
       And the property "width" of "own-0-1" is at least 100

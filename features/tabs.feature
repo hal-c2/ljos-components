@@ -13,7 +13,7 @@ Feature: Tabs
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a tab list of tabs, the current one checked
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -22,14 +22,14 @@ Feature: Tabs
           Tabs { objectName: "tabs"; label: "Settings"; model: ["Account", "Password"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "tablist" named "Settings"
     And the "tab" named "Account" is inside the "tablist" named "Settings"
     And the "tab" named "Account" is selected
     And the "tab" named "Password" is not selected
 
   Scenario: A click chooses a tab
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -44,7 +44,7 @@ Feature: Tabs
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "tab" "Billing"
     Then the property "currentIndex" of "tabs" is 2
     And the property "chosen" of "root" is 2
@@ -52,7 +52,7 @@ Feature: Tabs
     And the property "checked" of "tabs-0" is false
 
   Scenario: The arrow keys choose the next and the previous tab
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -61,7 +61,7 @@ Feature: Tabs
           Tabs { objectName: "tabs"; model: ["Account", "Password"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Right"
     Then the property "currentIndex" of "tabs" is 1
@@ -70,7 +70,7 @@ Feature: Tabs
     Then the property "currentIndex" of "tabs" is 0
 
   Scenario: The mark slides to the tab chosen
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -79,7 +79,7 @@ Feature: Tabs
           Tabs { objectName: "tabs"; model: ["Account", "Password", "Billing"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 300 milliseconds pass
     Then the property "sliding" of "tabs" is true
     And the property "contentItem.highlightItem.x" of "tabs" is 0
@@ -92,7 +92,7 @@ Feature: Tabs
     And the property "contentItem.highlightItem.x" of "tabs" is within 0.5 of 190.05
 
   Scenario: With reduced motion the mark does not move; the tabs' own marks cross-fade
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -102,7 +102,7 @@ Feature: Tabs
       }
       """
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And 300 milliseconds pass
     Then the property "sliding" of "tabs" is false
     And the property "markOpacity" of "tabs-0" is 1
@@ -116,7 +116,7 @@ Feature: Tabs
     And the property "markOpacity" of "tabs-0" is 0
 
   Scenario Outline: Each style draws the strip its own way
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -125,7 +125,7 @@ Feature: Tabs
           Tabs { objectName: "tabs"; model: ["Account", "Password"]; variant: "<variant>" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 300 milliseconds pass
     Then the property "sliding" of "tabs" is <sliding>
     And the property "background.fill" of "tabs" is "<strip>"
@@ -138,7 +138,7 @@ Feature: Tabs
       | box     | true    | #fcfdfd   | #00000000 |
 
   Scenario: A named theme restyles the tabs
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -149,14 +149,14 @@ Feature: Tabs
           Tabs { objectName: "tabs"; model: ["Account", "Password"]; variant: "box"; color: "primary" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 300 milliseconds pass
     Then the property "contentItem.highlightItem.children.0.fill" of "tabs" is "#605dff"
 
   Rule: A using file changes how tabs look without an edit to them
 
     Scenario: A strip takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Layout
@@ -171,7 +171,7 @@ Feature: Tabs
             Tabs { objectName: "u"; model: ["Day"]; line: "#123456" }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "background.fill" of "t" is "#fff8e7"
       And the property "background.radius" of "t" is 0
@@ -183,7 +183,7 @@ Feature: Tabs
       And the property "background.children.0.fill" of "u" is "#123456"
 
     Scenario: A strip's tabs are drawn by the app's own delegate
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Controls
@@ -201,5 +201,5 @@ Feature: Tabs
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "text" of "own-1" is "Week!"

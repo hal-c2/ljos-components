@@ -69,7 +69,7 @@ def render(catalogue: dict) -> str:
         knobs = entry.get("knobs", [])
         if not knobs:
             continue
-        types = ", ".join(f"`{f[:-4]}`" for f in entry["files"] if f.endswith(".qml"))
+        types = ", ".join(f"`{f[:-5]}`" for f in entry["files"] if f.endswith(".ljos"))
         out.append(f"\n## {entry.get('title', name)}\n\n{types}\n")
         if entry.get("example"):
             out.append(f"\n```qml\n{entry['example']}\n```\n")

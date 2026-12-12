@@ -13,7 +13,7 @@ Feature: Separator and Kbd
     Given the files of the directory "../Ljos"
 
   Scenario: A decorative separator is not read; one that is not is a separator
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -23,12 +23,12 @@ Feature: Separator and Kbd
           Separator { y: 40; width: 300; text: "or"; decorative: false }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has no "separator" named "Plain"
     And the accessibility tree has a "separator" named "or"
 
   Scenario: The word sits in the line's middle, the line on either side
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -38,7 +38,7 @@ Feature: Separator and Kbd
           Separator { objectName: "down"; vertical: true; height: 80 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "worded" of "s" is true
     And the property "width" of "line-0" is at least 120
     And the property "width" of "line-1" is at least 120
@@ -46,7 +46,7 @@ Feature: Separator and Kbd
     And the property "width" of "down" is 1
 
   Scenario: A key and a chord are read as text
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -56,14 +56,14 @@ Feature: Separator and Kbd
           Kbd { objectName: "chord"; y: 40; keys: ["Ctrl", "K"]; size: "sm" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "label" named "Esc"
     And the accessibility tree has a "label" named "Ctrl+K"
     And the property "height" of "chord-1" is 20
 
   Scenario: With reduced motion nothing of theirs changes
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -73,12 +73,12 @@ Feature: Separator and Kbd
           Kbd { objectName: "k"; y: 40; text: "Esc" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "width" of "line-0" is at least 120
     And the property "height" of "k" is 24
 
   Scenario: A named theme colours the line and the cap
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -90,14 +90,14 @@ Feature: Separator and Kbd
           Kbd { objectName: "k"; y: 40; text: "Esc" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "line" of "s" is "#605dff"
     And the property "fill" of "k-0" is "#191e24"
 
   Rule: A using file changes how a separator or a key looks without an edit to it
 
     Scenario: A separator takes its own line, thickness, ink and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -109,14 +109,14 @@ Feature: Separator and Kbd
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "children.0.fill" of "s" is "#ff0000"
       And the property "children.0.height" of "s" is 3
       And the property "children.1.color" of "s" is "#00ff00"
       And the property "children.1.font.pixelSize" of "s" is 20
 
     Scenario: A key takes its own colours, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -129,7 +129,7 @@ Feature: Separator and Kbd
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "k-0" is "#222222"
       And the property "border.color" of "k-0" is "#ff8800"
       And the property "children.0.fill" of "k-0" is "#ff8800"

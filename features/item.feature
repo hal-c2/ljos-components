@@ -12,7 +12,7 @@ Feature: Item and list
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a list of rows, each with its line
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -26,14 +26,14 @@ Feature: Item and list
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "list" named "Team"
     And the "listitem" named "Ada Lovelace" is inside the "list" named "Team"
     And the "listitem" named "Ada Lovelace" is described as "Owner"
     And the "button" named "Remove" is inside the "listitem" named "Grace Hopper"
 
   Scenario: A row is chosen by a click or the keys, and its action is its own
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -51,7 +51,7 @@ Feature: Item and list
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the window is 500 by 400 pixels
     And the user clicks the "listitem" "Ada"
     Then the property "chosen" of "root" is 1
@@ -62,7 +62,7 @@ Feature: Item and list
     And the property "chosen" of "root" is 2
 
   Scenario: Rows in a list share its width, with a line between
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -75,13 +75,13 @@ Feature: Item and list
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "width" of "a" is 400
     And the property "width" of "b" is 400
     And the property "y" of "b" is at least 40
 
   Scenario: A named theme colours the row under the pointer
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -92,13 +92,13 @@ Feature: Item and list
           ListRow { objectName: "r"; width: 400; text: "Ada"; highlighted: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "tint" of "r" is "#191e24"
 
   Rule: A using file changes how a row or a list looks without an edit to it
 
     Scenario: A row takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -111,7 +111,7 @@ Feature: Item and list
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "background.fill" of "r" is "#fff8e6"
       And the property "background.border.color" of "r" is "#aa5500"
       And the property "background.radius" of "r" is 4
@@ -121,7 +121,7 @@ Feature: Item and list
       And the property "color" of "r-description" is "#776655"
 
     Scenario: A row keeps its height and its sides as they were until set
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -130,12 +130,12 @@ Feature: Item and list
             ListRow { objectName: "r"; width: 400; text: "Ada"; description: "x" }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "height" of "r" is 66
       And the property "leftPadding" of "r" is 12
 
     Scenario: A list takes its own colours and corners
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -149,7 +149,7 @@ Feature: Item and list
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "l" is "#fff8e6"
       And the property "border.color" of "l" is "#aa5500"
       And the property "radius" of "l" is 4

@@ -11,7 +11,7 @@ Feature: Toast
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -39,7 +39,7 @@ Feature: Toast
       """
 
   Scenario: A notice shows in the corner and is read politely as a status
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Given an assistive technology is listening
     When the method "saved" of "root" is called
     And 300 milliseconds pass
@@ -51,14 +51,14 @@ Feature: Toast
     And the property "x" of "shelf" is 28
 
   Scenario: An error is read politely too
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Given an assistive technology is listening
     When the method "failed" of "root" is called
     And 300 milliseconds pass
     Then the "status" named "Not sent. The server did not answer." is not assertive
 
   Scenario: It goes by itself after its time
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "quick" of "root" is called
     And 900 milliseconds pass
     Then the property "count" of "toaster" is 1
@@ -66,7 +66,7 @@ Feature: Toast
     Then the property "count" of "toaster" is 0
 
   Scenario: It waits while the pointer is over the stack, then takes its full time again
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "quick" of "root" is called
     And 300 milliseconds pass
     And the user moves the pointer to 200, 360
@@ -80,7 +80,7 @@ Feature: Toast
     Then the property "count" of "toaster" is 0
 
   Scenario: Its hotkey takes the keyboard to it, and it waits while the keyboard is there
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "quick" of "root" is called
     And 300 milliseconds pass
     And the user presses "Alt+T"
@@ -94,7 +94,7 @@ Feature: Toast
     And the accessibility tree's focus is the "button" named "First"
 
   Scenario: Its close button and its action let it go
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "undoable" of "root" is called
     And 300 milliseconds pass
     And the user clicks the "button" "Undo"
@@ -108,7 +108,7 @@ Feature: Toast
     Then the property "count" of "toaster" is 0
 
   Scenario: Only three show at once, the newest nearest the edge
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "saved" of "root" is called
     And the method "failed" of "root" is called
     And the method "undoable" of "root" is called
@@ -119,7 +119,7 @@ Feature: Toast
     And the property "y" of "toast2" is 0
 
   Scenario: At the top it stacks from the top edge
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "high" of "root" is set to true
     And the method "saved" of "root" is called
     And 300 milliseconds pass
@@ -127,7 +127,7 @@ Feature: Toast
     And the property "x" of "shelf" is 22
 
   Scenario: It rises in, or with reduced motion only fades in
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "saved" of "root" is called
     And 100 milliseconds pass
     Then the property "sliding" of "toast1" is true
@@ -143,7 +143,7 @@ Feature: Toast
     And the property "opacity" of "toast2" is not 1
 
   Scenario: A named theme colours it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     And the method "undoable" of "root" is called
     And 300 milliseconds pass
@@ -152,7 +152,7 @@ Feature: Toast
   Rule: A using file changes how a toast looks without an edit to it
 
     Scenario: A toast takes its own colours, icon, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -165,7 +165,7 @@ Feature: Toast
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "own" is "#0e7c66"
       And the property "border.color" of "own" is "#123456"
       And the property "radius" of "own" is 0
@@ -177,7 +177,7 @@ Feature: Toast
       And the property "children.0.children.1.children.1.color" of "own" is "#dddddd"
 
     Scenario: A toast given its own ground and ink reads its description on that ground
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -189,12 +189,12 @@ Feature: Toast
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "faint" of "own" is "#e9f3f1"
       And the property "children.0.children.1.children.1.color" of "own" is "#e9f3f1"
 
     Scenario: A toaster makes its notices from the using file's own toast
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -219,7 +219,7 @@ Feature: Toast
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the method "saved" of "root" is called
       And 300 milliseconds pass
       Then the property "count" of "toaster" is 1
@@ -227,7 +227,7 @@ Feature: Toast
       And the property "title" of "mine1" is "Saved"
 
     Scenario: A using file's toast that takes the notice's text writes the line under the title
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -252,7 +252,7 @@ Feature: Toast
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the method "saved" of "root" is called
       And 300 milliseconds pass
       Then the property "description" of "mine1" is "Your changes are kept."

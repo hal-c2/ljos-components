@@ -10,7 +10,7 @@ Feature: Dock
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -37,7 +37,7 @@ Feature: Dock
       """
 
   Scenario: It is a tab list of places sharing its width
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "tablist" named "Main"
     And the "tab" named "Inbox" is inside the "tablist" named "Main"
     And the "tab" named "Home" is selected
@@ -46,7 +46,7 @@ Feature: Dock
     And the property "width" of "dock-1" is at most 134
 
   Scenario: A click chooses a place and marks it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "tab" "Settings"
     And 300 milliseconds pass
     Then the property "currentIndex" of "dock" is 2
@@ -57,14 +57,14 @@ Feature: Dock
     And the property "markOpacity" of "dock-0" is 0
 
   Scenario: The arrow keys go along the places
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Right"
     And the user presses "Space"
     Then the property "currentIndex" of "dock" is 1
 
   Scenario: The line grows in under the place chosen
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "tab" "Inbox"
     And 40 milliseconds pass
     Then the property "markWidth" of "dock-1" is at most 23
@@ -72,7 +72,7 @@ Feature: Dock
 
   Scenario: With reduced motion the line fades in at its own width
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the user clicks the "tab" "Inbox"
     And 40 milliseconds pass
     Then the property "growing" of "dock" is false
@@ -83,7 +83,7 @@ Feature: Dock
     Then the property "markOpacity" of "dock-1" is 1
 
   Scenario: A named theme restyles it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "ink" of "dock-0" is "#ecf9ff"
@@ -91,7 +91,7 @@ Feature: Dock
   Rule: A using file changes how a dock looks without an edit to it
 
     Scenario: A dock takes its own colours and type, and draws its places as told
-      Given the file "Own.qml":
+      Given the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -120,7 +120,7 @@ Feature: Dock
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       And 300 milliseconds pass
       Then the property "background.fill" of "d" is "#1f2430"
       And the property "background.children.0.fill" of "d" is "#ff0000"

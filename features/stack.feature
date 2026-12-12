@@ -11,7 +11,7 @@ Feature: Stack
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads a group with what is stacked in it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -25,13 +25,13 @@ Feature: Stack
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Notices"
     And the "button" named "Newest" is inside the "group" named "Notices"
     And the "button" named "Older" is inside the "group" named "Notices"
 
   Scenario: The one on top takes the pointer, and front puts another on top
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -49,7 +49,7 @@ Feature: Stack
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses the pointer at 150, 60
     And the user releases the pointer at 150, 60
     Then the property "pressed" of "root" is "A"
@@ -59,7 +59,7 @@ Feature: Stack
     Then the property "pressed" of "root" is "AB"
 
   Scenario Outline: The ones behind peek out toward the <placement>, each narrower
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -76,7 +76,7 @@ Feature: Stack
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "<at>" of "a" is <first>
     And the property "<at>" of "c" is <third>
     And the property "<size>" of "a" is <whole>

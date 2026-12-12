@@ -11,7 +11,7 @@ Feature: Navigation menu
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -49,7 +49,7 @@ Feature: Navigation menu
       """
 
   Scenario: It is a list of titles that open panels, and plain links
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "list" named "Main"
     And the "button" named "Start" is inside the "list" named "Main"
     And the "link" named "Docs" is inside the "list" named "Main"
@@ -57,7 +57,7 @@ Feature: Navigation menu
     And the "button" named "Start" is not expanded
 
   Scenario: A click opens a panel of links below its title, and a link runs
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Start"
     And 300 milliseconds pass
     Then the property "isOpen" of "start" is true
@@ -68,14 +68,14 @@ Feature: Navigation menu
     Then the property "log" of "root" is "install;"
 
   Scenario: A panel's links share its width in columns, fewer where it is narrow
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "width" of "alert" is 170
     And the property "width" of "intro" is 284
     When the property "columns" of "parts" is set to 3
     Then the property "width" of "alert" is 170
 
   Scenario: Pointing at another title while a panel is open opens that one
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Start"
     And 300 milliseconds pass
     And the user moves the pointer to 110, 20
@@ -86,7 +86,7 @@ Feature: Navigation menu
     And the property "isOpen" of "start" is false
 
   Scenario: The keyboard goes into a panel and Escape gives it back
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Right"
     Then the accessibility tree's focus is the "button" named "Parts"
     When the user presses "Left"
@@ -102,7 +102,7 @@ Feature: Navigation menu
 
   Scenario: With reduced motion a panel fades in at its own size
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the user presses "Space"
     And 50 milliseconds pass
     Then the property "zooming" of "start-panel" is false
@@ -112,7 +112,7 @@ Feature: Navigation menu
     Then the property "opacity" of "start-panel" is 1
 
   Scenario: A named theme restyles its panel
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "surface" of "start-panel" is "#1d232a"
@@ -120,7 +120,7 @@ Feature: Navigation menu
   Rule: A using file changes how a navigation menu looks without an edit to it
 
     Scenario: A navigation menu, its titles and its links take their own colours and measures
-      Given the file "Own.qml":
+      Given the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -140,7 +140,7 @@ Feature: Navigation menu
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       And 300 milliseconds pass
       Then the property "children.0.spacing" of "n" is 12
       And the property "background.fill" of "docs" is "#fff4d6"

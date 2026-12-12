@@ -12,7 +12,7 @@ Feature: Indicator and Status
     Given the files of the directory "../Ljos"
 
   Scenario: A status with a label reads as a picture named by it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -22,12 +22,12 @@ Feature: Indicator and Status
           Status { x: 40; color: "error" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "image" named "Online"
     And the accessibility tree has no "image" named ""
 
   Scenario: A pulsing status sends a ring out from it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -36,7 +36,7 @@ Feature: Indicator and Status
           Status { objectName: "s"; x: 50; y: 50; color: "error"; pulse: true; label: "Server down" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 400 milliseconds pass
     Then the property "pinging" of "s" is true
     And the property "breathing" of "s" is false
@@ -44,7 +44,7 @@ Feature: Indicator and Status
 
   Scenario: With reduced motion the ring does not grow and the dot breathes
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -53,7 +53,7 @@ Feature: Indicator and Status
           Status { objectName: "s"; x: 50; y: 50; color: "error"; pulse: true; label: "Server down" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 400 milliseconds pass
     Then the property "pinging" of "s" is false
     And the property "breathing" of "s" is true
@@ -62,7 +62,7 @@ Feature: Indicator and Status
     And the property "dotOpacity" of "s" is at most 0.99
 
   Scenario: The mark sits on the top end corner, and on the start one when placed there
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -90,7 +90,7 @@ Feature: Indicator and Status
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "width" of "end" is 100
     And the property "markX" of "end" is 90
     And the property "markY" of "end" is -10
@@ -99,7 +99,7 @@ Feature: Indicator and Status
     And the property "markX" of "mirrored" is 90
 
   Scenario: What an indicator marks still takes a click, and the mark is read
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -115,13 +115,13 @@ Feature: Indicator and Status
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Inbox"
     Then the property "opened" of "root" is 1
     And the accessibility tree has a "label" named "12"
 
   Scenario: A named theme colours the dot
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -132,13 +132,13 @@ Feature: Indicator and Status
           Status { objectName: "s"; color: "error" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "mark" of "s" is "#ff627d"
 
   Rule: A using file changes how a status looks without an edit to it
 
     Scenario: A status takes its own colour and corners
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -147,7 +147,7 @@ Feature: Indicator and Status
             Status { objectName: "s"; ground: "#123456"; radius: 2; width: 20; height: 20 }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "s-dot" is "#123456"
       And the property "radius" of "s-dot" is 2
       And the property "mark" of "s" is "#123456"

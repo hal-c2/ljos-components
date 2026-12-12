@@ -15,7 +15,7 @@ Feature: Input group and OTP input
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the field with the words at its ends
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -24,12 +24,12 @@ Feature: Input group and OTP input
           InputGroup { label: "Weight"; prefix: "≈"; suffix: "kg"; hint: "To the nearest kilo" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "textinput" named "Weight"
     And the "textinput" named "Weight" is described as "Starts with ≈. Ends with kg. To the nearest kilo"
 
   Scenario: Typing goes into the field and a button at its end acts on it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -47,7 +47,7 @@ Feature: Input group and OTP input
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "textinput" "Link"
     And the user types "ljos.dev"
     And the user clicks the "button" "Copy"
@@ -55,7 +55,7 @@ Feature: Input group and OTP input
 
   Scenario: The frame's edge fades to the focus colour, with reduced motion too
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -66,13 +66,13 @@ Feature: Input group and OTP input
           InputGroup { objectName: "g"; label: "Search"; startIcon: "search"; color: "primary" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "textinput" "Search"
     And 400 milliseconds pass
     Then the property "edge" of "g" is "#605dff"
 
   Scenario: An OTP input takes only digits, up to its length, and says when it is whole
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -84,7 +84,7 @@ Feature: Input group and OTP input
           OtpInput { objectName: "o"; label: "Code"; length: 4; onCompleted: (c: string) => root.code = c }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "textinput" named "Code"
     And the "textinput" named "Code" is described as "4 characters"
     When the user clicks the "textinput" "Code"
@@ -96,7 +96,7 @@ Feature: Input group and OTP input
     And the property "next" of "o-3" is true
 
   Scenario: A character pops into its box
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -105,7 +105,7 @@ Feature: Input group and OTP input
           OtpInput { objectName: "o"; label: "Code"; length: 4 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "textinput" "Code"
     And the user types "7"
     And 40 milliseconds pass
@@ -117,7 +117,7 @@ Feature: Input group and OTP input
 
   Scenario: With reduced motion a character only fades in
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -126,7 +126,7 @@ Feature: Input group and OTP input
           OtpInput { objectName: "o"; label: "Code"; length: 4 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "textinput" "Code"
     And the user types "7"
     And 40 milliseconds pass
@@ -137,7 +137,7 @@ Feature: Input group and OTP input
     Then the property "shown" of "o-0" is 1
 
   Scenario: A named theme colours the box the next character goes into
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -148,7 +148,7 @@ Feature: Input group and OTP input
           OtpInput { objectName: "o"; label: "Code"; length: 4; color: "primary" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "textinput" "Code"
     And 400 milliseconds pass
     Then the property "next" of "o-0" is true
@@ -157,7 +157,7 @@ Feature: Input group and OTP input
   Rule: A using file changes how an input group or an OTP input looks without an edit to it
 
     Scenario: An input group takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -170,7 +170,7 @@ Feature: Input group and OTP input
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "children.1.fill" of "g" is "#fff8e6"
       And the property "children.1.border.color" of "g" is "#aa5500"
@@ -182,7 +182,7 @@ Feature: Input group and OTP input
       And the property "field.font.weight" of "g" is 700
 
     Scenario: An OTP input takes its own colours, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -195,7 +195,7 @@ Feature: Input group and OTP input
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "fill" of "o-0" is "#f4f0ff"
       And the property "border.color" of "o-3" is "#8844cc"
@@ -204,7 +204,7 @@ Feature: Input group and OTP input
       And the property "children.0.font.weight" of "o-0" is 900
 
     Scenario: An OTP input's boxes are replaced by the app's own
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -226,6 +226,6 @@ Feature: Input group and OTP input
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "mine-3" is "#123456"
       And the property "shows" of "mine-2" is "3"

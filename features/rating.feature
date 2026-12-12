@@ -12,7 +12,7 @@ Feature: Rating
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the rating out of its stars
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -21,12 +21,12 @@ Feature: Rating
           Rating { label: "Your rating"; value: 3 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "slider" named "Your rating" is at 3 in the range 0 to 5
     And the "slider" named "Your rating" is described as "3 of 5"
 
   Scenario: A click on a star picks that many
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -38,14 +38,14 @@ Feature: Rating
           Rating { objectName: "r"; label: "Your rating"; value: 1; onRated: (n: int) => root.told = n }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses the pointer at 100, 15
     And the user releases the pointer at 100, 15
     Then the property "value" of "r" is 4
     And the property "told" of "root" is 4
 
   Scenario: A click on the star already picked clears a clearable rating
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -54,13 +54,13 @@ Feature: Rating
           Rating { objectName: "r"; label: "Your rating"; value: 1; clearable: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses the pointer at 10, 15
     And the user releases the pointer at 10, 15
     Then the property "value" of "r" is 0
 
   Scenario: The arrow keys and a screen reader move it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -69,7 +69,7 @@ Feature: Rating
           Rating { objectName: "r"; label: "Your rating"; value: 2 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Right"
     Then the property "value" of "r" is 3
@@ -77,7 +77,7 @@ Feature: Rating
     Then the property "value" of "r" is 2
 
   Scenario: A star being lit pops up as it fills
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -86,7 +86,7 @@ Feature: Rating
           Rating { objectName: "r"; label: "Your rating"; value: 1; focus: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And an assistive technology asks the "slider" named "Your rating" to increase
     And 40 milliseconds pass
     Then the property "pop" of "r-1" is at least 0.65
@@ -97,7 +97,7 @@ Feature: Rating
 
   Scenario: With reduced motion a star only fades in
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -106,7 +106,7 @@ Feature: Rating
           Rating { objectName: "r"; label: "Your rating"; value: 1 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And an assistive technology asks the "slider" named "Your rating" to increase
     And 40 milliseconds pass
     Then the property "pop" of "r-1" is 1
@@ -116,7 +116,7 @@ Feature: Rating
     Then the property "shown" of "r-1" is 1
 
   Scenario: A named theme colours the stars
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -127,13 +127,13 @@ Feature: Rating
           Rating { objectName: "r"; label: "Your rating"; color: "primary" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "lit" of "r" is "#605dff"
 
   Rule: A using file changes how a rating looks without an edit to it
 
     Scenario: A rating takes its own colours and gap
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -142,13 +142,13 @@ Feature: Rating
             Rating { objectName: "r"; label: "Taste"; value: 2; lit: "#e8590c"; unlit: "#f1e3d3"; spacing: 6 }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "children.1.color" of "r-0" is "#e8590c"
       And the property "children.0.color" of "r-4" is "#f1e3d3"
       And the property "background.children.0.spacing" of "r" is 6
 
     Scenario: A rating's stars are replaced by the app's own, and still pick
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -169,7 +169,7 @@ Feature: Rating
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "dot-0" is "#ff0000"
       And the property "fill" of "dot-1" is "#cccccc"
       When the user presses the pointer at 100, 15

@@ -13,7 +13,7 @@ Feature: Countdown and text rotate
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads the label and the number, with zeros in front
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -22,11 +22,11 @@ Feature: Countdown and text rotate
           Countdown { value: 7; digits: 2; label: "Seconds" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "label" named "Seconds 07"
 
   Scenario: Only the digit that changes rolls up to the next
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -35,7 +35,7 @@ Feature: Countdown and text rotate
           Countdown { objectName: "c"; value: 17; digits: 2 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "value" of "c" is set to 18
     And 80 milliseconds pass
     Then the property "changing" of "c-1" is true
@@ -49,7 +49,7 @@ Feature: Countdown and text rotate
 
   Scenario: With reduced motion a changing digit fades where it is
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -58,7 +58,7 @@ Feature: Countdown and text rotate
           Countdown { objectName: "c"; value: 3 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "value" of "c" is set to 2
     And 80 milliseconds pass
     Then the property "rolling" of "c" is false
@@ -70,7 +70,7 @@ Feature: Countdown and text rotate
     And the property "was" of "c-0" is "2"
 
   Scenario: Words take turns, and a screen reader reads them all
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -79,7 +79,7 @@ Feature: Countdown and text rotate
           TextRotate { objectName: "r"; interval: 500; words: ["designers", "teams", "agents"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "label" named "designers, teams, agents"
     And the property "word" of "r" is "designers"
     When 600 milliseconds pass
@@ -90,7 +90,7 @@ Feature: Countdown and text rotate
     Then the property "word" of "r" is "designers"
 
   Scenario: They wait while the pointer is over them, and stop when hidden
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -99,7 +99,7 @@ Feature: Countdown and text rotate
           TextRotate { objectName: "r"; interval: 500; words: ["designers", "teams"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user moves the pointer to 10, 8
     Then the property "paused" of "r" is true
     When 1200 milliseconds pass
@@ -112,7 +112,7 @@ Feature: Countdown and text rotate
 
   Scenario: With reduced motion the next word fades in where the last was
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -121,7 +121,7 @@ Feature: Countdown and text rotate
           TextRotate { objectName: "r"; interval: 500; words: ["designers", "teams"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 580 milliseconds pass
     Then the property "word" of "r" is "teams"
     And the property "below" of "r-word" is 0
@@ -129,7 +129,7 @@ Feature: Countdown and text rotate
     And the property "progress" of "r-word" is at most 0.95
 
   Scenario: A named theme colours them
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -141,14 +141,14 @@ Feature: Countdown and text rotate
           TextRotate { objectName: "r"; y: 100; words: ["a", "b"]; color: "error" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "ink" of "c" is "#00d390"
     And the property "ink" of "r" is "#ff627d"
 
   Rule: A using file changes how a countdown or rotating words look without an edit to them
 
     Scenario: A countdown and rotating words take their own colour and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -161,7 +161,7 @@ Feature: Countdown and text rotate
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "color" of "c-0" is "#123456"
       And the property "font.pixelSize" of "c-0" is 20
       And the property "font.weight" of "c-0" is 300

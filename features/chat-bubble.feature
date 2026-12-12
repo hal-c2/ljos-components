@@ -11,7 +11,7 @@ Feature: Chat bubble
     Given the files of the directory "../Ljos"
 
   Scenario: A screen reader reads who said it and what, and when
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -21,14 +21,14 @@ Feature: Chat bubble
           ChatBubble { y: 120; width: 500; side: "end"; text: "It did." }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "label" named "Ada: Did it build?"
     And the "label" named "Ada: Did it build?" is described as "12:45, Seen"
     And the accessibility tree has a "label" named "It did."
     And the accessibility tree has no "label" named "Did it build?"
 
   Scenario: One's own sit at the end, and mirror with the page
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -40,13 +40,13 @@ Feature: Chat bubble
                        LayoutMirroring.enabled: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "atRight" of "theirs" is false
     And the property "atRight" of "mine" is true
     And the property "atRight" of "rtl" is false
 
   Scenario: A new message rises into place as it fades in
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -55,7 +55,7 @@ Feature: Chat bubble
           ChatBubble { objectName: "b"; width: 500; text: "New" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 60 milliseconds pass
     Then the property "rise" of "b" is at least 0.5
     And the property "rise" of "b" is at most 11.5
@@ -66,7 +66,7 @@ Feature: Chat bubble
 
   Scenario: With reduced motion a new message only fades in
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -75,7 +75,7 @@ Feature: Chat bubble
           ChatBubble { objectName: "b"; width: 500; text: "New" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 60 milliseconds pass
     Then the property "rise" of "b" is 0
     And the property "shown" of "b" is at least 0.05
@@ -84,7 +84,7 @@ Feature: Chat bubble
     Then the property "shown" of "b" is 1
 
   Scenario: A named theme colours the bubble
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -95,13 +95,13 @@ Feature: Chat bubble
           ChatBubble { objectName: "b"; width: 500; color: "success"; text: "Done" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "ground" of "b" is "#00d390"
 
   Scenario: The tail grows out of the bubble's square corner
     The tail is a Shape item; Ljos.Design's corner radii, imported after
     Ljos.Ui, are Corners and do not take its name.
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -112,14 +112,14 @@ Feature: Chat bubble
           ChatBubble { y: 200 - height; width: 500; entering: false; text: "Hi"; ground: "#ff0000"; tail: false }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the pixel at 6, 98 of the window is within 8 of "#ff0000"
     And the pixel at 2, 198 of the window is "#ffffff"
 
   Rule: A using file changes how a chat bubble looks without an edit to it
 
     Scenario: A bubble takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -132,7 +132,7 @@ Feature: Chat bubble
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "fill" of "b-bubble" is "#0e7c66"
       And the property "topLeftRadius" of "b-bubble" is 4
       And the property "bottomRightRadius" of "b-bubble" is 4

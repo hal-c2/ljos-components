@@ -10,7 +10,7 @@ Feature: Scroll area
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -32,21 +32,21 @@ Feature: Scroll area
       """
 
   Scenario: A screen reader reads it as a scroll view, and its requests scroll it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the object "a" is exposed as a "scrollview" named "Notes"
     When an assistive technology asks the "scrollview" named "Notes" to scroll down a page
     Then the property "contentItem.contentY" of "a" is 100
     And the property "ScrollBar.vertical.position" of "a" is within 0.0001 of 0.3333
 
   Scenario: The wheel scrolls it and shows its bar
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user turns the wheel 1 notch down at 150, 100
     And 400 milliseconds pass
     Then the property "contentItem.contentY" of "a" is 72
     And the property "verticalBarOpacity" of "a" is 1
 
   Scenario: Its bar fades in under the pointer, and out a while after it leaves
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "verticalBarOpacity" of "a" is 0
     When the user moves the pointer to 150, 100
     And 400 milliseconds pass
@@ -58,7 +58,7 @@ Feature: Scroll area
     Then the property "verticalBarOpacity" of "a" is 0
 
   Scenario: With reduced motion its bar still fades in
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the application sets the system setting "reduced motion" to true
     And the user moves the pointer to 150, 100
     And 20 milliseconds pass
@@ -67,21 +67,21 @@ Feature: Scroll area
     Then the property "verticalBarOpacity" of "a" is 1
 
   Scenario: Bars that show only while it is scrolled stay hidden under the pointer
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "showing" of "a" is set to "scroll"
     And the user moves the pointer to 150, 100
     And 400 milliseconds pass
     Then the property "verticalBarOpacity" of "a" is 0
 
   Scenario: Bars that show always show, but not where what it holds fits
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "showing" of "a" is set to "always"
     And 400 milliseconds pass
     Then the property "verticalBarOpacity" of "a" is 1
     And the property "horizontalBarOpacity" of "a" is 0
 
   Scenario: A named theme restyles its bars
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "thumbFill" of "a-vertical" is not "#666e75"
     When the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
@@ -90,7 +90,7 @@ Feature: Scroll area
   Rule: A using file changes how a scroll area looks without an edit to it
 
     Scenario: A scroll area and its bars take their own colours and measures
-      Given the file "Own.qml":
+      Given the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -105,7 +105,7 @@ Feature: Scroll area
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       And 300 milliseconds pass
       Then the property "background.fill" of "s" is "#f3efe6"
       And the property "background.border.color" of "s" is "#ff0000"

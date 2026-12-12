@@ -11,7 +11,7 @@ Feature: Switch
     Given the files of the directory "../Ljos"
 
   Scenario: A click turns it on, and a screen reader reads it checked
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -20,13 +20,13 @@ Feature: Switch
           Switch { objectName: "wifi"; text: "Wi-Fi"; color: "success" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "switch" "Wi-Fi"
     Then the property "checked" of "wifi" is true
     And the "switch" named "Wi-Fi" is checked
 
   Scenario: Space flips the focused switch
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -35,12 +35,12 @@ Feature: Switch
           Switch { objectName: "wifi"; text: "Wi-Fi"; focus: true; checked: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     Then the property "checked" of "wifi" is false
 
   Scenario: A screen reader flips it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -49,13 +49,13 @@ Feature: Switch
           Switch { objectName: "wifi"; text: "Wi-Fi"; hint: "Joins known networks" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And an assistive technology asks the "switch" named "Wi-Fi" to press
     Then the property "checked" of "wifi" is true
     And the "switch" named "Wi-Fi" is described as "Joins known networks"
 
   Scenario: The knob slides to the other end
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -64,7 +64,7 @@ Feature: Switch
           Switch { objectName: "wifi"; text: "Wi-Fi" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "switch" "Wi-Fi"
     And 50 milliseconds pass
     Then the property "sliding" of "wifi" is true
@@ -74,7 +74,7 @@ Feature: Switch
     Then the property "knobX" of "wifi" is 19
 
   Scenario: With reduced motion the knob does not move; the two ends cross-fade
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -84,7 +84,7 @@ Feature: Switch
       }
       """
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the user clicks the "switch" "Wi-Fi"
     And 50 milliseconds pass
     Then the property "fading" of "wifi" is true
@@ -94,7 +94,7 @@ Feature: Switch
     Then the property "onKnob" of "wifi" is 1
 
   Scenario: A named theme restyles the switch
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -105,14 +105,14 @@ Feature: Switch
           Switch { objectName: "wifi"; text: "Wi-Fi"; color: "primary"; checked: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 300 milliseconds pass
     Then the property "indicator.fill" of "wifi" is "#605dff"
 
   Rule: A using file changes how a switch looks without an edit to it
 
     Scenario: A switch takes its own colours, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Layout
@@ -130,7 +130,7 @@ Feature: Switch
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "indicator.fill" of "off" is "#fff8e7"
       And the property "indicator.border.color" of "off" is "#123456"

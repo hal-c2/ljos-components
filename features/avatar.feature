@@ -13,7 +13,7 @@ Feature: Avatar
     Given the files of the directory "../Ljos"
 
   Scenario: Without a picture it shows the initials of the first and the last name
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -24,14 +24,14 @@ Feature: Avatar
           Avatar { objectName: "none"; x: 120; name: "" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "initials" of "ada" is "AL"
     And the property "initials" of "one" is "P"
     And the property "initials" of "none" is ""
     And the property "showsPicture" of "ada" is false
 
   Scenario: A screen reader reads a picture named by the name and the status
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -40,12 +40,12 @@ Feature: Avatar
           Avatar { name: "Grace Hopper"; status: "online" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "image" named "Grace Hopper (online)"
 
   Scenario: The picture is cut to a circle
     Given a 40 by 40 image file "red.png" filled with "#ff0000"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -56,14 +56,14 @@ Feature: Avatar
           Avatar { objectName: "a"; name: "Red"; source: url("red.png") }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 400 milliseconds pass
     Then the property "showsPicture" of "a" is true
     And the pixel at 20, 20 of the window is within 8 of "#ff0000"
     And the pixel at 1, 1 of the window is not "#ff0000"
 
   Scenario: A missing picture leaves the initials
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -73,7 +73,7 @@ Feature: Avatar
           Avatar { objectName: "a"; name: "Ada Lovelace"; source: url("missing.png") }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 400 milliseconds pass
     Then the property "showsPicture" of "a" is false
     And the property "pictureOpacity" of "a" is 0
@@ -81,7 +81,7 @@ Feature: Avatar
   Scenario: With reduced motion the picture still fades in
     Given the system setting "reduced motion" is true
     And a 40 by 40 image file "red.png" filled with "#ff0000"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -91,7 +91,7 @@ Feature: Avatar
           Avatar { objectName: "a"; name: "Red"; source: url("red.png") }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And 60 milliseconds pass
     Then the property "showsPicture" of "a" is true
     And the property "pictureOpacity" of "a" is at most 0.95
@@ -99,7 +99,7 @@ Feature: Avatar
     Then the property "pictureOpacity" of "a" is 1
 
   Scenario: A group shows at most so many and counts the rest
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -113,7 +113,7 @@ Feature: Avatar
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "Team"
     And the "image" named "Ada Lovelace" is inside the "group" named "Team"
     And the "image" named "2 more" is inside the "group" named "Team"
@@ -122,7 +122,7 @@ Feature: Avatar
     And the property "x" of "team-1" is 30
 
   Scenario: A named theme restyles the initials
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -133,13 +133,13 @@ Feature: Avatar
           Avatar { objectName: "a"; name: "Ada"; color: "primary" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "children.1.children.0.fill" of "a" is "#605dff"
 
   Rule: A using file changes how an avatar looks without an edit to it
 
     Scenario: An avatar takes its own colours, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -152,7 +152,7 @@ Feature: Avatar
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "children.1.children.0.fill" of "ada" is "#0e7c66"
       And the property "children.1.children.0.radius" of "ada" is 6
       And the property "children.1.children.2.radius" of "ada" is 6

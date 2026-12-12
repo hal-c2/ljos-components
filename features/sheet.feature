@@ -10,7 +10,7 @@ Feature: Sheet
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -39,7 +39,7 @@ Feature: Sheet
       """
 
   Scenario: Opened, it is a dialog named by its title at the right edge, with the keyboard inside it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     And 500 milliseconds pass
     Then the property "visible" of "s" is true
@@ -51,7 +51,7 @@ Feature: Sheet
     And the property "activeFocus" of "open" is false
 
   Scenario: It slides in from its edge
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "s" is called
     And 60 milliseconds pass
     Then the property "sliding" of "s" is true
@@ -61,7 +61,7 @@ Feature: Sheet
     Then the property "x" of "s" is 48
 
   Scenario: A left sheet slides in from the left
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "edge" of "root" is set to "left"
     And the method "open" of "s" is called
     And 60 milliseconds pass
@@ -71,7 +71,7 @@ Feature: Sheet
     And the property "height" of "s" is 400
 
   Scenario: A bottom sheet spans the window and sits on its foot
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "edge" of "root" is set to "bottom"
     And the method "open" of "s" is called
     And 500 milliseconds pass
@@ -80,7 +80,7 @@ Feature: Sheet
 
   Scenario: With reduced motion it fades in where it ends up, and does not slide
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the method "open" of "s" is called
     And 60 milliseconds pass
     Then the property "sliding" of "s" is false
@@ -91,7 +91,7 @@ Feature: Sheet
     Then the property "opacity" of "s" is 1
 
   Scenario: Escape closes it and the keyboard goes back to what opened it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     And 500 milliseconds pass
     And the user presses "Escape"
@@ -101,7 +101,7 @@ Feature: Sheet
     And the accessibility tree's focus is the "button" named "Filters"
 
   Scenario: Its close button closes it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "s" is called
     And 500 milliseconds pass
     And the user clicks the "button" "Close"
@@ -110,7 +110,7 @@ Feature: Sheet
     And the property "log" of "root" is "rejected;"
 
   Scenario: A press on the shade closes it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the method "open" of "s" is called
     And 500 milliseconds pass
     And the user presses the pointer at 10, 200
@@ -119,14 +119,14 @@ Feature: Sheet
     Then the property "visible" of "s" is false
 
   Scenario: A named theme restyles it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     Then the property "surface" of "s" is "#1d232a"
 
   Rule: A using file changes how a sheet looks without an edit to it
 
     Scenario: A sheet takes its own colours, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -143,7 +143,7 @@ Feature: Sheet
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 600 milliseconds pass
       Then the property "background.fill" of "own" is "#0e7c66"
       And the property "surface" of "own" is "#0e7c66"

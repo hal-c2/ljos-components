@@ -3,10 +3,10 @@
   "version": "0.1.4",
   "components": {
     "look": {
-      "files": ["Look.qml", "look.ts", "themes.ts"],
-      "types": {"Look": "singleton Look 1.0 Look.qml"},
+      "files": ["Look.ljos", "look.ts", "themes.ts"],
+      "types": {"Look": "singleton Look 1.0 Look.ljos"},
       "needs": [],
-      "example": "// In the app's Main.qml: everything after it draws in it.\nimport Ljos.Components\n\nWindow {\n    Component.onCompleted: {\n        Look.theme = \"nord\"\n        Look.radiusField = 999\n        Look.primary = Look.accent\n    }\n}",
+      "example": "// In the app's Main.ljos: everything after it draws in it.\nimport Ljos.Components\n\nWindow {\n    Component.onCompleted: {\n        Look.theme = \"nord\"\n        Look.radiusField = 999\n        Look.primary = Look.accent\n    }\n}",
       "knobs": [
         {"name": "theme", "kind": "choice", "values": ["", "light", "dark", "abyss", "acid", "aqua", "autumn", "black", "bumblebee", "business", "caramellatte", "cmyk", "coffee", "corporate", "cupcake", "cyberpunk", "dim", "dracula", "emerald", "fantasy", "forest", "garden", "halloween", "lemonade", "lofi", "luxury", "night", "nord", "pastel", "retro", "silk", "sunset", "synthwave", "valentine", "winter", "wireframe"], "how": "look", "what": "One of the look's themes for every component; empty is Ljós's own, light or dark as the system is"},
         {"name": "base100", "kind": "color", "how": "look", "what": "The page's ground"},
@@ -30,7 +30,7 @@
       ]
     },
     "glyph": {
-      "files": ["Glyph.qml", "glyphs.ts"],
+      "files": ["Glyph.ljos", "glyphs.ts"],
       "needs": [],
       "example": "Glyph {\n    name: \"star\"\n    size: 32\n    filled: true\n}",
       "knobs": [
@@ -42,7 +42,7 @@
       ]
     },
     "spinner": {
-      "files": ["Spinner.qml"],
+      "files": ["Spinner.ljos"],
       "needs": ["look", "glyph"],
       "example": "Spinner {\n    size: \"lg\"\n    iconName: \"loader-circle\"\n}",
       "knobs": [
@@ -54,7 +54,7 @@
       ]
     },
     "button": {
-      "files": ["Button.qml"],
+      "files": ["Button.ljos"],
       "needs": ["look", "glyph", "spinner"],
       "example": "Button {\n    text: t`Book`\n    color: \"primary\"\n    font.weight: Font.Bold\n    onClicked: console.log(\"booked\")\n}",
       "knobs": [
@@ -79,7 +79,7 @@
       ]
     },
     "badge": {
-      "files": ["Badge.qml"],
+      "files": ["Badge.ljos"],
       "needs": ["look", "glyph"],
       "example": "Badge {\n    text: t`New`\n    color: \"accent\"\n    font.weight: Font.Bold\n}",
       "knobs": [
@@ -97,7 +97,7 @@
       ]
     },
     "card": {
-      "files": ["Card.qml"],
+      "files": ["Card.ljos"],
       "needs": ["look"],
       "example": "Card {\n    title: t`Plan`\n    description: t`Everything in one place.`\n    font.pixelSize: 22\n}",
       "knobs": [
@@ -118,7 +118,7 @@
       ]
     },
     "alert": {
-      "files": ["Alert.qml"],
+      "files": ["Alert.ljos"],
       "needs": ["look", "glyph"],
       "example": "Alert {\n    width: 320\n    color: \"warning\"\n    title: t`Low space`\n    text: t`Free 2 GB to keep syncing.`\n}",
       "knobs": [
@@ -138,7 +138,7 @@
       ]
     },
     "input": {
-      "files": ["Input.qml"],
+      "files": ["Input.ljos"],
       "needs": ["look"],
       "example": "Input {\n    label: t`Email`\n    placeholder: t`you@example.com`\n    font.pixelSize: 16\n    onAccepted: console.log(text)\n}",
       "knobs": [
@@ -162,7 +162,7 @@
       ]
     },
     "textarea": {
-      "files": ["Textarea.qml"],
+      "files": ["Textarea.ljos"],
       "needs": ["look"],
       "example": "Textarea {\n    label: t`Notes`\n    rows: 3\n    font.pixelSize: 16\n}",
       "knobs": [
@@ -185,7 +185,7 @@
       ]
     },
     "select": {
-      "files": ["Select.qml"],
+      "files": ["Select.ljos"],
       "needs": ["look", "glyph"],
       "example": "Select {\n    label: t`Size`\n    model: [t`Small`, t`Medium`, t`Large`]\n    font.pixelSize: 16\n    onActivated: index => console.log(index)\n}",
       "knobs": [
@@ -211,7 +211,7 @@
       ]
     },
     "checkbox": {
-      "files": ["Checkbox.qml"],
+      "files": ["Checkbox.ljos"],
       "needs": ["look", "glyph"],
       "example": "Checkbox {\n    text: t`Remember me`\n    checked: true\n    font.pixelSize: 16\n}",
       "knobs": [
@@ -231,7 +231,7 @@
       ]
     },
     "switch": {
-      "files": ["Switch.qml"],
+      "files": ["Switch.ljos"],
       "needs": ["look"],
       "example": "Switch {\n    text: t`Wi-Fi`\n    checked: true\n    font.weight: Font.DemiBold\n}",
       "knobs": [
@@ -252,7 +252,7 @@
       ]
     },
     "radio-group": {
-      "files": ["Radio.qml", "RadioGroup.qml"],
+      "files": ["Radio.ljos", "RadioGroup.ljos"],
       "needs": ["look"],
       "example": "RadioGroup {\n    id: plan\n    label: t`Plan`\n    model: [t`Free`, t`Pro`, t`Team`]\n    currentIndex: 0\n    font.pixelSize: 16\n    delegate: Radio {\n        required property string modelData\n        required property int index\n        property bool chosen: false\n        text: modelData\n        checked: chosen\n        color: plan.color\n        size: plan.size\n        font.family: plan.font.family\n        font.pixelSize: plan.font.pixelSize\n        font.weight: plan.font.weight\n        font.italic: plan.font.italic\n        onToggled: if (checked) {\n            plan.currentIndex = index\n            plan.activated(index)\n        }\n    }\n    onActivated: index => console.log(index)\n}",
       "knobs": [
@@ -272,7 +272,7 @@
       ]
     },
     "tabs": {
-      "files": ["Tab.qml", "Tabs.qml"],
+      "files": ["Tab.ljos", "Tabs.ljos"],
       "needs": ["look", "glyph"],
       "example": "Tabs {\n    model: [t`Day`, t`Week`, t`Month`]\n    variant: \"box\"\n    onActivated: index => console.log(index)\n}",
       "knobs": [
@@ -294,7 +294,7 @@
       ]
     },
     "dialog": {
-      "files": ["Dialog.qml"],
+      "files": ["Dialog.ljos"],
       "needs": ["look"],
       "example": "Dialog {\n    id: confirm\n    title: t`Delete the project?`\n    description: t`Its files go with it.`\n    alert: true\n    font.pixelSize: 22\n    actions: [\n        Button { text: t`Cancel`; variant: \"ghost\"; onClicked: confirm.reject() },\n        Button { text: t`Delete`; color: \"error\"; onClicked: confirm.accept() }\n    ]\n}",
       "knobs": [
@@ -316,7 +316,7 @@
       ]
     },
     "sheet": {
-      "files": ["Sheet.qml"],
+      "files": ["Sheet.ljos"],
       "needs": ["look", "button"],
       "example": "Sheet {\n    id: filters\n    side: \"left\"\n    title: t`Filters`\n    font.pixelSize: 22\n    actions: [Button { text: t`Apply`; color: \"primary\"; onClicked: filters.accept() }]\n}",
       "knobs": [
@@ -337,7 +337,7 @@
       ]
     },
     "dropdown-menu": {
-      "files": ["DropdownMenu.qml", "DropdownItem.qml", "DropdownSeparator.qml"],
+      "files": ["DropdownMenu.ljos", "DropdownItem.ljos", "DropdownSeparator.ljos"],
       "needs": ["look", "glyph"],
       "example": "DropdownMenu {\n    id: options\n    title: t`Options`\n    DropdownItem { text: t`Copy`; iconName: \"copy\"; shortcut: \"Ctrl+C\" }\n    DropdownSeparator {  }\n    DropdownItem { text: t`Delete`; iconName: \"trash\"; destructive: true }\n}",
       "knobs": [
@@ -364,7 +364,7 @@
       ]
     },
     "tooltip": {
-      "files": ["Tooltip.qml"],
+      "files": ["Tooltip.ljos"],
       "needs": ["look"],
       "example": "Button {\n    iconName: \"copy\"; square: true; text: t`Copy`\n    Tooltip {\n        text: t`Copy the link`\n        side: \"bottom\"\n        font.pixelSize: 14\n    }\n}",
       "knobs": [
@@ -381,7 +381,7 @@
       ]
     },
     "popover": {
-      "files": ["Popover.qml"],
+      "files": ["Popover.ljos"],
       "needs": ["look"],
       "example": "Button {\n    id: dims\n    text: t`Dimensions`\n    onClicked: sizes.opened ? sizes.close() : sizes.open()\n    Popover {\n        id: sizes\n        title: t`Dimensions`\n        description: t`Set the size of the layer.`\n        Input { width: parent.width; label: t`Width`; text: \"100%\" }\n    }\n}",
       "knobs": [
@@ -399,7 +399,7 @@
       ]
     },
     "toast": {
-      "files": ["Toast.qml", "Toaster.qml"],
+      "files": ["Toast.ljos", "Toaster.ljos"],
       "needs": ["look", "glyph", "button"],
       "example": "Toaster {\n    id: toaster\n    position: \"top-center\"\n    delegate: Toast {\n        required property int noticeKey\n        required property string noticeTitle\n        required property string noticeText\n        key: noticeKey\n        title: noticeTitle\n        description: noticeText\n        onGone: toaster.drop(key)\n    }\n}",
       "knobs": [
@@ -422,7 +422,7 @@
       ]
     },
     "avatar": {
-      "files": ["Avatar.qml", "AvatarGroup.qml", "avatar.ts"],
+      "files": ["Avatar.ljos", "AvatarGroup.ljos", "avatar.ts"],
       "needs": ["look"],
       "example": "Row {\n    spacing: 24\n    Avatar {\n        name: \"Ada Lovelace\"\n        size: \"lg\"\n        shape: \"rounded\"\n        ring: \"primary\"\n        font.weight: Font.Bold\n    }\n    AvatarGroup { label: t`Team`; names: [\"Grace Hopper\", \"Alan Turing\", \"Edsger Dijkstra\", \"Barbara Liskov\", \"Donald Knuth\"] }\n}",
       "knobs": [
@@ -443,7 +443,7 @@
       ]
     },
     "skeleton": {
-      "files": ["Skeleton.qml"],
+      "files": ["Skeleton.ljos"],
       "needs": ["look"],
       "example": "Column {\n    spacing: 10\n    Skeleton { width: 200; height: 16 }\n    Skeleton { width: 160; height: 12 }\n    Skeleton { width: 180; height: 12 }\n}",
       "knobs": [
@@ -454,7 +454,7 @@
       ]
     },
     "progress": {
-      "files": ["Progress.qml", "RadialProgress.qml"],
+      "files": ["Progress.ljos", "RadialProgress.ljos"],
       "needs": ["look"],
       "example": "Progress {\n    width: 220\n    value: 0.6\n    label: t`Uploading`\n}",
       "knobs": [
@@ -475,7 +475,7 @@
       ]
     },
     "table": {
-      "files": ["Table.qml", "table.ts"],
+      "files": ["Table.ljos", "table.ts"],
       "needs": ["look", "glyph"],
       "example": "Table {\n    width: 280\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: [{ name: \"notes.md\", size: \"4 kB\" }, { name: \"photo.jpg\", size: \"2 MB\" }]\n    selected: [0]\n    zebra: true\n    font.pixelSize: 15\n}",
       "knobs": [
@@ -498,7 +498,7 @@
       ]
     },
     "breadcrumb": {
-      "files": ["Breadcrumb.qml", "breadcrumb.ts"],
+      "files": ["Breadcrumb.ljos", "breadcrumb.ts"],
       "needs": ["look", "glyph"],
       "example": "Breadcrumb {\n    items: [t`Home`, t`Docs`, t`Guides`, t`Components`, t`Breadcrumb`]\n    iconName: \"chevron-right\"\n    font.pixelSize: 15\n    onActivated: (index: int) => console.log(index)\n}",
       "knobs": [
@@ -514,7 +514,7 @@
       ]
     },
     "pagination": {
-      "files": ["Pagination.qml", "pagination.ts"],
+      "files": ["Pagination.ljos", "pagination.ts"],
       "needs": ["look", "glyph", "button"],
       "example": "Pagination {\n    pages: 12\n    page: 4\n    font.pixelSize: 15\n    onPageChanged: console.log(page)\n}",
       "knobs": [
@@ -531,7 +531,7 @@
       ]
     },
     "accordion": {
-      "files": ["Accordion.qml", "accordion.ts"],
+      "files": ["Accordion.ljos", "accordion.ts"],
       "needs": ["look", "glyph"],
       "example": "Accordion {\n    width: 320\n    sections: [{ title: t`Shipping`, text: t`Two to five days.` }, { title: t`Returns`, text: t`Thirty days.` }]\n    iconName: \"plus\"\n    font.weight: Font.DemiBold\n}",
       "knobs": [
@@ -547,7 +547,7 @@
       ]
     },
     "command-palette": {
-      "files": ["CommandPalette.qml", "command.ts"],
+      "files": ["CommandPalette.ljos", "command.ts"],
       "needs": ["look", "glyph"],
       "example": "CommandPalette {\n    id: finder\n    commands: [{ id: \"new\", title: t`New file`, group: t`File`, shortcut: \"Ctrl+N\" }]\n    font.pixelSize: 16\n    onTriggered: (id: string) => console.log(id)\n}",
       "knobs": [
@@ -565,7 +565,7 @@
       ]
     },
     "date-picker": {
-      "files": ["DatePicker.qml", "Calendar.qml", "calendar.ts"],
+      "files": ["DatePicker.ljos", "Calendar.ljos", "calendar.ts"],
       "needs": ["look", "glyph"],
       "example": "DatePicker {\n    label: t`Due`\n    date: ({ year: 2026, month: 3, day: 15 })\n    iconName: \"calendar\"\n    onPicked: (date: C.PlainDate) => console.log(date)\n}",
       "knobs": [
@@ -586,7 +586,7 @@
       ]
     },
     "combobox": {
-      "files": ["Combobox.qml", "combobox.ts"],
+      "files": ["Combobox.ljos", "combobox.ts"],
       "needs": ["look", "glyph"],
       "example": "Combobox {\n    label: t`Framework`\n    options: [{ value: \"solid\", label: \"SolidJS\" }, { value: \"svelte\", label: \"Svelte\" }]\n    onPicked: (value: string) => console.log(value)\n}",
       "knobs": [
@@ -608,7 +608,7 @@
       ]
     },
     "separator": {
-      "files": ["Separator.qml"],
+      "files": ["Separator.ljos"],
       "needs": ["look"],
       "example": "Separator {\n    width: 220\n    text: t`or`\n    font.weight: Font.DemiBold\n}",
       "knobs": [
@@ -624,7 +624,7 @@
       ]
     },
     "kbd": {
-      "files": ["Kbd.qml"],
+      "files": ["Kbd.ljos"],
       "needs": ["look"],
       "example": "Kbd {\n    keys: [\"Ctrl\", \"K\"]\n}",
       "knobs": [
@@ -640,7 +640,7 @@
       ]
     },
     "slider": {
-      "files": ["Slider.qml"],
+      "files": ["Slider.ljos"],
       "needs": ["look"],
       "example": "Slider {\n    width: 220\n    label: t`Warmth`\n    value: 0.4\n    onMoved: console.log(value)\n}",
       "knobs": [
@@ -661,7 +661,7 @@
       ]
     },
     "toggle": {
-      "files": ["Toggle.qml"],
+      "files": ["Toggle.ljos"],
       "needs": ["look", "glyph"],
       "example": "Toggle {\n    text: t`Starred`\n    iconName: \"star\"\n    checked: true\n    variant: \"outline\"\n    onToggled: console.log(checked)\n}",
       "knobs": [
@@ -684,7 +684,7 @@
       ]
     },
     "toggle-group": {
-      "files": ["ToggleGroup.qml"],
+      "files": ["ToggleGroup.ljos"],
       "needs": ["toggle"],
       "example": "ToggleGroup {\n    label: t`View`\n    model: [t`Day`, t`Week`, t`Month`]\n    currentIndex: 0\n    variant: \"outline\"\n    onActivated: (index: int) => console.log(index)\n}",
       "knobs": [
@@ -701,7 +701,7 @@
       ]
     },
     "swap": {
-      "files": ["Swap.qml"],
+      "files": ["Swap.ljos"],
       "needs": ["look", "glyph"],
       "example": "Swap {\n    text: t`Dark mode`\n    textOff: t`Light`\n    textOn: t`Dark`\n    size: \"lg\"\n    effect: \"flip\"\n    onToggled: console.log(checked)\n}",
       "knobs": [
@@ -724,7 +724,7 @@
       ]
     },
     "join": {
-      "files": ["Join.qml"],
+      "files": ["Join.ljos"],
       "needs": ["look", "button"],
       "example": "Join {\n    label: t`Pages`\n    Button { text: \"1\"; radius: 999 }\n    Button { text: \"2\" }\n    Button { text: \"3\"; radius: 999 }\n}",
       "knobs": [
@@ -734,7 +734,7 @@
       ]
     },
     "input-group": {
-      "files": ["InputGroup.qml"],
+      "files": ["InputGroup.ljos"],
       "needs": ["look", "glyph"],
       "example": "InputGroup {\n    label: t`Price`\n    prefix: \"$\"\n    suffix: \"USD\"\n    font.weight: Font.Bold\n    onAccepted: console.log(text)\n}",
       "knobs": [
@@ -760,7 +760,7 @@
       ]
     },
     "otp-input": {
-      "files": ["OtpInput.qml"],
+      "files": ["OtpInput.ljos"],
       "needs": ["look"],
       "example": "OtpInput {\n    label: t`Code`\n    length: 6\n    groups: [3, 3]\n    font.weight: Font.Black\n    onCompleted: (code: string) => console.log(code)\n}",
       "knobs": [
@@ -780,7 +780,7 @@
       ]
     },
     "file-input": {
-      "files": ["FileInput.qml"],
+      "files": ["FileInput.ljos"],
       "needs": ["look", "button"],
       "example": "FileInput {\n    label: t`Avatar`\n    color: \"primary\"\n    font.italic: true\n    onChosen: console.log(file)\n}",
       "knobs": [
@@ -803,7 +803,7 @@
       ]
     },
     "rating": {
-      "files": ["Rating.qml"],
+      "files": ["Rating.ljos"],
       "needs": ["look", "glyph"],
       "example": "Rating {\n    label: t`Taste`\n    icon: \"star\"\n    value: 3\n    onRated: (stars: int) => console.log(stars)\n}",
       "knobs": [
@@ -822,7 +822,7 @@
       ]
     },
     "filter": {
-      "files": ["Filter.qml"],
+      "files": ["Filter.ljos"],
       "needs": ["look", "toggle", "button"],
       "example": "Filter {\n    label: t`Size`\n    model: [t`S`, t`M`, t`L`]\n    currentIndex: 1\n    color: \"secondary\"\n    variant: \"soft\"\n    onActivated: (i: int) => console.log(i)\n}",
       "knobs": [
@@ -838,7 +838,7 @@
       ]
     },
     "fab": {
-      "files": ["Fab.qml"],
+      "files": ["Fab.ljos"],
       "needs": ["look", "button"],
       "example": "Fab {\n    text: t`Add`\n    model: [t`Song`, t`Album`]\n    icons: [\"music\", \"disc\"]\n    font.weight: Font.Bold\n    onActivated: (i: int) => console.log(i)\n}",
       "knobs": [
@@ -862,7 +862,7 @@
       ]
     },
     "theme-controller": {
-      "files": ["ThemeController.qml", "ThemeSwap.qml"],
+      "files": ["ThemeController.ljos", "ThemeSwap.ljos"],
       "needs": ["look", "select", "swap"],
       "example": "ThemeController {\n    label: t`Theme`\n    themes: [\"light\", \"dark\", \"cupcake\"]\n    names: [t`Day`, t`Night`, t`Cupcake`]\n    size: \"sm\"\n    ghost: true\n}",
       "knobs": [
@@ -878,7 +878,7 @@
       ]
     },
     "navbar": {
-      "files": ["Navbar.qml"],
+      "files": ["Navbar.ljos"],
       "needs": ["look"],
       "example": "Navbar {\n    width: 360\n    title: t`Acme`\n    font.pixelSize: 20\n    end: [Button { text: t`Sign in`; color: \"primary\"; size: \"md\" }]\n}",
       "knobs": [
@@ -897,7 +897,7 @@
       ]
     },
     "menu": {
-      "files": ["Menu.qml", "MenuLink.qml", "MenuTitle.qml", "MenuGroup.qml"],
+      "files": ["Menu.ljos", "MenuLink.ljos", "MenuTitle.ljos", "MenuGroup.ljos"],
       "needs": ["look", "glyph"],
       "example": "Menu {\n    label: t`Mail`\n    MenuTitle { text: t`Mail`; font.size: 14 }\n    MenuLink { text: t`Inbox`; iconName: \"inbox\"; current: true }\n    MenuGroup { text: t`Labels`; MenuLink { text: t`Work` } }\n}",
       "knobs": [
@@ -933,7 +933,7 @@
       ]
     },
     "sidebar": {
-      "files": ["Sidebar.qml"],
+      "files": ["Sidebar.ljos"],
       "needs": ["look", "sheet", "menu"],
       "example": "Sidebar {\n    id: side\n    label: t`Workspace`\n    height: 200\n    full: 220\n    Menu {\n        label: t`Platform`\n        MenuLink { text: t`Home`; iconName: \"house\"; current: true }\n        MenuLink { text: t`Inbox`; iconName: \"inbox\" }\n    }\n}",
       "knobs": [
@@ -951,7 +951,7 @@
       ]
     },
     "menubar": {
-      "files": ["Menubar.qml", "MenubarMenu.qml"],
+      "files": ["Menubar.ljos", "MenubarMenu.ljos"],
       "needs": ["look", "dropdown-menu"],
       "example": "Menubar {\n    label: t`Application`\n    MenubarMenu {\n        title: t`File`\n        font.weight: Font.DemiBold\n        DropdownItem { text: t`New file` }\n    }\n    MenubarMenu { title: t`Edit`; DropdownItem { text: t`Undo` } }\n}",
       "knobs": [
@@ -971,7 +971,7 @@
       ]
     },
     "navigation-menu": {
-      "files": ["NavigationMenu.qml", "NavigationItem.qml", "NavigationLink.qml"],
+      "files": ["NavigationMenu.ljos", "NavigationItem.ljos", "NavigationLink.ljos"],
       "needs": ["look", "glyph", "popover", "menu"],
       "example": "NavigationMenu {\n    label: t`Main`\n    NavigationItem {\n        title: t`Docs`\n        columns: 2\n        panelWidth: 520\n        NavigationLink { text: t`Introduction`; description: t`What it is and how it fits.` }\n        NavigationLink { text: t`Installation`; description: t`How to add it to an app.` }\n    }\n    MenuLink { text: t`Pricing` }\n}",
       "knobs": [
@@ -999,7 +999,7 @@
       ]
     },
     "dock": {
-      "files": ["Dock.qml", "DockItem.qml"],
+      "files": ["Dock.ljos", "DockItem.ljos"],
       "needs": ["look", "glyph"],
       "example": "Dock {\n    width: 240\n    label: t`Main`\n    model: [t`Home`, t`Inbox`, t`Settings`]\n    icons: [\"house\", \"inbox\", \"settings\"]\n    onActivated: index => console.log(index)\n}",
       "knobs": [
@@ -1019,7 +1019,7 @@
       ]
     },
     "footer": {
-      "files": ["Footer.qml", "FooterColumn.qml", "FooterLink.qml"],
+      "files": ["Footer.ljos", "FooterColumn.ljos", "FooterLink.ljos"],
       "needs": ["look"],
       "example": "Footer {\n    width: 360\n    label: t`Site`\n    brand: [Text { text: t`Acme Industries`; color: Look.baseContent; font.pixelSize: 16 }]\n    note: t`© 2026 Acme Industries`\n    font.pixelSize: 15\n    FooterColumn {\n        title: t`Company`\n        font.pixelSize: 14\n        FooterLink { text: t`About us` }\n        FooterLink { text: t`Jobs` }\n    }\n}",
       "knobs": [
@@ -1042,7 +1042,7 @@
       ]
     },
     "hero": {
-      "files": ["Hero.qml"],
+      "files": ["Hero.ljos"],
       "needs": ["look"],
       "example": "Hero {\n    width: 360\n    title: t`Hello there`\n    description: t`Make something people love.`\n    font.pixelSize: 32\n    actions: [Button { text: t`Get started`; color: \"primary\" }]\n}",
       "knobs": [
@@ -1067,7 +1067,7 @@
       ]
     },
     "carousel": {
-      "files": ["Carousel.qml"],
+      "files": ["Carousel.ljos"],
       "needs": ["button", "glyph", "look"],
       "example": "Carousel {\n    id: slides\n    label: t`Featured`\n    width: 320; height: 180\n    previousButton.color: \"primary\"\n    nextButton.color: \"primary\"\n    Rectangle { fill: Look.primary; Text { anchors.centerIn: parent; text: t`One`; color: Look.primaryContent; font.pixelSize: 28 } }\n    Rectangle { fill: Look.secondary; Text { anchors.centerIn: parent; text: t`Two`; color: Look.secondaryContent; font.pixelSize: 28 } }\n}",
       "knobs": [
@@ -1087,7 +1087,7 @@
       ]
     },
     "scroll-area": {
-      "files": ["ScrollArea.qml", "ScrollAreaBar.qml"],
+      "files": ["ScrollArea.ljos", "ScrollAreaBar.ljos"],
       "needs": ["look"],
       "example": "ScrollArea {\n    label: t`Tags`\n    width: 200; height: 120\n    bordered: true\n    Column { padding: 8; spacing: 4; Repeater { model: 50; Text { text: `v1.2.0-beta.${index}`; color: Look.baseContent; font.pixelSize: 14 } } }\n}",
       "knobs": [
@@ -1106,7 +1106,7 @@
       ]
     },
     "mockup": {
-      "files": ["MockupBrowser.qml", "MockupCode.qml", "MockupPhone.qml", "MockupWindow.qml", "WindowDots.qml"],
+      "files": ["MockupBrowser.ljos", "MockupCode.ljos", "MockupPhone.ljos", "MockupWindow.ljos", "WindowDots.ljos"],
       "needs": ["look"],
       "example": "Column {\n    spacing: 16\n    MockupBrowser {\n        address: \"ljos.dev\"; width: 260; height: 120\n        font.weight: Font.Bold; font.pixelSize: 15\n    }\n    MockupCode {\n        code: \"mise run dev\"; prefix: \"$\"\n        font.pixelSize: 15\n    }\n    MockupPhone {  }\n}",
       "knobs": [
@@ -1129,7 +1129,7 @@
       ]
     },
     "stat": {
-      "files": ["Stat.qml", "Stats.qml"],
+      "files": ["Stat.ljos", "Stats.ljos"],
       "needs": ["look", "glyph"],
       "example": "Stats {\n    Stat {\n        title: t`Downloads`; value: \"31K\"; description: t`Jan 1st – Feb 1st`\n        color: \"primary\"\n    }\n    Stat { title: t`Stars`; value: \"4.2K\"; description: t`This month` }\n}",
       "knobs": [
@@ -1149,7 +1149,7 @@
       ]
     },
     "status": {
-      "files": ["Status.qml"],
+      "files": ["Status.ljos"],
       "needs": ["look"],
       "example": "Row {\n    spacing: 8\n    Status { id: online; color: \"success\"; size: \"lg\"; pulse: true; label: t`Online` }\n    Text { Layout.alignment: Align.VCenter; text: t`Online`; color: Look.baseContent; font.pixelSize: 16; Accessible.ignored: true }\n}",
       "knobs": [
@@ -1162,7 +1162,7 @@
       ]
     },
     "indicator": {
-      "files": ["Indicator.qml", "indicator.ts"],
+      "files": ["Indicator.ljos", "indicator.ts"],
       "needs": ["look"],
       "example": "Indicator {\n    horizontal: \"end\"; vertical: \"top\"; inset: 4\n    mark: Badge { text: \"3\"; color: \"error\" }\n    Button { text: t`Inbox` }\n}",
       "knobs": [
@@ -1173,7 +1173,7 @@
       ]
     },
     "steps": {
-      "files": ["Steps.qml"],
+      "files": ["Steps.ljos"],
       "needs": ["look", "glyph"],
       "example": "Steps {\n    steps: [t`Plan`, t`Build`, t`Ship`]; current: 1; color: \"primary\"\n    font.pixelSize: 13\n    onActivated: index => console.log(index)\n}",
       "knobs": [
@@ -1191,7 +1191,7 @@
       ]
     },
     "timeline": {
-      "files": ["Timeline.qml", "timeline.ts"],
+      "files": ["Timeline.ljos", "timeline.ts"],
       "needs": ["look", "glyph"],
       "example": "Timeline {\n    events: [{ title: t`First Mac`, done: true }, { title: t`iMac`, done: true }, { title: t`iPhone` }]\n    color: \"primary\"; boxed: true\n    font.pixelSize: 15\n}",
       "knobs": [
@@ -1209,7 +1209,7 @@
       ]
     },
     "chat-bubble": {
-      "files": ["ChatBubble.qml", "chat.ts"],
+      "files": ["ChatBubble.ljos", "chat.ts"],
       "needs": ["look", "avatar"],
       "example": "ChatBubble {\n    side: \"end\"; author: \"Ada\"; time: \"12:45\"; text: t`On my way`\n    color: \"primary\"; font.pixelSize: 15\n}",
       "knobs": [
@@ -1228,7 +1228,7 @@
       ]
     },
     "empty": {
-      "files": ["Empty.qml"],
+      "files": ["Empty.ljos"],
       "needs": ["look", "glyph", "button", "spinner"],
       "example": "Empty {\n    iconName: \"inbox\"; title: t`No messages`; description: t`New mail lands here.`\n    actionText: t`Compose`; bordered: true\n    font.weight: Font.Bold\n}",
       "knobs": [
@@ -1248,7 +1248,7 @@
       ]
     },
     "item": {
-      "files": ["ListRow.qml", "ItemList.qml"],
+      "files": ["ListRow.ljos", "ItemList.ljos"],
       "needs": ["look", "glyph"],
       "example": "ItemList {\n    ListRow {\n        text: t`Ada Lovelace`; description: t`Analyst`\n        font.weight: Font.Bold\n        actions: Button { text: t`Invite`; size: \"md\" }\n    }\n}",
       "knobs": [
@@ -1270,7 +1270,7 @@
       ]
     },
     "roll": {
-      "files": ["Roll.qml"],
+      "files": ["Roll.ljos"],
       "needs": ["look"],
       "example": "Roll { text: \"128\"; width: 160; duration: 300; font.pixelSize: 32 }",
       "knobs": [
@@ -1281,7 +1281,7 @@
       ]
     },
     "countdown": {
-      "files": ["Countdown.qml"],
+      "files": ["Countdown.ljos"],
       "needs": ["look", "roll"],
       "example": "Countdown { value: 42; digits: 2; label: t`Seconds`; font.weight: Font.Light }",
       "knobs": [
@@ -1293,7 +1293,7 @@
       ]
     },
     "text-rotate": {
-      "files": ["TextRotate.qml"],
+      "files": ["TextRotate.ljos"],
       "needs": ["look", "roll"],
       "example": "TextRotate { words: [t`fast`, t`small`, t`yours`]; interval: 1500 }",
       "knobs": [
@@ -1307,7 +1307,7 @@
       ]
     },
     "diff": {
-      "files": ["Diff.qml"],
+      "files": ["Diff.ljos"],
       "needs": ["look", "glyph"],
       "example": "Diff {\n    width: 240; height: 135; label: t`Before and after`\n    before: Rectangle { anchors.fill: parent; fill: Look.base300; Text { x: 12; y: 12; text: t`Before`; color: Look.baseContent; font.pixelSize: 16 } }\n    after: Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.right: parent.right; anchors.rightMargin: 12; y: 12; text: t`After`; color: Look.primaryContent; font.pixelSize: 16 } }\n}",
       "knobs": [
@@ -1319,7 +1319,7 @@
       ]
     },
     "stack": {
-      "files": ["Stack.qml"],
+      "files": ["Stack.ljos"],
       "needs": [],
       "example": "Stack {\n    width: 320; height: 120; placement: \"top\"; step: 12\n    Card { title: t`Newest` }\n    Card { title: t`Older` }\n    Card { title: t`Oldest` }\n}",
       "knobs": [
@@ -1329,7 +1329,7 @@
       ]
     },
     "aspect-ratio": {
-      "files": ["AspectRatio.qml"],
+      "files": ["AspectRatio.ljos"],
       "needs": [],
       "example": "AspectRatio {\n    width: 240; ratio: 16 / 9\n    Rectangle { anchors.fill: parent; fill: Look.primary; Text { anchors.centerIn: parent; text: \"16 : 9\"; color: Look.primaryContent; font.pixelSize: 22 } }\n}",
       "knobs": [
@@ -1338,7 +1338,7 @@
       ]
     },
     "typography": {
-      "files": ["Heading.qml", "Paragraph.qml", "Blockquote.qml", "InlineCode.qml", "typography.ts"],
+      "files": ["Heading.ljos", "Paragraph.ljos", "Blockquote.ljos", "InlineCode.ljos", "typography.ts"],
       "needs": ["look"],
       "example": "Column {\n    spacing: 12\n    Heading { level: 2; text: t`Less, but better`; font.weight: Font.Black }\n    Paragraph { variant: \"lead\"; text: t`Ten principles.` }\n    Blockquote { width: 260; text: t`Good design is honest.` }\n    InlineCode { text: \"mise run dev\"; font.pixelSize: 15 }\n}",
       "knobs": [
@@ -1355,7 +1355,7 @@
       ]
     },
     "link": {
-      "files": ["Link.qml"],
+      "files": ["Link.ljos"],
       "needs": ["look", "typography"],
       "example": "Link { text: t`Read the docs`; href: \"https://ljos.dev/docs\"; underline: \"hover\"; font.weight: Font.Bold }",
       "knobs": [

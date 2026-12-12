@@ -127,9 +127,9 @@ if [[ $only != web ]]; then
           exit 1
         fi
         printf 'import Ljos.Ui\nimport "gallery"\n\nItem {\n    width: %s; height: %s\n    Gallery { y: -%s; width: %s; height: %s; theme: "%s" }\n}\n' \
-          "$width" "$page" "$((k * step))" "$width" "$((page * pages))" "${themes[$name]}" > "$app/Main.qml"
+          "$width" "$page" "$((k * step))" "$width" "$((page * pages))" "${themes[$name]}" > "$app/Main.ljos"
         shot=$scratch/native-$name-$width-$k.png
-        "$ljos" render "$app" --size "${width}x$page" --settle "$settle" --out "$shot"
+        "$ljos" render "$app" --entry Main.ljos --size "${width}x$page" --settle "$settle" --out "$shot"
         top=$((k == 0 ? 0 : edge))
         if ends "$shot"; then
           shots+=("$shot:$top:$page")

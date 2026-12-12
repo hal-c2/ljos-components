@@ -12,7 +12,7 @@ Feature: Combobox
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Controls
@@ -38,7 +38,7 @@ Feature: Combobox
       """
 
   Scenario: The field reads as an editable combo box that opens a list box
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "editablecombobox" named "Fruit"
     And the "editablecombobox" named "Fruit" is not expanded
     When the user clicks the "editablecombobox" "Fruit"
@@ -51,7 +51,7 @@ Feature: Combobox
     And the "listboxoption" named "Grape" is not selected
 
   Scenario: Typing filters the list, the options that start with it first
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "editablecombobox" "Fruit"
     And the user types "or"
     And 300 milliseconds pass
@@ -68,7 +68,7 @@ Feature: Combobox
     And the accessibility tree has a "label" named "No results."
 
   Scenario: Return picks the option the arrows are on
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "editablecombobox" "Fruit"
     And the user types "or"
     And the user presses "Down"
@@ -78,7 +78,7 @@ Feature: Combobox
     And the property "open" of "combo" is false
 
   Scenario: Up from the first option wraps round to the last
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "editablecombobox" "Fruit"
     And the user presses "Down"
     And the user presses "Up"
@@ -86,7 +86,7 @@ Feature: Combobox
     Then the property "got" of "root" is "orange"
 
   Scenario: A click on an option picks it, and the list then marks it
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "editablecombobox" "Fruit"
     And the user types "gr"
     And 300 milliseconds pass
@@ -99,7 +99,7 @@ Feature: Combobox
     And the "listboxoption" named "Grape" is checked
 
   Scenario: Escape closes the list and puts the picked label back
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "editablecombobox" "Fruit"
     And the user types "gr"
     And the user presses "Return"
@@ -111,7 +111,7 @@ Feature: Combobox
     And the property "value" of "combo" is "grape"
 
   Scenario: Leaving the field puts the picked label back
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "editablecombobox" "Fruit"
     And the user types "zz"
     And the user clicks the "button" "Elsewhere"
@@ -119,7 +119,7 @@ Feature: Combobox
     And the property "open" of "combo" is false
 
   Scenario: The list grows in a little as it fades in
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "editablecombobox" "Fruit"
     And the user presses "Down"
     And 30 milliseconds pass
@@ -128,7 +128,7 @@ Feature: Combobox
 
   Scenario: With reduced motion the list only fades in
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the user clicks the "editablecombobox" "Fruit"
     And the user presses "Down"
     And 30 milliseconds pass
@@ -136,7 +136,7 @@ Feature: Combobox
     And the property "opacity" of "options" is at most 0.99
 
   Scenario: A named theme restyles the field
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -151,13 +151,13 @@ Feature: Combobox
           }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "background.fill" of "combo" is "#1d232a"
 
   Rule: A using file changes how a combobox looks without an edit to it
 
     Scenario: A combobox takes its own colours, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -176,7 +176,7 @@ Feature: Combobox
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the method "show" of "combo" is called
       And 300 milliseconds pass
       Then the property "background.fill" of "combo" is "#102030"
@@ -190,7 +190,7 @@ Feature: Combobox
       And the property "contentItem.children.0.font.pixelSize" of "combo-0" is 20
 
     Scenario: A combobox's options are drawn by the app's own delegate
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Core
@@ -212,7 +212,7 @@ Feature: Combobox
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And the method "show" of "combo" is called
       And 300 milliseconds pass
       Then the property "text" of "own-1" is "b"

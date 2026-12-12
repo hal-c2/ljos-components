@@ -15,7 +15,7 @@ Feature: Toggle, toggle group and swap
     Given the files of the directory "../Ljos"
 
   Scenario: A click turns a toggle on and a screen reader reads it checked
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -24,14 +24,14 @@ Feature: Toggle, toggle group and swap
           Toggle { objectName: "t"; text: "Favourite"; iconName: "star"; square: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "button" named "Favourite" is not checked
     When the user clicks the "button" "Favourite"
     Then the "button" named "Favourite" is checked
     And the property "checked" of "t" is true
 
   Scenario: Space and a screen reader flip it
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -40,7 +40,7 @@ Feature: Toggle, toggle group and swap
           Toggle { objectName: "t"; text: "Wrap"; variant: "outline" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Tab"
     And the user presses "Space"
     Then the property "checked" of "t" is true
@@ -49,7 +49,7 @@ Feature: Toggle, toggle group and swap
 
   Scenario: Its ground fades in, with reduced motion too
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -58,7 +58,7 @@ Feature: Toggle, toggle group and swap
           Toggle { objectName: "t"; text: "Wrap" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Wrap"
     And 40 milliseconds pass
     Then the property "shownOn" of "t" is at least 0.05
@@ -67,7 +67,7 @@ Feature: Toggle, toggle group and swap
     Then the property "shownOn" of "t" is 1
 
   Scenario: A toggle group of one choice reads as radio buttons
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -76,7 +76,7 @@ Feature: Toggle, toggle group and swap
           ToggleGroup { objectName: "g"; label: "View"; model: ["Day", "Week", "Month"]; currentIndex: 0 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "group" named "View"
     And the "radiobutton" named "Day" is checked
     When the user clicks the "radiobutton" "Month"
@@ -85,7 +85,7 @@ Feature: Toggle, toggle group and swap
     And the property "currentIndex" of "g" is 2
 
   Scenario: A toggle group of many keeps each on
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -94,7 +94,7 @@ Feature: Toggle, toggle group and swap
           ToggleGroup { objectName: "g"; label: "Marks"; model: ["Star", "Pin", "Lock"]; icons: ["star", "pin", "lock"]; multiple: true; square: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Lock"
     And the user clicks the "button" "Star"
     Then the "button" named "Star" is checked
@@ -105,7 +105,7 @@ Feature: Toggle, toggle group and swap
     Then the property "selection" of "g" is [0]
 
   Scenario: A joined group rounds only its outer corners
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -114,13 +114,13 @@ Feature: Toggle, toggle group and swap
           ToggleGroup { objectName: "g"; label: "View"; model: ["Day", "Week", "Month"] }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "joint" of "g-0" is "first"
     And the property "joint" of "g-1" is "middle"
     And the property "joint" of "g-2" is "last"
 
   Scenario: A swap turns one mark into the other
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -129,7 +129,7 @@ Feature: Toggle, toggle group and swap
           Swap { objectName: "w"; text: "Dark mode"; iconOff: "sun"; iconOn: "moon" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the "button" named "Dark mode" is not checked
     And the property "iconOn" of "w" is "moon"
     When the user clicks the "button" "Dark mode"
@@ -143,7 +143,7 @@ Feature: Toggle, toggle group and swap
 
   Scenario: With reduced motion a swap only cross-fades
     Given the system setting "reduced motion" is true
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -152,7 +152,7 @@ Feature: Toggle, toggle group and swap
           Swap { objectName: "w"; text: "Dark mode"; iconOff: "sun"; iconOn: "moon" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Dark mode"
     And 40 milliseconds pass
     Then the property "turning" of "w" is false
@@ -162,7 +162,7 @@ Feature: Toggle, toggle group and swap
     Then the property "shownOn" of "w" is 1
 
   Scenario: A named theme colours a toggle that is on
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -173,13 +173,13 @@ Feature: Toggle, toggle group and swap
           Toggle { objectName: "t"; text: "Wrap"; color: "primary"; checked: true }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "onGround" of "t" is "#605dff"
 
   Rule: A using file changes how a toggle or a swap looks without an edit to it
 
     Scenario: A toggle takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -192,7 +192,7 @@ Feature: Toggle, toggle group and swap
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "background.children.0.fill" of "t" is "#0e7c66"
       And the property "background.border.color" of "t" is "#ff8800"
       And the property "background.topLeftRadius" of "t" is 2
@@ -201,7 +201,7 @@ Feature: Toggle, toggle group and swap
       And the property "contentItem.children.0.children.1.font.weight" of "t" is 700
 
     Scenario: A toggle group gives its toggles its corners
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -210,12 +210,12 @@ Feature: Toggle, toggle group and swap
             ToggleGroup { objectName: "g"; model: ["Day", "Week"]; radius: 12 }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "background.topLeftRadius" of "g-0" is 12
       And the property "background.topRightRadius" of "g-1" is 12
 
     Scenario: A swap takes its own colours, corners and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -227,7 +227,7 @@ Feature: Toggle, toggle group and swap
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "background.fill" of "w" is "#00ff00"
       And the property "background.radius" of "w" is 2

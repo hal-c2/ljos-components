@@ -10,7 +10,7 @@ Feature: Menubar
 
   Background:
     Given the files of the directory "../Ljos"
-    And the file "Main.qml":
+    And the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -49,7 +49,7 @@ Feature: Menubar
       """
 
   Scenario: It is a menu bar of titles that open menus
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the accessibility tree has a "menubar" named "Editor"
     And the "menuitem" named "File" is inside the "menubar" named "Editor"
     And the "menuitem" named "View" is inside the "menubar" named "Editor"
@@ -57,7 +57,7 @@ Feature: Menubar
     And the "menuitem" named "File" is not expanded
 
   Scenario: A click opens a title's menu below it, and a row runs
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "menuitem" "Edit"
     And 300 milliseconds pass
     Then the accessibility tree has a "menu" named "Edit"
@@ -70,7 +70,7 @@ Feature: Menubar
     And the property "openIndex" of "bar" is -1
 
   Scenario: Pointing at another title while a menu is open opens that one
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "menuitem" "File"
     And 300 milliseconds pass
     And the user moves the pointer to 150, 20
@@ -81,7 +81,7 @@ Feature: Menubar
     And the property "isOpen" of "file" is false
 
   Scenario: The arrows go along the titles, Down opens one and Escape gives the keyboard back
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Right"
     Then the accessibility tree's focus is the "menuitem" named "Edit"
     When the user presses "Right"
@@ -99,7 +99,7 @@ Feature: Menubar
 
   Scenario: With reduced motion a menu fades in at its own size
     When the application sets the system setting "reduced motion" to true
-    And "Main.qml" is loaded
+    And "Main.ljos" is loaded
     And the user presses "Space"
     And 50 milliseconds pass
     Then the property "zooming" of "file-menu" is false
@@ -109,7 +109,7 @@ Feature: Menubar
     Then the property "opacity" of "file-menu" is 1
 
   Scenario: A named theme restyles the bar
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
     And 50 milliseconds pass
     Then the property "fill" of "bar" is "#1d232a"
@@ -117,7 +117,7 @@ Feature: Menubar
   Rule: A using file changes how a menu bar looks without an edit to it
 
     Scenario: A menu bar and its titles take their own colours and measures
-      Given the file "Own.qml":
+      Given the file "Own.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -135,7 +135,7 @@ Feature: Menubar
             }
         }
         """
-      When "Own.qml" is loaded
+      When "Own.ljos" is loaded
       Then the property "fill" of "b" is "#f3efe6"
       And the property "border.color" of "b" is "#ff0000"
       And the property "radius" of "b" is 0

@@ -9,7 +9,7 @@ Feature: Button
     Given the files of the directory "../Ljos"
 
   Scenario: A click presses the button
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -20,12 +20,12 @@ Feature: Button
           Button { objectName: "save"; text: "Save"; color: "primary"; onClicked: parent.presses++ }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Save"
     Then the property "presses" of "root" is 1
 
   Scenario: A busy button ignores clicks and says it is busy
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -36,14 +36,14 @@ Feature: Button
           Button { objectName: "save"; text: "Save"; loading: true; onClicked: parent.presses++ }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user clicks the "button" "Save"
     Then the property "presses" of "root" is 0
     And the property "enabled" of "save" is false
     And the property "Accessible.description" of "save" is "Busy"
 
   Scenario: A screen reader presses the button
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -54,12 +54,12 @@ Feature: Button
           Button { text: "Send"; variant: "outline"; onClicked: parent.presses++ }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And an assistive technology asks the "button" named "Send" to press
     Then the property "presses" of "root" is 1
 
   Scenario: A dash button draws its line in dashes, an outline button in one line
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Layout
@@ -71,14 +71,14 @@ Feature: Button
           Button { objectName: "outline"; text: "Plain"; color: "primary"; variant: "outline" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "background.border.dash" of "dash" is [3, 3]
     And the property "background.border.width" of "dash" is 1
     And the property "background.border.dash" of "outline" is []
     And the property "background.border.width" of "outline" is 1
 
   Scenario: Space presses the focused button
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -89,12 +89,12 @@ Feature: Button
           Button { text: "Go"; focus: true; onClicked: parent.presses++ }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     And the user presses "Space"
     Then the property "presses" of "root" is 1
 
   Scenario: Each size has its own height, and md and up meet a touch target
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Components
@@ -105,13 +105,13 @@ Feature: Button
           Button { objectName: "xl"; text: "A"; size: "xl"; y: 120 }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "height" of "xs" is 24
     And the property "height" of "md" is 40
     And the property "height" of "xl" is 56
 
   Scenario: A named theme restyles the button
-    Given the file "Main.qml":
+    Given the file "Main.ljos":
       """
       import Ljos.Ui
       import Ljos.Core
@@ -122,13 +122,13 @@ Feature: Button
           Button { objectName: "save"; text: "Save"; color: "primary" }
       }
       """
-    When "Main.qml" is loaded
+    When "Main.ljos" is loaded
     Then the property "ground" of "save" is "#605dff"
 
   Rule: A using file changes how a button looks without an edit to it
 
     Scenario: A button takes its own colours, corners, padding and type
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -141,7 +141,7 @@ Feature: Button
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       And 300 milliseconds pass
       Then the property "background.fill" of "book" is "#0e7c66"
       And the property "contentItem.children.0.children.2.color" of "book" is "#ffffff"
@@ -151,7 +151,7 @@ Feature: Button
       And the property "contentItem.children.0.children.2.font.weight" of "book" is 700
 
     Scenario: A button's plate is replaced by the app's own
-      Given the file "Main.qml":
+      Given the file "Main.ljos":
         """
         import Ljos.Ui
         import Ljos.Components
@@ -163,5 +163,5 @@ Feature: Button
             }
         }
         """
-      When "Main.qml" is loaded
+      When "Main.ljos" is loaded
       Then the property "background.fill" of "own" is "#123456"
