@@ -98,6 +98,24 @@ Feature: Chat bubble
     When "Main.qml" is loaded
     Then the property "ground" of "b" is "#00d390"
 
+  Scenario: The tail grows out of the bubble's square corner
+    The tail is a Shape item; Ljos.Design's corner radii, imported after
+    Ljos.Ui, are Corners and do not take its name.
+    Given the file "Main.qml":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Rectangle {
+          width: 500; height: 300
+          fill: "#ffffff"
+          ChatBubble { y: 100 - height; width: 500; entering: false; text: "Hi"; ground: "#ff0000" }
+          ChatBubble { y: 200 - height; width: 500; entering: false; text: "Hi"; ground: "#ff0000"; tail: false }
+      }
+      """
+    When "Main.qml" is loaded
+    Then the pixel at 6, 98 of the window is within 8 of "#ff0000"
+    And the pixel at 2, 198 of the window is "#ffffff"
+
   Rule: A using file changes how a chat bubble looks without an edit to it
 
     Scenario: A bubble takes its own colours, corners, padding and type
