@@ -82,17 +82,21 @@ Item {
     property int next: 1
     // The notice the hotkey asked to take the keyboard; 0 none.
     property int reached: 0
-    // What had the keyboard before the hotkey took it, to give it back
-    // once the notice holding it has gone, as sonner does.
+    // The last item outside the stack that had the keyboard: where the
+    // keyboard goes back to when a notice holding it goes, as the popup
+    // this stack used to be gave it back.
     property Item before
+
+    // Every move of the keyboard that lands outside the stack is where it
+    // would go back to, whichever way it came: the hotkey, Tab or a page
+    // of its own.
+    Window.onActiveFocusItemChanged: toaster.remember()
 
     Shortcut {
         sequence: toaster.hotkey
         enabled: notices.count > 0
         onActivated: {
-            const now = stack.Window.activeFocusItem
-            if (!toaster.holdsKeys() && toaster.isItem(now))
-                toaster.before = now
+            toaster.remember()
             const row = notices.get(toaster.atTop ? 0 : notices.count - 1)
             if (typeof row === "object" && row !== null && "noticeKey" in row && typeof row.noticeKey === "number")
                 toaster.reached = row.noticeKey
@@ -141,32 +145,41 @@ Item {
         return -1
     }
 
-    // The window gives its focused item as an object; it is an item.
-    function isItem(o: Object | undefined): o is Item {
+    // The window gives its focused item as an object, and a Repeater its
+    // items untyped; both are items.
+    function isItem(o: unknown): o is Item {
         return typeof o === "object" && o !== null && "forceActiveFocus" in o
     }
 
-    // Whether the keyboard is on one of the notices.
-    function holdsKeys(): bool {
-        let item = stack.Window.activeFocusItem
-        while (isItem(item)) {
-            if (item === shelf)
+    // Whether the keyboard is on this item or on something inside it.
+    function under(item: Item): bool {
+        let at = stack.Window.activeFocusItem
+        while (isItem(at)) {
+            if (at === item)
                 return true
-            item = item.parent
+            at = at.parent
         }
         return false
     }
 
+    function remember() {
+        const now = stack.Window.activeFocusItem
+        if (isItem(now) && !under(shelf))
+            before = now
+    }
+
     function drop(key: int) {
-        const had = holdsKeys()
         const i = find(key)
+        // Only the notice the keyboard is on gives it back, and only to
+        // where the keyboard last was: another notice going, or one the
+        // keyboard has left, leaves it where it is.
+        const leaving = i >= 0 ? line.itemAt(i) : undefined
+        const gives = isItem(leaving) && under(leaving)
+        const back = before
         if (i >= 0)
             notices.remove(i)
-        if (had && before !== undefined) {
-            const back = before
-            before = undefined
+        if (gives && isItem(back))
             back.forceActiveFocus()
-        }
     }
 
     ListModel {
@@ -198,6 +211,7 @@ Item {
             Hover { id: hover }
 
             Repeater {
+                id: line
                 model: notices
                 delegate: toaster.delegate
             }
