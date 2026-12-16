@@ -122,6 +122,42 @@ Feature: Checkbox
     And the property "height" of "md" is 40
     And the property "height" of "xl" is 56
 
+  Scenario: A hint is drawn under the text, and the checkbox grows to hold it
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 300; height: 300
+          Checkbox { objectName: "plain"; text: "Bluetooth" }
+          Checkbox { objectName: "hinted"; text: "Wi-Fi"; hint: "You can leave at any time."; y: 60 }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "contentItem.children.0.visible" of "plain" is false
+    And the property "contentItem.children.0.visible" of "hinted" is true
+    And the property "contentItem.children.0.text" of "hinted" is "You can leave at any time."
+    And the property "contentItem.children.0.y" of "hinted" is at least 30
+    And the property "height" of "plain" is 40
+    And the property "height" of "hinted" is at least 52
+    And the property "indicator.y" of "plain" is 10.5
+    And the property "indicator.y" of "hinted" is 10.5
+    And the "checkbox" named "Wi-Fi" is described as "You can leave at any time."
+
+  Scenario: A hint with no text beside it still has room
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Row {
+          Checkbox { objectName: "bare"; hint: "Optional" }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "contentItem.children.0.visible" of "bare" is true
+    And the property "contentItem.children.0.width" of "bare" is at least 40
+    And the property "contentItem.children.0.lineCount" of "bare" is 1
+
   Scenario: A named theme restyles the check box
     Given the file "Main.ljos":
       """

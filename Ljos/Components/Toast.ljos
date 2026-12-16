@@ -58,9 +58,10 @@ Rectangle {
     readonly property bool sliding: !Motion.reduced
     property real rise: 0
 
-    // Puts the keyboard on its close button.
+    // Puts the keyboard on its close button, ringed: a hotkey brought it
+    // there, and the reader has to see where the keyboard went.
     function reach() {
-        close.forceActiveFocus()
+        close.forceActiveFocus(FocusReason.Shortcut)
     }
 
     function leave() {
@@ -148,6 +149,7 @@ Rectangle {
         }
         Button {
             id: close
+            objectName: toast.objectName.length > 0 ? `${toast.objectName}-close` : ""
             text: t`Close`
             iconName: "x"
             square: true

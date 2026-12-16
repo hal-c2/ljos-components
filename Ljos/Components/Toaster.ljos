@@ -54,15 +54,6 @@ Item {
         onActed: toaster.acted(key, action)
         onGone: toaster.drop(key)
         onNoticeLeavingChanged: if (noticeLeaving) leave()
-        Connections {
-            target: toaster
-            function onReachedChanged() {
-                if (toaster.reached === noticeKey) {
-                    reach()
-                    toaster.reached = 0
-                }
-            }
-        }
     }
 
     // An action on a notice was pressed: which notice, and what it said.
@@ -80,8 +71,6 @@ Item {
     readonly property real roomHeight: stack.Window.height
 
     property int next: 1
-    // The notice the hotkey asked to take the keyboard; 0 none.
-    property int reached: 0
     // The last item outside the stack that had the keyboard: where the
     // keyboard goes back to when a notice holding it goes, as the popup
     // this stack used to be gave it back.
@@ -95,11 +84,13 @@ Item {
     Shortcut {
         sequence: toaster.hotkey
         enabled: notices.count > 0
+        // The newest notice is asked itself, whatever the delegate takes:
+        // a using file's own Toast reaches its close button as ours does.
         onActivated: {
             toaster.remember()
-            const row = notices.get(toaster.atTop ? 0 : notices.count - 1)
-            if (typeof row === "object" && row !== null && "noticeKey" in row && typeof row.noticeKey === "number")
-                toaster.reached = row.noticeKey
+            const newest = line.itemAt(toaster.atTop ? 0 : notices.count - 1)
+            if (toaster.isToast(newest))
+                newest.reach()
         }
     }
 
@@ -123,8 +114,10 @@ Item {
             notices.insert(0, row)
         else
             notices.append(row)
+        // One pushed out goes as one let go does: if the keyboard was on
+        // it, the keyboard goes back.
         while (notices.count > limit)
-            notices.remove(atTop ? notices.count - 1 : 0)
+            dropAt(atTop ? notices.count - 1 : 0)
         return key
     }
 
@@ -151,6 +144,11 @@ Item {
         return typeof o === "object" && o !== null && "forceActiveFocus" in o
     }
 
+    // A Repeater gives its items untyped; a notice is a Toast.
+    function isToast(o: unknown): o is Toast {
+        return typeof o === "object" && o !== null && "reach" in o
+    }
+
     // Whether the keyboard is on this item or on something inside it.
     function under(item: Item): bool {
         let at = stack.Window.activeFocusItem
@@ -169,7 +167,10 @@ Item {
     }
 
     function drop(key: int) {
-        const i = find(key)
+        dropAt(find(key))
+    }
+
+    function dropAt(i: int) {
         // Only the notice the keyboard is on gives it back, and only to
         // where the keyboard last was: another notice going, or one the
         // keyboard has left, leaves it where it is.

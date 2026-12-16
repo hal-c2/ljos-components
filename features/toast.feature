@@ -90,6 +90,7 @@ Feature: Toast
     And the user presses "Alt+T"
     Then the property "waiting" of "toast1" is true
     And the accessibility tree's focus is the "button" named "Close"
+    And the property "visualFocus" of "toast1-close" is true
     When 1500 milliseconds pass
     Then the property "count" of "toaster" is 1
     When the user presses "Space"
@@ -134,6 +135,19 @@ Feature: Toast
     And 300 milliseconds pass
     Then the property "count" of "toaster" is 0
     And the accessibility tree's focus is the "button" named "Second"
+
+  Scenario: A notice pushed out by newer ones while the keyboard is on it gives the keyboard back
+    When "Main.ljos" is loaded
+    And the method "saved" of "root" is called
+    And 300 milliseconds pass
+    And the user presses "Alt+T"
+    Then the property "focused" of "toast1" is true
+    When the method "failed" of "root" is called
+    And the method "undoable" of "root" is called
+    And the method "quick" of "root" is called
+    And 300 milliseconds pass
+    Then the property "count" of "toaster" is 3
+    And the accessibility tree's focus is the "button" named "First"
 
   Scenario: Its close button and its action let it go
     When "Main.ljos" is loaded
@@ -267,6 +281,47 @@ Feature: Toast
       Then the property "count" of "toaster" is 1
       And the property "fill" of "mine1" is "#0e7c66"
       And the property "title" of "mine1" is "Saved"
+
+    Scenario: The hotkey takes the keyboard to a using file's own toast too, which takes the toaster's time
+      Given the file "Main.ljos":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        Item {
+            id: root
+            objectName: "root"
+            width: 500; height: 400
+            function saved() { toaster.show("Saved", "Your changes are kept.") }
+            Button { objectName: "first"; text: "First"; focus: true }
+            Toaster {
+                id: toaster
+                objectName: "toaster"
+                duration: 1000
+                hotkey: "F8"
+                delegate: Toast {
+                    required property int noticeKey
+                    required property string noticeTitle
+                    required property int noticeDuration
+                    objectName: "mine" + noticeKey
+                    key: noticeKey
+                    title: noticeTitle
+                    duration: noticeDuration
+                    onGone: toaster.drop(key)
+                }
+            }
+        }
+        """
+      When "Main.ljos" is loaded
+      And the method "saved" of "root" is called
+      And 300 milliseconds pass
+      Then the property "duration" of "mine1" is 1000
+      When the user presses "F8"
+      Then the accessibility tree's focus is the "button" named "Close"
+      When the user presses "Space"
+      And 300 milliseconds pass
+      Then the property "count" of "toaster" is 0
+      And the accessibility tree's focus is the "button" named "First"
 
     Scenario: A using file's toast that takes the notice's text writes the line under the title
       Given the file "Main.ljos":

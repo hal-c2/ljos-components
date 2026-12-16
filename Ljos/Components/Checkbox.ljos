@@ -21,7 +21,8 @@ CheckBox {
 
     property L.Color color: "base"
     property L.Size size: "md"
-    // Read with its name by a screen reader.
+    // A line under the text, in the muted ink, read with its name by a
+    // screen reader.
     property string hint: ""
 
     readonly property bool marked: checkState !== CheckState.Unchecked
@@ -47,8 +48,10 @@ CheckBox {
     hoverEnabled: true
     padding: 0
     spacing: L.padding(size) / 2
-    implicitHeight: L.fieldHeight(size)
-    implicitWidth: text.length > 0 ? label.implicitWidth : side
+    // A hint is a line more under the first, which stays the field's
+    // height so the box beside it stands where it stands without one.
+    implicitHeight: L.fieldHeight(size) + label.bottomPadding
+    implicitWidth: text.length > 0 || hint.length > 0 ? Math.max(label.implicitWidth, label.leftPadding + note.implicitWidth + label.rightPadding) : side
     opacity: enabled ? 1 : 0.5
     font.pixelSize: L.fontSize(size)
 
@@ -59,7 +62,7 @@ CheckBox {
     indicator: Rectangle {
         id: square
         x: box.mirrored ? box.width - width : 0
-        y: (box.height - height) / 2
+        y: (box.height - label.bottomPadding - height) / 2
         width: box.side
         height: box.side
         radius: box.radius
@@ -110,6 +113,21 @@ CheckBox {
         font.italic: box.font.italic
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
+        bottomPadding: note.visible ? note.implicitHeight : 0
         Accessible.ignored: true
+
+        Text {
+            id: note
+            visible: box.hint.length > 0
+            x: label.leftPadding
+            y: label.height - label.bottomPadding
+            width: Math.max(0, label.width - label.leftPadding - label.rightPadding)
+            text: box.hint
+            color: Look.muted
+            font.family: box.font.family
+            font.pixelSize: box.font.pixelSize - 1
+            wrap: Text.WordWrap
+            Accessible.ignored: true
+        }
     }
 }

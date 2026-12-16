@@ -142,12 +142,34 @@ C.Control {
     }
 
     contentItem: Item {
+        // The slides fill it, so its corners are theirs: drawn as they are
+        // when the corners are square, or through a mask of the rounded
+        // shape when they are not, as AspectRatio cuts what is in it. The
+        // slides still take the pointer.
         C.SwipeView {
             id: view
             objectName: carousel.objectName.length > 0 ? carousel.objectName + "-view" : ""
             anchors.fill: parent
             clip: true
             focusPolicy: FocusPolicy.None
+            layer.enabled: carousel.radius > 0
+            opacity: carousel.radius > 0 ? 0 : 1
+        }
+        Rectangle {
+            id: cut
+            anchors.fill: parent
+            radius: carousel.radius
+            // Only the mask's coverage counts, never its colour.
+            fill: rgba(0, 0, 0, 1)
+            layer.enabled: true
+            visible: false
+        }
+        MultiEffect {
+            anchors.fill: parent
+            visible: carousel.radius > 0
+            source: view
+            maskSource: cut
+            maskEnabled: true
         }
 
         // The focus ring, over the slides.

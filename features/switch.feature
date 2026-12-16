@@ -93,6 +93,42 @@ Feature: Switch
     When 300 milliseconds pass
     Then the property "onKnob" of "wifi" is 1
 
+  Scenario: A hint is drawn under the text, and the switch grows to hold it
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 300; height: 300
+          Switch { objectName: "plain"; text: "Bluetooth" }
+          Switch { objectName: "hinted"; text: "Wi-Fi"; hint: "Joins known networks"; y: 60 }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "contentItem.children.0.visible" of "plain" is false
+    And the property "contentItem.children.0.visible" of "hinted" is true
+    And the property "contentItem.children.0.text" of "hinted" is "Joins known networks"
+    And the property "contentItem.children.0.y" of "hinted" is at least 30
+    And the property "height" of "plain" is 40
+    And the property "height" of "hinted" is at least 52
+    And the property "indicator.y" of "plain" is 8.5
+    And the property "indicator.y" of "hinted" is 8.5
+    And the "switch" named "Wi-Fi" is described as "Joins known networks"
+
+  Scenario: A hint with no text beside it still has room
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Row {
+          Switch { objectName: "bare"; hint: "Optional" }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "contentItem.children.0.visible" of "bare" is true
+    And the property "contentItem.children.0.width" of "bare" is at least 40
+    And the property "contentItem.children.0.lineCount" of "bare" is 1
+
   Scenario: A named theme restyles the switch
     Given the file "Main.ljos":
       """
