@@ -55,6 +55,14 @@ Feature: Carousel
     When the user clicks the "button" "Previous slide"
     Then the property "currentIndex" of "c" is 1
 
+  Scenario: Its round corners cut the slides, which still take the pointer
+    When "Main.ljos" is loaded
+    Then the pixel at 200, 150 of the window is "#ff0000"
+    And the pixel at 51, 51 of the window is not "#ff0000"
+    And the pixel at 348, 248 of the window is not "#ff0000"
+    When the user clicks the "button" "Next slide"
+    Then the property "currentIndex" of "c" is 1
+
   Scenario: The arrow keys go along the slides once it has the focus
     When "Main.ljos" is loaded
     And the user presses "Tab"
