@@ -662,9 +662,11 @@ Toaster {
         required property int noticeKey
         required property string noticeTitle
         required property string noticeText
+        required property int noticeDuration
         key: noticeKey
         title: noticeTitle
         description: noticeText
+        duration: noticeDuration
         onGone: toaster.drop(key)
     }
 }

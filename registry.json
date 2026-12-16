@@ -401,7 +401,7 @@
     "toast": {
       "files": ["Toast.ljos", "Toaster.ljos"],
       "needs": ["look", "glyph", "button"],
-      "example": "Toaster {\n    id: toaster\n    position: \"top-center\"\n    delegate: Toast {\n        required property int noticeKey\n        required property string noticeTitle\n        required property string noticeText\n        key: noticeKey\n        title: noticeTitle\n        description: noticeText\n        onGone: toaster.drop(key)\n    }\n}",
+      "example": "Toaster {\n    id: toaster\n    position: \"top-center\"\n    delegate: Toast {\n        required property int noticeKey\n        required property string noticeTitle\n        required property string noticeText\n        required property int noticeDuration\n        key: noticeKey\n        title: noticeTitle\n        description: noticeText\n        duration: noticeDuration\n        onGone: toaster.drop(key)\n    }\n}",
       "knobs": [
         {"name": "position", "kind": "choice", "values": ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"], "how": "variant", "what": "Where the stack shows"},
         {"name": "duration", "kind": "number", "min": 0, "max": 20000, "how": "property", "what": "How long a notice stays, in ms, unless given its own"},
