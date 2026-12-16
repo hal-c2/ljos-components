@@ -106,7 +106,10 @@ Column {
         }
 
         indicator: Glyph {
-            x: box.width - width - select.padding
+            // The box is as wide as the select. Read from the select: asked
+            // of the box first, the web runtime settles the Column at the
+            // box's implicit width, not the 280 it declares.
+            x: select.width - width - select.padding
             y: (box.height - height) / 2
             name: "chevron-down"
             size: L.iconSize(select.size)
