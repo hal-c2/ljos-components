@@ -20,11 +20,13 @@
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
-import Ljos.Controls
+// Under a name: Ljos.Controls has a `Calendar` of its own (ljos-ui
+// b61a09b0), and an import comes before this directory's.
+import Ljos.Controls as T
 import "look.ts" as L
 import "calendar.ts" as C
 
-AbstractButton {
+T.AbstractButton {
     id: picker
 
     property string label: t`Date`
