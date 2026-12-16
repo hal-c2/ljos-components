@@ -56,23 +56,23 @@
     "button": {
       "files": ["Button.ljos"],
       "needs": ["look", "glyph", "spinner"],
-      "example": "Button {\n    text: t`Book`\n    color: \"primary\"\n    font.weight: Font.Bold\n    onClicked: console.log(\"booked\")\n}",
+      "example": "Column {\n    width: 240\n    spacing: 8\n    Button {\n        text: t`Book`\n        color: \"primary\"\n        font.weight: Font.Bold\n        onClicked: console.log(\"booked\")\n    }\n    Button { text: t`Maybe later`; variant: \"ghost\" }\n}",
       "knobs": [
-        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
-        {"name": "variant", "kind": "choice", "type": "L.Variant", "how": "variant", "what": "Solid, soft, outline, dash, ghost or link"},
-        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size, padding and icon size together"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "Its fill at rest; hover and press follow it"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "Its text, icon and spinner"},
-        {"name": "line", "kind": "color", "how": "property", "what": "The line of an outline or a dash, or a base button's border"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The plate's corners (a joined button rounds only the row's outer ones)"},
-        {"name": "padding", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The space either side of the content"},
-        {"name": "font", "kind": "font", "how": "property", "what": "The text's family, size, weight and style (`font.weight: Font.Bold`)"},
-        {"name": "iconName", "kind": "icon", "how": "property", "what": "A Lucide icon before the text"},
-        {"name": "text", "kind": "text", "how": "property", "what": "What it says, and what a screen reader reads"},
-        {"name": "loading", "kind": "bool", "how": "property", "what": "Busy: a spinner for the icon, and presses do nothing"},
-        {"name": "wide", "kind": "bool", "how": "property", "what": "As wide as its parent gives it"},
-        {"name": "square", "kind": "bool", "how": "property", "what": "Square, for an icon alone"},
-        {"name": "circle", "kind": "bool", "how": "property", "what": "Round, for an icon alone"},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in", "on": ["Button"]},
+        {"name": "variant", "kind": "choice", "type": "L.Variant", "how": "variant", "what": "Solid, soft, outline, dash, ghost or link", "on": ["Button"]},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size, padding and icon size together", "on": ["Button"]},
+        {"name": "ground", "kind": "color", "how": "property", "what": "Its fill at rest; hover and press follow it", "on": ["Button"]},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its text, icon and spinner", "on": ["Button"]},
+        {"name": "line", "kind": "color", "how": "property", "what": "The line of an outline or a dash, or a base button's border", "on": ["Button"]},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The plate's corners (a joined button rounds only the row's outer ones)", "on": ["Button"]},
+        {"name": "padding", "kind": "number", "min": 0, "max": 48, "how": "property", "what": "The space either side of the content", "on": ["Button"]},
+        {"name": "font", "kind": "font", "how": "property", "what": "The text's family, size, weight and style (`font.weight: Font.Bold`)", "on": ["Button"]},
+        {"name": "iconName", "kind": "icon", "how": "property", "what": "A Lucide icon before the text", "on": ["Button"]},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it says, and what a screen reader reads", "on": ["Button"]},
+        {"name": "loading", "kind": "bool", "how": "property", "what": "Busy: a spinner for the icon, and presses do nothing", "on": ["Button"]},
+        {"name": "wide", "kind": "bool", "how": "property", "what": "As wide as its parent gives it", "on": ["Button"]},
+        {"name": "square", "kind": "bool", "how": "property", "what": "Square, for an icon alone", "on": ["Button"]},
+        {"name": "circle", "kind": "bool", "how": "property", "what": "Round, for an icon alone", "on": ["Button"]},
         {"name": "background", "kind": "part", "how": "part", "what": "The plate, replaced whole"},
         {"name": "contentItem", "kind": "part", "how": "part", "what": "The spinner, icon and text, replaced whole"},
         {"name": "clicked", "kind": "signal", "how": "signal", "what": "A press by pointer, Space or a screen reader (`onClicked`)"}
@@ -81,19 +81,19 @@
     "badge": {
       "files": ["Badge.ljos"],
       "needs": ["look", "glyph"],
-      "example": "Badge {\n    text: t`New`\n    color: \"accent\"\n    font.weight: Font.Bold\n}",
+      "example": "Row {\n    spacing: 8\n    Badge {\n        text: t`New`\n        color: \"accent\"\n        font.weight: Font.Bold\n    }\n    Badge { text: t`Beta`; variant: \"outline\" }\n}",
       "knobs": [
-        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
-        {"name": "variant", "kind": "choice", "type": "L.Variant", "how": "variant", "what": "Solid, soft, outline, dash, ghost or link"},
-        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size, padding and icon size together"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "Its fill"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "Its text and icon"},
-        {"name": "line", "kind": "color", "how": "property", "what": "Its border"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Its corners"},
-        {"name": "padding", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The space either side of its text"},
-        {"name": "font", "kind": "font", "how": "property", "what": "Its text's family, size, weight and style"},
-        {"name": "iconName", "kind": "icon", "how": "property", "what": "A Lucide icon before the text"},
-        {"name": "text", "kind": "text", "how": "property", "what": "What it says"}
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in", "on": ["Badge"]},
+        {"name": "variant", "kind": "choice", "type": "L.Variant", "how": "variant", "what": "Solid, soft, outline, dash, ghost or link", "on": ["Badge"]},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size, padding and icon size together", "on": ["Badge"]},
+        {"name": "ground", "kind": "color", "how": "property", "what": "Its fill", "on": ["Badge"]},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its text and icon", "on": ["Badge"]},
+        {"name": "line", "kind": "color", "how": "property", "what": "Its border", "on": ["Badge"]},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "Its corners", "on": ["Badge"]},
+        {"name": "padding", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The space either side of its text", "on": ["Badge"]},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its text's family, size, weight and style", "on": ["Badge"]},
+        {"name": "iconName", "kind": "icon", "how": "property", "what": "A Lucide icon before the text", "on": ["Badge"]},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it says", "on": ["Badge"]}
       ]
     },
     "card": {
@@ -187,22 +187,22 @@
     "select": {
       "files": ["Select.ljos"],
       "needs": ["look", "glyph"],
-      "example": "Select {\n    label: t`Size`\n    model: [t`Small`, t`Medium`, t`Large`]\n    font.pixelSize: 16\n    onActivated: index => console.log(index)\n}",
+      "example": "Column {\n    spacing: 12\n    Select {\n        label: t`Size`\n        model: [t`Small`, t`Medium`, t`Large`]\n        font.pixelSize: 16\n        onActivated: index => console.log(index)\n    }\n    Select {\n        label: t`Colour`\n        model: [t`Red`, t`Green`, t`Blue`]\n        currentIndex: -1\n        placeholder: t`Pick a colour`\n        font.pixelSize: 16\n    }\n}",
       "knobs": [
-        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together"},
-        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is"},
-        {"name": "ghost", "kind": "bool", "how": "property", "what": "No fill or edge until hovered"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "The box's fill; hover follows it"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "The chosen text and the label"},
-        {"name": "faint", "kind": "color", "how": "property", "what": "The placeholder and the arrow"},
-        {"name": "line", "kind": "color", "how": "property", "what": "The box's edge at rest"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The box's corners"},
-        {"name": "padding", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "The space inside the box"},
-        {"name": "font", "kind": "font", "how": "property", "what": "The chosen text and the rows; the label and hint take its family"},
-        {"name": "label", "kind": "text", "how": "property", "what": "Above the box, and what a screen reader names it"},
-        {"name": "hint", "kind": "text", "how": "property", "what": "Below the box"},
-        {"name": "error", "kind": "text", "how": "property", "what": "Below the box in the error colour, in place of the hint"},
-        {"name": "placeholder", "kind": "text", "how": "property", "what": "Shown while nothing is chosen"},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Height, type size and padding together", "on": ["Select"]},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its focus edge is", "on": ["Select"]},
+        {"name": "ghost", "kind": "bool", "how": "property", "what": "No fill or edge until hovered", "on": ["Select"]},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The box's fill; hover follows it", "on": ["Select"]},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The chosen text and the label", "on": ["Select"]},
+        {"name": "faint", "kind": "color", "how": "property", "what": "The placeholder and the arrow", "on": ["Select"]},
+        {"name": "line", "kind": "color", "how": "property", "what": "The box's edge at rest", "on": ["Select"]},
+        {"name": "radius", "kind": "number", "min": 0, "max": 40, "how": "property", "what": "The box's corners", "on": ["Select"]},
+        {"name": "padding", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "The space inside the box", "on": ["Select"]},
+        {"name": "font", "kind": "font", "how": "property", "what": "The chosen text and the rows; the label and hint take its family", "on": ["Select"]},
+        {"name": "label", "kind": "text", "how": "property", "what": "Above the box, and what a screen reader names it", "on": ["Select"]},
+        {"name": "hint", "kind": "text", "how": "property", "what": "Below the box", "on": ["Select"]},
+        {"name": "error", "kind": "text", "how": "property", "what": "Below the box in the error colour, in place of the hint", "on": ["Select"]},
+        {"name": "placeholder", "kind": "text", "how": "property", "what": "Shown while nothing is chosen", "on": ["Select"]},
         {"name": "background", "kind": "part", "how": "part", "what": "The box's plate, replaced whole"},
         {"name": "contentItem", "kind": "part", "how": "part", "what": "The chosen text, replaced whole"},
         {"name": "indicator", "kind": "part", "how": "part", "what": "The arrow, replaced whole"},
@@ -233,21 +233,21 @@
     "switch": {
       "files": ["Switch.ljos"],
       "needs": ["look"],
-      "example": "Switch {\n    text: t`Wi-Fi`\n    checked: true\n    font.weight: Font.DemiBold\n}",
+      "example": "Column {\n    spacing: 12\n    Switch {\n        text: t`Wi-Fi`\n        checked: true\n        font.weight: Font.DemiBold\n    }\n    Switch { text: t`Bluetooth` }\n}",
       "knobs": [
-        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in"},
-        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Track size and type size together"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "The track off; hover follows it"},
-        {"name": "line", "kind": "color", "how": "property", "what": "The track's edge off"},
-        {"name": "thumb", "kind": "color", "how": "property", "what": "The knob off"},
-        {"name": "mark", "kind": "color", "how": "property", "what": "The track on"},
-        {"name": "markInk", "kind": "color", "how": "property", "what": "The knob on"},
-        {"name": "markLine", "kind": "color", "how": "property", "what": "The track's edge on"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "Its text"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 20, "how": "property", "what": "The track's corners"},
-        {"name": "font", "kind": "font", "how": "property", "what": "Its text's type"},
-        {"name": "text", "kind": "text", "how": "property", "what": "What it says, and what a screen reader names it"},
-        {"name": "hint", "kind": "text", "how": "property", "what": "A line under the text"},
+        {"name": "color", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours it is drawn in", "on": ["Switch"]},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Track size and type size together", "on": ["Switch"]},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The track off; hover follows it", "on": ["Switch"]},
+        {"name": "line", "kind": "color", "how": "property", "what": "The track's edge off", "on": ["Switch"]},
+        {"name": "thumb", "kind": "color", "how": "property", "what": "The knob off", "on": ["Switch"]},
+        {"name": "mark", "kind": "color", "how": "property", "what": "The track on", "on": ["Switch"]},
+        {"name": "markInk", "kind": "color", "how": "property", "what": "The knob on", "on": ["Switch"]},
+        {"name": "markLine", "kind": "color", "how": "property", "what": "The track's edge on", "on": ["Switch"]},
+        {"name": "ink", "kind": "color", "how": "property", "what": "Its text", "on": ["Switch"]},
+        {"name": "radius", "kind": "number", "min": 0, "max": 20, "how": "property", "what": "The track's corners", "on": ["Switch"]},
+        {"name": "font", "kind": "font", "how": "property", "what": "Its text's type", "on": ["Switch"]},
+        {"name": "text", "kind": "text", "how": "property", "what": "What it says, and what a screen reader names it", "on": ["Switch"]},
+        {"name": "hint", "kind": "text", "how": "property", "what": "A line under the text", "on": ["Switch"]},
         {"name": "toggled", "kind": "signal", "how": "signal", "what": "Turned on or off by the user (`onToggled`)"}
       ]
     },
@@ -318,7 +318,7 @@
     "sheet": {
       "files": ["Sheet.ljos"],
       "needs": ["look", "button"],
-      "example": "Sheet {\n    id: filters\n    side: \"left\"\n    title: t`Filters`\n    font.pixelSize: 22\n    actions: [Button { text: t`Apply`; color: \"primary\"; onClicked: filters.accept() }]\n}",
+      "example": "Sheet {\n    id: filters\n    side: \"left\"\n    title: t`Filters`\n    description: t`Narrow the list down.`\n    font.pixelSize: 22\n    actions: [Button { text: t`Apply`; color: \"primary\"; onClicked: filters.accept() }]\n}",
       "knobs": [
         {"name": "side", "kind": "choice", "values": ["left", "right", "top", "bottom"], "how": "variant", "what": "The edge it comes from"},
         {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "How far it reaches in"},
@@ -445,12 +445,12 @@
     "skeleton": {
       "files": ["Skeleton.ljos"],
       "needs": ["look"],
-      "example": "Column {\n    spacing: 10\n    Skeleton { width: 200; height: 16 }\n    Skeleton { width: 160; height: 12 }\n    Skeleton { width: 180; height: 12 }\n}",
+      "example": "Column {\n    spacing: 12\n    Skeleton { width: 240; height: 96 }\n    Row {\n        spacing: 12\n        Skeleton { width: 40; height: 40; circle: true }\n        Column {\n            spacing: 8\n            Skeleton { width: 180; height: 14 }\n            Skeleton { width: 120; height: 12 }\n        }\n    }\n}",
       "knobs": [
-        {"name": "circle", "kind": "bool", "how": "property", "what": "Round, as a stand-in for an avatar"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "Its tint; the light that sweeps is mixed from it"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "Its corners"},
-        {"name": "running", "kind": "bool", "how": "property", "what": "Whether the light sweeps (still with reduced motion)"}
+        {"name": "circle", "kind": "bool", "how": "property", "what": "Round, as a stand-in for an avatar", "on": ["Skeleton"]},
+        {"name": "ground", "kind": "color", "how": "property", "what": "Its tint; the light that sweeps is mixed from it", "on": ["Skeleton"]},
+        {"name": "radius", "kind": "number", "min": 0, "max": 32, "how": "property", "what": "Its corners", "on": ["Skeleton"]},
+        {"name": "running", "kind": "bool", "how": "property", "what": "Whether the light sweeps (still with reduced motion)", "on": ["Skeleton"]}
       ]
     },
     "progress": {
@@ -477,7 +477,7 @@
     "table": {
       "files": ["Table.ljos", "table.ts"],
       "needs": ["look", "glyph"],
-      "example": "Table {\n    width: 280\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: [{ name: \"notes.md\", size: \"4 kB\" }, { name: \"photo.jpg\", size: \"2 MB\" }]\n    selected: [0]\n    zebra: true\n    font.pixelSize: 15\n}",
+      "example": "Table {\n    width: 280; height: 150\n    columns: [{ key: \"name\", title: t`Name`, sortable: true }, { key: \"size\", title: t`Size`, align: \"end\" }]\n    rows: [\n        { name: \"notes.md\", size: \"4 kB\" }, { name: \"photo.jpg\", size: \"2 MB\" },\n        { name: \"song.ogg\", size: \"6 MB\" }, { name: \"talk.pdf\", size: \"1 MB\" },\n        { name: \"video.mp4\", size: \"80 MB\" }, { name: \"zip.tar\", size: \"12 MB\" }\n    ]\n    selected: [0]\n    zebra: true\n    font.pixelSize: 15\n}",
       "knobs": [
         {"name": "columns", "kind": "list", "how": "property", "what": "Its columns: key, title, sortable, align, width"},
         {"name": "rows", "kind": "list", "how": "property", "what": "Its rows: a cell under each column's key"},
@@ -567,22 +567,22 @@
     "date-picker": {
       "files": ["DatePicker.ljos", "Calendar.ljos", "calendar.ts"],
       "needs": ["look", "glyph"],
-      "example": "DatePicker {\n    label: t`Due`\n    date: ({ year: 2026, month: 3, day: 15 })\n    iconName: \"calendar\"\n    onPicked: (date: C.PlainDate) => console.log(date)\n}",
+      "example": "Column {\n    spacing: 12\n    DatePicker {\n        label: t`Check-in`\n        date: ({ year: 2026, month: 3, day: 15 })\n        iconName: \"calendar\"\n        onPicked: (date: C.PlainDate) => console.log(date)\n    }\n    DatePicker { label: t`Check-out`; iconName: \"calendar\" }\n}",
       "knobs": [
-        {"name": "label", "kind": "text", "how": "property", "what": "What a screen reader calls it"},
-        {"name": "placeholder", "kind": "text", "how": "property", "what": "What the field says without a date"},
-        {"name": "pattern", "kind": "text", "how": "property", "what": "How the date is written (the locale's long pattern)"},
-        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its height, type, icons and days"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "The field's, the popover's and the days' ground"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "The date, the month and the days"},
-        {"name": "line", "kind": "color", "how": "property", "what": "The field's, the popover's and today's edge"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 999, "how": "property", "what": "The field's, the month buttons' and the days' corners"},
-        {"name": "boxRadius", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The popover's corners"},
-        {"name": "hoverGround", "kind": "color", "how": "property", "what": "A hovered day's or button's ground"},
-        {"name": "chosenGround", "kind": "color", "how": "property", "what": "The picked day's ground"},
-        {"name": "chosenInk", "kind": "color", "how": "property", "what": "The picked day's number"},
-        {"name": "iconName", "kind": "icon", "how": "property", "what": "The Lucide icon in the field"},
-        {"name": "font", "kind": "font", "how": "property", "what": "The field's and the calendar's type"}
+        {"name": "label", "kind": "text", "how": "property", "what": "What a screen reader calls it", "on": ["DatePicker"]},
+        {"name": "placeholder", "kind": "text", "how": "property", "what": "What the field says without a date", "on": ["DatePicker"]},
+        {"name": "pattern", "kind": "text", "how": "property", "what": "How the date is written (the locale's long pattern)", "on": ["DatePicker"]},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "Its height, type, icons and days", "on": ["DatePicker"]},
+        {"name": "ground", "kind": "color", "how": "property", "what": "The field's, the popover's and the days' ground", "on": ["DatePicker"]},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The date, the month and the days", "on": ["DatePicker"]},
+        {"name": "line", "kind": "color", "how": "property", "what": "The field's, the popover's and today's edge", "on": ["DatePicker"]},
+        {"name": "radius", "kind": "number", "min": 0, "max": 999, "how": "property", "what": "The field's, the month buttons' and the days' corners", "on": ["DatePicker"]},
+        {"name": "boxRadius", "kind": "number", "min": 0, "max": 24, "how": "property", "what": "The popover's corners", "on": ["DatePicker"]},
+        {"name": "hoverGround", "kind": "color", "how": "property", "what": "A hovered day's or button's ground", "on": ["DatePicker"]},
+        {"name": "chosenGround", "kind": "color", "how": "property", "what": "The picked day's ground", "on": ["DatePicker"]},
+        {"name": "chosenInk", "kind": "color", "how": "property", "what": "The picked day's number", "on": ["DatePicker"]},
+        {"name": "iconName", "kind": "icon", "how": "property", "what": "The Lucide icon in the field", "on": ["DatePicker"]},
+        {"name": "font", "kind": "font", "how": "property", "what": "The field's and the calendar's type", "on": ["DatePicker"]}
       ]
     },
     "combobox": {
@@ -626,17 +626,17 @@
     "kbd": {
       "files": ["Kbd.ljos"],
       "needs": ["look"],
-      "example": "Kbd {\n    keys: [\"Ctrl\", \"K\"]\n}",
+      "example": "Row {\n    spacing: 8\n    Kbd { keys: [\"Ctrl\", \"K\"] }\n    Kbd { text: \"Esc\" }\n}",
       "knobs": [
-        {"name": "text", "kind": "text", "how": "property", "what": "One key's name"},
-        {"name": "keys", "kind": "list", "how": "property", "what": "Several keys pressed together, with + between"},
-        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "The cap's height and the type's size"},
-        {"name": "ground", "kind": "color", "how": "property", "what": "Each cap's fill"},
-        {"name": "ink", "kind": "color", "how": "property", "what": "The key's name"},
-        {"name": "line", "kind": "color", "how": "property", "what": "Each cap's edge and its thicker foot"},
-        {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "what": "Each cap's corners"},
-        {"name": "font", "kind": "font", "how": "property", "what": "The keys' family (monospace), size, weight and style"},
-        {"name": "spacing", "kind": "number", "min": 0, "max": 16, "how": "property", "what": "The space between the keys of a chord"}
+        {"name": "text", "kind": "text", "how": "property", "what": "One key's name", "on": ["Kbd"]},
+        {"name": "keys", "kind": "list", "how": "property", "what": "Several keys pressed together, with + between", "on": ["Kbd"]},
+        {"name": "size", "kind": "choice", "type": "L.Size", "how": "variant", "what": "The cap's height and the type's size", "on": ["Kbd"]},
+        {"name": "ground", "kind": "color", "how": "property", "what": "Each cap's fill", "on": ["Kbd"]},
+        {"name": "ink", "kind": "color", "how": "property", "what": "The key's name", "on": ["Kbd"]},
+        {"name": "line", "kind": "color", "how": "property", "what": "Each cap's edge and its thicker foot", "on": ["Kbd"]},
+        {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "what": "Each cap's corners", "on": ["Kbd"]},
+        {"name": "font", "kind": "font", "how": "property", "what": "The keys' family (monospace), size, weight and style", "on": ["Kbd"]},
+        {"name": "spacing", "kind": "number", "min": 0, "max": 16, "how": "property", "what": "The space between the keys of a chord", "on": ["Kbd"]}
       ]
     },
     "slider": {
@@ -935,7 +935,7 @@
     "sidebar": {
       "files": ["Sidebar.ljos"],
       "needs": ["look", "sheet", "menu"],
-      "example": "Sidebar {\n    id: side\n    label: t`Workspace`\n    height: 200\n    full: 220\n    Menu {\n        label: t`Platform`\n        MenuLink { text: t`Home`; iconName: \"house\"; current: true }\n        MenuLink { text: t`Inbox`; iconName: \"inbox\" }\n    }\n}",
+      "example": "Sidebar {\n    id: side\n    label: t`Workspace`\n    height: 200\n    full: 220\n    Menu {\n        label: t`Platform`\n        MenuLink { text: t`Home`; iconName: \"house\"; current: true }\n        MenuLink { text: t`Inbox`; iconName: \"inbox\" }\n    }\n    Menu {\n        label: t`Projects`\n        MenuLink { text: t`Ljós`; iconName: \"folder\" }\n    }\n}",
       "knobs": [
         {"name": "ground", "kind": "color", "how": "property", "what": "Its fill beside the page (none on a phone, where it is a sheet)"},
         {"name": "line", "kind": "color", "how": "property", "what": "The line it meets the page by"},
@@ -1069,7 +1069,7 @@
     "carousel": {
       "files": ["Carousel.ljos"],
       "needs": ["button", "glyph", "look"],
-      "example": "Carousel {\n    id: slides\n    label: t`Featured`\n    width: 320; height: 180\n    previousButton.color: \"primary\"\n    nextButton.color: \"primary\"\n    Rectangle { fill: Look.primary; Text { anchors.centerIn: parent; text: t`One`; color: Look.primaryContent; font.pixelSize: 28 } }\n    Rectangle { fill: Look.secondary; Text { anchors.centerIn: parent; text: t`Two`; color: Look.secondaryContent; font.pixelSize: 28 } }\n}",
+      "example": "Carousel {\n    id: slides\n    label: t`Featured`\n    width: 320; height: 180\n    previousButton.color: \"primary\"\n    nextButton.color: \"primary\"\n    Text { text: t`Fast to start`; color: Look.baseContent; font.pixelSize: 26; font.weight: Font.Bold; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }\n    Text { text: t`Easy to change`; color: Look.baseContent; font.pixelSize: 26; font.weight: Font.Bold; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }\n}",
       "knobs": [
         {"name": "ground", "kind": "color", "how": "property", "what": "Its fill behind the slides"},
         {"name": "radius", "kind": "number", "how": "property", "what": "Its corners", "min": 0, "max": 40},
@@ -1211,7 +1211,7 @@
     "chat-bubble": {
       "files": ["ChatBubble.ljos", "chat.ts"],
       "needs": ["look", "avatar"],
-      "example": "ChatBubble {\n    side: \"end\"; author: \"Ada\"; time: \"12:45\"; text: t`On my way`\n    color: \"primary\"; font.pixelSize: 15\n}",
+      "example": "ChatBubble {\n    side: \"end\"; author: \"Ada\"; time: \"12:45\"\n    text: t`On my way. The train runs ten minutes late, so start without me`\n    color: \"primary\"; font.pixelSize: 15\n}",
       "knobs": [
         {"name": "side", "kind": "choice", "how": "variant", "what": "Which side it sits on", "type": "C.Side", "values": ["start", "end"]},
         {"name": "color", "kind": "choice", "how": "variant", "what": "The bubble's colour from the look", "type": "L.Color"},

@@ -115,11 +115,16 @@ Spinner {
 `Button`
 
 ```qml
-Button {
-    text: t`Book`
-    color: "primary"
-    font.weight: Font.Bold
-    onClicked: console.log("booked")
+Column {
+    width: 240
+    spacing: 8
+    Button {
+        text: t`Book`
+        color: "primary"
+        font.weight: Font.Bold
+        onClicked: console.log("booked")
+    }
+    Button { text: t`Maybe later`; variant: "ghost" }
 }
 ```
 
@@ -149,10 +154,14 @@ Button {
 `Badge`
 
 ```qml
-Badge {
-    text: t`New`
-    color: "accent"
-    font.weight: Font.Bold
+Row {
+    spacing: 8
+    Badge {
+        text: t`New`
+        color: "accent"
+        font.weight: Font.Bold
+    }
+    Badge { text: t`Beta`; variant: "outline" }
 }
 ```
 
@@ -297,11 +306,21 @@ Textarea {
 `Select`
 
 ```qml
-Select {
-    label: t`Size`
-    model: [t`Small`, t`Medium`, t`Large`]
-    font.pixelSize: 16
-    onActivated: index => console.log(index)
+Column {
+    spacing: 12
+    Select {
+        label: t`Size`
+        model: [t`Small`, t`Medium`, t`Large`]
+        font.pixelSize: 16
+        onActivated: index => console.log(index)
+    }
+    Select {
+        label: t`Colour`
+        model: [t`Red`, t`Green`, t`Blue`]
+        currentIndex: -1
+        placeholder: t`Pick a colour`
+        font.pixelSize: 16
+    }
 }
 ```
 
@@ -360,10 +379,14 @@ Checkbox {
 `Switch`
 
 ```qml
-Switch {
-    text: t`Wi-Fi`
-    checked: true
-    font.weight: Font.DemiBold
+Column {
+    spacing: 12
+    Switch {
+        text: t`Wi-Fi`
+        checked: true
+        font.weight: Font.DemiBold
+    }
+    Switch { text: t`Bluetooth` }
 }
 ```
 
@@ -507,6 +530,7 @@ Sheet {
     id: filters
     side: "left"
     title: t`Filters`
+    description: t`Narrow the list down.`
     font.pixelSize: 22
     actions: [Button { text: t`Apply`; color: "primary"; onClicked: filters.accept() }]
 }
@@ -706,10 +730,17 @@ Row {
 
 ```qml
 Column {
-    spacing: 10
-    Skeleton { width: 200; height: 16 }
-    Skeleton { width: 160; height: 12 }
-    Skeleton { width: 180; height: 12 }
+    spacing: 12
+    Skeleton { width: 240; height: 96 }
+    Row {
+        spacing: 12
+        Skeleton { width: 40; height: 40; circle: true }
+        Column {
+            spacing: 8
+            Skeleton { width: 180; height: 14 }
+            Skeleton { width: 120; height: 12 }
+        }
+    }
 }
 ```
 
@@ -755,9 +786,13 @@ Progress {
 
 ```qml
 Table {
-    width: 280
+    width: 280; height: 150
     columns: [{ key: "name", title: t`Name`, sortable: true }, { key: "size", title: t`Size`, align: "end" }]
-    rows: [{ name: "notes.md", size: "4 kB" }, { name: "photo.jpg", size: "2 MB" }]
+    rows: [
+        { name: "notes.md", size: "4 kB" }, { name: "photo.jpg", size: "2 MB" },
+        { name: "song.ogg", size: "6 MB" }, { name: "talk.pdf", size: "1 MB" },
+        { name: "video.mp4", size: "80 MB" }, { name: "zip.tar", size: "12 MB" }
+    ]
     selected: [0]
     zebra: true
     font.pixelSize: 15
@@ -891,11 +926,15 @@ CommandPalette {
 `DatePicker`, `Calendar`
 
 ```qml
-DatePicker {
-    label: t`Due`
-    date: ({ year: 2026, month: 3, day: 15 })
-    iconName: "calendar"
-    onPicked: (date: C.PlainDate) => console.log(date)
+Column {
+    spacing: 12
+    DatePicker {
+        label: t`Check-in`
+        date: ({ year: 2026, month: 3, day: 15 })
+        iconName: "calendar"
+        onPicked: (date: C.PlainDate) => console.log(date)
+    }
+    DatePicker { label: t`Check-out`; iconName: "calendar" }
 }
 ```
 
@@ -975,8 +1014,10 @@ Separator {
 `Kbd`
 
 ```qml
-Kbd {
-    keys: ["Ctrl", "K"]
+Row {
+    spacing: 8
+    Kbd { keys: ["Ctrl", "K"] }
+    Kbd { text: "Esc" }
 }
 ```
 
@@ -1436,6 +1477,10 @@ Sidebar {
         MenuLink { text: t`Home`; iconName: "house"; current: true }
         MenuLink { text: t`Inbox`; iconName: "inbox" }
     }
+    Menu {
+        label: t`Projects`
+        MenuLink { text: t`Ljós`; iconName: "folder" }
+    }
 }
 ```
 
@@ -1642,8 +1687,8 @@ Carousel {
     width: 320; height: 180
     previousButton.color: "primary"
     nextButton.color: "primary"
-    Rectangle { fill: Look.primary; Text { anchors.centerIn: parent; text: t`One`; color: Look.primaryContent; font.pixelSize: 28 } }
-    Rectangle { fill: Look.secondary; Text { anchors.centerIn: parent; text: t`Two`; color: Look.secondaryContent; font.pixelSize: 28 } }
+    Text { text: t`Fast to start`; color: Look.baseContent; font.pixelSize: 26; font.weight: Font.Bold; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+    Text { text: t`Easy to change`; color: Look.baseContent; font.pixelSize: 26; font.weight: Font.Bold; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
 }
 ```
 
@@ -1857,7 +1902,8 @@ Timeline {
 
 ```qml
 ChatBubble {
-    side: "end"; author: "Ada"; time: "12:45"; text: t`On my way`
+    side: "end"; author: "Ada"; time: "12:45"
+    text: t`On my way. The train runs ten minutes late, so start without me`
     color: "primary"; font.pixelSize: 15
 }
 ```
