@@ -1211,7 +1211,7 @@
     "chat-bubble": {
       "files": ["ChatBubble.ljos", "chat.ts"],
       "needs": ["look", "avatar"],
-      "example": "ChatBubble {\n    side: \"end\"; author: \"Ada\"; time: \"12:45\"\n    text: t`On my way. The train runs ten minutes late, so start without me`\n    color: \"primary\"; font.pixelSize: 15\n}",
+      "example": "ChatBubble {\n    side: \"end\"; author: \"Ada\"; time: \"12:45\"\n    text: t`On my way, the train is late`\n    color: \"primary\"; font.pixelSize: 15\n}",
       "knobs": [
         {"name": "side", "kind": "choice", "how": "variant", "what": "Which side it sits on", "type": "C.Side", "values": ["start", "end"]},
         {"name": "color", "kind": "choice", "how": "variant", "what": "The bubble's colour from the look", "type": "L.Color"},

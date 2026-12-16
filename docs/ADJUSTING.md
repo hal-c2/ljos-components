@@ -1905,7 +1905,7 @@ Timeline {
 ```qml
 ChatBubble {
     side: "end"; author: "Ada"; time: "12:45"
-    text: t`On my way. The train runs ten minutes late, so start without me`
+    text: t`On my way, the train is late`
     color: "primary"; font.pixelSize: 15
 }
 ```
