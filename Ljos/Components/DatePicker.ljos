@@ -111,6 +111,10 @@ T.AbstractButton {
         id: pop
         objectName: "popover"
         padding: 12
+        // As wide as the calendar's seven days: a popup sizes what it
+        // holds to the room inside its padding, and the calendar lays its
+        // days and arrows out on that width.
+        width: 7 * days.cell + leftPadding + rightPadding
         focus: true
         // It grows in a little as it fades; with reduced motion the engine
         // keeps only the fade.
