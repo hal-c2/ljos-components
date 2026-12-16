@@ -90,6 +90,7 @@ Feature: Toast
     And the user presses "Alt+T"
     Then the property "waiting" of "toast1" is true
     And the accessibility tree's focus is the "button" named "Close"
+    And the property "visualFocus" of "toast1-close" is true
     When 1500 milliseconds pass
     Then the property "count" of "toaster" is 1
     When the user presses "Space"
