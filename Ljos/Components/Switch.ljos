@@ -22,7 +22,8 @@ Switch {
 
     property L.Color color: "base"
     property L.Size size: "md"
-    // Read with its name by a screen reader.
+    // A line under the text, in the muted ink, read with its name by a
+    // screen reader.
     property string hint: ""
 
     // Off: the track's fill and edge (hover follows the fill), and the
@@ -51,8 +52,10 @@ Switch {
     hoverEnabled: true
     padding: 0
     spacing: L.padding(size) / 2
-    implicitHeight: L.fieldHeight(size)
-    implicitWidth: text.length > 0 ? label.implicitWidth : trackWidth
+    // A hint is a line more under the first, which stays the field's
+    // height so the track beside it stands where it stands without one.
+    implicitHeight: L.fieldHeight(size) + label.bottomPadding
+    implicitWidth: text.length > 0 ? Math.max(label.implicitWidth, label.leftPadding + note.implicitWidth + label.rightPadding) : trackWidth
     opacity: enabled ? 1 : 0.5
     font.pixelSize: L.fontSize(size)
 
@@ -63,7 +66,7 @@ Switch {
     indicator: Rectangle {
         id: track
         x: toggle.mirrored ? toggle.width - width : 0
-        y: (toggle.height - height) / 2
+        y: (toggle.height - label.bottomPadding - height) / 2
         width: toggle.trackWidth
         height: toggle.knobSide + 8
         radius: toggle.radius
@@ -140,6 +143,21 @@ Switch {
         font.italic: toggle.font.italic
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
+        bottomPadding: note.visible ? note.implicitHeight : 0
         Accessible.ignored: true
+
+        Text {
+            id: note
+            visible: toggle.hint.length > 0
+            x: label.leftPadding
+            y: label.height - label.bottomPadding
+            width: Math.max(0, label.width - label.leftPadding - label.rightPadding)
+            text: toggle.hint
+            color: Look.muted
+            font.family: toggle.font.family
+            font.pixelSize: toggle.font.pixelSize - 1
+            wrap: Text.WordWrap
+            Accessible.ignored: true
+        }
     }
 }
