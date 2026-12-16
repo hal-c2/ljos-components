@@ -136,6 +136,19 @@ Feature: Toast
     Then the property "count" of "toaster" is 0
     And the accessibility tree's focus is the "button" named "Second"
 
+  Scenario: A notice pushed out by newer ones while the keyboard is on it gives the keyboard back
+    When "Main.ljos" is loaded
+    And the method "saved" of "root" is called
+    And 300 milliseconds pass
+    And the user presses "Alt+T"
+    Then the property "focused" of "toast1" is true
+    When the method "failed" of "root" is called
+    And the method "undoable" of "root" is called
+    And the method "quick" of "root" is called
+    And 300 milliseconds pass
+    Then the property "count" of "toaster" is 3
+    And the accessibility tree's focus is the "button" named "First"
+
   Scenario: Its close button and its action let it go
     When "Main.ljos" is loaded
     And the method "undoable" of "root" is called

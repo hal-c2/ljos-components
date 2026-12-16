@@ -114,8 +114,10 @@ Item {
             notices.insert(0, row)
         else
             notices.append(row)
+        // One pushed out goes as one let go does: if the keyboard was on
+        // it, the keyboard goes back.
         while (notices.count > limit)
-            notices.remove(atTop ? notices.count - 1 : 0)
+            dropAt(atTop ? notices.count - 1 : 0)
         return key
     }
 
@@ -165,7 +167,10 @@ Item {
     }
 
     function drop(key: int) {
-        const i = find(key)
+        dropAt(find(key))
+    }
+
+    function dropAt(i: int) {
         // Only the notice the keyboard is on gives it back, and only to
         // where the keyboard last was: another notice going, or one the
         // keyboard has left, leaves it where it is.

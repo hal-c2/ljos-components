@@ -144,6 +144,20 @@ Feature: Checkbox
     And the property "indicator.y" of "hinted" is 10.5
     And the "checkbox" named "Wi-Fi" is described as "You can leave at any time."
 
+  Scenario: A hint with no text beside it still has room
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Row {
+          Checkbox { objectName: "bare"; hint: "Optional" }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "contentItem.children.0.visible" of "bare" is true
+    And the property "contentItem.children.0.width" of "bare" is at least 40
+    And the property "contentItem.children.0.lineCount" of "bare" is 1
+
   Scenario: A named theme restyles the check box
     Given the file "Main.ljos":
       """

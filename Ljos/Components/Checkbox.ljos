@@ -51,7 +51,7 @@ CheckBox {
     // A hint is a line more under the first, which stays the field's
     // height so the box beside it stands where it stands without one.
     implicitHeight: L.fieldHeight(size) + label.bottomPadding
-    implicitWidth: text.length > 0 ? Math.max(label.implicitWidth, label.leftPadding + note.implicitWidth + label.rightPadding) : side
+    implicitWidth: text.length > 0 || hint.length > 0 ? Math.max(label.implicitWidth, label.leftPadding + note.implicitWidth + label.rightPadding) : side
     opacity: enabled ? 1 : 0.5
     font.pixelSize: L.fontSize(size)
 

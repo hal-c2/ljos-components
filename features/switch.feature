@@ -115,6 +115,20 @@ Feature: Switch
     And the property "indicator.y" of "hinted" is 8.5
     And the "switch" named "Wi-Fi" is described as "Joins known networks"
 
+  Scenario: A hint with no text beside it still has room
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Row {
+          Switch { objectName: "bare"; hint: "Optional" }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "contentItem.children.0.visible" of "bare" is true
+    And the property "contentItem.children.0.width" of "bare" is at least 40
+    And the property "contentItem.children.0.lineCount" of "bare" is 1
+
   Scenario: A named theme restyles the switch
     Given the file "Main.ljos":
       """
