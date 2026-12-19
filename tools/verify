@@ -20,10 +20,27 @@ SOURCE = HERE / "Ljos" / "Components"
 def uncommented(code: str) -> str:
     """`code` without its comments, so that neither a commented-out block
     nor a word a comment says counts as what the code is or declares. A
-    `//` in a string (an address) is kept: a comment starts a line or
-    follows a space."""
-    code = re.sub(r"/\*.*?\*/", " ", code, flags=re.S)
-    return re.sub(r"(^|\s)//[^\n]*", r"\1", code)
+    `//` or `/*` in a string (an address) is the string's."""
+    out, i, n = [], 0, len(code)
+    while i < n:
+        c = code[i]
+        if c in "\"'`":
+            j = i + 1
+            while j < n and code[j] != c:
+                j += 2 if code[j] == "\\" else 1
+            out.append(code[i:j + 1])
+            i = j + 1
+        elif code.startswith("//", i):
+            j = code.find("\n", i)
+            i = n if j < 0 else j
+        elif code.startswith("/*", i):
+            j = code.find("*/", i + 2)
+            out.append(" ")
+            i = n if j < 0 else j + 2
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
 
 
 def declared(typ: str, seen: tuple[str, ...] = ()) -> str:
