@@ -61,6 +61,24 @@ def problems(catalogue: dict) -> list[str]:
             for typ in knob.get("on", []):
                 if typ not in types:
                     out.append(f"{name}: the knob `{knob['name']}` is on {typ}, which is none of its types")
+    # A knob with no `on` gets its control on the example's outermost
+    # block, where ljos.dev's card sets it (a part is only listed). Where that block is one of the component's
+    # several types, the knob is that type's: one only another type has
+    # (a RadialProgress's `side` on a Progress) would get a control that
+    # changes nothing, though the word is in the component's files.
+    for name, entry in reg.items():
+        types = {f[:-5] for f in entry["files"] if f.endswith(".ljos")}
+        root = re.search(r"([A-Z][\w.]*)\s*\{", entry.get("example", ""))
+        if len(types) < 2 or root is None or root.group(1) not in types:
+            continue
+        root = root.group(1)
+        text = (SOURCE / f"{root}.ljos").read_text()
+        for knob in entry.get("knobs", []):
+            word = knob["name"]
+            if knob.get("kind") == "part" or "on" in knob or "." in word or word in INHERITED:
+                continue
+            if not re.search(rf"\b{re.escape(word)}\b", text):
+                out.append(f"{name}: the knob `{word}` is not {root}'s, the example's; say which type has it with `on`")
     # An example draws in the look's colours (`Look.primary`, `Look.base200`),
     # so it follows light and dark and the theme wherever it is shown; a
     # colour's code would keep one ground in every theme.

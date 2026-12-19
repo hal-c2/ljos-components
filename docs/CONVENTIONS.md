@@ -66,7 +66,10 @@ lists how, per component). So every component:
 - Lists these as its `knobs` in registry.json; `tools/adjusting` writes
   docs/ADJUSTING.md from them, ljos.dev makes live controls of them,
   and a scenario under its feature's "Rule: A using file changes …"
-  sets the knobs and reads them back.
+  sets the knobs and reads them back. Where it is several types, a knob
+  only some of them have names them in `on`: ljos.dev sets a knob without
+  `on` on the example's outermost block, and a type without the property
+  would not change. `tools/verify` holds this.
 - Shows its `example` (registry.json) as it is by default: what it holds
   and says, never a colour or measure knob of its own (`ground`,
   `radius`, `padding` …). ljos.dev starts its live controls from the
