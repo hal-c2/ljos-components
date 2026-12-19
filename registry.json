@@ -466,10 +466,10 @@
         {"name": "track", "kind": "color", "how": "property", "what": "The track under the fill"},
         {"name": "thickness", "kind": "number", "min": 2, "max": 24, "how": "property", "what": "How thick the bar or the ring's line is"},
         {"name": "radius", "kind": "number", "min": 0, "max": 12, "how": "property", "what": "The bar's corners (round until set)"},
-        {"name": "side", "kind": "number", "min": 32, "max": 200, "how": "property", "what": "A RadialProgress's width"},
-        {"name": "showsValue", "kind": "bool", "how": "property", "what": "Whether a RadialProgress writes the value in its middle"},
-        {"name": "valueInk", "kind": "color", "how": "property", "what": "The colour of a RadialProgress's value"},
-        {"name": "font", "kind": "font", "how": "property", "what": "The type of a RadialProgress's value"},
+        {"name": "side", "kind": "number", "min": 32, "max": 200, "how": "property", "on": ["RadialProgress"], "what": "A RadialProgress's width"},
+        {"name": "showsValue", "kind": "bool", "how": "property", "on": ["RadialProgress"], "what": "Whether a RadialProgress writes the value in its middle"},
+        {"name": "valueInk", "kind": "color", "how": "property", "on": ["RadialProgress"], "what": "The colour of a RadialProgress's value"},
+        {"name": "font", "kind": "font", "how": "property", "on": ["RadialProgress"], "what": "The type of a RadialProgress's value"},
         {"name": "background", "kind": "part", "how": "part", "what": "The bar's track, replaced whole"},
         {"name": "contentItem", "kind": "part", "how": "part", "what": "The fill (or the ring), replaced whole"}
       ]

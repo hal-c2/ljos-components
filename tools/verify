@@ -17,6 +17,44 @@ HERE = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = HERE / "Ljos" / "Components"
 
 
+def uncommented(code: str) -> str:
+    """`code` without its comments, so that neither a commented-out block
+    nor a word a comment says counts as what the code is or declares. A
+    `//` or `/*` in a string (an address) is the string's."""
+    out, i, n = [], 0, len(code)
+    while i < n:
+        c = code[i]
+        if c in "\"'`":
+            j = i + 1
+            while j < n and code[j] != c:
+                j += 2 if code[j] == "\\" else 1
+            out.append(code[i:j + 1])
+            i = j + 1
+        elif code.startswith("//", i):
+            j = code.find("\n", i)
+            i = n if j < 0 else j
+        elif code.startswith("/*", i):
+            j = code.find("*/", i + 2)
+            out.append(" ")
+            i = n if j < 0 else j + 2
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def declared(typ: str, seen: tuple[str, ...] = ()) -> str:
+    """The code of the type `typ` of Ljos/Components and of each of this
+    directory's types it is built on (a ThemeController is a Select), so
+    that what it has from them is its own too."""
+    path = SOURCE / f"{typ}.ljos"
+    if typ in seen or not path.exists():
+        return ""
+    code = uncommented(path.read_text())
+    base = re.search(r"^([A-Z]\w*)\s*\{", code, re.M)
+    return code + (declared(base.group(1), (*seen, typ)) if base else "")
+
+
 def type_lines(entry: dict) -> list[str]:
     """The qmldir lines of a component's types: its own, else one per .ljos."""
     if "types" in entry:
@@ -61,6 +99,27 @@ def problems(catalogue: dict) -> list[str]:
             for typ in knob.get("on", []):
                 if typ not in types:
                     out.append(f"{name}: the knob `{knob['name']}` is on {typ}, which is none of its types")
+    # A knob with no `on` gets its control on the example's outermost
+    # block, where ljos.dev's card sets it (a part is only listed). Where that block is one of the component's
+    # several types, the knob is that type's: one only another type has
+    # (a RadialProgress's `side` on a Progress) would get a control that
+    # changes nothing, though the word is in the component's files.
+    for name, entry in reg.items():
+        types = {f[:-5] for f in entry["files"] if f.endswith(".ljos")}
+        root = re.search(r"([A-Z][\w.]*)\s*\{", uncommented(entry.get("example", "")))
+        if len(types) < 2 or root is None or root.group(1) not in types:
+            continue
+        root = root.group(1)
+        # A missing file is told above.
+        if not (SOURCE / f"{root}.ljos").exists():
+            continue
+        text = declared(root)
+        for knob in entry.get("knobs", []):
+            word = knob["name"]
+            if knob.get("kind") == "part" or "on" in knob or "." in word or word in INHERITED:
+                continue
+            if not re.search(rf"\b{re.escape(word)}\b", text):
+                out.append(f"{name}: the knob `{word}` is not {root}'s, the example's; say which type has it with `on`")
     # An example draws in the look's colours (`Look.primary`, `Look.base200`),
     # so it follows light and dark and the theme wherever it is shown; a
     # colour's code would keep one ground in every theme.
@@ -177,6 +236,7 @@ INHERITED = {
     "fill", "radius", "border", "opened", "closed", "aboutToShow", "aboutToHide",
     "accepted", "rejected", "activated", "moved", "value", "from", "to", "stepSize",
     "currentIndex", "model", "placeholderText", "textEdited", "editingFinished",
+    "title",
 }
 
 
