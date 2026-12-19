@@ -17,6 +17,27 @@ HERE = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = HERE / "Ljos" / "Components"
 
 
+def uncommented(code: str) -> str:
+    """`code` without its comments, so that neither a commented-out block
+    nor a word a comment says counts as what the code is or declares. A
+    `//` in a string (an address) is kept: a comment starts a line or
+    follows a space."""
+    code = re.sub(r"/\*.*?\*/", " ", code, flags=re.S)
+    return re.sub(r"(^|\s)//[^\n]*", r"\1", code)
+
+
+def declared(typ: str, seen: tuple[str, ...] = ()) -> str:
+    """The code of the type `typ` of Ljos/Components and of each of this
+    directory's types it is built on (a ThemeController is a Select), so
+    that what it has from them is its own too."""
+    path = SOURCE / f"{typ}.ljos"
+    if typ in seen or not path.exists():
+        return ""
+    code = uncommented(path.read_text())
+    base = re.search(r"^([A-Z]\w*)\s*\{", code, re.M)
+    return code + (declared(base.group(1), (*seen, typ)) if base else "")
+
+
 def type_lines(entry: dict) -> list[str]:
     """The qmldir lines of a component's types: its own, else one per .ljos."""
     if "types" in entry:
@@ -68,11 +89,14 @@ def problems(catalogue: dict) -> list[str]:
     # changes nothing, though the word is in the component's files.
     for name, entry in reg.items():
         types = {f[:-5] for f in entry["files"] if f.endswith(".ljos")}
-        root = re.search(r"([A-Z][\w.]*)\s*\{", entry.get("example", ""))
+        root = re.search(r"([A-Z][\w.]*)\s*\{", uncommented(entry.get("example", "")))
         if len(types) < 2 or root is None or root.group(1) not in types:
             continue
         root = root.group(1)
-        text = (SOURCE / f"{root}.ljos").read_text()
+        # A missing file is told above.
+        if not (SOURCE / f"{root}.ljos").exists():
+            continue
+        text = declared(root)
         for knob in entry.get("knobs", []):
             word = knob["name"]
             if knob.get("kind") == "part" or "on" in knob or "." in word or word in INHERITED:
@@ -195,6 +219,7 @@ INHERITED = {
     "fill", "radius", "border", "opened", "closed", "aboutToShow", "aboutToHide",
     "accepted", "rejected", "activated", "moved", "value", "from", "to", "stepSize",
     "currentIndex", "model", "placeholderText", "textEdited", "editingFinished",
+    "title",
 }
 
 
