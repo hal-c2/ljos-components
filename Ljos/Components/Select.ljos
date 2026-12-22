@@ -1,9 +1,9 @@
 // A choice of one from a list, with its label above it and a hint or an
 // error below, as Input has. Built on ComboBox, so the arrow keys, Space,
 // Return and Escape work it, its list opens upward where there is no room
-// below, and a screen reader reads it as a combo box named by its label;
-// one without a label takes the `Accessible.name` set on the Select, or
-// else its placeholder.
+// below, and a screen reader reads it as a combo box named by the
+// `Accessible.name` set on the Select, else by the label, else by the
+// placeholder.
 //
 //     Select { label: t`Country`; model: ["Iceland", "Norway"]; onActivated: (i) => pick(i) }
 //     Select { label: t`Size`; model: sizes; size: "sm"; ghost: true }

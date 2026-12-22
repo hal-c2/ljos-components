@@ -1,8 +1,7 @@
 // A one-line text field with its label above it, a hint or an error
-// below. A screen reader names the field by the label; one without a
-// label takes the `Accessible.name` set on the Input, or else its
-// placeholder. An error is read with it, and the field is marked invalid
-// while there is one.
+// below. A screen reader names the field by the `Accessible.name` set on
+// the Input, else by the label, else by the placeholder. An error is read
+// with it, and the field is marked invalid while there is one.
 //
 //     Input { label: t`Email`; placeholder: "you@example.com"; error: Check.email(text) }
 //     Input { Accessible.name: t`Search`; placeholder: t`Title or author` }
