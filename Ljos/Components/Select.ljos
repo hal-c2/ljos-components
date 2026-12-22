@@ -1,7 +1,9 @@
 // A choice of one from a list, with its label above it and a hint or an
 // error below, as Input has. Built on ComboBox, so the arrow keys, Space,
 // Return and Escape work it, its list opens upward where there is no room
-// below, and a screen reader reads it as a combo box named by its label.
+// below, and a screen reader reads it as a combo box named by its label;
+// one without a label takes the `Accessible.name` set on the Select, or
+// else its placeholder.
 //
 //     Select { label: t`Country`; model: ["Iceland", "Norway"]; onActivated: (i) => pick(i) }
 //     Select { label: t`Size`; model: sizes; size: "sm"; ghost: true }
@@ -61,6 +63,10 @@ Column {
 
     readonly property bool invalid: error.length > 0
 
+    // The control inside takes the name set here: said by this item too, a
+    // screen reader would read it twice.
+    Accessible.ignored: true
+
     implicitWidth: 280
     spacing: 6
 
@@ -88,7 +94,7 @@ Column {
         enabled: select.enabled
         onActivated: (index: int) => select.activated(index)
 
-        Accessible.name: select.label
+        Accessible.name: L.firstName(select.Accessible.name, select.label, select.placeholder)
         Accessible.description: select.invalid ? select.error : select.hint
 
         // Not editable (typing to filter is Combobox's), so its row is a

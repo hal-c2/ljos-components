@@ -43,6 +43,22 @@ Feature: FAB
     Then the property "log" of "root" is "1;"
     And the property "opened" of "f" is false
 
+  Scenario: A name set on it is what its button and its actions are called
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 300
+          Fab { x: 320; y: 220; text: "Create"; Accessible.name: "Add to the album"; model: ["Photo"] }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the accessibility tree has a "button" named "Add to the album"
+    And the accessibility tree has no "group" named "Add to the album"
+    When the user clicks the "button" "Add to the album"
+    Then the accessibility tree has a "dialog" named "Add to the album"
+
   Scenario: Escape closes them, and so does the button
     Given the file "Main.ljos":
       """

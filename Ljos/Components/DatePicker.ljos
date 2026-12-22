@@ -74,8 +74,9 @@ T.AbstractButton {
     }
 
     Accessible.role: Accessible.Button
-    Accessible.name: label
-    Accessible.description: text.length > 0 ? text : placeholder
+    Accessible.name: L.firstName(label, placeholder)
+    // Without a date, the placeholder, unless that is already its name.
+    Accessible.description: text.length > 0 ? text : picker.Accessible.name === placeholder ? "" : placeholder
     Accessible.expandable: true
     Accessible.expanded: pop.visible
 

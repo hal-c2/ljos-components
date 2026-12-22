@@ -110,6 +110,8 @@ Dialog {
             placeholderText: box.placeholder
             placeholderTextColor: box.muted
             Accessible.name: box.placeholder
+            // A field describes itself by its placeholder: here its name.
+            Accessible.description: ""
 
             Keys.onPressed: (event: KeyEvent) => {
                 if (event.key === Key.Down)
@@ -163,7 +165,7 @@ Dialog {
                 boundsBehavior: Flickable.StopAtBounds
                 onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
                 Accessible.role: Accessible.List
-                Accessible.name: box.label
+                Accessible.name: L.firstName(box.Accessible.name, box.label)
 
                 delegate: box.delegate
             }

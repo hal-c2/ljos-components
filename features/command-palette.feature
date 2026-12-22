@@ -40,6 +40,7 @@ Feature: Command palette
     And 300 milliseconds pass
     Then the accessibility tree has a "dialog" named "Command palette"
     And the accessibility tree has a "textinput" named "Type a command or search…"
+    And the "textinput" named "Type a command or search…" is described as ""
     And the accessibility tree has a "list" named "Command palette"
     And the accessibility tree has a "listboxoption" named "New file"
     And the accessibility tree has a "label" named "View"

@@ -1,8 +1,8 @@
 // A text field with things fixed at its start and end inside the one
 // frame, as shadcn's input group and daisyUI's input with a label inside:
-// a glyph, a word ("https://", "kg"), or buttons put in it. The label above
-// names the field for a screen reader and the words at its ends are read
-// with the hint, so "kg" is not lost. The frame takes the focus ring
+// a glyph, a word ("https://", "kg"), or buttons put in it. A screen
+// reader names the field as it does an Input's, and the words at its ends
+// are read with the hint, so "kg" is not lost. The frame takes the focus ring
 // while the field has the keyboard; the edge's colour fades, nothing moves.
 //
 //     InputGroup { label: t`Search`; startIcon: "search"; placeholder: t`Find a file` }
@@ -61,6 +61,10 @@ Column {
     readonly property string spoken: [prefix.length > 0 ? t`Starts with ${prefix}` : "",
         suffix.length > 0 ? t`Ends with ${suffix}` : "", invalid ? error : hint]
         .filter((s: string) => s.length > 0).join(". ")
+
+    // The control inside takes the name set here: said by this item too, a
+    // screen reader would read it twice.
+    Accessible.ignored: true
 
     implicitWidth: 280
     spacing: 6
@@ -136,7 +140,7 @@ Column {
                 background: Item {}
                 Layout.alignment: Align.VCenter
 
-                Accessible.name: group.label
+                Accessible.name: L.firstName(group.Accessible.name, group.label, group.placeholder)
                 Accessible.description: group.spoken
             }
             Text {

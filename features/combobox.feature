@@ -50,6 +50,30 @@ Feature: Combobox
     And the "listboxoption" named "Apple" is selected
     And the "listboxoption" named "Grape" is not selected
 
+  Scenario Outline: A combobox without a label is named by the name set on it, or by its placeholder
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 400
+          Combobox { objectName: "other"; options: [{ value: "apple", label: "Apple" }]; <given> }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the accessibility tree has a "editablecombobox" named "<name>"
+    And the "editablecombobox" named "<name>" is described as "<described>"
+    When the user clicks the "editablecombobox" "<name>"
+    And the user presses "Down"
+    And 300 milliseconds pass
+    Then the accessibility tree has a "listbox" named "<name>"
+
+    Examples:
+      | given                                                   | name       | described  |
+      | Accessible.name: "Fruit"; placeholderText: "Any fruit"  | Fruit      | Any fruit  |
+      | placeholderText: "Any fruit"                            | Any fruit  |            |
+      | label: "Fruit"; placeholderText: "Any fruit"            | Fruit      | Any fruit  |
+
   Scenario: Typing filters the list, the options that start with it first
     When "Main.ljos" is loaded
     And the user clicks the "editablecombobox" "Fruit"

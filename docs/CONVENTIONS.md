@@ -86,6 +86,12 @@ lists how, per component). So every component:
   around here.
 - `Accessible.role`, `Accessible.name` (its text or label) and
   `Accessible.description` (hint, error, state) on every component.
+- A component around the control that takes the focus (Input's TextField)
+  names that control `L.firstName(root.Accessible.name, root.label,
+  root.placeholder)`: a using file names it as it names anything, and a
+  field that draws no label can still be named. Its root sets
+  `Accessible.ignored: true`, or a screen reader reads the name twice, and
+  a placeholder that became the name is left out of the description.
 - The focus ring is `Look.focusRing`, drawn while `visualFocus`.
 - Motion: durations from `Motion`. Under `Motion.reduced` movement gets
   shorter or becomes a fade; never jump to the end state. Expose what the

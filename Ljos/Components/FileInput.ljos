@@ -2,8 +2,9 @@
 // shadcn's input of type file: a "Choose file" button at its start, the
 // file's name after it. The button opens the system's file dialog (a
 // FileDialog), so the choosing is the system's own. A screen reader reads
-// the button named by `label` and described by the file chosen. The name
-// fades in when a file is chosen, with reduced motion too: a fade does not
+// the button named by the `Accessible.name` set on the FileInput, else by
+// `label`, else by what it says, and described by the file chosen. The
+// file's name fades in when a file is chosen, with reduced motion too: a fade does not
 // move.
 //
 //     FileInput { label: t`Resume`; nameFilters: [t`Documents (*.pdf *.odt)`]; onChosen: upload(file) }
@@ -72,6 +73,10 @@ Column {
     // Forgets the files chosen.
     function clear(): void { picked = [] }
 
+    // The control inside takes the name set here: said by this item too, a
+    // screen reader would read it twice.
+    Accessible.ignored: true
+
     implicitWidth: 320
     spacing: 6
     opacity: enabled ? 1 : 0.5
@@ -120,7 +125,7 @@ Column {
             joint: "first"
             enabled: input.enabled
             onClicked: dialog.open()
-            Accessible.name: input.label.length > 0 ? input.label : input.action
+            Accessible.name: L.firstName(input.Accessible.name, input.label, input.action)
             Accessible.description: [input.fileName.length > 0 ? input.fileName : t`No file chosen`,
                 input.invalid ? input.error : input.hint].filter((s: string) => s.length > 0).join(". ")
         }

@@ -28,6 +28,47 @@ Feature: Input group and OTP input
     Then the accessibility tree has a "textinput" named "Weight"
     And the "textinput" named "Weight" is described as "Starts with ≈. Ends with kg. To the nearest kilo"
 
+  Scenario Outline: <type> without a label is named by what is set on it
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 200
+          <type> { <given> }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the accessibility tree has a "textinput" named "<name>"
+    And the accessibility tree has no "group" named "<name>"
+    And the design audit does not report "a11y-unnamed-interactive"
+
+    Examples:
+      | type       | given                                             | name        |
+      | InputGroup | startIcon: "search"; Accessible.name: "Search"    | Search      |
+      | InputGroup | startIcon: "search"; placeholder: "Find a file"   | Find a file |
+      | InputGroup | label: "Weight"; Accessible.name: "Net weight"    | Net weight  |
+      | OtpInput   | Accessible.name: "Code"                           | Code        |
+      | OtpInput   | label: "Code"; Accessible.name: "Code from email" | Code from email |
+
+  Scenario Outline: <type> with no name of any kind is still an error
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 200
+          <type> { }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the design audit reports "a11y-unnamed-interactive"
+
+    Examples:
+      | type       |
+      | InputGroup |
+      | OtpInput   |
+
   Scenario: Typing goes into the field and a button at its end acts on it
     Given the file "Main.ljos":
       """

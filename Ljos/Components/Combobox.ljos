@@ -3,8 +3,8 @@
 // list; Up and Down move along it, Return or a click picks one and puts
 // its label in the field, and Escape closes the list and puts back the
 // label of the one picked before. A screen reader hears an editable combo
-// box named by the label, whether its list is open, and a list box whose
-// current option is selected.
+// box named by the label (or else by the placeholder), whether its list is
+// open, and a list box whose current option is selected.
 //
 //     Combobox {
 //         label: t`Framework`
@@ -121,7 +121,10 @@ TextField {
     }
 
     Accessible.role: Accessible.ComboBox
-    Accessible.name: label
+    Accessible.name: L.firstName(label, placeholderText)
+    // A field describes itself by its placeholder; one named by it would
+    // have it read twice.
+    Accessible.description: combo.Accessible.name === placeholderText ? "" : placeholderText
     Accessible.editable: true
     Accessible.expandable: true
     Accessible.expanded: combo.expanded
@@ -188,7 +191,7 @@ TextField {
                 boundsBehavior: Flickable.StopAtBounds
                 onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
                 Accessible.role: Accessible.List
-                Accessible.name: combo.label
+                Accessible.name: combo.Accessible.name
                 Accessible.selectable: true
 
                 delegate: combo.delegate
