@@ -25,7 +25,8 @@ import "look.ts" as L
 Item {
     id: fab
 
-    // What the button is called; a screen reader reads it.
+    // What the button is called; a screen reader reads it, or the
+    // `Accessible.name` set on the Fab in its place.
     property string text: t`Actions`
     property string iconName: "plus"
     // The mark the button shows while the actions are open.
@@ -140,6 +141,10 @@ Item {
         fab.activated(index)
     }
 
+    // The control inside takes the name set here: said by this item too, a
+    // screen reader would read it twice.
+    Accessible.ignored: true
+
     implicitWidth: main.implicitWidth
     implicitHeight: main.implicitHeight
 
@@ -153,6 +158,7 @@ Item {
         ink: fab.ink
         size: fab.size
         circle: true
+        Accessible.name: L.firstName(fab.Accessible.name, fab.text)
         onClicked: fab.opened ? actions.close() : actions.open()
 
         C.Popover {
@@ -166,7 +172,7 @@ Item {
             // The button is at the window's edge: the actions keep to its
             // right side and stand over it.
             x: main.width - width
-            Accessible.name: fab.text
+            Accessible.name: main.Accessible.name
 
             enter: Transition {
                 NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Motion.enterSmall; easing.type: Easing.OutCubic }

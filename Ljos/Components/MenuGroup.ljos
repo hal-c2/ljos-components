@@ -61,6 +61,10 @@ Column {
     Layout.fillWidth: vertical && !compact
     spacing: 2
 
+    // The control inside takes the name set here: said by this item too, a
+    // screen reader would read it twice.
+    Accessible.ignored: true
+
     Behavior on reveal {
         enabled: group.growing
         NumberAnimation { duration: group.expanded ? Motion.expandSmall : Motion.collapseSmall; easing.type: Easing.OutCubic }
@@ -78,7 +82,7 @@ Column {
         onClicked: group.expanded = !group.expanded
 
         Accessible.role: Accessible.Button
-        Accessible.name: group.text
+        Accessible.name: L.firstName(group.Accessible.name, group.text)
         Accessible.expandable: true
         Accessible.expanded: group.expanded
 

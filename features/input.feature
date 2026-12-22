@@ -23,6 +23,52 @@ Feature: Input and Textarea
     Then the accessibility tree has a "textinput" named "Email"
     And the "textinput" named "Email" is described as "We never share it."
 
+  Scenario Outline: <type> without a label is named by the name set on it, or by its placeholder
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 300
+          <type> { objectName: "f"; <given> }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the accessibility tree has a "<role>" named "<name>"
+    And the "<role>" named "<name>" is described as ""
+    And the accessibility tree has no "group" named "<name>"
+    And the design audit does not report "a11y-unnamed-interactive"
+
+    Examples:
+      | type     | role               | given                                                  | name         |
+      | Input    | textinput          | Accessible.name: "Search"                              | Search       |
+      | Input    | textinput          | placeholder: "Find a file"                             | Find a file  |
+      | Input    | textinput          | Accessible.name: "Search"; placeholder: "Find a file"  | Search       |
+      | Input    | textinput          | Accessible.name: "Work email"; label: "Email"          | Work email   |
+      | Input    | textinput          | label: "Email"; placeholder: "you@example.com"         | Email        |
+      | Textarea | multilinetextinput | Accessible.name: "Message"                             | Message      |
+      | Textarea | multilinetextinput | placeholder: "Say something"                           | Say something |
+      | Textarea | multilinetextinput | Accessible.name: "Message"; label: "Text"              | Message      |
+
+  Scenario Outline: <type> with no name of any kind is still an error
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 300
+          <type> { objectName: "f"; hint: "Up to you" }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the accessibility tree has a "<role>" named ""
+    And the design audit reports "a11y-unnamed-interactive"
+
+    Examples:
+      | type     | role               |
+      | Input    | textinput          |
+      | Textarea | multilinetextinput |
+
   Scenario: An error replaces the hint
     Given the file "Main.ljos":
       """

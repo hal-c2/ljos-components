@@ -1,7 +1,8 @@
 // A one-time code, typed into a row of boxes, as shadcn's input OTP. It is
 // one text field under the boxes, so typing, pasting, Backspace and a
-// screen reader see a single field named by `label`; only digits (or
-// letters and digits, `letters`) are taken, up to `length`. The box the
+// screen reader see a single field, named by the `Accessible.name` set on
+// the OtpInput, else by `label`; only digits (or letters and digits,
+// `letters`) are taken, up to `length`. The box the
 // next character goes into has the focus ring. A character pops into its
 // box; with reduced motion it only fades in. `completed` says the code is
 // whole.
@@ -103,6 +104,10 @@ Item {
     readonly property list<int> places: "x".repeat(Math.max(length, 0)).split("").map((_: string, i: number) => i)
     readonly property real gap: L.padding(size)
 
+    // The control inside takes the name set here: said by this item too, a
+    // screen reader would read it twice.
+    Accessible.ignored: true
+
     implicitWidth: boxes.implicitWidth
     implicitHeight: box
     opacity: enabled ? 1 : 0.5
@@ -122,7 +127,7 @@ Item {
         enabled: otp.enabled
         onTextChanged: if (text.length === otp.length) otp.completed(text)
 
-        Accessible.name: otp.label
+        Accessible.name: L.firstName(otp.Accessible.name, otp.label)
         Accessible.description: otp.hint.length > 0 ? otp.hint : t`${otp.length} characters`
     }
 

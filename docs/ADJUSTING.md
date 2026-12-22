@@ -260,10 +260,10 @@ Input {
 | `radius` | number | property | The field's corners |
 | `padding` | number | property | The space inside the field |
 | `font` | font | property | What is typed; the label and hint take its family |
-| `label` | text | property | Above the field, and what a screen reader names it |
+| `label` | text | property | Above the field, and what a screen reader names it (unless Accessible.name is set) |
 | `hint` | text | property | Below the field |
 | `error` | text | property | Below the field in the error colour, in place of the hint |
-| `placeholder` | text | property | Shown while it is empty |
+| `placeholder` | text | property | Shown while it is empty; its name for a screen reader when it has no other |
 | `text` | text | property | What it holds |
 | `readOnly` | bool | property | Can be read and copied, not changed |
 | `echoMode` | choice: `TextInput.Normal`, `TextInput.Password`, `TextInput.NoEcho`, `TextInput.PasswordEchoOnEdit` | property | How what is typed shows (TextInput.Password hides it) |
@@ -293,10 +293,10 @@ Textarea {
 | `padding` | number | property | The space inside the field |
 | `font` | font | property | What is typed; the label and hint take its family |
 | `rows` | number | property | How many lines tall it is |
-| `label` | text | property | Above the field, and what a screen reader names it |
+| `label` | text | property | Above the field, and what a screen reader names it (unless Accessible.name is set) |
 | `hint` | text | property | Below the field |
 | `error` | text | property | Below the field in the error colour, in place of the hint |
-| `placeholder` | text | property | Shown while it is empty |
+| `placeholder` | text | property | Shown while it is empty; its name for a screen reader when it has no other |
 | `text` | text | property | What it holds |
 | `readOnly` | bool | property | Can be read and copied, not changed |
 | `background` | part | part | The field's plate, replaced whole |
@@ -336,10 +336,10 @@ Column {
 | `radius` | number | property | The box's corners |
 | `padding` | number | property | The space inside the box |
 | `font` | font | property | The chosen text and the rows; the label and hint take its family |
-| `label` | text | property | Above the box, and what a screen reader names it |
+| `label` | text | property | Above the box, and what a screen reader names it (unless Accessible.name is set) |
 | `hint` | text | property | Below the box |
 | `error` | text | property | Below the box in the error colour, in place of the hint |
-| `placeholder` | text | property | Shown while nothing is chosen |
+| `placeholder` | text | property | Shown while nothing is chosen; its name for a screen reader when it has no other |
 | `background` | part | part | The box's plate, replaced whole |
 | `contentItem` | part | part | The chosen text, replaced whole |
 | `indicator` | part | part | The arrow, replaced whole |
@@ -943,7 +943,7 @@ Column {
 | Knob | Takes | How | What it changes |
 |---|---|---|---|
 | `label` | text | property | What a screen reader calls it |
-| `placeholder` | text | property | What the field says without a date |
+| `placeholder` | text | property | What the field says without a date; its name for a screen reader when it has no other |
 | `pattern` | text | property | How the date is written (the locale's long pattern) |
 | `size` | choice (`L.Size`) | variant | Its height, type, icons and days |
 | `ground` | color | property | The field's, the popover's and the days' ground |
@@ -1207,10 +1207,10 @@ InputGroup {
 | `endIcon` | icon | property | A Lucide glyph at its end |
 | `prefix` | text | property | A word fixed at its start |
 | `suffix` | text | property | A word fixed at its end |
-| `label` | text | property | The name above it, and what a screen reader calls it |
+| `label` | text | property | The name above it, and what a screen reader calls it (unless Accessible.name is set) |
 | `hint` | text | property | A line of help below it |
 | `error` | text | property | Marks it invalid and says why, in place of the hint |
-| `placeholder` | text | property | What it shows while empty |
+| `placeholder` | text | property | What it shows while empty; its name for a screen reader when it has no other |
 | `actions` | part | part | Buttons and other things put inside its end (its children) |
 | `accepted` | signal | signal | Enter in the field (`onAccepted`) |
 
@@ -1240,7 +1240,7 @@ OtpInput {
 | `length` | number | property | How many characters the code has |
 | `letters` | bool | property | Letters as well as digits |
 | `secret` | bool | property | The characters hidden, as dots |
-| `label` | text | property | What a screen reader calls it |
+| `label` | text | property | What a screen reader calls it (unless Accessible.name is set) |
 | `delegate` | part | part | A box, replaced whole; it is given its place as `modelData`, and reads `text` and `cursor` |
 | `completed` | signal | signal | The code is whole (`onCompleted`, with the code) |
 
@@ -1269,7 +1269,7 @@ FileInput {
 | `padding` | number | property | The space either side of the file's name |
 | `font` | font | property | The file name's type (`font.italic: true`) |
 | `action` | text | property | What its button says |
-| `label` | text | property | The name above it, and what a screen reader calls it |
+| `label` | text | property | The name above it, and what a screen reader calls it (unless Accessible.name is set) |
 | `hint` | text | property | A line of help below it |
 | `error` | text | property | Marks it invalid and says why, in place of the hint |
 | `multiple` | bool | property | More than one file |
@@ -1384,7 +1384,7 @@ ThemeController {
 | `themes` | list | property | The named themes it offers, in order (all of them unless given) |
 | `names` | list | property | What each theme is called, in the order of `themes` |
 | `systemText` | text | property | What the first entry, the system's own look, is called |
-| `label` | text | property | The name above it, and what a screen reader calls it |
+| `label` | text | property | The name above it, and what a screen reader calls it (unless Accessible.name is set) |
 | `color` | choice (`L.Color`) | variant | The colour of its edge while it has the keyboard (a Select's) |
 | `size` | choice (`L.Size`) | variant | Height, type size and padding together (a Select's) |
 | `ghost` | bool | variant | No edge or fill until hovered (a Select's) |

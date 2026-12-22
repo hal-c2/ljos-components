@@ -30,6 +30,27 @@ Feature: File input
     And the property "file" of "f" is "file:///home/user/my notes.txt"
     And the "button" named "Notes" is described as "my notes.txt"
 
+  Scenario Outline: Its button is named by the name set on it, its label, or what it says
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 500; height: 200
+          FileInput { <given> }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the "button" named "<name>" is described as "No file chosen"
+    And the accessibility tree has no "group" named "<name>"
+
+    Examples:
+      | given                                      | name        |
+      | Accessible.name: "Resume"                  | Resume      |
+      | Accessible.name: "Resume"; label: "File"   | Resume      |
+      | label: "File"                              | File        |
+      | action: "Pick a file"                      | Pick a file |
+
   Scenario: Several files are counted
     Given the file "Main.ljos":
       """

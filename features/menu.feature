@@ -71,6 +71,21 @@ Feature: Menu
     And the "button" named "Labels" is not expanded
     And the accessibility tree has no "link" named "Work"
 
+  Scenario: A name set on a group is what its button is called
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 300
+          MenuGroup { width: 200; text: "More"; Accessible.name: "More labels"; MenuLink { text: "Work" } }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the accessibility tree has a "button" named "More labels"
+    And the accessibility tree has no "group" named "More labels"
+    And the accessibility tree has no "button" named "More"
+
   Scenario: A click on a link runs it, and Tab goes on to the next
     When "Main.ljos" is loaded
     And the user clicks the "link" "Sent"

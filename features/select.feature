@@ -23,6 +23,42 @@ Feature: Select
     Then the accessibility tree has a "combobox" named "Country"
     And the "combobox" named "Country" is described as "Pick one"
 
+  Scenario Outline: A select without a label is named by the name set on it, or by its placeholder
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 300
+          Select { width: 300; model: ["Iceland", "Norway"]; currentIndex: -1; <given> }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the accessibility tree has a "combobox" named "<name>"
+    And the accessibility tree has no "group" named "<name>"
+    And the design audit does not report "a11y-unnamed-interactive"
+
+    Examples:
+      | given                                            | name        |
+      | Accessible.name: "Country"                       | Country     |
+      | Accessible.name: "Country"; placeholder: "Any"   | Country     |
+      | label: "Country"; placeholder: "Any"             | Country     |
+      | Accessible.name: "Home"; label: "Country"        | Home        |
+      | placeholder: "Any country"                       | Any country |
+
+  Scenario: A select with no name of any kind is still an error
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 300
+          Select { width: 300; model: ["Iceland", "Norway"] }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the design audit reports "a11y-unnamed-interactive"
+
   Scenario: The keys open the list and choose a row
     Given the file "Main.ljos":
       """

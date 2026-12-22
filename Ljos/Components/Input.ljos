@@ -1,8 +1,10 @@
 // A one-line text field with its label above it, a hint or an error
-// below. The label names the field for a screen reader, and an error is
-// read with it; the field is marked invalid while there is one.
+// below. A screen reader names the field by the `Accessible.name` set on
+// the Input, else by the label, else by the placeholder. An error is read
+// with it, and the field is marked invalid while there is one.
 //
 //     Input { label: t`Email`; placeholder: "you@example.com"; error: Check.email(text) }
+//     Input { Accessible.name: t`Search`; placeholder: t`Title or author` }
 //     Input { label: t`Name`; ground: "#fff8e7"; radius: 0; padding: 16 }
 //
 // What the look gives (`ground`, `ink`, `line`, `radius`, `padding`,
@@ -45,6 +47,10 @@ Column {
 
     readonly property bool invalid: error.length > 0
 
+    // The control inside takes the name set here: said by this item too, a
+    // screen reader would read it twice.
+    Accessible.ignored: true
+
     implicitWidth: 280
     spacing: 6
 
@@ -73,7 +79,7 @@ Column {
         enabled: input.enabled
         onAccepted: input.accepted()
 
-        Accessible.name: input.label
+        Accessible.name: L.firstName(input.Accessible.name, input.label, input.placeholder)
         Accessible.description: input.invalid ? input.error : input.hint
 
         background: Rectangle {

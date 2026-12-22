@@ -1,4 +1,5 @@
-// Several lines of text, with a label, a hint or an error, as Input has.
+// Several lines of text, with a label, a hint or an error, as Input has,
+// and named for a screen reader as Input is.
 //
 //     Textarea { label: t`Message`; rows: 4 }
 //     Textarea { label: t`Note`; ground: "#fff8e7"; radius: 0; padding: 16 }
@@ -42,6 +43,10 @@ Column {
 
     readonly property bool invalid: error.length > 0
 
+    // The control inside takes the name set here: said by this item too, a
+    // screen reader would read it twice.
+    Accessible.ignored: true
+
     implicitWidth: 320
     spacing: 6
 
@@ -68,7 +73,7 @@ Column {
         placeholderTextColor: Look.muted
         wrapMode: TextEdit.Wrap
 
-        Accessible.name: area.label
+        Accessible.name: L.firstName(area.Accessible.name, area.label, area.placeholder)
         Accessible.description: area.invalid ? area.error : area.hint
 
         background: Rectangle {

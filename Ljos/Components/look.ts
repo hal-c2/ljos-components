@@ -56,6 +56,14 @@ export function padding(size: Size): number {
     return [8, 12, 16, 20, 24][step(size)] ?? 16
 }
 
+// What a screen reader calls a control that a component stands around: the
+// first of the names given that says something. A component gives them in
+// one order: the `Accessible.name` a using file set on the component, the
+// label it draws, then what it shows while empty.
+export function firstName(...names: string[]): string {
+    return names.find((name: string) => name.length > 0) ?? ""
+}
+
 // The side of a selector (check box, radio, switch's knob).
 export function selectorSize(size: Size): number {
     return [16, 20, 24, 28, 32][step(size)] ?? 24

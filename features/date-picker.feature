@@ -173,6 +173,26 @@ Feature: Date picker
     Then the accessibility tree has a "table" named "November 2026"
     And the "button" named "Saturday, November 28, 2026" is described as "Today"
 
+  Scenario Outline: The field is named by the name set on it, its label, or its placeholder
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 400; height: 300
+          DatePicker { <given> }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the accessibility tree has a "button" named "<name>"
+    And the "button" named "<name>" is described as "<described>"
+
+    Examples:
+      | given                                 | name        | described   |
+      | Accessible.name: "Departure"          | Departure   | Pick a date |
+      | label: "Departure"                    | Departure   | Pick a date |
+      | label: ""                             | Pick a date |             |
+
   Scenario: The calendar grows in a little as it fades in
     When "Main.ljos" is loaded
     And the user clicks the "button" "Due"
