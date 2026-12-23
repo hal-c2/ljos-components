@@ -2,22 +2,64 @@
 # Runs this repository's features/ on a ljos-ui checkout.
 #
 #     LJOS_UI=<ljos-ui checkout> tools/test [feature files…]
+#     LJOS_UI=<ljos-ui checkout> JOBS=4 tools/test
+#
+# JOBS shares the files out over that many runners at once (one runner
+# keeps one core busy), and prints what each said when it is done.
 #
 # The checkout needs `Given the files of the directory` (ljos-ui#840).
 # LJOS_BDD_FEATURES_BIN, CARGO_TARGET_DIR and the like pass through to it.
+# With no mise on PATH the checkout's task runs as the script it is, as
+# ljos-ui's own CI runs it.
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 : "${LJOS_UI:?set LJOS_UI to a ljos-ui checkout}"
-# The ledger takes one --input, and one outside its own features/ must be
-# one file, one directory or one glob: the whole directory, or the files
-# given as one {a,b} glob of their names under it.
+jobs=${JOBS:-1}
+[[ $jobs =~ ^[1-9][0-9]*$ ]] || { echo "tools/test: JOBS is $jobs, not a number of runners" >&2; exit 2; }
+export LJOS_QT_TYPES=${LJOS_QT_TYPES:-none}
+
+names=()
 if [ $# -eq 0 ]; then
-    input="$here/features"
+    for f in "$here"/features/*.feature; do names+=("$(basename "$f")"); done
 else
-    names=()
     for f in "$@"; do names+=("$(realpath --relative-to="$here/features" "$f")"); done
-    input="$here/features/{$(IFS=,; echo "${names[*]}")}"
-    [ $# -gt 1 ] || input="$here/features/${names[0]}"
 fi
+[ "$jobs" -le ${#names[@]} ] || jobs=${#names[@]}
 cd "$LJOS_UI"
-LJOS_QT_TYPES=${LJOS_QT_TYPES:-none} mise run features:run --input "$input"
+
+# The ledger takes one --input, and one outside its own features/ must be
+# one file, one directory or one glob: the files are given as one {a,b}
+# glob of their names.
+run() {
+    local input
+    input="$here/features/{$(IFS=,; echo "$*")}"
+    [ $# -gt 1 ] || input="$here/features/$1"
+    if command -v mise >/dev/null; then
+        mise run features:run --input "$input"
+    else
+        bash mise-tasks/features/run --input "$input"
+    fi
+}
+if [ "$jobs" -eq 1 ]; then
+    run "${names[@]}"
+    exit
+fi
+
+logs=$(mktemp -d)
+trap 'rm -rf "$logs"' EXIT
+pids=()
+for ((job = 0; job < jobs; job++)); do
+    part=()
+    for ((i = job; i < ${#names[@]}; i += jobs)); do part+=("${names[i]}"); done
+    run "${part[@]}" >"$logs/$job" 2>&1 &
+    pids+=($!)
+done
+failed=0
+for ((job = 0; job < jobs; job++)); do
+    status=0
+    wait "${pids[job]}" || status=$?
+    cat "$logs/$job"
+    echo "tools/test: runner $((job + 1)) of $jobs ended with status $status"
+    [ "$status" -eq 0 ] || failed=1
+done
+exit "$failed"
