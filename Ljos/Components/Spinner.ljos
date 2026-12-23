@@ -1,9 +1,11 @@
-// Something is under way: a ring that turns. With reduced motion it does
-// not turn; it breathes (its opacity rises and falls), so it still says
-// "busy" without moving.
+// Something is under way: a ring that turns, ten steps a second. It draws
+// when it takes a step and not in between, and every spinner steps with
+// the same clock. It is still, and wakes nothing, while it is hidden,
+// while the application is not the one in use, and with reduced motion;
+// its name still says "Loading" to a screen reader.
 //
 //     Spinner { size: "sm"; tone: "primary" }
-//     Spinner { ink: "#0e7c66"; iconName: "loader" }
+//     Spinner { ink: "#0e7c66"; steps: 8 }
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Design
@@ -20,10 +22,23 @@ Item {
     property bool running: visible
     // The mark that turns: a Lucide name.
     property string iconName: "loader-circle"
-    // Which of the two it is doing: turning, or breathing under reduced
-    // motion.
-    readonly property bool turning: running && !Motion.reduced
-    readonly property bool breathing: running && Motion.reduced
+    // The steps of one turn, all of a length in time: fewer turn faster.
+    // A mark that looks the same after a step seems to stand still.
+    property int steps: 12
+    // Whether it turns now, rather than stand as a still mark.
+    readonly property bool turning: running && visible && App.state === ApplicationState.Active && !Motion.reduced
+
+    // What this one has told the clock, so that it is counted once however
+    // often it is asked and never after it is gone.
+    property bool counted: false
+    function tell(now: bool) {
+        if (now === counted) return
+        counted = now
+        SpinnerClock.turning += now ? 1 : -1
+    }
+    onTurningChanged: tell(turning)
+    Component.onCompleted: tell(turning)
+    Component.onDestruction: tell(false)
 
     implicitWidth: L.iconSize(size)
     implicitHeight: implicitWidth
@@ -32,24 +47,10 @@ Item {
     Accessible.name: t`Loading`
 
     Glyph {
-        id: ring
         anchors.fill: parent
         name: spinner.iconName
         size: spinner.width
         color: spinner.ink
-
-        RotationAnimation on rotation {
-            running: spinner.turning
-            from: 0
-            to: 360
-            duration: 900
-            loops: Animation.Infinite
-        }
-        SequentialAnimation on opacity {
-            running: spinner.breathing
-            loops: Animation.Infinite
-            NumberAnimation { from: 1; to: 0.35; duration: 700 }
-            NumberAnimation { from: 0.35; to: 1; duration: 700 }
-        }
+        rotation: spinner.turning ? SpinnerClock.step * 360 / Math.max(1, spinner.steps) % 360 : 0
     }
 }

@@ -91,8 +91,10 @@ A plain control of Ljos.Controls beside the components follows the look too.
   theme.
 - Keyboard and screen reader: a role, a name and a description; a focus
   ring for the keyboard only.
-- Reduced motion reduces movement and never snaps: a spinner breathes in
-  place of turning, a sheet fades in place of sliding.
+- Reduced motion reduces movement and never snaps: a sheet fades in
+  place of sliding. What moves without end stands still: a spinner does.
+- A spinner draws ten times a second, however many there are, and not at
+  all while it is hidden or the application is not in use.
 - Sizes `xs` to `xl`, with `md` and up meeting a touch target on a phone.
 
 `docs/DESIGN.md` has the design and the plan for each component in both

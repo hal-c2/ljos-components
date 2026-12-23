@@ -42,7 +42,8 @@
       ]
     },
     "spinner": {
-      "files": ["Spinner.ljos"],
+      "files": ["Spinner.ljos", "SpinnerClock.ljos"],
+      "types": {"Spinner": "Spinner 1.0 Spinner.ljos", "SpinnerClock": "singleton SpinnerClock 1.0 SpinnerClock.ljos"},
       "needs": ["look", "glyph"],
       "example": "Spinner {\n    size: \"lg\"\n    iconName: \"loader-circle\"\n}",
       "knobs": [
@@ -50,7 +51,8 @@
         {"name": "tone", "kind": "choice", "type": "L.Color", "how": "variant", "what": "Which of the look's colours its ink comes from"},
         {"name": "ink", "kind": "color", "how": "property", "what": "Its colour"},
         {"name": "iconName", "kind": "icon", "how": "property", "what": "The mark it turns"},
-        {"name": "running", "kind": "bool", "how": "property", "what": "Turning (or, with reduced motion, breathing)"}
+        {"name": "steps", "kind": "number", "min": 4, "max": 36, "how": "property", "what": "The steps of one turn, ten of them a second"},
+        {"name": "running", "kind": "bool", "how": "property", "what": "Turning, unless it is hidden, the application is not in use, or motion is reduced"}
       ]
     },
     "button": {

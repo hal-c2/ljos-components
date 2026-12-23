@@ -1,0 +1,22 @@
+// The clock every Spinner takes its steps from, so that many of them turn
+// together and wake the application as often as one does. It stands while
+// no spinner turns: nothing is scheduled for a spinner that is at rest.
+pragma Singleton
+import Ljos.Ui
+import Ljos.Core
+
+Object {
+    id: clock
+
+    // Steps taken since the start. A spinner makes its angle of it.
+    property int step: 0
+    // How many spinners turn now; each says so as it starts and stops.
+    property int turning: 0
+
+    readonly property Timer ticker: Timer {
+        interval: 100
+        repeat: true
+        running: clock.turning > 0
+        onTriggered: clock.step += 1
+    }
+}

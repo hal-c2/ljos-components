@@ -39,6 +39,7 @@ Select 1.0 Select.ljos
 Sidebar 1.0 Sidebar.ljos
 Skeleton 1.0 Skeleton.ljos
 Spinner 1.0 Spinner.ljos
+singleton SpinnerClock 1.0 SpinnerClock.ljos
 Switch 1.0 Switch.ljos
 Tab 1.0 Tab.ljos
 Tabs 1.0 Tabs.ljos

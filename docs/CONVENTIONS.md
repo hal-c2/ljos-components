@@ -96,7 +96,11 @@ lists how, per component). So every component:
 - Motion: durations from `Motion`. Under `Motion.reduced` movement gets
   shorter or becomes a fade; never jump to the end state. Expose what the
   component is doing as a readonly property when a scenario needs to see
-  it (`Spinner.turning`, `Spinner.breathing`).
+  it (`Spinner.turning`, `Status.breathing`).
+- What moves without end draws no oftener than it must, and nothing while
+  it cannot be seen: `SpinnerClock` steps every spinner from one timer,
+  which runs only while one of them turns. A scenario holds it to that
+  (`the application woke at most …`, `has nothing scheduled`).
 - `md` and larger meet a 40 px touch target. Lay out to the width given
   (Flow for rows of things), so the gallery reads at 390 px.
 
