@@ -25,6 +25,21 @@ Feature: Rating
     Then the "slider" named "Your rating" is at 3 in the range 0 to 5
     And the "slider" named "Your rating" is described as "3 of 5"
 
+  Scenario: The stars are no stops of their own beside the slider
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 300; height: 100
+          Rating { objectName: "r"; label: "Your rating"; value: 3 }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "background.children.0.children.0.Accessible.ignored" of "r" is true
+    And the object "r" is exposed as a "slider" named "Your rating"
+    And the design audit does not report "a11y-unnamed-interactive"
+
   Scenario: A click on a star picks that many
     Given the file "Main.ljos":
       """
