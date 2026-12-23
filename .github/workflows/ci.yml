@@ -63,7 +63,7 @@ jobs:
           path: ljos-bin
           key: ljos-bin-${{ runner.os }}-${{ steps.pin.outputs.sha }}
       - name: Build ljos, features-lint and the features runner
-        if: steps.kept.outputs.cache-hit != 'true'
+        if: success() && steps.kept.outputs.cache-hit != 'true'
         working-directory: ljos-ui
         run: |
           # Toolchains the image ships and this never uses: the build needs the room.
@@ -82,9 +82,18 @@ jobs:
           cp "$runner" ../ljos-bin/features
           cargo "${own[@]}" build --locked -p ljos_cli -p ljos_bdd --bin ljos --bin features-lint
           cp target/debug/ljos target/debug/features-lint ../ljos-bin/
-          ls -la ../ljos-bin
-      # At once, so that a scenario that fails does not cost the build again.
-      - if: steps.kept.outputs.cache-hit != 'true'
+      # Before they are kept: what is saved under the pin's key is what every
+      # later run gets, so it is all three or nothing.
+      - name: Every program the steps below run is there
+        run: |
+          ls -la ljos-bin
+          for program in ljos features-lint features; do
+            [ -f "ljos-bin/$program" ] && [ -x "ljos-bin/$program" ] && [ -s "ljos-bin/$program" ] ||
+              { echo "::error::ljos-bin/$program is missing or no program"; exit 1; }
+          done
+      # At once, so that a scenario that fails does not cost the build again;
+      # and only when the build and the check above passed.
+      - if: success() && steps.kept.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ljos-bin

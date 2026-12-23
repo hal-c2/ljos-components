@@ -117,8 +117,8 @@ one's parts files of their own beside it, or split the scenario.
 CI runs these four on every pull request (`.github/workflows/ci.yml`), with
 the `ljos` of the ljos-ui commit `.github/ljos-ui.sha` names. A component
 that needs something newer moves that pin in the same pull request, to a
-commit of ljos-ui's main; the run then builds ljos-ui, which takes most of
-an hour, and the runs after it reuse the programs.
+commit of ljos-ui's main; the run then builds ljos-ui, which takes a
+quarter of an hour, and the runs after it reuse the programs.
 
 Scenarios are in ljos-ui's Gherkin (its `features/README.md` lists the
 steps). A file starts with a `# Sources:` comment, is tagged `@ljos-only`,
