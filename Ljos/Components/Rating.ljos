@@ -120,6 +120,10 @@ C.Slider {
                     required property int index
                     width: rating.star
                     height: rating.star
+                    // The rating is one slider that says its name and "3
+                    // of 5" and moves with the keys and a screen reader; a
+                    // stop on each star would only say it again.
+                    Accessible.ignored: true
 
                     // The star drawn, given its place.
                     Repeater {
