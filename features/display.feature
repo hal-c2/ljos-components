@@ -116,21 +116,6 @@ Feature: Badges, cards, alerts and spinners
     When "Main.ljos" is loaded
     Then the accessibility tree has a "progressindicator" named "Loading"
 
-  Scenario: With reduced motion a spinner stops turning and breathes instead
-    Given the file "Main.ljos":
-      """
-      import Ljos.Ui
-      import Ljos.Components
-      Item {
-          width: 300; height: 200
-          Spinner { objectName: "spinner" }
-      }
-      """
-    When the application sets the system setting "reduced motion" to true
-    And "Main.ljos" is loaded
-    Then the property "turning" of "spinner" is false
-    And the property "breathing" of "spinner" is true
-
   Rule: A using file changes how a badge, a card, an alert or a spinner looks without an edit to it
 
     Scenario: A badge takes its own colours, corners, padding and type
@@ -212,9 +197,9 @@ Feature: Badges, cards, alerts and spinners
         import Ljos.Components
         Item {
             width: 300; height: 200
-            Spinner { objectName: "spinner"; ink: "#0e7c66"; iconName: "loader" }
+            Spinner { objectName: "spinner"; ink: "#0e7c66"; iconName: "settings" }
         }
         """
       When "Main.ljos" is loaded
       Then the property "children.0.color" of "spinner" is "#0e7c66"
-      And the property "children.0.name" of "spinner" is "loader"
+      And the property "children.0.name" of "spinner" is "settings"

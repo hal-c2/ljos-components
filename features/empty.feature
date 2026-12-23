@@ -4,7 +4,7 @@ Feature: Empty
   An empty view says why there is nothing and what to do: a screen reader
   reads a group named by the title, the title a heading and the reason a
   line in it, and the actions press as buttons do. While loading a spinner
-  turns; with reduced motion it breathes instead of turning. A named theme
+  turns; with reduced motion it is a still mark. A named theme
   colours the main action.
 
   Background:
@@ -64,7 +64,7 @@ Feature: Empty
     Then the property "turning" of "e-spinner" is true
     And the accessibility tree has a "progressindicator" named "Loading"
 
-  Scenario: With reduced motion the spinner breathes instead of turning
+  Scenario: With reduced motion the spinner is a still mark
     Given the system setting "reduced motion" is true
     And the file "Main.ljos":
       """
@@ -77,7 +77,7 @@ Feature: Empty
       """
     When "Main.ljos" is loaded
     Then the property "turning" of "e-spinner" is false
-    And the property "breathing" of "e-spinner" is true
+    And the accessibility tree has a "progressindicator" named "Loading"
 
   Scenario: A named theme colours the main action
     Given the file "Main.ljos":

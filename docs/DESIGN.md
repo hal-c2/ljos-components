@@ -76,9 +76,9 @@ primitive. The parts still to ask for are listed under
   an error, "Busy"). The focus ring is `Look.focusRing`, drawn on
   `visualFocus` only.
 - **Reduced motion reduces movement and never snaps.** A press still gives
-  (PressBehavior shortens it), colours still fade, a spinner breathes
-  instead of turning, a sheet fades in place of sliding. Durations come
-  from `Motion`.
+  (PressBehavior shortens it), colours still fade, a sheet fades in
+  place of sliding. A spinner is a still mark: a fade without end is
+  movement too. Durations come from `Motion`.
 - **Phone and desktop.** `md` and larger meet a 40 px touch target. `xs`
   is for dense desktop tables. Layouts fill the width they are given.
   Nothing assumes a pointer (hover only adds).
@@ -105,7 +105,7 @@ Order of work is order of use, as the brief lists it.
 | Alert | alert | alert | Composed | AlertMessage role when urgent (done) |
 | Input | input, label, field, form | input, label, fieldset, validator | Controls | TextField; label, hint, error (done) |
 | Textarea | textarea | textarea | Controls | TextArea (done) |
-| Spinner | spinner | loading | Composed | Glyph + RotationAnimation; breathes under reduced motion (done) |
+| Spinner | spinner | loading | Composed | Glyph turned in steps by `SpinnerClock`, one timer for all; a still mark under reduced motion (done) |
 | Select | select, native-select | select | Controls | ComboBox |
 | Checkbox | checkbox | checkbox | Controls | CheckBox |
 | Switch | switch | toggle | Controls | Switch |

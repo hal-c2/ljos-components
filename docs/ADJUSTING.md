@@ -93,7 +93,7 @@ Glyph {
 
 ## spinner
 
-`Spinner`
+`Spinner`, `SpinnerClock`
 
 ```qml
 Spinner {
@@ -108,7 +108,8 @@ Spinner {
 | `tone` | choice (`L.Color`) | variant | Which of the look's colours its ink comes from |
 | `ink` | color | property | Its colour |
 | `iconName` | icon | property | The mark it turns |
-| `running` | bool | property | Turning (or, with reduced motion, breathing) |
+| `steps` | number | property | The steps of one turn, ten of them a second |
+| `running` | bool | property | Turning, unless it is hidden, the application is not in use, or motion is reduced |
 
 ## button
 

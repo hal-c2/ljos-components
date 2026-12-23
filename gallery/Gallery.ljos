@@ -74,7 +74,7 @@ Rectangle {
                 Alerts { width: sections.width } }
             Section { width: sections.width; title: t`Input and Textarea`; summary: t`A label that names the field, a hint, an error in its place.`
                 Fields { width: sections.width } }
-            Section { width: sections.width; title: t`Spinner`; summary: t`Turns; with reduced motion it breathes instead.`
+            Section { width: sections.width; title: t`Spinner`; summary: t`Turns ten steps a second; with reduced motion it is still.`
                 Spinners { width: sections.width } }
             Section { width: sections.width; title: t`Select`; summary: t`One of a list, with a label, a hint and an error, as a field has.`
                 Selects { width: sections.width } }

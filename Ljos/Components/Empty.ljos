@@ -2,8 +2,8 @@
 // an icon in a tile, a title, a line or two that says why, and at most two
 // actions, the main one filled. Built on Ljos.Controls' EmptyState, which
 // keeps the behaviour (the `status`, the signals); this only draws it.
-// `status` is "empty", "loading" (a Spinner, which breathes with reduced
-// motion) or "error" (a warning icon). A screen reader reads a group named
+// `status` is "empty", "loading" (a Spinner, which stands still with
+// reduced motion) or "error" (a warning icon). A screen reader reads a group named
 // by the title, with the title a heading.
 //
 //     Empty {
