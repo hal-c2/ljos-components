@@ -11,6 +11,36 @@ Feature: Menu
 
   Background:
     Given the files of the directory "../Ljos"
+    And the file "SiteRow.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Menu {
+          id: site
+          objectName: "site"
+          label: "Site"
+          horizontal: true
+          size: "sm"
+          signal blog()
+          MenuLink { objectName: "docs"; text: "Docs" }
+          MenuGroup {
+              objectName: "more"
+              text: "More"
+              MenuLink { text: "Blog"; onClicked: site.blog() }
+          }
+      }
+      """
+    And the file "Rail.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Menu {
+          objectName: "rail"
+          label: "Rail"
+          compact: true
+          MenuLink { objectName: "home"; text: "Home"; iconName: "house" }
+      }
+      """
     And the file "Main.ljos":
       """
       import Ljos.Ui
@@ -24,9 +54,7 @@ Feature: Menu
           property string pick: ""
           property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
           Menu {
-              objectName: "mail"
-              width: 240
-              label: "Mail"
+              objectName: "mail"; label: "Mail"; width: 240
               MenuTitle { text: "Mail" }
               MenuLink { objectName: "inbox"; text: "Inbox"; iconName: "inbox"; current: true; color: "primary"; focus: true; onClicked: root.log += "inbox;" }
               MenuLink { objectName: "sent"; text: "Sent"; onClicked: root.log += "sent;" }
@@ -37,26 +65,8 @@ Feature: Menu
                   MenuLink { text: "Family" }
               }
           }
-          Menu {
-              objectName: "site"
-              x: 250; y: 300
-              label: "Site"
-              horizontal: true
-              size: "sm"
-              MenuLink { objectName: "docs"; text: "Docs" }
-              MenuGroup {
-                  objectName: "more"
-                  text: "More"
-                  MenuLink { text: "Blog"; onClicked: root.log += "blog;" }
-              }
-          }
-          Menu {
-              objectName: "rail"
-              x: 260; y: 0
-              label: "Rail"
-              compact: true
-              MenuLink { objectName: "home"; text: "Home"; iconName: "house" }
-          }
+          SiteRow { x: 250; y: 300; onBlog: root.log += "blog;" }
+          Rail { x: 260; y: 0 }
       }
       """
 

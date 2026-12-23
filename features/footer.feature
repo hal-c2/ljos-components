@@ -16,20 +16,14 @@ Feature: Footer
       import Ljos.Core
       import Ljos.Components
       Item {
-          id: root
-          objectName: "root"
-          width: 400; height: 400
+          id: root; objectName: "root"; width: 400; height: 400
           property string log: ""
           property string pick: ""
           property real across: 400
           property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
           Footer {
-              id: foot
-              objectName: "foot"
-              label: "Site"
-              width: root.across
-              note: "© Acme"
-              breakpoint: 500
+              id: foot; objectName: "foot"; label: "Site"
+              width: root.across; note: "© Acme"; breakpoint: 500
               FooterColumn {
                   objectName: "company"
                   title: "Company"

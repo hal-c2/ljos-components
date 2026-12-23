@@ -24,22 +24,14 @@ Feature: Navigation menu
           property string pick: ""
           property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
           NavigationMenu {
-              id: nav
-              objectName: "nav"
-              label: "Main"
+              id: nav; objectName: "nav"; label: "Main"
               NavigationItem {
-                  objectName: "start"
-                  title: "Start"
-                  focus: true
-                  panelWidth: 300
+                  objectName: "start"; title: "Start"; focus: true; panelWidth: 300
                   NavigationLink { objectName: "intro"; text: "Introduction"; description: "What it is."; onClicked: root.log += "intro;" }
                   NavigationLink { text: "Install"; description: "How to add it."; onClicked: root.log += "install;" }
               }
               NavigationItem {
-                  objectName: "parts"
-                  title: "Parts"
-                  columns: 2
-                  panelWidth: 360
+                  objectName: "parts"; title: "Parts"; columns: 2; panelWidth: 360
                   NavigationLink { objectName: "alert"; text: "Alert"; description: "A message." }
                   NavigationLink { objectName: "tabs"; text: "Tabs"; description: "Pages." }
               }

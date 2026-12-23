@@ -17,37 +17,23 @@ Feature: Mockups
       import Ljos.Core
       import Ljos.Components
       Item {
-          id: root
-          objectName: "root"
-          width: 400; height: 400
+          id: root; objectName: "root"; width: 400; height: 400
           property string log: ""
           property string pick: ""
           property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
           MockupWindow {
-              objectName: "window"
-              width: 190; height: 120
-              label: "Settings"
+              objectName: "window"; label: "Settings"; width: 190; height: 120
               Button { x: 8; y: 8; text: "Save"; onClicked: root.log += "save;" }
           }
-          MockupBrowser {
-              objectName: "browser"
-              x: 200; width: 190; height: 120
-              address: "https://example.com"
-          }
+          MockupBrowser { objectName: "browser"; address: "https://example.com"; x: 200; width: 190; height: 120 }
           MockupCode {
-              objectName: "code"
-              y: 140; width: 190
-              label: "Install"
-              prefix: "$"
-              code: "npm i daisyui\nDone!"
-              highlights: [1]
-              highlightColor: "success"
+              objectName: "code"; label: "Install"; y: 140; width: 190
+              prefix: "$"; code: "npm i daisyui\nDone!"
+              highlights: [1]; highlightColor: "success"
           }
           MockupPhone {
-              objectName: "phone"
+              objectName: "phone"; label: "Phone"; color: "primary"
               x: 200; y: 140; width: 150; height: 250
-              label: "Phone"
-              color: "primary"
               Button { text: "Call"; onClicked: root.log += "call;" }
           }
       }
@@ -221,8 +207,7 @@ Feature: Mockups
                         Rectangle {
                             required property int index
                             required property string modelData
-                            objectName: "mine-" + index
-                            width: 100; height: 20
+                            objectName: "mine-" + index; width: 100; height: 20
                             property string shows: modelData
                         }
                     }

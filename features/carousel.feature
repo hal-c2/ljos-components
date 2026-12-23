@@ -130,7 +130,7 @@ Feature: Carousel
 
   Rule: A using file changes how a carousel looks without an edit to it
 
-    Scenario: A carousel takes its own colours and corners, and draws its dots as told
+    Scenario: A carousel takes its own colours and corners
       Given the file "Own.ljos":
         """
         import Ljos.Ui
@@ -147,6 +147,24 @@ Feature: Carousel
                 Rectangle { fill: "#333333" }
                 Rectangle { fill: "#666666" }
             }
+        }
+        """
+      When "Own.ljos" is loaded
+      Then the property "background.fill" of "c" is "#101820"
+      And the property "background.radius" of "c" is 0
+      And the property "color" of "c-previous" is "primary"
+      And the property "contentItem.children.0.fill" of "c-dot-1" is "#00ff00"
+      And the property "parent.parent.fill" of "c-dot-1" is "#ff0000"
+
+    Scenario: A carousel draws its dots as told
+      Given the file "Own.ljos":
+        """
+        import Ljos.Ui
+        import Ljos.Core
+        import Ljos.Components
+        import Ljos.Controls as C
+        Item {
+            width: 600; height: 400
             Carousel {
                 id: d
                 objectName: "d"; y: 280; width: 480; height: 100
@@ -165,10 +183,5 @@ Feature: Carousel
         }
         """
       When "Own.ljos" is loaded
-      Then the property "background.fill" of "c" is "#101820"
-      And the property "background.radius" of "c" is 0
-      And the property "color" of "c-previous" is "primary"
-      And the property "contentItem.children.0.fill" of "c-dot-1" is "#00ff00"
-      And the property "parent.parent.fill" of "c-dot-1" is "#ff0000"
-      And the property "text" of "own-dot-1" is "Go to 2"
+      Then the property "text" of "own-dot-1" is "Go to 2"
       And the property "parent.parent.height" of "own-dot-1" is 20

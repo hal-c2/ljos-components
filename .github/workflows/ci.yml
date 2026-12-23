@@ -1,0 +1,109 @@
+name: ci
+# One small job: the catalogue, `ljos check`, features-lint and every
+# scenario. No matrix and no job that only sums up: runners are shared with
+# the other Ljós repositories.
+#
+# The three programs it runs (ljos, features-lint and the features runner)
+# are built from ljos-ui at the commit .github/ljos-ui.sha names, and kept
+# by that commit. So a run compiles ljos-ui only when the pin moves, or
+# when nothing has used the kept build for a week. A pull request reads
+# what main's run kept; one that moves the pin builds its own.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # As ljos-ui's own CI builds and runs them: no Qt here, so types come
+  # from Ljós's own description of its modules.
+  LJOS_QT_TYPES: none
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_DEV_STRIP: debuginfo
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    # A few minutes with the programs kept; the rest is for a run that
+    # builds them.
+    timeout-minutes: 100
+    steps:
+      # Beside each other, not one in the other: `ljos check .` reads every
+      # file under this repository's root.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          path: components
+          persist-credentials: false
+      # Takes a second and needs nothing installed.
+      - run: components/tools/verify
+      - id: pin
+        run: echo "sha=$(tr -d '[:space:]' < components/.github/ljos-ui.sha)" >> "$GITHUB_OUTPUT"
+      # Its script starts the runner, which looks for ljos-ui where it was
+      # built.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: hal-c2/ljos-ui
+          ref: ${{ steps.pin.outputs.sha }}
+          path: ljos-ui
+          persist-credentials: false
+      # A software Vulkan to draw off-screen with, and the libraries fonts
+      # and sound link to.
+      - run: ljos-ui/scripts/ci-apt-install.sh mesa-vulkan-drivers libfontconfig1-dev libasound2-dev pkg-config
+      - id: kept
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ljos-bin
+          key: ljos-bin-${{ runner.os }}-${{ steps.pin.outputs.sha }}
+      - name: Build ljos, features-lint and the features runner
+        if: success() && steps.kept.outputs.cache-hit != 'true'
+        working-directory: ljos-ui
+        run: |
+          # Toolchains the image ships and this never uses: the build needs the room.
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          # The workspace names filmcraft's crates by path.
+          git submodule update --init --depth 1 third_party/filmcraft
+          RUSTUP_TOOLCHAIN=$(sed -n 's/^rust = .*version = "\([0-9.]*\)".*/\1/p' mise.toml)
+          export RUSTUP_TOOLCHAIN
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          # ljos-ui's own crates optimised a little, as its CI builds the
+          # runner, so that the scenarios take less time on every run.
+          own=(--config 'profile.dev.opt-level=1' --config 'profile.dev.package."*".opt-level=0')
+          mkdir -p ../ljos-bin
+          runner=$(cargo "${own[@]}" test --locked -p ljos_bdd --test features --no-run --message-format=json |
+            jq -r 'select(.reason == "compiler-artifact" and .target.name == "features" and .executable != null) | .executable')
+          cp "$runner" ../ljos-bin/features
+          cargo "${own[@]}" build --locked -p ljos_cli -p ljos_bdd --bin ljos --bin features-lint
+          cp target/debug/ljos target/debug/features-lint ../ljos-bin/
+      # Before they are kept: what is saved under the pin's key is what every
+      # later run gets, so it is all three or nothing.
+      - name: Every program the steps below run is there
+        run: |
+          ls -la ljos-bin
+          for program in ljos features-lint features; do
+            [ -f "ljos-bin/$program" ] && [ -x "ljos-bin/$program" ] && [ -s "ljos-bin/$program" ] ||
+              { echo "::error::ljos-bin/$program is missing or no program"; exit 1; }
+          done
+      # At once, so that a scenario that fails does not cost the build again;
+      # and only when the build and the check above passed.
+      - if: success() && steps.kept.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ljos-bin
+          key: ${{ steps.kept.outputs.cache-primary-key }}
+      - run: ljos-bin/features-lint components/features
+      - run: ../ljos-bin/ljos check .
+        working-directory: components
+      - run: JOBS=$(nproc) components/tools/test
+        env:
+          LJOS_UI: ${{ github.workspace }}/ljos-ui
+          LJOS_BDD_FEATURES_BIN: ${{ github.workspace }}/ljos-bin/features
+          LJOS_BIN: ${{ github.workspace }}/ljos-bin/ljos
+          LJOS_FEATURES_NO_BUILD: "1"
