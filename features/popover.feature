@@ -22,9 +22,7 @@ Feature: Popover
           property bool up: false
           property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
           Button {
-              id: dims
-              objectName: "dims"
-              x: 20; y: 20
+              id: dims; objectName: "dims"; x: 20; y: 20
               text: "Dimensions"
               focus: true
               onClicked: p.opened ? p.close() : p.open()

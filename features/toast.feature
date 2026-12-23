@@ -17,9 +17,7 @@ Feature: Toast
       import Ljos.Core
       import Ljos.Components
       Item {
-          id: root
-          objectName: "root"
-          width: 400; height: 400
+          id: root; objectName: "root"; width: 400; height: 400
           property string pick: ""
           property bool high: false
           property string done: ""
@@ -289,9 +287,7 @@ Feature: Toast
         import Ljos.Core
         import Ljos.Components
         Item {
-            id: root
-            objectName: "root"
-            width: 500; height: 400
+            id: root; objectName: "root"; width: 500; height: 400
             function saved() { toaster.show("Saved", "Your changes are kept.") }
             Button { objectName: "first"; text: "First"; focus: true }
             Toaster {

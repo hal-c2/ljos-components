@@ -23,27 +23,17 @@ Feature: Menubar
           property string pick: ""
           property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
           Menubar {
-              id: bar
-              objectName: "bar"
-              label: "Editor"
+              id: bar; objectName: "bar"; label: "Editor"
               MenubarMenu {
-                  id: file
-                  objectName: "file"
-                  title: "File"
-                  focus: true
+                  id: file; objectName: "file"; title: "File"; focus: true
                   DropdownItem { text: "New"; onTriggered: root.log += "new;" }
                   DropdownItem { text: "Save"; onTriggered: root.log += "save;" }
               }
               MenubarMenu {
-                  objectName: "edit"
-                  title: "Edit"
+                  objectName: "edit"; title: "Edit"
                   DropdownItem { text: "Undo"; onTriggered: root.log += "undo;" }
               }
-              MenubarMenu {
-                  objectName: "view"
-                  title: "View"
-                  DropdownItem { text: "Zoom in" }
-              }
+              MenubarMenu { objectName: "view"; title: "View"; DropdownItem { text: "Zoom in" } }
           }
       }
       """

@@ -9,6 +9,22 @@ Feature: Sidebar
 
   Background:
     Given the files of the directory "../Ljos"
+    And the file "SideToggle.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Button {
+          id: toggle
+          objectName: "toggle"
+          required property Sidebar side
+          text: "Toggle sidebar"
+          iconName: "panel-left"
+          square: true
+          Accessible.expandable: true
+          Accessible.expanded: side.mobile ? side.sheetOpen : side.expanded
+          onClicked: toggle.side.toggle()
+      }
+      """
     And the file "Main.ljos":
       """
       import Ljos.Ui
@@ -23,9 +39,7 @@ Feature: Sidebar
           property string pick: ""
           property Binding theme: Binding { target: Look; property: "theme"; value: root.pick }
           Sidebar {
-              id: side
-              objectName: "side"
-              height: 400
+              id: side; objectName: "side"; height: 400
               label: "Workspace"
               mobile: root.phone
               Menu {
@@ -34,17 +48,7 @@ Feature: Sidebar
                   MenuLink { text: "Inbox"; iconName: "inbox" }
               }
           }
-          Button {
-              objectName: "toggle"
-              x: 300
-              text: "Toggle sidebar"
-              iconName: "panel-left"
-              square: true
-              focus: true
-              Accessible.expandable: true
-              Accessible.expanded: side.mobile ? side.sheetOpen : side.expanded
-              onClicked: side.toggle()
-          }
+          SideToggle { x: 300; focus: true; side: side }
           Sidebar { objectName: "auto"; y: 400; label: "Auto" }
       }
       """
