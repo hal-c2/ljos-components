@@ -96,4 +96,5 @@ Feature: Breadcrumb
       And the property "children.0.children.0.children.0.contentItem.children.0.color" of "b" is "#0e7c66"
       And the property "children.0.children.0.children.0.contentItem.children.0.font.pixelSize" of "b" is 20
       And the property "children.0.children.0.children.2.name" of "b" is "slash"
+      And the property "children.0.children.0.children.2.own" of "b" is "M22 2 2 22"
       And the property "children.0.spacing" of "b" is 10
