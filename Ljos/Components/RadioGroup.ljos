@@ -92,10 +92,17 @@ Item {
     property bool held: false
     // While the group is made, no width follows another yet.
     property bool made: false
+    function isItem(child: unknown): child is Item {
+        return typeof child === "object" && child !== null && "implicitWidth" in child
+    }
     function measure(): void {
         if (!group.made)
             return
-        const choices = line.children.filter((choice: Item) => choice !== repeater)
+        const choices: Item[] = []
+        for (const child of line.children) {
+            if (isItem(child) && child !== repeater)
+                choices.push(child)
+        }
         const widthsAt = (width: number): number[] => {
             group.trial = width
             if (group.width !== width)
