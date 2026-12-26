@@ -54,6 +54,10 @@ jobs:
           ref: ${{ steps.pin.outputs.sha }}
           path: ljos-ui
           persist-credentials: false
+      # As quick, but it reads the marks Ljos.Controls draws from that checkout.
+      - run: components/tools/icons
+        env:
+          LJOS_UI: ljos-ui
       # A software Vulkan to draw off-screen with, and the libraries fonts
       # and sound link to.
       - run: ljos-ui/scripts/ci-apt-install.sh mesa-vulkan-drivers libfontconfig1-dev libasound2-dev pkg-config

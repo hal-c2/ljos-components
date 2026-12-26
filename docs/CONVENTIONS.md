@@ -109,6 +109,7 @@ lists how, per component). So every component:
 ```sh
 ljos check .                            # dialect and types, 0 errors
 tools/verify                            # registry and qmldir
+LJOS_UI=<ljos-ui checkout> tools/icons  # every icon named has a drawing
 features-lint features                  # the scenarios' own rules
 LJOS_UI=<ljos-ui checkout> tools/test features/name.feature
 LJOS_UI=<ljos-ui checkout> JOBS=4 tools/test   # all of them, four files at once
@@ -118,7 +119,7 @@ LJOS_UI=<ljos-ui checkout> JOBS=4 tools/test   # all of them, four files at once
 features-lint`). It holds a file in a scenario to 25 lines: give a longer
 one's parts files of their own beside it, or split the scenario.
 
-CI runs these four on every pull request (`.github/workflows/ci.yml`), with
+CI runs these five on every pull request (`.github/workflows/ci.yml`), with
 the `ljos` of the ljos-ui commit `.github/ljos-ui.sha` names. A component
 that needs something newer moves that pin in the same pull request, to a
 commit of ljos-ui's main; the run then builds ljos-ui, which takes a
