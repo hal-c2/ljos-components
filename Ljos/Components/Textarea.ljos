@@ -12,7 +12,7 @@ import Ljos.Controls
 import Ljos.Layout
 import "look.ts" as L
 
-Column {
+FullColumn {
     id: area
 
     property string label: ""

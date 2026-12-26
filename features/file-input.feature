@@ -136,10 +136,10 @@ Feature: File input
         }
         """
       When "Main.ljos" is loaded
-      Then the property "children.1.fill" of "f" is "#f6f6f0"
-      And the property "children.1.border.color" of "f" is "#336699"
-      And the property "children.1.radius" of "f" is 0
-      And the property "children.1.children.1.anchors.leftMargin" of "f" is 22
-      And the property "children.1.children.1.color" of "f" is "#665544"
-      And the property "children.1.children.1.font.italic" of "f" is true
+      Then the property "children.0.children.1.fill" of "f" is "#f6f6f0"
+      And the property "children.0.children.1.border.color" of "f" is "#336699"
+      And the property "children.0.children.1.radius" of "f" is 0
+      And the property "children.0.children.1.children.1.anchors.leftMargin" of "f" is 22
+      And the property "children.0.children.1.children.1.color" of "f" is "#665544"
+      And the property "children.0.children.1.children.1.font.italic" of "f" is true
       And the property "background.topLeftRadius" of "f-button" is 0

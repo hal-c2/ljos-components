@@ -21,7 +21,7 @@ import Ljos.Controls as C
 import Ljos.Layout
 import "look.ts" as L
 
-Column {
+FullColumn {
     id: input
 
     property string label: ""
