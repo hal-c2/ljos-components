@@ -6,6 +6,9 @@
 //     RadioGroup { label: t`Billing`; model: [t`Monthly`, t`Yearly`]; currentIndex: 0 }
 //     RadioGroup { label: t`Size`; model: ["S", "M", "L"]; horizontal: true; color: "primary" }
 //
+// It is as wide as its choices (side by side when `horizontal`) and its
+// label; given less `width` than that, choices side by side wrap.
+//
 // `font` is the choices' type (the label is set in its family); a choice
 // is drawn by `delegate`, a Radio until set, given `modelData`, `index`
 // and, where it declares it, `chosen`.
@@ -58,12 +61,22 @@ Column {
 
     readonly property bool invalid: error.length > 0
 
+    // Until a using file gives it one: the choices on one line (or the
+    // widest of them, one under another), the label, and the hint up to
+    // where it had better wrap. The parts below take this width, so it is
+    // read from what they ask for and not from the Column.
+    // Whole pixels, so that no rounding wraps a last word.
+    width: Math.ceil(Math.max(group.horizontal ? L.lineWidth(group.asked, line.spacing) : Math.max(0, ...group.asked),
+                              title.implicitWidth, Math.min(320, note.implicitWidth)))
+    // What each choice asks for; a delegate that asks for nothing, its width.
+    readonly property list<real> asked: line.children.map((choice: Item) => choice.implicitWidth || choice.width)
     spacing: 6
     Accessible.role: Accessible.Grouping
     Accessible.name: label
     Accessible.description: invalid ? error : hint
 
     Text {
+        id: title
         visible: group.label.length > 0
         text: group.label
         color: Look.baseContent
@@ -76,6 +89,7 @@ Column {
     ButtonGroup { id: choices }
 
     Flow {
+        id: line
         width: group.width
         spacing: group.horizontal ? L.padding(group.size) : 0
         flow: group.horizontal ? Flow.LeftToRight : Flow.TopToBottom
@@ -93,6 +107,7 @@ Column {
     }
 
     Text {
+        id: note
         visible: group.invalid || group.hint.length > 0
         width: group.width
         text: group.invalid ? group.error : group.hint

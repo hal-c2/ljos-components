@@ -98,3 +98,13 @@ export function jointRadius(joint: Joint, vertical: boolean, corner: Corner, r: 
 export function jointAt(index: number, count: number): Joint {
     return count <= 1 ? "" : index === 0 ? "first" : index === count - 1 ? "last" : "middle"
 }
+
+// How wide items of these widths are side by side on one line, so that a
+// component drawn with a Flow can ask for that width. The Flow's implicit
+// width is no answer: it is what the items take once wrapped. A width of 0
+// (a Repeater among them) takes no place. Whole pixels, so that no
+// rounding wraps the last item.
+export function lineWidth(widths: readonly number[], spacing: number): number {
+    const placed = widths.filter((width: number) => width > 0)
+    return Math.ceil(placed.reduce((sum: number, width: number) => sum + width, 0) + spacing * Math.max(0, placed.length - 1))
+}

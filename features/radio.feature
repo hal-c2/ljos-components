@@ -120,6 +120,51 @@ Feature: Radio group
     When 300 milliseconds pass
     Then the property "dotOpacity" of "yearly" is 1
 
+  Scenario: Side by side with no width given, the choices are one line
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 600; height: 300
+          RadioGroup { objectName: "size"; label: "Size"; model: ["Small", "Medium", "Extra large"]; horizontal: true }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "children.1.children.1.y" of "size" is 0
+    And the property "children.1.children.2.y" of "size" is 0
+    And the property "children.1.children.2.x" of "size" is at least 120
+    And the property "width" of "size" is at least 200
+
+  Scenario: Side by side, the choices wrap where the width given is too small
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 600; height: 300
+          RadioGroup { objectName: "size"; width: 130; label: "Size"; model: ["Small", "Medium", "Extra large"]; horizontal: true }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "width" of "size" is 130
+    And the property "children.1.children.2.x" of "size" is 0
+    And the property "children.1.children.2.y" of "size" is at least 20
+
+  Scenario: One under another with no width given, the choices are as wide as the widest
+    Given the file "Main.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 600; height: 300
+          RadioGroup { objectName: "size"; model: ["S", "Extra large"] }
+      }
+      """
+    When "Main.ljos" is loaded
+    Then the property "width" of "size" is at least 80
+    And the property "children.1.children.1.y" of "size" is at least 20
+
   Scenario: A named theme restyles the radio
     Given the file "Main.ljos":
       """

@@ -9,6 +9,9 @@
 //     }
 //     Breadcrumb { items: [t`Home`, t`Docs`]; iconName: "slash"; linkInk: "#0e7c66" }
 //
+// It is one line as wide as its steps, and wraps where a using file gives
+// it less `width` than that.
+//
 // The page's `ink`, the links' `linkInk`, the separator's `iconName`,
 // `spacing` and `font` a using file sets.
 import Ljos.Ui
@@ -43,7 +46,10 @@ Item {
     property bool open: false
     readonly property list<int> shown: B.shown(items.length, maxItems, open)
 
-    implicitWidth: trail.implicitWidth
+    // The steps on one line. Not the Flow's own implicit width: that is
+    // what the steps take once wrapped to `width`, so a trail given no
+    // width would be as wide as its widest step.
+    implicitWidth: L.lineWidth(trail.children.map((step: Item) => step.implicitWidth), spacing)
     implicitHeight: trail.implicitHeight
 
     Accessible.role: Accessible.Grouping
