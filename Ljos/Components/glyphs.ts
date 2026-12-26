@@ -17,6 +17,7 @@ const paths: ReadonlyMap<string, string> = new Map<string, string>([
     ["log-out", "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17L21 12L16 7M21 12L9 12"],
     ["menu", "M4 12L20 12M4 6L20 6M4 18L20 18"],
     ["panel-left", "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2ZM9 3v18"],
+    ["slash", "M22 2 2 22"],
     ["upload", "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8L12 3L7 8M12 3L12 15"],
     ["user", "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"],
 ])

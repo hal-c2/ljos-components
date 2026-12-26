@@ -20,7 +20,7 @@ NAMES = [
     "arrow-up-down", "calendar", "chevrons-left", "chevrons-right",
     "chevrons-up-down", "circle-help", "command", "ellipsis-vertical",
     "grip-vertical", "loader-circle", "log-out", "menu", "panel-left",
-    "upload", "user",
+    "slash", "upload", "user",
 ]
 
 
