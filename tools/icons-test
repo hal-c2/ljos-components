@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Tests what tools/icons reads: each way a file can name an icon.
+
+    tools/icons-test
+
+Of the names in the cases, glyphs.ts draws only `g` here and Icon only
+`i`, so a case's undrawn names say both that a name was read and which
+table it was looked up in. `no` stands where no icon is named.
+"""
+
+import importlib.machinery
+import importlib.util
+import pathlib
+import sys
+
+sys.dont_write_bytecode = True
+loader = importlib.machinery.SourceFileLoader("icons", str(pathlib.Path(__file__).resolve().parent / "icons"))
+icons = importlib.util.module_from_spec(importlib.util.spec_from_loader("icons", loader))
+loader.exec_module(icons)
+
+MARKS = icons.Marks({"g"}, {"i"}, {"Glyph", "Button", "Dock", "Stat"}, {"Icon", "Button", "ToolButton"})
+
+CASES = [
+    # How a value is written.
+    ('Stat { iconName: "a"; text: "no" }', {"a"}),
+    ("Stat { iconName: 'a'; text: 'no' }", {"a"}),
+    ("Stat { iconName: `a`; text: `no` }", {"a"}),
+    ("Stat { iconName: `a-${side}`; text: t`no` }", set()),
+    ("""model: [{ 'text': 'no', 'iconName': 'a' }, { "text": "no", "iconName": "b" }]""", {"a", "b"}),
+    ('property string iconName: color === "no" ? "a"\n    : color === \'no\' ? \'b\'\n    : "c"\n text: "no"', {"a", "b", "c"}),
+    ('Dock { icons: [\n  "a",\n  \'b\'\n]; text: "no" }', {"a", "b"}),
+    ('iconName: match (status) { is "no": "a"; is \'no\': \'b\'; default: "c" }', {"a", "b", "c"}),
+    ("Stat { iconName: on ? 'it\\'s' : \"a;b\"; text: 'no' }", {"it\\'s", "a;b"}),
+    ('iconName: filter.icons[index] ?? ""', set()),
+    # Where one is given.
+    ('InputGroup { startIcon: "a"; endIcon: \'b\'; suffix: "no" }', {"a", "b"}),
+    ("//     Dock { icons: [\n//         'a',\n//         \"b\"] }", {"a", "b"}),
+    ("PropertyChanges { stat.iconName: 'a'; stat.text: 'no' }", {"a"}),
+    ("onClicked: { stat.iconName = 'a'; stat.text = 'no' }", {"a"}),
+    ("if (stat.iconName === 'no') return", set()),
+    ('And the property "iconName" of "no" is set to "a"\nThen the property "tab.iconName" of "no" is "b"', {"a", "b"}),
+    ("The row's `iconName: \"a\"` and the picker's `text` (`no`)", {"a"}),
+    ("// The places' text and icons: from `no` until set.", set()),
+    # A Glyph draws from both tables, and so does a component here.
+    ("Glyph { size: 3; name: on ? 'a' : \"b\"; Item { name: 'no' } }", {"a", "b"}),
+    ('Glyph { label: "}"; name: "a" }', {"a"}),
+    ("Glyph { name: 'g' } Glyph { name: 'i' } Stat { iconName: 'g' } Button { iconName: 'i' }", set()),
+    ("Avatar { name: 'no' }", set()),
+    # An Icon, and a control of Ljos.Controls, draws only from its own.
+    ("Icon {\n  name: 'g'\n  objectName: 'no'\n}", {"g"}),
+    ('C.Icon { name: "g" } C.Icon { name: "i" }', {"g"}),
+    ("C.Button { iconName: 'g' } ToolButton { iconName: 'g' }", {"g"}),
+    ("ToolButton { text: '}'; iconName: 'g' }", {"g"}),
+    ("C.Button { iconName: 'i'; Stat { iconName: 'g' } }", set()),
+    ("C.Button { property string iconName: 'g' }", set()),
+    ("import Ljos.Components as L\nL.Button { iconName: 'g' }", set()),
+]
+
+failed = 0
+for text, wanted in CASES:
+    got = set(MARKS.undrawn(text))
+    if got != wanted:
+        failed += 1
+        print(f"tools/icons-test: undrawn {sorted(got)}, not {sorted(wanted)}, in\n{text}\n")
+if not failed:
+    print(f"tools/icons-test: {len(CASES)} cases read right")
+sys.exit(1 if failed else 0)

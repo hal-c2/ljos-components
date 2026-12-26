@@ -341,7 +341,7 @@ Feature: Date picker
                 line: "#abcdef"
                 radius: 3
                 boxRadius: 5
-                iconName: "calendar-days"
+                iconName: "clock"
                 chosenGround: "#00ff00"
                 chosenInk: "#0000ff"
                 font.pixelSize: 20
@@ -352,7 +352,7 @@ Feature: Date picker
       Then the property "background.fill" of "picker" is "#102030"
       And the property "background.border.color" of "picker" is "#abcdef"
       And the property "background.radius" of "picker" is 3
-      And the property "contentItem.children.0.name" of "picker" is "calendar-days"
+      And the property "contentItem.children.0.name" of "picker" is "clock"
       And the property "contentItem.children.1.color" of "picker" is "#ff0000"
       And the property "contentItem.children.1.font.pixelSize" of "picker" is 20
       When the method "open" of "popover" is called

@@ -42,8 +42,9 @@ jobs:
         with:
           path: components
           persist-credentials: false
-      # Takes a second and needs nothing installed.
+      # These take a second and need nothing installed.
       - run: components/tools/verify
+      - run: components/tools/icons-test
       - id: pin
         run: echo "sha=$(tr -d '[:space:]' < components/.github/ljos-ui.sha)" >> "$GITHUB_OUTPUT"
       # Its script starts the runner, which looks for ljos-ui where it was
@@ -54,6 +55,10 @@ jobs:
           ref: ${{ steps.pin.outputs.sha }}
           path: ljos-ui
           persist-credentials: false
+      # As quick, but it reads the marks Ljos.Controls draws from that checkout.
+      - run: components/tools/icons
+        env:
+          LJOS_UI: ljos-ui
       # A software Vulkan to draw off-screen with, and the libraries fonts
       # and sound link to.
       - run: ljos-ui/scripts/ci-apt-install.sh mesa-vulkan-drivers libfontconfig1-dev libasound2-dev pkg-config

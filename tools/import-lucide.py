@@ -14,13 +14,15 @@ import pathlib
 import re
 import sys
 
-# The marks the components draw that Icon does not have. Add a name here
-# and rerun to give the components another.
+# The marks the components draw, or their examples name, that Icon does not
+# have. Add a name here and rerun to give the components another;
+# tools/icons says which are missing.
 NAMES = [
     "arrow-up-down", "calendar", "chevrons-left", "chevrons-right",
-    "chevrons-up-down", "circle-help", "command", "ellipsis-vertical",
-    "grip-vertical", "loader-circle", "log-out", "menu", "panel-left",
-    "slash", "upload", "user",
+    "chevrons-up-down", "circle-help", "command", "disc",
+    "ellipsis-vertical", "grip-vertical", "heart", "loader-circle",
+    "log-out", "menu", "music", "panel-left", "send", "slash", "upload",
+    "user", "users",
 ]
 
 

@@ -151,6 +151,8 @@ ljos-ui checkout:
 LJOS_UI=path/to/ljos-ui tools/test                 # every feature
 LJOS_UI=path/to/ljos-ui tools/test features/button.feature
 tools/verify                                       # registry.json matches Ljos/Components/
+LJOS_UI=path/to/ljos-ui tools/icons                # every icon named has a drawing
+tools/icons-test                                   # the ways to name one that it reads
 ```
 
 ## Credits and licences
