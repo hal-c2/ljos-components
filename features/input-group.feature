@@ -213,12 +213,12 @@ Feature: Input group and OTP input
         """
       When "Main.ljos" is loaded
       And 300 milliseconds pass
-      Then the property "children.1.fill" of "g" is "#fff8e6"
-      And the property "children.1.border.color" of "g" is "#aa5500"
-      And the property "children.1.radius" of "g" is 999
-      And the property "children.1.children.0.anchors.leftMargin" of "g" is 18
-      And the property "children.1.children.0.children.1.color" of "g" is "#776655"
-      And the property "children.1.children.0.children.1.font.weight" of "g" is 700
+      Then the property "children.0.children.1.fill" of "g" is "#fff8e6"
+      And the property "children.0.children.1.border.color" of "g" is "#aa5500"
+      And the property "children.0.children.1.radius" of "g" is 999
+      And the property "children.0.children.1.children.0.anchors.leftMargin" of "g" is 18
+      And the property "children.0.children.1.children.0.children.1.color" of "g" is "#776655"
+      And the property "children.0.children.1.children.0.children.1.font.weight" of "g" is 700
       And the property "field.color" of "g" is "#112233"
       And the property "field.font.weight" of "g" is 700
 

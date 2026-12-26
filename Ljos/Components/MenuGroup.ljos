@@ -23,7 +23,7 @@ import Ljos.Controls as C
 import Ljos.Layout
 import "look.ts" as L
 
-Column {
+FullColumn {
     id: group
 
     property string text: ""
@@ -59,6 +59,11 @@ Column {
     readonly property real shown: growing ? reveal : fader.opacity
 
     Layout.fillWidth: vertical && !compact
+    // Its title, and in a column the links under it. Those count while it
+    // is shut too, or a menu would grow wider as a group opens.
+    implicitWidth: !vertical || compact ? head.implicitWidth
+        : Math.max(head.implicitWidth, body.x + body.leftPadding
+            + Math.max(0, ...body.children.map((link: Item) => link.implicitWidth)))
     spacing: 2
 
     // The control inside takes the name set here: said by this item too, a
@@ -174,6 +179,17 @@ Column {
             fill: group.line
             opacity: body.opacity
         }
+
+        // The links: here, or in the panel along a row.
+        Column {
+            id: body
+            parent: group.vertical ? inline : floating
+            x: group.vertical && !group.compact ? group.step + 6 : 0
+            width: parent.width - x
+            leftPadding: group.vertical && !group.compact ? group.step : 0
+            spacing: 2
+            opacity: group.shown
+        }
     }
 
     // Along a row: the links in a panel below the title.
@@ -205,16 +221,6 @@ Column {
             implicitWidth: Math.max(200, body.implicitWidth)
             implicitHeight: body.implicitHeight
         }
-    }
-
-    Column {
-        id: body
-        parent: group.vertical ? inline : floating
-        x: group.vertical && !group.compact ? group.step + 6 : 0
-        width: parent.width - x
-        leftPadding: group.vertical && !group.compact ? group.step : 0
-        spacing: 2
-        opacity: group.shown
     }
 
     // A fade under reduced motion: in after it opens at once, and out

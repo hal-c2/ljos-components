@@ -20,7 +20,7 @@ import Ljos.Layout
 import "look.ts" as L
 import "accordion.ts" as A
 
-Column {
+FullColumn {
     id: accordion
 
     property list<A.Section> sections: []
@@ -44,6 +44,9 @@ Column {
     // reduced motion, how long its words take to fade.
     readonly property int opening: Motion.reduced ? Motion.expandPanelFrequent : Motion.expandPanel
     readonly property int closing: Motion.reduced ? Motion.collapsePanelFrequent : Motion.collapsePanel
+
+    // The words wrap, so they say no width of their own.
+    implicitWidth: 320
 
     function toggle(index: int): void {
         accordion.open = A.toggle(accordion.open, index, accordion.multiple)
