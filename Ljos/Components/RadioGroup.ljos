@@ -18,7 +18,7 @@ import Ljos.Controls
 import Ljos.Layout
 import "look.ts" as L
 
-Column {
+Item {
     id: group
 
     property string label: ""
@@ -61,59 +61,117 @@ Column {
 
     readonly property bool invalid: error.length > 0
 
-    // Until a using file gives it one: the choices on one line (or the
-    // widest of them, one under another), the label, and the hint up to
-    // where it had better wrap. The parts below take this width, so it is
-    // read from what they ask for and not from the Column.
+    // Between the label, the choices and the hint.
+    property real spacing: 6
+
+    // The choices on one line (or the widest of them, one under another),
+    // the label, and the hint up to where it had better wrap. The parts
+    // below take the group's width, so this is read from what they ask for
+    // and not from their Column, which would ask for the width it was given
+    // and never let a layout make the group narrower again.
     // Whole pixels, so that no rounding wraps a last word.
-    width: Math.ceil(Math.max(group.horizontal ? L.lineWidth(group.asked, line.spacing) : Math.max(0, ...group.asked),
-                              title.implicitWidth, Math.min(320, note.implicitWidth)))
-    // What each choice asks for; a delegate that asks for nothing, its width.
-    readonly property list<real> asked: line.children.map((choice: Item) => choice.implicitWidth || choice.width)
-    spacing: 6
+    readonly property real fitting: Math.ceil(Math.max(
+        group.horizontal ? L.lineWidth(group.asked, line.spacing) : Math.max(0, ...group.asked),
+        title.implicitWidth, Math.min(320, note.implicitWidth)))
+    implicitWidth: trial > 0 ? trial : fitting
+    implicitHeight: column.implicitHeight
+    // The room each choice needs: its `width`, since that is what the Flow
+    // places, but its `implicitWidth` where its width is taken from the
+    // group's (the Radio above, one under another): the group's width would
+    // then be the answer to its own question. A choice that says it is
+    // hidden is not placed; in a hidden group they all read as hidden, and
+    // all count.
+    readonly property list<real> asked: line.children.map((choice: Item) =>
+        !choice.visible && group.visible ? 0
+        : group.sized.includes(choice) ? choice.width : choice.implicitWidth)
+    // The choices whose width is their own. That it equals the group's does
+    // not tell (a group is as wide as its widest choice), so `measure` tries
+    // two widths on the group and sees which choices are the same in both.
+    property list<Item> sized: []
+    property real trial: 0
+    property bool held: false
+    // While the group is made, no width follows another yet.
+    property bool made: false
+    function measure(): void {
+        if (!group.made)
+            return
+        const choices = line.children.filter((choice: Item) => choice !== repeater)
+        const widthsAt = (width: number): number[] => {
+            group.trial = width
+            if (group.width !== width)
+                group.held = true
+            return choices.map((choice: Item) => choice.width)
+        }
+        const narrow = widthsAt(1)
+        const wide = widthsAt(100000)
+        group.held = false
+        group.trial = 0
+        group.sized = choices.filter((choice: Item, i: number) => narrow[i] === wide[i])
+    }
+    Component.onCompleted: {
+        made = true
+        measure()
+    }
+    // A delegate may fill the group one way and not the other.
+    onHorizontalChanged: measure()
+
+    // Lends the group the width on trial where a using file or a layout gave
+    // it one, and gives that back. Not where nobody did: the width would no
+    // longer follow `implicitWidth`.
+    Binding { target: group; property: "width"; value: group.trial; when: group.held }
+
     Accessible.role: Accessible.Grouping
     Accessible.name: label
     Accessible.description: invalid ? error : hint
 
-    Text {
-        id: title
-        visible: group.label.length > 0
-        text: group.label
-        color: Look.baseContent
-        font.family: group.font.family
-        font.size: L.fontSize(group.size)
-        font.weight: Font.Medium
-        Accessible.ignored: true
-    }
-
     ButtonGroup { id: choices }
 
-    Flow {
-        id: line
+    Column {
+        id: column
         width: group.width
-        spacing: group.horizontal ? L.padding(group.size) : 0
-        flow: group.horizontal ? Flow.LeftToRight : Flow.TopToBottom
+        spacing: group.spacing
 
-        Repeater {
-            model: group.model
-            delegate: group.delegate
-            // `chosen` is no role of the model: each choice is given it as
-            // it is made, following `currentIndex`.
-            onItemAdded: (index: int, item: Item) => {
-                if ("chosen" in item)
-                    item.chosen = bind(() => index === group.currentIndex)
+        Text {
+            id: title
+            visible: group.label.length > 0
+            text: group.label
+            color: Look.baseContent
+            font.family: group.font.family
+            font.size: L.fontSize(group.size)
+            font.weight: Font.Medium
+            Accessible.ignored: true
+        }
+
+        Flow {
+            id: line
+            width: group.width
+            spacing: group.horizontal ? L.padding(group.size) : 0
+            flow: group.horizontal ? Flow.LeftToRight : Flow.TopToBottom
+
+            Repeater {
+                id: repeater
+                model: group.model
+                delegate: group.delegate
+                // `chosen` is no role of the model: each choice is given it as
+                // it is made, following `currentIndex`.
+                onItemAdded: (index: int, item: Item) => {
+                    if ("chosen" in item)
+                        item.chosen = bind(() => index === group.currentIndex)
+                    // Once the choice is made, and once for all of them.
+                    later(group.measure)
+                }
             }
         }
-    }
 
-    Text {
-        id: note
-        visible: group.invalid || group.hint.length > 0
-        width: group.width
-        text: group.invalid ? group.error : group.hint
-        color: group.invalid ? Look.ink("error", 4.5) : Look.muted
-        font.size: L.fontSize(group.size) - 1
-        wrap: Text.WordWrap
-        Accessible.ignored: true
+        Text {
+            id: note
+            visible: group.invalid || group.hint.length > 0
+            width: group.width
+            text: group.invalid ? group.error : group.hint
+            color: group.invalid ? Look.ink("error", 4.5) : Look.muted
+            font.size: L.fontSize(group.size) - 1
+            wrap: Text.WordWrap
+            Accessible.ignored: true
+        }
     }
 }
