@@ -103,6 +103,11 @@ lists how, per component). So every component:
   (`the application woke at most …`, `has nothing scheduled`).
 - `md` and larger meet a 40 px touch target. Lay out to the width given
   (Flow for rows of things), so the gallery reads at 390 px.
+- It asks for a width of its own (`implicitWidth`), never for the one it
+  was given: a layout that stretched it must be able to make it narrower
+  again. Parts one under another that are each `width: root.width` stand
+  in a `FullColumn`, not a Column; `features/full-column.feature` holds
+  the components built so to it.
 
 ## Checking
 

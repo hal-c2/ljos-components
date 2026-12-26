@@ -22,7 +22,7 @@ import Ljos.Layout
 import "look.ts" as L
 import "calendar.ts" as C
 
-Column {
+FullColumn {
     id: calendar
 
     property C.PlainDate selected: C.none
@@ -105,7 +105,7 @@ Column {
     }
 
     spacing: 8
-    width: 7 * cell
+    implicitWidth: 7 * cell
 
     Item {
         width: calendar.width

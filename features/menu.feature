@@ -165,6 +165,31 @@ Feature: Menu
     And the property "width" of "home" is 40
     And the accessibility tree has a "link" named "Home"
 
+  Scenario: A menu given no width has room for the links its groups open on
+    Given the file "Wide.ljos":
+      """
+      import Ljos.Ui
+      import Ljos.Components
+      Item {
+          width: 600; height: 400
+          Menu {
+              id: menu
+              objectName: "menu"
+              readonly property bool room: far.width >= far.implicitWidth && far.implicitWidth > 200
+              MenuGroup {
+                  objectName: "labels"; text: "Labels"
+                  MenuLink { id: far; text: "Everything written since the last meeting" }
+              }
+          }
+      }
+      """
+    When "Wide.ljos" is loaded
+    Then the property "room" of "menu" is true
+    When the property "expanded" of "labels" is set to true
+    And 400 milliseconds pass
+    Then the property "room" of "menu" is true
+    And the log has no warnings
+
   Scenario: A named theme restyles it
     When "Main.ljos" is loaded
     And the property "pick" of "root" is set to "dark"
@@ -208,7 +233,7 @@ Feature: Menu
       And the property "leftPadding" of "drafts" is 16
       And the property "contentItem.children.0.children.1.color" of "drafts" is "#7a4b00"
       And the property "contentItem.children.0.children.1.font.weight" of "drafts" is 700
-      And the property "children.0.background.radius" of "g" is 0
-      And the property "children.0.contentItem.children.0.children.1.color" of "g" is "#003366"
-      And the property "children.0.contentItem.children.0.children.1.font.italic" of "g" is true
-      And the property "children.1.children.0.fill" of "g" is "#ff0000"
+      And the property "children.0.children.0.background.radius" of "g" is 0
+      And the property "children.0.children.0.contentItem.children.0.children.1.color" of "g" is "#003366"
+      And the property "children.0.children.0.contentItem.children.0.children.1.font.italic" of "g" is true
+      And the property "children.0.children.1.children.0.fill" of "g" is "#ff0000"

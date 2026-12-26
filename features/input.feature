@@ -153,7 +153,7 @@ Feature: Input and Textarea
       And the property "field.rightPadding" of "email" is 20
       And the property "field.font.pixelSize" of "email" is 18
       And the property "field.font.family" of "email" is "Serif"
-      And the property "children.0.font.family" of "email" is "Serif"
+      And the property "children.0.children.0.font.family" of "email" is "Serif"
 
     Scenario: An input's field edge is replaced by the app's own
       Given the file "Main.ljos":

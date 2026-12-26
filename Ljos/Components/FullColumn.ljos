@@ -1,0 +1,32 @@
+// Parts one under another, each as wide as the whole: what a component is
+// built on whose parts say `width: root.width` (an Input's label, field and
+// hint).
+//
+//     FullColumn {
+//         id: note
+//         implicitWidth: 280
+//         spacing: 6
+//         Text { width: note.width; text: t`Saved`; wrap: Text.WordWrap }
+//     }
+//
+// The component says its `implicitWidth`, and never from its parts' widths.
+// A Column asks for the width of its widest part, which here is the width it
+// was given: a layout that had stretched it could not make it narrower again.
+import Ljos.Ui
+import Ljos.Layout
+
+Item {
+    id: full
+
+    default property alias parts: column.data
+    // Between the parts.
+    property real spacing: 0
+
+    implicitHeight: column.implicitHeight
+
+    Column {
+        id: column
+        width: full.width
+        spacing: full.spacing
+    }
+}

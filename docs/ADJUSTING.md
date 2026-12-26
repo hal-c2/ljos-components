@@ -34,7 +34,7 @@ and what any item takes (size, anchors, `Layout.*`, `visible`,
 
 ## look
 
-`Look`
+`Look`, `FullColumn`
 
 ```qml
 // In the app's Main.ljos: everything after it draws in it.

@@ -3,8 +3,8 @@
   "version": "0.1.4",
   "components": {
     "look": {
-      "files": ["Look.ljos", "look.ts", "themes.ts"],
-      "types": {"Look": "singleton Look 1.0 Look.ljos"},
+      "files": ["Look.ljos", "look.ts", "themes.ts", "FullColumn.ljos"],
+      "types": {"Look": "singleton Look 1.0 Look.ljos", "FullColumn": "FullColumn 1.0 FullColumn.ljos"},
       "needs": [],
       "example": "// In the app's Main.ljos: everything after it draws in it.\nimport Ljos.Components\n\nWindow {\n    Component.onCompleted: {\n        Look.theme = \"nord\"\n        Look.radiusField = 999\n        Look.primary = Look.accent\n    }\n}",
       "knobs": [
