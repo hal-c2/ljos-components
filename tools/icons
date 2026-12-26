@@ -4,13 +4,21 @@
     LJOS_UI=<ljos-ui checkout> tools/icons
 
 A name nothing draws leaves an empty space and says nothing, and a file
-that copies the example gets the same. The marks there are: the ones of
-Ljos/Components/glyphs.ts (tools/import-lucide.py) and those of
-Ljos.Controls' Icon, read from the checkout. The names are read from the
-components and the examples in their comments, registry.json's examples,
-the gallery, the web page, the scenarios and the docs: every string given
-to a property whose name says icon (`iconName`, `icons`, `endIcon`), and
-the `name` of a Glyph or an Icon.
+that copies the example gets the same. Two tables draw marks: the one of
+Ljos/Components/glyphs.ts (tools/import-lucide.py) and that of
+Ljos.Controls' Icon, read from the checkout. A Glyph, and so every
+component here, draws from both. An Icon, and a control of Ljos.Controls,
+draws from its own table only.
+
+The names are read from the components and the examples in their comments,
+registry.json's examples, the gallery, the web page, the scenarios and the
+docs: every string given to a property whose name says icon (`iconName`,
+`icons`, `endIcon`), and the `name` of a Glyph or an Icon. What it can't
+tell: a name put together while running, and what draws the property a
+scenario sets by the item's id (either table will do there). A type both
+modules have (Button) is read as the one here unless it is qualified.
+
+tools/icons-test has the ways to name one that it reads.
 """
 
 import json
@@ -20,15 +28,27 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-ROW = re.compile(r'^\s*\[?"([a-z0-9-]+)"(?:,|:) *"M', re.M)
+ROW = re.compile(r"""^\s*\[?["']([a-z0-9-]+)["'](?:,|:) *["']M""", re.M)
 
-STRING = r'"(?:[^"\\\n]|\\.)*"'
+# In double or single quotes, or a template. An apostrophe is no quote, and
+# neither are the backticks around a word of a sentence.
+STRING = r'''(?:"(?:[^"\\\n]|\\.)*"|(?<!\w)'(?:[^'\\\n]|\\.)*'|(?<![\w"')\]}])(?<!\w )`(?:[^`\\]|\\.)*`)'''
+QUOTED = re.compile(STRING)
+TRANSLATED = re.compile(r"\bt`(?:[^`\\]|\\.)*`")
 ICON = r"(?:icon|[a-z]\w*Icon)(?:s|[A-Z]\w*)?"
-GIVEN = re.compile(rf'(?<![\w.])(?:{ICON}|"{ICON}")\s*:\s*')
-DRAWN = re.compile(r"\b(?:Glyph|Icon)\s*\{")
+# `iconName: …`, `button.iconName: …` where a statement starts (elsewhere
+# that is the middle of a condition), and `button.iconName = …`.
+GIVEN = re.compile(
+    rf"""(?:(?:^|[;{{])[ \t]*(?:\w+\.)+|(?<![\w.]))(?:{ICON}|"{ICON}"|'{ICON}')\s*:\s*"""
+    rf"|(?<!\w){ICON}\s*=(?![=>])\s*",
+    re.M,
+)
+# `property string iconName: …`: the type it stands on has a new property.
+DECLARED = re.compile(r"\bproperty\s+[\w.<>\[\]]+\s+$")
+DRAWN = re.compile(r"\b(Glyph|Icon)\s*\{")
 NAME = re.compile(r"(?<![\w.])name\s*:\s*")
 # A scenario that sets or reads one: the property "iconName" of "b" is "x".
-STEP = re.compile(rf'the property "(?:[\w.]*\.)?{ICON}" of {STRING} is (?:set to )?({STRING})')
+STEP = re.compile(rf"""the property ["'](?:[\w.]*\.)?{ICON}["'] of {STRING} is (?:set to )?({STRING})""")
 # A string beside one of these is what a value is compared with.
 COMPARED = re.compile(rf"(?:[=!]==?|\bis)\s*{STRING}|{STRING}\s*[=!]==?")
 
@@ -39,9 +59,8 @@ def value(text: str, at: int) -> str:
     depth, i = 0, at
     while i < len(text):
         c = text[i]
-        if c == '"':
-            m = re.compile(STRING).match(text, i)
-            i = m.end() if m else i + 1
+        if m := QUOTED.match(text, i) or TRANSLATED.match(text, i):
+            i = m.end()
             continue
         if c in "([{":
             depth += 1
@@ -49,35 +68,91 @@ def value(text: str, at: int) -> str:
             if depth == 0:
                 break
             depth -= 1
-        elif depth == 0 and (c in ";," or c == "\n" and not re.match(r"\s*[?:|&]", text[i:])):
+        elif c == "`" or depth == 0 and (c in ";," or c == "\n" and not re.match(r"\s*[?:|&]", text[i:])):
             break
         i += 1
     return text[at:i]
 
 
-def block(text: str, at: int) -> str:
-    """What the block whose `{` ends at `at` says itself, without the
-    blocks in it."""
-    depth, out = 1, []
-    for c in text[at:]:
-        depth += (c == "{") - (c == "}")
+def strings(text: str) -> set[str]:
+    """The strings a value can be. One with `${…}` in it is not known here."""
+    found = QUOTED.findall(COMPARED.sub("", TRANSLATED.sub("", text)))
+    return {s[1:-1] for s in found if s[0] != "`" or "${" not in s} - {""}
+
+
+def shape(text: str) -> str:
+    """`text` with its strings blanked, each as long as it was, so that a
+    brace in one opens and closes nothing."""
+    blank = lambda m: re.sub(r"[^\n]", "\0", m.group())
+    return QUOTED.sub(blank, TRANSLATED.sub(blank, text))
+
+
+def own(plain: str, at: int) -> list[int]:
+    """Where in the block whose `{` ends at `at` its own statements stand,
+    without the blocks in it."""
+    depth, places = 1, []
+    for i in range(at, len(plain)):
+        depth += (plain[i] == "{") - (plain[i] == "}")
         if depth == 0:
             break
-        out.append(c if depth == 1 else " ")
-    return "".join(out)
+        if depth == 1:
+            places.append(i)
+    return places
 
 
-def named(text: str) -> set[str]:
-    """The icons `text` names."""
-    # An example in a comment is read as code is.
-    text = re.sub(r"^(\s*)//", r"\1", text, flags=re.M)
-    values = [value(text, m.end()) for m in GIVEN.finditer(text)]
-    for m in DRAWN.finditer(text):
-        own = block(text, m.end())
-        values += [value(own, n.end()) for n in NAME.finditer(own)]
-    values += STEP.findall(text)
-    strings = (s for v in values for s in re.findall(STRING, COMPARED.sub("", v)))
-    return {s[1:-1] for s in strings} - {""}
+def holder(plain: str, at: int) -> str:
+    """The type whose block a statement at `at` stands in, "" for none (an
+    object's)."""
+    depth = 0
+    for i in range(at - 1, -1, -1):
+        depth += (plain[i] == "}") - (plain[i] == "{")
+        if depth < 0:
+            m = re.search(r"((?:\w+\.)?[A-Z]\w*)\s*$", plain[:i][-100:])
+            return m.group(1) if m else ""
+    return ""
+
+
+class Marks:
+    """The names each table draws, and the types each module has."""
+
+    def __init__(self, glyphs: set[str], icons: set[str], here: set[str], controls: set[str]):
+        self.glyphs, self.icons, self.here, self.controls = glyphs, icons, here, controls
+
+    def of_controls(self, typ: str, text: str) -> bool:
+        """Whether `typ`, as `text` writes it, is one of Ljos.Controls."""
+        module, _, name = typ.rpartition(".")
+        if module:
+            ours = re.search(rf"import Ljos\.Components as {module}\b", text)
+        else:
+            ours = name in self.here
+        return name in self.controls and not ours
+
+    def undrawn(self, text: str) -> dict[str, str]:
+        """The names in `text` with no drawing, and what should draw each."""
+        glyph, icon = self.named(text)
+        missing = {name: "nothing draws" for name in glyph - self.glyphs - self.icons}
+        return missing | {name: "Ljos.Controls' Icon does not draw" for name in icon - self.icons}
+
+    def named(self, text: str) -> tuple[set[str], set[str]]:
+        """The marks `text` names: of a Glyph, and of an Icon."""
+        # An example in a comment is read as code is.
+        text = re.sub(r"^(\s*)//", r"\1", text, flags=re.M)
+        plain = shape(text)
+        glyph: set[str] = set()
+        icon: set[str] = set()
+        for m in GIVEN.finditer(text):
+            # A component built on a control declares its own icon and draws
+            # it with a Glyph; one it only sets is the control's to draw.
+            theirs = self.of_controls(holder(plain, m.end()), text) and not DECLARED.search(text[: m.start()][-100:])
+            (icon if theirs else glyph).update(strings(value(text, m.end())))
+        for m in DRAWN.finditer(plain):
+            places = set(own(plain, m.end()))
+            for n in NAME.finditer(plain, m.end()):
+                if n.start() in places:
+                    (icon if m.group(1) == "Icon" else glyph).update(strings(value(text, n.end())))
+        for m in STEP.finditer(text):
+            glyph |= strings(m.group(1))
+        return glyph, icon
 
 
 def files() -> list[pathlib.Path]:
@@ -89,28 +164,36 @@ def files() -> list[pathlib.Path]:
     return sorted(p for p in found if p.suffix in kinds and p.name != "ADJUSTING.md")
 
 
+def table(sources: list[pathlib.Path], what: str) -> set[str]:
+    rows = {name for source in sources for name in ROW.findall(source.read_text())}
+    # Moved or written another way: say so, or every name would seem missing.
+    if not rows:
+        sys.exit(f"tools/icons: found no drawing in {what}")
+    return rows
+
+
 def main() -> None:
     if len(sys.argv) > 1 or not os.environ.get("LJOS_UI"):
         sys.exit(__doc__)
     controls = pathlib.Path(os.environ["LJOS_UI"]) / "crates/ljos_controls/qml/Ljos/Controls"
-    drawn: set[str] = set()
-    for source in (HERE / "Ljos/Components/glyphs.ts", *controls.glob("Icon.*")):
-        rows = ROW.findall(source.read_text())
-        # Moved or written another way: say so, or every name would seem missing.
-        if not rows:
-            sys.exit(f"tools/icons: found no drawing in {source}")
-        drawn.update(rows)
-    if not list(controls.glob("Icon.*")):
-        sys.exit(f"tools/icons: no Icon in {controls}")
-
-    uses = [(str(p.relative_to(HERE)), named(p.read_text())) for p in files()]
+    marks = Marks(
+        table([HERE / "Ljos/Components/glyphs.ts"], "Ljos/Components/glyphs.ts"),
+        table(list(controls.glob("Icon.*")), f"{controls}/Icon.*"),
+        {p.stem for p in (HERE / "Ljos/Components").glob("*.ljos")},
+        {p.stem for p in controls.iterdir() if p.suffix in (".qml", ".ljos")},
+    )
+    uses = [(str(p.relative_to(HERE)), p.read_text()) for p in files()]
     for name, entry in json.loads((HERE / "registry.json").read_text())["components"].items():
-        uses.append((f"registry.json, {name}", named(entry.get("example", ""))))
-    missing = [(where, name) for where, names in uses for name in sorted(names - drawn)]
-    for where, name in missing:
-        print(f"tools/icons: {where}: nothing draws `{name}`; add it to tools/import-lucide.py, or name another")
+        uses.append((f"registry.json, {name}", entry.get("example", "")))
+    missing = 0
+    for where, text in uses:
+        for name, why in sorted(marks.undrawn(text).items()):
+            missing += 1
+            fix = "add it to tools/import-lucide.py" if why.startswith("nothing") else "draw it with a Glyph"
+            print(f"tools/icons: {where}: {why} `{name}`; {fix}, or name another")
     if not missing:
-        print(f"tools/icons: {len(set().union(*(n for _, n in uses)))} names, all drawn")
+        names = set().union(*(names for _, text in uses for names in marks.named(text)))
+        print(f"tools/icons: {len(names)} names, all drawn")
     sys.exit(1 if missing else 0)
 
 

@@ -42,8 +42,9 @@ jobs:
         with:
           path: components
           persist-credentials: false
-      # Takes a second and needs nothing installed.
+      # These take a second and need nothing installed.
       - run: components/tools/verify
+      - run: components/tools/icons-test
       - id: pin
         run: echo "sha=$(tr -d '[:space:]' < components/.github/ljos-ui.sha)" >> "$GITHUB_OUTPUT"
       # Its script starts the runner, which looks for ljos-ui where it was
